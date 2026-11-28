@@ -99,7 +99,14 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
 
 ## 6. Liste fürs nächste Bauen (wird 0.9902a) – erst bauen, wenn Tobi „bauen“ sagt
 
-(leer)
+1. **Einmal-Angebote im Shop für jedes Merkmal** (Tobi 28.11.): Heute gibt es nur 📰 Zeitungsartikel (`EINMAL.zeitung`, Modul 07 Z. ~671, 20 Taler, Showtiere ×1,5 B und N bis Zoo-Ende,
+   Merker `state.zl.news`, Wertung Modul 09 Z. ~381, Chip Z. ~468). Drei neue nach gleichem Muster (je 20 Taler, ×1,5 B und N bis Zoo-Ende, nicht doppelt im selben Zoo):
+   - 🎙️ **Radiobeitrag** „Die Stillen im Zoo“ → scheue Tiere ×1,5 (Merker `state.zl.radio`)
+   - 📺 **Naturdoku** → Beutetiere ×1,5 (Merker `state.zl.doku`)
+   - 📸 **Fotoreportage** „Jäger der Wildnis“ → Raubtiere ×1,5 (Merker `state.zl.foto`)
+   Je Merker: Filter in `genEinmal` (nicht doppelt), Kauf in `buy` (`it.kind==='einmal'`, Shop-Notiz), Faktor in der Wertung wie Zeitung, Chip in der Zoo-Übersicht, Glossar/Zoo-Buch-Regeln, Lauf-Protokoll.
+   Namen und Texte in die Daten (falls `EINMAL` noch im Code steht: so lassen wie Zeitung, Texte aber knapp). Hinweis: Es werden weiter nur 2 (mit Ausbau 3) Einmal-Angebote gezogen –
+   bei 6 statt 3 Möglichkeiten erscheint jedes seltener (Zeitung etwa halb so oft). Im Tutorial (Showtiere/Zeitung) prüfen, ob ein erzwungenes Angebot betroffen ist.
 
 **Promi-Namen vorläufig (0.9901a):** Wanda Wildnis (`tarnzelt`), Rocco Revier (`faehrte`), Rosa Rettung (`artengala`) – Tobi darf sie ändern (nur `daten/texte_de.json`).
 
