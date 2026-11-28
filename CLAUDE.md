@@ -105,8 +105,7 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
    - 📺 **Naturdoku** → Beutetiere ×1,5 (Merker `state.zl.doku`)
    - 📸 **Fotoreportage** „Jäger der Wildnis“ → Raubtiere ×1,5 (Merker `state.zl.foto`)
    Je Merker: Filter in `genEinmal` (nicht doppelt), Kauf in `buy` (`it.kind==='einmal'`, Shop-Notiz), Faktor in der Wertung wie Zeitung, Chip in der Zoo-Übersicht, Glossar/Zoo-Buch-Regeln, Lauf-Protokoll.
-   Namen und Texte in die Daten (falls `EINMAL` noch im Code steht: so lassen wie Zeitung, Texte aber knapp). Hinweis: Es werden weiter nur 2 (mit Ausbau 3) Einmal-Angebote gezogen –
-   bei 6 statt 3 Möglichkeiten erscheint jedes seltener (Zeitung etwa halb so oft). Im Tutorial (Showtiere/Zeitung) prüfen, ob ein erzwungenes Angebot betroffen ist.
+   Namen und Texte in die Daten (falls `EINMAL` noch im Code steht: so lassen wie Zeitung, Texte aber knapp). **Neu: 3 Einmal-Angebote je Shop statt 2** (Tobi 28.11.; mit Ausbau `runAus('shop')` 4 statt 3) in `genEinmal` (`n`); prüfen, dass die Shop-Leiste/der Reiter am Handy (360 px) mit 3–4 Angeboten nicht überläuft. Im Tutorial (Showtiere/Zeitung) prüfen, ob ein erzwungenes Angebot betroffen ist.
 
 **Promi-Namen vorläufig (0.9901a):** Wanda Wildnis (`tarnzelt`), Rocco Revier (`faehrte`), Rosa Rettung (`artengala`) – Tobi darf sie ändern (nur `daten/texte_de.json`).
 
