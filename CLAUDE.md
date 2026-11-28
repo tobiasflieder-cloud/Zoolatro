@@ -99,6 +99,8 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
 
 ## 6. Liste fürs nächste Bauen (wird 0.9902a) – erst bauen, wenn Tobi „bauen“ sagt
 
+**Bauauftrag erteilt (Tobi 28.11.): [docs/auftraege/0.9902a-einmal-angebote-umbau-vorschau-verlauf-krone.md](docs/auftraege/0.9902a-einmal-angebote-umbau-vorschau-verlauf-krone.md) – Punkte 1–4.**
+
 1. **Einmal-Angebote im Shop für jedes Merkmal** (Tobi 28.11.): Heute gibt es nur 📰 Zeitungsartikel (`EINMAL.zeitung`, Modul 07 Z. ~671, 20 Taler, Showtiere ×1,5 B und N bis Zoo-Ende,
    Merker `state.zl.news`, Wertung Modul 09 Z. ~381, Chip Z. ~468). Drei neue nach gleichem Muster (je 20 Taler, ×1,5 B und N bis Zoo-Ende, nicht doppelt im selben Zoo):
    - 🎙️ **Radiobeitrag** „Die Stillen im Zoo“ → scheue Tiere ×1,5 (Merker `state.zl.radio`)
