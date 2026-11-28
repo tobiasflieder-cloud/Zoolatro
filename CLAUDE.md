@@ -125,6 +125,8 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
    Nachstellen: Stufen-Test-Lauf Stufe 5 Weltreise, Zoo 3/4 planen, `state.zl.crown`, `CROWNF`, `stOf()` ausgeben. Beheben: Pläne mit der richtigen Stufe würfeln, `CROWNF` vor jeder Wertung aus der Stufe; Test dazu.
    Nachtrag 28.11.: Auch im **Rückblick** (gespeicherter Lauf) zeigen Zoo 3/4 kein 👑 (`rpSnap` speichert `cr` aus `Z.crown`/`crown2`, `rpBoard` zeichnet sie) – trotzdem steht „Kronenfeld ×1,3 B“ im Endstand (`zlog.mult`, Modul 06 Z. 45, aus `scoreZoo` Modul 04 Z. 352).
    Also prüfen, ob `Z.crown` beim Rückblick-Schnappschuss (Ende jeder Jahreszeit) und bei der Zoo-Endwertung verschieden ist (z. B. `state.zl` neu aus dem Plan, `zl0.crown`), und ob ein Kronenfeld unter einem großen Gehege in Brett und Rückblick unsichtbar wird.
+   Tobi: In Zoo 3/4 gab es auch **keine Goldfelder** (Stufe 5 `gold` 0 griff also) → Verdacht „Plan ohne Stufe gewürfelt“ eher unwahrscheinlich. `crown2` entsteht nur über den Umbau `krone` (Modul 08 Z. ~107);
+   prüfen, ob `crown2`/`crown` aus einem früheren Zoo im Lauf hängen bleibt (z. B. `state.zl` oder Plan-Objekt wiederverwendet) und ob ×1,3 aus zwei zusammengefassten ×1,15 stammt.
    Nebenbei: Brett-Beschriftung des freien Kronenfelds ist fest „×1,3“ (Modul 06 Z. ~478) – soll `CROWNF` zeigen (Stufe 4+: ×1,15).
 
 **Promi-Namen vorläufig (0.9901a):** Wanda Wildnis (`tarnzelt`), Rocco Revier (`faehrte`), Rosa Rettung (`artengala`) – Tobi darf sie ändern (nur `daten/texte_de.json`).
