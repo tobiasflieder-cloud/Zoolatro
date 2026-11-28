@@ -5,6 +5,12 @@ Neueste Version oben. Nach 0.96 hat die Zählung neu begonnen: Auf 0.96 folgt 0.
 
 ---
 
+## 0.9902a · 28.11.2026 · Einmal-Angebote je Merkmal, Umbau-Vorschau, Tagesverlauf, Kronenfeld-Fehler
+- 🎙️📺📸 **Neue Einmal-Angebote im Shop** (je 20 Taler, bis Zoo-Ende ×1,5 B und N): 🎙️ Radiobeitrag „Die Stillen im Zoo“ für scheue Tiere, 📺 Naturdoku für Beutetiere, 📸 Fotoreportage „Jäger der Wildnis“ für Raubtiere, dazu wie bisher 📰 Zeitungsartikel für Showtiere. Im Shop liegen jetzt 3 Einmal-Angebote (mit Shop-Ausbau 4).
+- 🔍 **Umbauten mit Vorschau:** Aufstieg, Abbau, Gehege vergrößern, Felsen, Lebensraum ändern, Naturfläche ändern und Mehr Natur zeigen nach dem Antippen, wie sich das Gebäude und die Punkte pro Tag ändern. Erst „✅ Einsetzen“ führt den Umbau aus; ein anderes Ziel antippen wechselt die Auswahl.
+- 📈 **Tagesverlauf im Lauf-Protokoll:** je Jahreszeit z. B. „Verlauf 18 % → 41 % → 104 %“ (auch im Feedback-Text und im Rückblick).
+- 👑 **Fehler behoben:** In manchen Zoos stand „Kronenfeld ×1,3 B“ im Endstand, obwohl es kein Kronenfeld gab. Die Wertung nimmt Kronenfelder jetzt nur noch aus dem sichtbaren Zoo und den Kronen-Faktor immer passend zur Stufe (ab Stufe 4 ×1,15). Die Beschriftung auf dem Brett zeigt den richtigen Faktor.
+
 ## 0.9901a · 28.11.2026 · Merkmale ausgeglichen, Promis je Merkmal, Auswilderung, Futter
 - 🎭🤫🌿🦷 **Merkmale gleich stark:** Show (trubelige Nachbarn), Ruhe (ruhige Nachbarn für scheue Tiere), Versteck (Naturschutz für Beute) und Revier (Beute zwei Felder entfernt) bringen jetzt alle ×1,4 je Auslöser, höchstens ×2,25. Belugabecken ×1,5, Leckerli ×1,55.
 - ⚡ **Neue Promis (Namen vorläufig):** 🏕️ **Wanda Wildnis** verdoppelt den Versteck-Bonus benachbarter Beutetiere, 🥾 **Rocco Revier** den Revier-Bonus benachbarter Raubtiere, 🩺 **Rosa Rettung** gibt bedrohten Nachbarn ×1,5 Natur. Freischalten: 100 Beutetiere, 60 Raubtiere bzw. 100 bedrohte Arten bauen (über alle Läufe).

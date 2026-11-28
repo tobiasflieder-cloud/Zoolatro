@@ -97,39 +97,9 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
 - GitHub Pages: Die Veröffentlichung („pages build and deployment“) kann auf GitHubs Seite mit `startup_failure` scheitern oder in der Warteschlange hängen
   (so bei 0.78a). Dann Lauf abbrechen und mit dem nächsten echten Commit neu auslösen; Stand prüfen über die Actions-Liste.
 
-## 6. Liste fürs nächste Bauen (wird 0.9902a) – erst bauen, wenn Tobi „bauen“ sagt
+## 6. Liste fürs nächste Bauen (wird 0.9903a) – erst bauen, wenn Tobi „bauen“ sagt
 
-**Bauauftrag erteilt (Tobi 28.11.): [docs/auftraege/0.9902a-einmal-angebote-umbau-vorschau-verlauf-krone.md](docs/auftraege/0.9902a-einmal-angebote-umbau-vorschau-verlauf-krone.md) – Punkte 1–4.**
-
-1. **Einmal-Angebote im Shop für jedes Merkmal** (Tobi 28.11.): Heute gibt es nur 📰 Zeitungsartikel (`EINMAL.zeitung`, Modul 07 Z. ~671, 20 Taler, Showtiere ×1,5 B und N bis Zoo-Ende,
-   Merker `state.zl.news`, Wertung Modul 09 Z. ~381, Chip Z. ~468). Drei neue nach gleichem Muster (je 20 Taler, ×1,5 B und N bis Zoo-Ende, nicht doppelt im selben Zoo):
-   - 🎙️ **Radiobeitrag** „Die Stillen im Zoo“ → scheue Tiere ×1,5 (Merker `state.zl.radio`)
-   - 📺 **Naturdoku** → Beutetiere ×1,5 (Merker `state.zl.doku`)
-   - 📸 **Fotoreportage** „Jäger der Wildnis“ → Raubtiere ×1,5 (Merker `state.zl.foto`)
-   Je Merker: Filter in `genEinmal` (nicht doppelt), Kauf in `buy` (`it.kind==='einmal'`, Shop-Notiz), Faktor in der Wertung wie Zeitung, Chip in der Zoo-Übersicht, Glossar/Zoo-Buch-Regeln, Lauf-Protokoll.
-   Namen und Texte in die Daten (falls `EINMAL` noch im Code steht: so lassen wie Zeitung, Texte aber knapp). **Neu: 3 Einmal-Angebote je Shop statt 2** (Tobi 28.11.; mit Ausbau `runAus('shop')` 4 statt 3) in `genEinmal` (`n`); prüfen, dass die Shop-Leiste/der Reiter am Handy (360 px) mit 3–4 Angeboten nicht überläuft. Im Tutorial (Showtiere/Zeitung) prüfen, ob ein erzwungenes Angebot betroffen ist.
-2. **Vorschau bei Umbauten** (Tobi 28.11.): Heute wirken Umbauten auf dem Brett sofort beim Antippen (`umbClick`, Modul 08 Z. ~119): `aufst` erhöht `b.lvl` direkt, `habw` zeigt nur die Lebensraum-Auswahl (`umbPick` → `umbHab`),
-   `vergr` wächst beim 2. Tippen, `abbau` baut sofort ab, `natur`/`natur3` setzen die Felder. Man sieht vorher nicht, wie sich die Punkte ändern.
-   Neu: **erst antippen = auswählen + Vorschau, dann bestätigen** (Knopf „✅ Einsetzen“, anderes Ziel antippen wechselt, Abbrechen wie bisher). Vorschau-Kasten (Stil Info-Feld):
-   Gehege „B a → a' · N s → s'“ und **Zoo pro Tag „jetzt X → danach Y (±Z)“**, gerechnet mit `scoreZoo` auf einer Kopie (wie `hypo`/`yieldCmp`, nichts am echten Brett ändern).
-   - `aufst`: Vorschau für das angetippte Gebäude (Stufe I → II usw.).
-   - `habw`: jeder Lebensraum-Knopf in der Auswahl zeigt das Ergebnis pro Tag (±Z), Wahl + Bestätigen.
-   - `vergr`: Vorschau nach dem Antippen des freien Feldes.
-   - `abbau`, `natur`/`natur3` (nach der Feldwahl bzw. je Lebensraum-Knopf), `fels`: ebenso, soweit sie Punkte ändern.
-   Nur für das, was der Spieler antippt – **kein** Hervorheben des besten Ziels (Knobel-Regel). Im Querformat und am Handy (360 px) prüfen, dass Kasten und Knöpfe passen.
-3. **Tagesverlauf im Lauf-Protokoll** (Tobi 28.11.: „oft kam erst am letzten Tag die rettende Kombi“): `logSeason` (Modul 06 Z. ~30) speichert nur den Endstand `p` und die Tage `d`.
-   Neu: nach jedem gewerteten Tag den Stand `state.seasonScore` merken (z. B. `state.dayPts=[…]`, beim Jahreszeit-Start leeren, im Spielstand mitspeichern) und in `logSeason` als `tg` (Prozente, gerundet) ablegen.
-   Ausgabe in `runText` (Z. ~60): „Sommer: 337.283 / 325.000 (104 %, 3 Tage · Verlauf 18 % → 41 % → 104 %)“. Alte Läufe ohne `tg` wie bisher. Auch im Feedback-Text (`fbText`) und im Rückblick (falls Platz) zeigen.
-4. **Fehler prüfen: „Kronenfeld ×1,3 B“ ohne Kronenfeld** (Tobi 28.11., Weltreise Stufe 5 als Stufen-Test, 0.9901a): Protokoll zeigt in Zoo 3 und 4 im Endstand „Kronenfeld ×1,3 B“,
-   Tobi hatte dort aber **kein** Kronenfeld (Stufe 5 = `keine_krone`, Umbau „Mehr Kronen“ nur in Zoo 6, dort korrekt ×1,15). ×1,3 ist der Grundwert `CROWNF` – also wurde beim Werten weder
-   `krone` 1,15 (Stufe 4) noch `keine_krone` angewendet, und `Z.crown` war gesetzt, aber offenbar nicht sichtbar. Verdacht: Weltreise-Pläne (`wrRollOpts`, Modul 06 Z. ~85, `initZl` beim Vorab-Auslosen)
-   werden gewürfelt, bevor `run.stage` bzw. der Stufen-Test greift, oder `stOf()` liefert in einem Zwischenzustand 0 → `pl.crown` kommt über `zl0.crown` (Modul 09 Z. 29) in den Zoo; Anzeige (Z. ~478) und Wertung (Modul 04 Z. 352) prüfen.
-   Nachstellen: Stufen-Test-Lauf Stufe 5 Weltreise, Zoo 3/4 planen, `state.zl.crown`, `CROWNF`, `stOf()` ausgeben. Beheben: Pläne mit der richtigen Stufe würfeln, `CROWNF` vor jeder Wertung aus der Stufe; Test dazu.
-   Nachtrag 28.11.: Auch im **Rückblick** (gespeicherter Lauf) zeigen Zoo 3/4 kein 👑 (`rpSnap` speichert `cr` aus `Z.crown`/`crown2`, `rpBoard` zeichnet sie) – trotzdem steht „Kronenfeld ×1,3 B“ im Endstand (`zlog.mult`, Modul 06 Z. 45, aus `scoreZoo` Modul 04 Z. 352).
-   Also prüfen, ob `Z.crown` beim Rückblick-Schnappschuss (Ende jeder Jahreszeit) und bei der Zoo-Endwertung verschieden ist (z. B. `state.zl` neu aus dem Plan, `zl0.crown`), und ob ein Kronenfeld unter einem großen Gehege in Brett und Rückblick unsichtbar wird.
-   Tobi: In Zoo 3/4 gab es auch **keine Goldfelder** (Stufe 5 `gold` 0 griff also) → Verdacht „Plan ohne Stufe gewürfelt“ eher unwahrscheinlich. `crown2` entsteht nur über den Umbau `krone` (Modul 08 Z. ~107);
-   Tobi hat „Mehr Kronen“ **nur in Zoo 6** eingesetzt (nicht vorher). Quelle des Kronenfelds in Zoo 3/4 also unklar – unbedingt nachstellen (Bot-Weltreise Stufe 5 mit Stufen-Test, nach jeder Wertung `scoreZoo(...).mults` auf „Kronenfeld“ prüfen und `state.zl.crown`/`crown2`/`stOf()` dazu ausgeben). Außerdem    prüfen, ob `crown2`/`crown` aus einem früheren Zoo im Lauf hängen bleibt (z. B. `state.zl` oder Plan-Objekt wiederverwendet) und ob ×1,3 aus zwei zusammengefassten ×1,15 stammt.
-   Nebenbei: Brett-Beschriftung des freien Kronenfelds ist fest „×1,3“ (Modul 06 Z. ~478) – soll `CROWNF` zeigen (Stufe 4+: ×1,15).
+(leer)
 
 **Promi-Namen vorläufig (0.9901a):** Wanda Wildnis (`tarnzelt`), Rocco Revier (`faehrte`), Rosa Rettung (`artengala`) – Tobi darf sie ändern (nur `daten/texte_de.json`).
 
@@ -163,6 +133,9 @@ Feedback per Online-Formular (vor Veröffentlichung, mit Datenschutz-Hinweis) ·
 am 1. Wintertag werden 2 zufällige Tiere ausgewildert (Gehege und Karte weg); Bauverbot für Gastro, Attraktionen oder Naturschutz.
 
 ## 7. Erledigt (zuletzt)
+
+- **0.9902a** ([Auftrag](docs/auftraege/0.9902a-einmal-angebote-umbau-vorschau-verlauf-krone.md), Regeln `docs/regeln.md` 31): Einmal-Angebote `radio`/`doku`/`foto` (`EINM_TAG`, `genEinmal` 3/4); Umbau-Vorschau `umbPend`/`umbApply`/`umbSim`/`umbPrevHtml`, `data-umbok`; Verlauf `tg` in `logSeason`/`runText`/Rückblick;
+  Kronenfeld nur aus `state.zl` (Stufe `keine_krone` → nur `crown2`), `CROWNF`/`PURN` frisch in `scoreZoo`, `kroneWarn` → `META.lastErr`; `wShowFull` nur Trubel. Test neu `jsd9902a.js`.
 
 - **0.9901a** ([Auftrag](docs/auftraege/0.9901a-merkmale-promis-auswilderung-futter.md), Regeln `docs/regeln.md` 30): `MERK` alle ×1,4 (Belugas 0,5, Leckerli 0,55); Promis `tarnzelt`/`faehrte`/`artengala` (Karten am Ende von `karten.json`, Texte, Fleiß-Ziele, Zähler `beuteGeh`/`bedrohtGeh`, `VCOND`),
   Luna über `ruheN` (+1, doppelter Schritt), `versteckN`/`revierN` mit `vs`; `wrAuswild` nur Herbst; Futter `feedPool`/`feedLists` (Mehrfachmenge `run.deck`, Hinweis), `data-feedb` findet Ausgaben; Icons `icSplit`/`icB`/`.icx`.

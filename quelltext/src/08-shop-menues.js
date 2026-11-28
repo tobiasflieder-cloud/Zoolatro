@@ -70,7 +70,7 @@ const UMB={
   woist:{icon:'❓',name:'Wo ist es hin?',text:'Ein zufälliges Gebäude (kein Gehege) verschwindet. Dafür +40 Taler und am nächsten Tag +2 Baupunkte.',t:null},
   tierweg:{icon:'🐾',name:'Das Tier ist weg',text:'Ein zufälliges Gehege verschwindet. Dafür +40 Taler und am nächsten Tag +2 Baupunkte.',t:null},
   x2:{icon:'✨',name:'×2-Feld',text:'Auf einem zufälligen freien Feld erscheint ein goldenes ×2-Feld.',t:null},
-  krone:{icon:'👑',name:'Mehr Kronen',text:'Auf einem zufälligen freien Feld erscheint ein weiteres Kronenfeld (×1,3 Besucher mit einem 4-Feld-Gehege darauf).',t:null},
+  krone:{icon:'👑',name:'Mehr Kronen',text:'Auf einem zufälligen freien Feld erscheint ein weiteres Kronenfeld (×1,3 Besucher mit einem 4-Feld-Gehege darauf, ab Stufe 4 ×1,15).',t:null},
   x4:{icon:'💥',name:'×4?!',text:'Mit 20 % Chance erscheint ein ×4-Feld. Sonst passiert nichts.',t:null},
   luck:{icon:'🍀',name:'Good Luck',text:'Eine seltene oder legendäre Karte deiner Lebensräume kommt auf die Hand.',t:null},
   bauplan:{icon:'📜',name:'Bauplan',text:'+1 Baupunkt für den laufenden Tag (im Shop eingesetzt: am nächsten Spieltag).',t:null},
@@ -113,25 +113,44 @@ function umbUse(i,force){const inv=umbInv(),id=inv[i],U=UMB[id];if(!U||!umbOn())
   if(!force&&!umbOk(id)){state.umbAsk=i;render();return}state.umbAsk=null;
   if(!U.t||!umbOk(id)){inv.splice(i,1);const t=umbNow(id);state.umbNote=null;umbMsg([`${U.icon} ${U.name}`,t]);state.umbOpen=false;Sfx.till&&Sfx.till();saveSoon();render();return}
   state.umbT={i,id,step:0};state.umbOpen=false;state.selected=null;state.preview=null;state.info=null;Sfx.select();render()}
-function umbCancel(){state.umbT=null;state.umbPick=null;Sfx.select();render()}
-function umbDone(t){const T=state.umbT,inv=umbInv();if(T){const U=UMB[T.id];inv.splice(T.i,1);umbMsg([`${U.icon} ${U.name}`,t])}state.umbT=null;state.umbPick=null;state.undo=[];syncCtx();Sfx.build();saveSoon();render()}
+function umbCancel(){state.umbT=null;state.umbPick=null;state.umbPend=null;Sfx.select();render()}
+function umbDone(t){const T=state.umbT,inv=umbInv();if(T){const U=UMB[T.id];inv.splice(T.i,1);umbMsg([`${U.icon} ${U.name}`,t])}state.umbT=null;state.umbPick=null;state.umbPend=null;state.undo=[];syncCtx();Sfx.build();saveSoon();render()}
 // Klick aufs Spielfeld im Zielmodus
 function umbClick(q,r){const T=state.umbT;if(!T)return false;const U=UMB[T.id],k=hk(q,r),idx=mkIndex(state.buildings),b=idx.get(k),blk=TERR.get(k)==='block';
   if(!ONBOARD.has(k)){Sfx.deny();return true}
-  if(T.id==='vergr'&&T.step===1){const g=state.buildings.find(x=>x.id===T.b);if(!g||!growCells(g,idx).includes(k)){Sfx.deny();return true}g.cells=g.cells.concat([[q,r]]);umbDone(`${CARDS[g.key].name} ist um 1 Feld gewachsen.`);return true}
+  if(T.id==='vergr'&&T.step===1){const g=state.buildings.find(x=>x.id===T.b);if(!g||!growCells(g,idx).includes(k)){Sfx.deny();return true}state.umbPend={k};Sfx.select();render();return true} // 0.9902a: erst Vorschau
   if(U.t==='free'&&(b||blk)){Sfx.deny();return true}
   if(U.nat==='leer'&&TERR.get(k)||U.nat==='nur'&&!TERR.get(k)){Sfx.deny();return true} // 0.95a: Mehr Natur nur Felder ohne Natur, Naturfläche ändern nur bestehende
   if(U.t==='cell'&&b){Sfx.deny();return true}
   if((U.t==='geh'||U.t==='bld')&&(!b||CARDS[b.key].ms||(U.t==='geh'&&!isCat(b,'gehege')))){Sfx.deny();return true}
-  if(T.id==='fels'){if(blk){TERR.delete(k);state.terr=[...TERR];umbDone('Der Felsen ist weg.')}else{TERR.set(k,'block');state.terr=[...TERR];umbDone('Ein Felsen steht jetzt hier.')}return true}
-  if(T.id==='abbau'){state.buildings=state.buildings.filter(x=>x!==b);state.deck.splice(Math.floor(Math.random()*(state.deck.length+1)),0,b.key);umbDone(`${CARDS[b.key].name} ist abgebaut, die Karte ist zurück im Deck.`);return true}
-  if(T.id==='aufst'){if((b.lvl||1)>=MAXLVL){Sfx.deny();return true}b.lvl=(b.lvl||1)+1;umbDone(`${CARDS[b.key].name} ist jetzt Stufe ${['','I','II','III'][b.lvl]}.`);return true}
+  if(T.id==='fels'||T.id==='abbau'||T.id==='aufst'){if(T.id==='aufst'&&(b.lvl||1)>=MAXLVL){state.umbPend={k,max:1};Sfx.deny();render();return true}state.umbPend={k};Sfx.select();render();return true} // 0.9902a: erst Vorschau, „✅ Einsetzen“ führt aus
   if(T.id==='vergr'){if(!growCells(b,idx).length){Sfx.deny();return true}T.step=1;T.b=b.id;Sfx.select();render();return true}
   if(T.id==='neu'){const src=K(b).hab,H=habsNow(),to=pickRnd(H);let n=0;for(const x of state.buildings){if(!isCat(x,'gehege')||CARDS[x.key].ms||K(x).hab!==src)continue;n++;if(to===src)continue;x.hab=to;if(to===CARDS[x.key].hab)delete x.hab}umbDone(to===src?`🎲 Ausgelost: ${HAB[to].label}. Alles bleibt, wie es war.`:`🎲 Alle ${n} ${HAB[src].label}-Gehege sind jetzt ${HAB[to].label}-Gehege!`);return true}
   if(U.n>1){const S=T.sel=T.sel||[],i=S.indexOf(k);if(i>=0)S.splice(i,1);else if(S.length<U.n)S.push(k);else{Sfx.deny();return true}Sfx.select();render();return true} // 0.87a: mehrere Felder wählen, „Fertig“ → Lebensraum
   if(U.pick==='hab'){state.umbPick={k,b:b?b.id:null};Sfx.select();render();return true}
   return true}
-const umbSelOverlay=()=>{const S=state&&state.umbT&&state.umbT.sel;if(!S||!S.length)return'';return S.map(k=>{const[x,y]=px(...k.split(',').map(Number));return`<polygon class="umbsel" points="${hexPts(x,y,SZ*.86)}" pointer-events="none"/><text class="tic" x="${x}" y="${y}">🌿</text>`}).join('')}; // 0.87a
+// 0.9902a: Umbau-Vorschau – ausgewähltes Ziel (state.umbPend) wird erst mit „✅ Einsetzen“ umgesetzt
+function umbApply(){const T=state.umbT,P=state.umbPend;if(!T||!P||P.max){Sfx.deny();return}const k=P.k,b=mkIndex(state.buildings).get(k);state.umbPend=null;
+  if(T.id==='vergr'){const g=state.buildings.find(x=>x.id===T.b);if(!g)return umbCancel();g.cells=g.cells.concat([k.split(',').map(Number)]);umbDone(`${CARDS[g.key].name} ist um 1 Feld gewachsen.`);return}
+  if(T.id==='fels'){if(TERR.get(k)==='block'){TERR.delete(k);state.terr=[...TERR];umbDone('Der Felsen ist weg.')}else{TERR.set(k,'block');state.terr=[...TERR];umbDone('Ein Felsen steht jetzt hier.')}return}
+  if(!b)return umbCancel();
+  if(T.id==='abbau'){state.buildings=state.buildings.filter(x=>x!==b);state.deck.splice(Math.floor(Math.random()*(state.deck.length+1)),0,b.key);umbDone(`${CARDS[b.key].name} ist abgebaut, die Karte ist zurück im Deck.`);return}
+  if(T.id==='aufst'){if((b.lvl||1)>=MAXLVL){Sfx.deny();return}b.lvl=(b.lvl||1)+1;umbDone(`${CARDS[b.key].name} ist jetzt Stufe ${['','I','II','III'][b.lvl]}.`);return}}
+// Simulation auf Kopien: Brett (neues Array, neue Objekte), Gelände (eigene Map, TERR nur in try/finally getauscht)
+function umbSim(id,o){const bs=state.buildings.map(b=>Object.assign({},b,{cells:b.cells.map(c=>c.slice())})),tr=new Map(TERR);let tid=null;
+  const byK=k=>{const ix=mkIndex(bs);return ix.get(k)};
+  if(id==='aufst'){const b=byK(o.k);if(b){b.lvl=(b.lvl||1)+1;tid=b.id}}
+  else if(id==='abbau'){const b=byK(o.k);if(b)bs.splice(bs.indexOf(b),1)}
+  else if(id==='vergr'){const b=bs.find(x=>x.id===o.b);if(b){b.cells.push(o.k.split(',').map(Number));tid=b.id}}
+  else if(id==='fels'){if(tr.get(o.k)==='block')tr.delete(o.k);else tr.set(o.k,'block')}
+  else if(id==='habw'){const b=bs.find(x=>x.id===o.b);if(b){b.hab=o.h;if(o.h===CARDS[b.key].hab)delete b.hab;tid=b.id}}
+  else if(id==='natur'||id==='natur3'){for(const k of o.ks){if(o.h)tr.set(k,o.h);else tr.delete(k)}}
+  const T0=TERR;let r1;TERR=tr;try{r1=scoreZoo(bs)}finally{TERR=T0}const r0=scoreZoo(state.buildings.slice());
+  const s0=tid!=null?r0.steps.find(x=>x.id===tid):null,s1=tid!=null?r1.steps.find(x=>x.id===tid):null;return{d0:r0.total,d1:r1.total,b0:s0,b1:s1,tid}}
+const umbDelta=v=>`<b class="${v<0?'umbneg':'umbpos'}">${v<0?'−':'+'}${fmt(Math.abs(v))}</b>`;
+function umbPrevHtml(R){if(!R)return'';const b=R.b0&&R.b1?`<p class="umbpv">B ${fmt(Math.round(R.b0.a))} → ${fmt(Math.round(R.b1.a))} · N ${fmt(Math.round(R.b0.s))} → ${fmt(Math.round(R.b1.s))}</p>`:'';
+  return`<div class="umbprev">${b}<p class="umbpv">Zoo pro Tag: jetzt ${fmt(R.d0)} → danach ${fmt(R.d1)} (${umbDelta(R.d1-R.d0)})</p></div>`}
+const umbSelOverlay=()=>{const S0=state&&state.umbT&&state.umbT.sel,PK=state&&state.umbT&&state.umbPend&&state.umbPend.k,S=(S0||[]).concat(PK&&!(S0||[]).includes(PK)?[PK]:[]);if(!S.length)return'';return S.map(k=>{const[x,y]=px(...k.split(',').map(Number));return`<polygon class="umbsel" points="${hexPts(x,y,SZ*.86)}" pointer-events="none"/>${k===PK?'':`<text class="tic" x="${x}" y="${y}">🌿</text>`}`}).join('')}; // 0.87a; 0.9902a: auch das gewählte Umbau-Ziel
 function umbHab(h){const P=state.umbPick,T=state.umbT;if(!P||!T)return;if(T.id==='natur'||T.id==='natur3'){const ks=P.ks||[P.k];for(const k of ks){if(h)TERR.set(k,h);else TERR.delete(k)}state.terr=[...TERR];const m=ks.length>1;umbDone(h?(m?`${ks.length} Felder sind jetzt ${HAB[h].label}-Naturflächen.`:`Das Feld ist jetzt ${HAB[h].label}-Naturfläche.`):(m?'Die Naturflächen sind weg.':'Die Naturfläche ist weg.'))}
   else{const b=state.buildings.find(x=>x.id===P.b);if(!b)return umbCancel();b.hab=h;if(h===CARDS[b.key].hab)delete b.hab;umbDone(`${CARDS[b.key].name} zählt jetzt als ${HAB[h].label}-Gehege.`)}}
 // Hand-Ziel: Karte tauschen
@@ -146,16 +165,21 @@ function umbConfHtml(){const C=state.umbConf,id=C&&umbInv()[C.i];if(!C||id!==C.i
 function umbConfOk(){const C=state.umbConf;state.umbConf=null;if(!C||umbInv()[C.i]!==C.id){render();return}umbUse(C.i,true)}
 function umbTrayHtml(shop){const inv=umbInv();return`<div class="umbtray ${shop?'inshop':''}">${inv.map((id,i)=>{const U=UMB[id],ask=state.umbAsk===i;return`<button class="ub" data-umbuse="${i}" title="${U.text}"><span class="ti">${U.icon}</span><span class="nm">${U.name}</span><span class="tv">${ask?'Kein Platz – trotzdem?':shop&&U.t?'nur auf dem Spielfeld':'einsetzen'}</span></button>`}).join('')}${Array.from({length:Math.max(0,UMBMAX-inv.length)},()=>'<span class="ub empty">＋ frei</span>').join('')}</div>${state.umbNote?`<p class="umbnote">${state.umbNote}</p>`:''}`}
 function umbHintHtml(){const T=state.umbT;if(!T)return'';const U=UMB[T.id];
-  if(state.umbPick){const P=state.umbPick,H=habsNow();return`<h3>${U.icon} ${U.name}</h3><p class="hint">Welcher Lebensraum?</p><div class="umbhabs">${H.map(h=>`<button class="btn sub" data-umbhab="${h}">${HAB[h].icon} ${HAB[h].label}</button>`).join('')}${T.id==='natur'?'<button class="btn sub" data-umbhab="">✕ keine Naturfläche</button>':''}<button class="btn sub" data-umbx="1">Abbrechen</button></div>`}
+  if(state.umbPick){const P=state.umbPick,H=habsNow(),sel=P.h!==undefined?P.h:undefined,o=h=>T.id==='habw'?{b:P.b,h}:{ks:P.ks||[P.k],h},pv=h=>{try{const R=umbSim(T.id,o(h));return umbDelta(R.d1-R.d0)}catch(e){return''}};
+    const opt=(h,lab)=>`<button class="btn ${sel===h?'main':'sub'}" data-umbhab="${h||''}">${lab}<small class="umbhd">${pv(h)}</small></button>`;let R=null;if(sel!==undefined)try{R=umbSim(T.id,o(sel))}catch(e){}
+    return`<h3>${U.icon} ${U.name}</h3><p class="hint">Welcher Lebensraum? Die Zahl zeigt, wie sich die Punkte pro Tag ändern.</p><div class="umbhabs">${H.map(h=>opt(h,`${HAB[h].icon} ${HAB[h].label}`)).join('')}${T.id==='natur'?opt(null,'✕ keine Naturfläche'):''}</div>${umbPrevHtml(R)}<div class="umbhabs"><button class="btn main" data-umbok="1" ${sel===undefined?'disabled':''}>✅ Einsetzen</button><button class="btn sub" data-umbx="1">Abbrechen</button></div>`}
+  if(state.umbPend&&['fels','abbau','aufst','vergr'].includes(T.id)){const P=state.umbPend;if(P.max)return`<h3>${U.icon} ${U.name}</h3><p class="hint">Das ist schon Stufe III, höher geht es nicht. Tippe ein anderes Gehege oder Gebäude an.</p><button class="btn sub" data-umbx="1">Abbrechen</button>`;
+    let R=null;try{R=umbSim(T.id,T.id==='vergr'?{b:T.b,k:P.k}:{k:P.k})}catch(e){}return`<h3>${U.icon} ${U.name}</h3><p class="hint">Vorschau. Ein anderes Ziel antippen wechselt die Auswahl.</p>${umbPrevHtml(R)}<div class="umbhabs"><button class="btn main" data-umbok="1">✅ Einsetzen</button><button class="btn sub" data-umbx="1">Abbrechen</button></div>`}
   const w={free:'ein freies Feld',cell:'einen Felsen oder ein freies Feld',geh:'ein Gehege',bld:'ein Gehege oder Gebäude',hand:'eine Karte in deiner Hand'}[U.t]||'';
   if(U.n>1){const n=(T.sel||[]).length;return`<h3>${U.icon} ${U.name}</h3><p class="hint">Tippe bis zu ${U.n} ${U.nat==='nur'?'unbebaute Naturflächen':U.nat==='leer'?'freie Felder ohne Natur':'freie Felder'} an (nochmal tippen = abwählen). ${U.text}</p><p class="hint"><b>Gewählt: ${n} von ${U.n}</b></p><div class="umbhabs"><button class="btn main" data-umbfin="1" ${n?'':'disabled'}>Fertig ▸</button><button class="btn sub" data-umbx="1">Abbrechen</button></div>`}
   return`<h3>${U.icon} ${U.name}</h3><p class="hint">${T.id==='vergr'&&T.step===1?'Tippe jetzt ein freies Feld direkt neben dem Gehege an.':'Tippe '+w+' an.'} ${U.text}</p><button class="btn sub" data-umbx="1">Abbrechen</button>`}
 // Klicks rund um Umbauten (Kartenleiste, Info-Kasten, Shop)
-document.addEventListener('click',e=>{const t=e.target.closest('[data-umbuse],[data-umbhab],[data-umbx],[data-umbfin],[data-umbtake],[data-umbrep],[data-umbskip],#btnUmb');if(!t||!state)return;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-umbuse],[data-umbhab],[data-umbok],[data-umbx],[data-umbfin],[data-umbtake],[data-umbrep],[data-umbskip],#btnUmb');if(!t||!state)return;
   if(t.id==='btnUmb'){if(!umbOn()||state.phase!=='play'){Sfx.deny();return}state.umbOpen=!state.umbOpen;state.umbAsk=null;state.umbNote=null;Sfx.select();render();return}
   const d=t.dataset;e.stopPropagation();
   if(d.umbuse!=null){const i=+d.umbuse;if(!UMB[umbInv()[i]])return;state.umbConf={i,id:umbInv()[i]};state.umbAsk=null;Sfx.select();render();return} // 0.89a: erst Detail-Fenster, „Einsetzen“ löst aus
-  if(d.umbhab!=null){umbHab(d.umbhab||null);return}
+  if(d.umbhab!=null){if(state.umbPick){state.umbPick.h=d.umbhab||null;Sfx.select();render()}return} // 0.9902a: erst wählen (Vorschau), dann Einsetzen
+  if(d.umbok){if(state.umbPick&&state.umbPick.h!==undefined){umbHab(state.umbPick.h)}else if(state.umbPend)umbApply();else Sfx.deny();return}
   if(d.umbx){umbCancel();return}
   if(d.umbfin){const T=state.umbT;if(!T||!(T.sel||[]).length){Sfx.deny();return}state.umbPick={ks:T.sel.slice()};Sfx.select();render();return}
   if(d.umbtake){const inv=umbInv();if(inv.length>=UMBMAX){state.umbRep=d.umbtake;Sfx.select();render();return}inv.push(d.umbtake);state.umbOpts=null;state.shopSub=null;Sfx.win();saveSoon();render();return}
@@ -231,7 +255,7 @@ function tutSlides(){return withRot(false,()=>{
    svg:svg([['🌱','Frühling'],['☀️','Sommer'],['🍂','Herbst'],['❄️','Winter']].map(([i,n],k)=>`<rect class="tt-chip ${k===3?'w':''}" x="${10+k*56}" y="14" width="52" height="40" rx="8"/><text class="tt-ic" x="${36+k*56}" y="30" style="font-size:14px">${i}</text><text class="tt-cn lt" x="${36+k*56}" y="47">${n}</text>`).join('')
      +t(120,72,'Ziel früh erreicht: +5 🪙 je übrigem Tag','gold')
      +btn(14,90,40,'↶')+btn(62,90,86,'🚚 Umziehen · 1 BP')+btn(156,90,70,'☰ Menü'))},
-  {title:'Zoolatro: Sonderfelder',text:'Auf dem Gelände liegen drei goldene <b>×2-Felder</b> (was darauf steht, zählt doppelt) und ein <b>Kronenfeld 👑</b> (×1,3 Besucher für den Zoo mit einem 4-Felder-Gehege darauf). Alles steht hinter dem Knopf „Zoo ▾“ oben links.',
+  {title:'Zoolatro: Sonderfelder',text:'Auf dem Gelände liegen drei goldene <b>×2-Felder</b> (was darauf steht, zählt doppelt) und ein <b>Kronenfeld 👑</b> (×1,3 Besucher für den Zoo mit einem 4-Felder-Gehege darauf, ab Stufe 4 ×1,15). Alles steht hinter dem Knopf „Zoo ▾“ oben links.',
    svg:svg(grass(120,66,W)+spf(120,66,-1,0,'×2','#ffd166')+spf(120,66,1,-1,'👑','#b06cff')+shp(120,66,[[0,0]],'hab-wald','🐒')+badge(at(120,66,-1,0)[0],at(120,66,-1,0)[1]+24,[{t:'zählt doppelt',c:''}])+badge(at(120,66,1,-1)[0]+22,at(120,66,1,-1)[1]-22,[{t:'×1,3 B mit 4 Feldern',c:''}]))},
   {title:'Zoolatro: Veredelungen und Reinheit',text:'<b>Veredelte Karten:</b> 🪙 Gold ×1,2 Besucher, ✨ Schimmernd zählt doppelt, 🌈 Regenbogen ×1,2 Besucher für den Zoo. Bis zu drei pro Gehege, sie bleiben beim Ausbauen. <b>🧬 Reinheit:</b> Ab 4 verschiedenen zusammenhängenden Gehege-Arten eines Lebensraums (Wüste: irgendwo im Zoo) ×1,15 Natur, je weiterer Art +0,15 (höchstens ×1,6).',
    svg:svg(grass(120,66,W)+shp(120,66,[[-2,0]],'hab-wasser','🐧')+shp(120,66,[[-1,0],[0,0]],'hab-wasser','🦭')+shp(120,66,[[1,0]],'hab-wasser','🐢')+shp(120,66,[[0,-1],[1,-1]],'hab-wasser','🦩')+t(at(120,66,-0.5,0)[0]+9,at(120,66,0,0)[1]-9,'🪙')+badge(120,at(120,66,0,1)[1]+14,[{t:'4 Wasser-Gehege zusammen',c:'b'},{t:'×1,1 Natur für den Zoo',c:''}]))},
@@ -492,7 +516,7 @@ const zooStress=bs=>{const idx=mkIndex(bs);let n=0;for(const b of bs){const c=CA
 // ===== 0.86: Saison-Wünsche (Frühling bis Herbst, nur Belohnung, kein Malus; nicht im Tutorial) =====
 const wNew=W=>state.buildings.filter(b=>!(W.ids0||[]).includes(b.id)),wGeh=b=>CARDS[b.key].cat==='gehege',wKinds=cat=>new Set(state.buildings.filter(b=>CARDS[b.key].cat===cat).map(b=>baseK(b.key))).size;
 const wSchutzGrp=()=>{const bs=state.buildings.filter(b=>CARDS[b.key].cat==='schutz'),idx=mkIndex(bs),seen=new Set();let best=0;for(const b of bs){if(seen.has(b))continue;let n=0;const st=[b];seen.add(b);while(st.length){const x=st.pop();n++;for(const y of nbrs(x,idx))if(!seen.has(y)){seen.add(y);st.push(y)}}best=Math.max(best,n)}return best};
-const wShowFull=()=>{const idx=mkIndex(state.buildings);return cnt(state.buildings,b=>wGeh(b)&&CARDS[b.key].tags.includes('show')&&cnt(nbrs(b,idx),n=>isCat(n,'essen')||isCat(n,'attr'))>=2)};
+const wShowFull=()=>{const idx=mkIndex(state.buildings);return cnt(state.buildings,b=>wGeh(b)&&CARDS[b.key].tags.includes('show')&&cnt(nbrs(b,idx),n=>(isCat(n,'essen')||isCat(n,'attr'))&&trubelC(n))>=2)}; // 0.9902a: nur trubelige zählen (seit 0.99a Show-Regel)
 const wCalmN=()=>cnt(state.buildings,b=>wGeh(b)&&(CARDS[b.key].tags.includes('beute')||CARDS[b.key].tags.includes('scheu')));
 const WISH={
   hab2:{hab:1,ic:W=>HAB[W.h].icon,t:W=>`Baue 2 ${HABADJ[W.h]}-Gehege`,need:2,n:W=>cnt(wNew(W),b=>wGeh(b)&&CARDS[b.key].hab===W.h),rw:['tal',15]},
@@ -502,7 +526,7 @@ const WISH={
   rote2:{ic:()=>'🔴',t:()=>'2 verschiedene bedrohte Arten im Zoo',need:2,n:()=>new Set(state.buildings.filter(b=>wGeh(b)&&CARDS[b.key].tags.includes('bedroht')).map(b=>spK(baseK(b.key)))).size,rw:['tal',20]},
   small4:{ic:()=>'🐭',t:()=>'4 Gehege mit nur 1 Feld im Zoo',need:4,n:()=>cnt(state.buildings,b=>wGeh(b)&&b.cells.length===1),rw:['bp',1]},
   schutz3:{ic:()=>'🌳',t:()=>'3 Naturschutz-Gebäude, die zusammenhängen',need:3,n:()=>wSchutzGrp(),rw:['star',1]},
-  show:{ic:()=>'🎭',t:()=>'Ein Showtier mit vollem Show-Bonus (2 Gastro-Gebäude oder Attraktionen daneben)',need:1,n:()=>wShowFull(),rw:['tal',15]},
+  show:{ic:()=>'🎭',t:()=>'Ein Showtier mit 2 trubeligen Gastro-Gebäuden oder Attraktionen daneben',need:1,n:()=>wShowFull(),rw:['tal',15]},
   arten5:{get se(){return wrOn()?[0,1]:[0]},ic:()=>'🦓',t:()=>`${wrOn()?6:5} verschiedene Tierarten im Zoo`,get need(){return wrOn()?6:5},n:()=>new Set(state.buildings.filter(wGeh).map(b=>spK(baseK(b.key)))).size,rw:['rd',1]},
   day4:{se:[1,2],ic:()=>'🏗️',t:()=>'Baue an einem Tag 4 Karten',need:4,n:W=>Math.max(W.best||0,state.builtToday||0),rw:['rd',1]},
   calm:{se:[1,2],end:1,ic:()=>'😌',t:()=>'Beende die Jahreszeit mit mindestens 3 Beute- oder scheuen Tieren, keins davon gestresst',need:1,n:()=>wCalmN()>=3&&!zooStress(state.buildings)?1:0,rw:['bp',1]},

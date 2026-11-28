@@ -1274,6 +1274,7 @@ small.fsbn{font-size:11.5px;color:var(--muted)}
 .umbtray{display:flex;gap:8px}.umbtray .ub{flex:1;min-width:0;border:0;border-radius:11px;background:linear-gradient(180deg,#1f6b4f,#134a36);box-shadow:inset 0 0 0 2px #5be0a8;color:#fff;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 4px;min-height:70px;font-family:inherit}
 .umbtray .ub .ti{font-size:22px;line-height:1}.umbtray .ub .nm{font-size:11.5px;font-weight:800;text-align:center;line-height:1.15}.umbtray .ub .tv{font-size:10px;font-weight:700;background:#0006;border-radius:6px;padding:1px 5px;color:#b9ffdf}
 .umbtray .ub.empty{background:transparent;box-shadow:inset 0 0 0 2px #5be0a855;color:#5be0a8;justify-content:center;font-weight:800}.umbtray.inshop{margin-bottom:8px}.umbnote{margin:6px 0 0;font-size:12.5px;color:#ffd88a}
+.umbprev{background:#ffffff10;border-radius:10px;padding:6px 10px;margin:6px 0}.umbpv{margin:2px 0;font-size:13.5px}.umbpos{color:#7fe08a}.umbneg{color:#ff8a8a}.umbhd{display:block;font-size:11.5px;font-weight:700;line-height:1.1}
 .umbrow{display:flex;align-items:center;gap:10px;background:#ffffff10;border-radius:12px;padding:8px 10px;text-align:left}.umbrow .ti{font-size:26px}.umbrow div{flex:1}.umbrow small{display:block;color:var(--muted);font-size:12.5px}.umbhabs{display:flex;flex-wrap:wrap;gap:6px}
 @media (max-width:520px){.umbbtn .un{display:none}}
 .habrules{display:flex;flex-direction:column;gap:6px;background:#ffffff10;border-radius:12px;padding:10px 12px}.habrules p{margin:0;font-size:15px;line-height:1.4}
@@ -1408,12 +1409,12 @@ document.documentElement.lang='de';
 //@@ modul: 01-regeln-karten
 //ENGINE-START
 let VERTAP={n:0,t:0};
-const VERSION='0.9901a';
+const VERSION='0.9902a';
 // 0.66a Neuigkeiten: gleiche Texte wie CHANGELOG.md (nur die letzten Versionen). Bei jedem Bauen oben ergänzen.
 const CHANGES=[
+ {v:'0.9902a',d:'28.11.2026',t:'Einmal-Angebote, Umbau-Vorschau, Verlauf',i:['🎙️📺📸 Neue Einmal-Angebote im Shop: Radiobeitrag (scheue Tiere), Naturdoku (Beutetiere), Fotoreportage (Raubtiere), je ×1,5 bis Zoo-Ende. Im Shop liegen jetzt 3 Einmal-Angebote.','🔍 Umbauten zeigen vor dem Einsetzen, wie sich die Punkte pro Tag ändern.','📈 Das Lauf-Protokoll zeigt den Verlauf je Jahreszeit (z. B. 18 % → 41 % → 104 %).','👑 Fehler behoben: Kronenfeld-Bonus ohne Kronenfeld.']},
  {v:'0.9901a',d:'28.11.2026',t:'Merkmale ausgeglichen, neue Promis',i:['🎭🤫🌿🦷 Show, Ruhe, Versteck und Revier bringen jetzt alle ×1,4 je Auslöser (bis ×2,25).','⚡ Neue Promis: 🏕️ Wanda Wildnis (Beute), 🥾 Rocco Revier (Raubtiere), 🩺 Rosa Rettung (bedrohte Tiere). 🧘 Luna Lotus wirkt jetzt wie Nova: Ruhe doppelt.','🦓 Auswilderung: nur noch ein Gehege, am 1. Herbsttag.','🥕 Futter gibt es nur noch für Karten, die du in den nächsten Zoo mitnimmst.','🦌 Tiere mit zwei Symbolen (Addax, Schneeleoparden) zeigen das zweite klein in der Ecke.']},
- {v:'0.99a',d:'26.11.2026',t:'Merkmale, Stella, Rückblick',i:['🎬 Stella Starr setzt jetzt wirklich das stärkste Gehege in Szene.','❄️ Lebensraum-Prüfung im Winter milder: ×0,75, ab Zoo 3 ×0,5 statt gar nicht.','🎉🤫 Jedes Gastro-Gebäude und jede Attraktion ist ruhig oder trubelig: Showtiere lieben Trubel (×1,5), scheue Tiere Ruhe (×1,5).','🌿🦷 Beute versteckt sich gern neben Naturschutz (×1,3), Raubtiere mögen Beute zwei Felder entfernt (×1,25).','😣 Stress nur noch durch direkte Nachbarn; die Dschungel-Tiere des Dschungelforschers bleiben ganz entspannt.','⚡ Pro Gehege wirkt nur noch ein Promi, der stärkste.','💾 Neu: Lauf speichern und im Rückblick Zoo für Zoo durchklicken.']},
- {v:'0.98a',d:'25.11.2026',t:'Preise, Promis, Besucher-Vielfalt',i:['💸 Keine Preissteigerung mehr auf höheren Stufen.','🌱 Erster Shop jedes Zoos: Eröffnungsangebot, alles ×0,75.','⚡ Promis sind jetzt legendär: etwas seltener, aber häufiger als andere legendäre Karten.','💎 Seltene und legendäre Karten wieder so häufig wie vor 0.97a.','🍔 Neu: Gastro- oder Attraktions-Vielfalt, ab 3 verschiedenen Arten bis zu ×1,3 Besucher.']}];
+ {v:'0.99a',d:'26.11.2026',t:'Merkmale, Stella, Rückblick',i:['🎬 Stella Starr setzt jetzt wirklich das stärkste Gehege in Szene.','❄️ Lebensraum-Prüfung im Winter milder: ×0,75, ab Zoo 3 ×0,5 statt gar nicht.','🎉🤫 Jedes Gastro-Gebäude und jede Attraktion ist ruhig oder trubelig: Showtiere lieben Trubel (×1,5), scheue Tiere Ruhe (×1,5).','🌿🦷 Beute versteckt sich gern neben Naturschutz (×1,3), Raubtiere mögen Beute zwei Felder entfernt (×1,25).','😣 Stress nur noch durch direkte Nachbarn; die Dschungel-Tiere des Dschungelforschers bleiben ganz entspannt.','⚡ Pro Gehege wirkt nur noch ein Promi, der stärkste.','💾 Neu: Lauf speichern und im Rückblick Zoo für Zoo durchklicken.']}];
 let NEWSPEND=0;
 function showNews(){let o=document.getElementById('newsOv');if(o)o.remove();o=document.createElement('div');o.id='newsOv';o.className='newsov';
   o.innerHTML=`<div class="newsbox"><h2>📜 Neu in Zoolatro ${VERSION}</h2>${CHANGES.map((c,j)=>`<div class="newsv${j?' old':''}"><h3>${c.v} · ${c.t}<small>${c.d}</small></h3><ul>${c.i.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}<button class="btn main big" id="newsOk">Los geht’s</button></div>`;
@@ -2188,6 +2189,8 @@ function vsPick(b,c,nb,bs,idx){if(VSFORCE.has(b.id)){const k=VSFORCE.get(b.id);r
   for(const k of keys){VSFORCE.set(b.id,k);let v=-Infinity;try{const r=evalB(b,bs,idx);v=r.a+r.s}catch(e){}finally{VSFORCE.delete(b.id)}if(v>bv){bv=v;best=k}}C.pick.set(ck,best);return new Set([best])}
 // welcher Verstärker wirkt auf Ziel n (für Anzeige): Schlüssel oder null
 function vsActive(n,bs,idx){const c=K(n);return[...vsPick(n,c,nbrs(n,idx),bs,idx)][0]||null}
+// 0.9902a: Abweichung Kronenfeld zwischen Wertungs-Kopie (CTX) und echtem Zoo einmal je Zoo im Fehlerprotokoll vermerken
+let KRWARN=null;function kroneWarn(a,b){const k=(typeof state!=='undefined'&&state?state.zoo:'')+'|'+a+'|'+b;if(KRWARN===k)return;KRWARN=k;try{META.lastErr={t:Date.now(),v:VERSION,m:'Kronenfeld-Abweichung: Kopie '+a+' / Zoo '+b+' (Zoo '+((state&&state.zoo||0)+1)+', Stufe '+stOf()+')'}}catch(e){}}
 function scoreZoo(bs){const idx=mkIndex(bs);let A=0,S=0;const steps=[],mults=[];KING=null;if(CTX.zl&&CTX.zl.insp==='koenig'&&CTX.winter)KING={bs,set:kingSet0(bs)};try{return scoreZoo0(bs,idx,A,S,steps,mults)}finally{KING=null}}
 // Summe aller Gehege/Gebäude einer Auswahl (ohne Multiplikatoren)
 function rawSum(set){const ix=mkIndex(set);let a=0,s=0;for(const b of set){const v=evalB(b,set,ix);a+=v.a;s+=v.s}return[a,s]}
@@ -2204,7 +2207,11 @@ function scoreZoo0(bs,idx,A,S,steps,mults){STRZ=strzNow();const V=bs.map(b=>eval
   for(const id of CTX.ads){const m=ADS[id].mult&&ADS[id].mult(bs);if(m)mults.push({id:null,label:ADS[id].name,icon:ADS[id].icon,...m})}
   if(!strike())for(const id of CTX.spec||[]){const S=SPEC[id],m=S&&S.mult&&S.mult(bs);if(m)mults.push({id:null,label:S.name,icon:S.icon,spec:id,...m})}
   if(CTX.zl){const Z=CTX.zl,rb=bs.reduce((t,b)=>t+edN(b,'r'),0);if(rb)mults.push({id:null,label:rb>1?`Regenbogen ×${rb}`:'Regenbogen',icon:'🌈',ma:+Math.pow(1.2,rb).toFixed(2)});
-    for(const ck of[Z.crown,...(Z.crown2||[])]){if(!ck)continue;const cb=idx.get(ck);if(cb&&isCat(cb,'gehege')&&cb.cells.length>=4)mults.push({id:cb.id,label:'Kronenfeld',icon:'👑',ma:CROWNF})}
+    // 0.9902a: Kronenfeld nur aus dem echten Zoo (state.zl, nicht aus einer alten CTX-Kopie), Stufenwert frisch; auf Stufen mit „keine Krone“ zählt nur ein gekauftes (crown2)
+    {try{CROWNF=stW('krone',1.3);PURN=stW('reinheit',4)}catch(e){}}
+    const LZ=(typeof state!=='undefined'&&state&&state.zl)?state.zl:Z,cr1=stAb('keine_krone')?null:LZ.crown,CR=[cr1,...(LZ.crown2||[])];
+    if(LZ!==Z&&(Z.crown||null)!==(LZ.crown||null))try{kroneWarn(Z.crown,LZ.crown)}catch(e){}
+    for(const ck of CR){if(!ck)continue;const cb=idx.get(ck);if(cb&&isCat(cb,'gehege')&&cb.cells.length>=4)mults.push({id:cb.id,label:'Kronenfeld',icon:'👑',ma:CROWNF})}
     const pu=zlPurity(bs,idx),vf=vielfalt(bs),pf=pu.n>=PURN?purF(pu.n):1;if(vf.f>1&&vf.f>pf)mults.push({id:null,label:`Vielfalt: alle Lebensräume, je ${vf.lvl}+ Arten`,icon:'🎨',ms:+vf.f.toFixed(2)});else if(pu.n>=PURN)mults.push({id:null,label:`Reinheit: ${pu.n} ${HAB[pu.hab].label}-Gehege`,icon:HAB[pu.hab].icon,ms:+purF(pu.n).toFixed(2)});
     {const bv=besVielfalt(bs);if(bv.f>1)mults.push({id:null,label:`${bv.cat==='attr'?'Attraktions':'Gastro'}-Vielfalt: ${bv.n} Arten`,icon:bv.cat==='attr'?'🎡':'🍔',ma:bv.f})}
     if(Z.tv){const f=Z.tv();mults.push({id:null,label:f>1?'Fernsehteam: gelungen':'Fernsehteam: zu wenig gebaut',icon:'📺',ma:f})}}
@@ -2447,7 +2454,8 @@ function withSeed(key,f){if(!key)return f();const R0=Math.random;Math.random=see
 const seedNew=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let o='';for(let i=0;i<6;i++)o+=A[Math.floor(Math.random()*A.length)];return o};
 const seedClean=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,16);
 // Lauf-Protokoll für „📋 Lauf kopieren“
-function logSeason(ok){try{const r=runOf();if(!r||state.mode!=='camp'||r.tut)return;(r.log=r.log||[]).push({z:state.zoo||0,s:state.season,p:Math.round(state.seasonScore),t:seOf(state.season).target,d:state.day+1,ok:ok?1:0,m:Math.round(state.money||0),sp:(state.spec||[]).slice(),pg:(state.progs||[]).slice(),w:state.wish&&WISH[state.wish.id]?{t:WISH[state.wish.id].t(state.wish),ok:state.wish.ok?1:0}:null});try{rpSnap(r,ok)}catch(e){console.warn(e)}}catch(e){}}
+function logSeason(ok){try{const r=runOf();if(!r||state.mode!=='camp'||r.tut)return;const T0=seOf(state.season).target;let cu=0;const tg=(state.dayPts||[]).slice(0,state.day+1).map(v=>{cu+=v||0;return T0?Math.round(100*cu/T0):0}); // 0.9902a: Verlauf in % des Saisonziels je Tag
+  (r.log=r.log||[]).push({z:state.zoo||0,s:state.season,p:Math.round(state.seasonScore),t:T0,d:state.day+1,tg,ok:ok?1:0,m:Math.round(state.money||0),sp:(state.spec||[]).slice(),pg:(state.progs||[]).slice(),w:state.wish&&WISH[state.wish.id]?{t:WISH[state.wish.id].t(state.wish),ok:state.wish.ok?1:0}:null});try{rpSnap(r,ok)}catch(e){console.warn(e)}}catch(e){}}
 // 0.99a: 🔍 Lauf-Rückblick – Schnappschuss am Ende jeder Jahreszeit (auch gescheitert) in run.replay[zoo][season], mit gespeicherter Wertung (nicht später neu rechnen)
 function rpSnap(r,ok){const bs=state.buildings,sc=scoreZoo(bs),Z=state.zl||{},R2=x=>Math.round(x||0),wg=(()=>{try{return wrOn()?wrGoal():null}catch(e){return null}})(),D=state.wrDest;
   const S={o:ok?1:0,p:R2(state.seasonScore),t:R2(seOf(state.season).target),d:state.day+1,m:R2(state.money),dp:(state.dayPts||[]).map(R2),
@@ -2477,7 +2485,7 @@ function runText(run){const L=[],nm=k=>CARDS[k]?CARDS[k].name:k,sn=i=>SEASONS[i]
   L.push(foodOnRun(run)?`Futter: an · Stufen ${Object.keys(run.fdl||{}).filter(h=>run.fdl[h]>0).map(h=>(HAB[h]?HAB[h].label:h)+' '+run.fdl[h]).join(', ')||'-'}${(run.fdlog||[]).length?' · '+run.fdlog.join(' · '):''}`:`Futter: ${run.tut?'-':'aus (Test)'}`);
   L.push(`Zoos geschafft: ${run.zoo} · Punkte gesamt: ${fmt(run.total||0)}`);
   for(const z of run.zlog||[]){L.push('');L.push(`== Zoo ${z.z+1} ${z.won?'geschafft':'nicht geschafft'} · ${fmt(z.pts)} · ${MAPS[z.map]?MAPS[z.map].name:z.map} · Auflage ${z.rule&&RULES[z.rule]?RULES[z.rule].name||z.rule:'-'} · Winter ${z.insp&&INSP[z.insp]?INSP[z.insp].name:'-'}${z.ih?' ('+z.ih+')':''}`);
-    for(const s of (run.log||[]).filter(x=>x.z===z.z))L.push(`  ${sn(s.s)}: ${fmt(s.p)} / ${fmt(s.t)} (${Math.round(s.p/s.t*100)} %, ${s.d} Tage)${s.ok?'':' GESCHEITERT'} · Kasse ${s.m} · Team ${s.sp.map(id=>SPEC[id]?SPEC[id].name:id).join(', ')||'-'} · Programme ${s.pg.map(id=>PROGS[id]?PROGS[id].name:id).join(', ')||'-'}${s.w?` · Wunsch: ${s.w.t} ${s.w.ok?'✓':'✗'}`:''}`);
+    for(const s of (run.log||[]).filter(x=>x.z===z.z))L.push(`  ${sn(s.s)}: ${fmt(s.p)} / ${fmt(s.t)} (${Math.round(s.p/s.t*100)} %, ${s.d} Tage${(s.tg||[]).length>1?' · Verlauf '+s.tg.map(x=>x+' %').join(' → '):''})${s.ok?'':' GESCHEITERT'} · Kasse ${s.m} · Team ${s.sp.map(id=>SPEC[id]?SPEC[id].name:id).join(', ')||'-'} · Programme ${s.pg.map(id=>PROGS[id]?PROGS[id].name:id).join(', ')||'-'}${s.w?` · Wunsch: ${s.w.t} ${s.w.ok?'✓':'✗'}`:''}`);
     L.push(`  Endstand: ${z.A} B × ${z.S} N · Multiplikatoren: ${z.mult.join(' · ')||'-'}`);
     L.push(`  Meilensteine: ${(z.ml||[]).map(m=>(MILE[m.t]?MILE[m.t].icon+' '+MILE[m.t].label:m.t)+' ('+sn(m.s)+', Tag '+(m.d+1)+')').join(', ')||'-'}`);
     L.push(`  Ensembles: ${(z.en||[]).map(m=>(ENS[m.k]?ENS[m.k].icon+' '+ENS[m.k].name:m.k)+' ('+sn(m.s)+', Tag '+(m.d+1)+')').join(' · ')||'-'}`);
@@ -2829,7 +2837,7 @@ const deadWhy=dd=>dd==='prof'?'Großwildpark':INSP[state.zl.insp].name;
 function zlNote(h,c){const Z=state.zl;if(!Z)return'';let o='';
   if(h.up){if(c.ed)o+=`<p class="resgood">${EDS[c.ed].icon} Veredelung kommt dazu: ${EDS[c.ed].name} (${EDS[c.ed].text})${h.up.ed?' · bisher '+edIcons(h.up.ed):''}</p>`;return o}
   if(h.move)return o;
-  if(Z.crown&&h.cells.some(([q,r])=>hk(q,r)===Z.crown))o+=c.cat==='gehege'&&h.cells.length>=4?'<p class="resbad" style="color:#d9b3ff;background:#b06cff22">👑 Kronenfeld aktiv: ×1,3 Besucher für den ganzen Zoo.</p>':'<p class="resbad">👑 Achtung: Das verbaut das Kronenfeld. Der Bonus braucht ein Gehege mit 4 Feldern und ist sonst für diesen Zoo weg.</p>';
+  if(Z.crown&&h.cells.some(([q,r])=>hk(q,r)===Z.crown))o+=c.cat==='gehege'&&h.cells.length>=4?'<p class="resbad" style="color:#d9b3ff;background:#b06cff22">👑 Kronenfeld aktiv: ×'+mxs(CROWNF)+' Besucher für den ganzen Zoo.</p>':'<p class="resbad">👑 Achtung: Das verbaut das Kronenfeld. Der Bonus braucht ein Gehege mit 4 Feldern und ist sonst für diesen Zoo weg.</p>';
   if(h.b){const all=[...state.buildings,h.b],I=Z.insp&&!inspHid()&&INSP[Z.insp],e=I&&inspFx(h.b,CARDS[h.b.key],nbrs(h.b,mkIndex(all)),all,Z),dead=e&&e.f===0,g=dead?giveOf(h.b,all):null,gt=g&&(g.a||g.s)?`, gibt den Nachbarn aber <b>${vTxt(g.a,g.s)}</b>`:'',w=CTX.winter?'jetzt':'im Winter';
     if(e)o+=e.a?`<p class="reswin">❄️ ${I.name}: ${w} ${e.a} B.</p>`:e.fs!=null?`<p class="reswin">❄️ ${I.name}: bringt ${w} nur ${e.fs===.5?'die halbe':Math.round(e.fs*100)+' % der'} Natur.</p>`:dead?`<p class="reswin">❄️ Zählt ${w} selbst nicht (${I.name})${gt}. Bauen geht trotzdem.</p>`:e.f<1?`<p class="reswin">❄️ ${I.name}: zählt ${w} nur ${e.f===.5?'die Hälfte':Math.round(e.f*100)+' %'}${e.l?' ('+e.l+')':''}.</p>`:`<p class="resgood">🥇 ${I.name}: zählt ${w} ${e.f===2?'doppelt':String(e.f).replace('.',',')+'-fach'}.</p>`;
     if(c.cat==='gehege'&&!(state.rule&&state.rule.id==='max3')){const p0=zlPurity(state.buildings,mkIndex(state.buildings)),p1=zlPurity(all,mkIndex(all)),x=n=>'×'+String(+purF(n).toFixed(2)).replace('.',',');if(p1.n>(p0.n||0)&&p1.n>=PURN-2)o+=p1.n<PURN?`<p class="resgood">🧬 Reinheit: ${p1.n} von ${PURN} verschiedenen ${HAB[p1.hab].label}-Arten zusammen. Ab ${PURN} gibt es ×1,15 Natur für den Zoo.</p>`:`<p class="resgood">🧬 Reinheit: ${p1.n} verschiedene ${HAB[p1.hab].label}-Arten zusammen · ${p0.n>=PURN?x(p0.n)+' → ':''}${x(p1.n)} Natur für den Zoo.</p>`}}
@@ -2895,7 +2903,7 @@ function vstMarks(idx){if(!state)return'';let o='';try{for(const v of state.buil
 function zlMarks(){const Z=state.zl;if(!Z)return'';let o='';const idx=mkIndex(state.buildings);o+=dayMarks(idx);o+=hvioMarks();o+=pvHide()?'':winterMarks(idx);o+=ensMarks(idx);o+=vorlMarks();o+=boredMarks(idx);
   for(const k of Z.gold){const[q,r]=k.split(',').map(Number),[x,y]=px(q,r);o+=`<polygon class="zgold" points="${hexPts(x,y,SZ*.8)}" pointer-events="none"/><text class="tic zst ${idx.has(k)?'sm':''}" x="${idx.has(k)?x-4.6:x}" y="${idx.has(k)?y+5:y}">×2</text>`}
   for(const k of Z.g4||[]){const[q,r]=k.split(',').map(Number),[x,y]=px(q,r);o+=`<polygon class="zgold g4" points="${hexPts(x,y,SZ*.8)}" pointer-events="none"/><text class="tic zst ${idx.has(k)?'sm':''}" x="${idx.has(k)?x-4.6:x}" y="${idx.has(k)?y+5:y}">×4</text>`}
-  for(const ck of[Z.crown,...(Z.crown2||[])])if(ck){const[q,r]=ck.split(',').map(Number),[x,y]=px(q,r),cb=idx.get(ck),ok=cb&&isCat(cb,'gehege')&&cb.cells.length>=4;o+=`<polygon class="zcrown ${ok?'ok':''}" points="${hexPts(x,y,SZ*.8)}" pointer-events="none"/>${cb?(ok?`<text class="tic zst sm" x="${x-4.4}" y="${y+5}">👑</text>`:''):`<text class="tic zcr" x="${x}" y="${y-1.6}">👑</text><text class="tic zst sm" x="${x}" y="${y+3.6}">×1,3</text>`}`}
+  for(const ck of[Z.crown,...(Z.crown2||[])])if(ck){const[q,r]=ck.split(',').map(Number),[x,y]=px(q,r),cb=idx.get(ck),ok=cb&&isCat(cb,'gehege')&&cb.cells.length>=4;o+=`<polygon class="zcrown ${ok?'ok':''}" points="${hexPts(x,y,SZ*.8)}" pointer-events="none"/>${cb?(ok?`<text class="tic zst sm" x="${x-4.4}" y="${y+5}">👑</text>`:''):`<text class="tic zcr" x="${x}" y="${y-1.6}">👑</text><text class="tic zst sm" x="${x}" y="${y+3.6}">×${mxs(CROWNF)}</text>`}`}
   o+='<defs><pattern id="zhatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#5b657059"/><rect width="1" height="3" fill="#1f262c66"/></pattern></defs>';
   const kg=Z.insp==='koenig'&&!inspHid();
   for(const b of state.buildings){const dd0=zlDead(b,state.buildings,false),dd=pvHide()&&dd0!=='prof'&&!state.zlPeek?null:dd0,pk=!dd&&state.zlPeek&&zlDead(b,state.buildings,true);if(!dd&&!pk)continue;const[cx,cy]=centroid(b.cells),full=dd==='prof'||dd==='insp',dim=kg&&dd==='insp',king=kg&&(dd||pk)==='good';
@@ -2936,7 +2944,7 @@ function zooBoxHtml(rail){const Z=state.zl,R=state.rule&&RULES[state.rule.id],ru
     else if(Z.insp&&INSP[Z.insp])h+=ZT('zwt',inspIcon(Z),'Winter: '+INSP[Z.insp].name,inspText(Z),CTX.winter?'jetzt':'','mu',peek+wSwapBtn())}
   h+='</div>';
   // Chips: dauerhafte Boni, Teuerung, Geschenk
-  {const C=[];/* 0.93a: Boni der Weltreise stehen im Profil-Fenster */if(Z&&Z.ban)C.push(`<span class="zch">💸 ${zlTypeName(Z.ban)} +1 BP</span>`);if(Z&&Z.gift&&CARDS[Z.gift])C.push(`<span class="zch">🎁 Geschenk: ${CARDS[Z.gift].icon} ${CARDS[Z.gift].name}</span>`);if(Z&&Z.news)C.push('<span class="zch p">📰 Zeitungsartikel: Showtiere ×1,5 (bis Zoo-Ende)</span>');if(state.luckNext)C.push('<span class="zch p">🎟️ Glückslos: nächster Jahreszeit-Start Chancen ×2</span>');/* 0.92a */if(C.length)h+=`<div class="zchips">${C.join('')}</div>`}
+  {const C=[];/* 0.93a: Boni der Weltreise stehen im Profil-Fenster */if(Z&&Z.ban)C.push(`<span class="zch">💸 ${zlTypeName(Z.ban)} +1 BP</span>`);if(Z&&Z.gift&&CARDS[Z.gift])C.push(`<span class="zch">🎁 Geschenk: ${CARDS[Z.gift].icon} ${CARDS[Z.gift].name}</span>`);if(Z&&Z.news)C.push('<span class="zch p">📰 Zeitungsartikel: Showtiere ×1,5 (bis Zoo-Ende)</span>');for(const[k,fl]of[['radio','radio'],['doku','doku'],['foto','foto']])if(Z&&Z[fl])C.push(`<span class="zch p">${EINMAL[k].icon} ${EINMAL[k].name}: ${EINMAL[k].text.replace(' bis zum Ende dieses Zoos',' (bis Zoo-Ende)').replace(/^Alle /,'').replace('.','')}</span>`);if(state.luckNext)C.push('<span class="zch p">🎟️ Glückslos: nächster Jahreszeit-Start Chancen ×2</span>');/* 0.92a */if(C.length)h+=`<div class="zchips">${C.join('')}</div>`}
   // Dein Stand
   if(Z){const idx=mkIndex(state.buildings),pu=zlPurity(state.buildings,idx),m3=state.rule&&state.rule.id==='max3',x=n=>'×'+String(+purF(n).toFixed(2)).replace('.',','),v=vielfalt(state.buildings),fx=f=>'×'+String(+f.toFixed(2)).replace('.',',');
     h+=`<h3 class="zsec">Dein Stand <small>antippen für Erklärung</small></h3><div class="zstand">`;
@@ -3243,7 +3251,7 @@ function infoHtml(h,cur){
     :`<h3>${HAB[t].icon} ${HAB[t].label}-Naturfläche</h3><p class="hint"> Gehege nur mit Lebensraum ${HAB[t].label}, die bekommen +1 Natur je Feld darauf. Attraktionen, Gastro & Shops und Naturschutz-Gebäude dürfen hier ohne Bonus stehen.</p>`}
   {const mb=movingB();if(mb&&state.phase==='play'){const c=CARDS[mb.key];return`<h3>🚚 Umzug: ${ic(c)} ${c.name}${(mb.lvl||1)>1?` <span class="tag" style="background:var(--gold)">Stufe ${ROMAN[mb.lvl]}</span>`:''}</h3><p class="hint">Tippe auf den neuen Platz oder ziehe die Vorschau, mit ↻ drehst du. „Setzen“ kostet 1 BP. ↶ bricht ab.</p>${h&&h.ok?resHtml(h,cur)+detH(brkHtml(c,h.brk)+calcHtml(h,cur)):h&&h.why?`<p class="resbad">${h.why}</p>`:''}`}}
   if(state.infoProg==='zf:gold')return`<h3><span style="color:var(--gold)">★ Goldenes Feld · ×2</span></h3><p class="hint">Das Gehege/Gebäude, das auf diesem Feld steht, zählt doppelt: Besucher und Natur. Bedeckt ein großes Gehege/Gebäude mehrere goldene Felder, zählt jedes extra.</p>`;
-  if(state.infoProg==='zf:crown')return`<h3><span style="color:#d9b3ff">👑 Kronenfeld · ×1,3</span></h3><p class="hint">×1,3 Besucher für den ganzen Zoo, sobald hier ein <b>Gehege mit 4 Feldern</b> steht. Alles andere verbaut das Feld, dann ist der Bonus für diesen Zoo weg.</p>`;
+  if(state.infoProg==='zf:crown')return`<h3><span style="color:#d9b3ff">👑 Kronenfeld · ×${mxs(CROWNF)}</span></h3><p class="hint">×${mxs(CROWNF)} Besucher für den ganzen Zoo, sobald hier ein <b>Gehege mit 4 Feldern</b> steht. Alles andere verbaut das Feld, dann ist der Bonus für diesen Zoo weg.</p>`;
   if(state.infoProg==='rule'&&state.rule)return ruleInfoHtml();
   if(state.infoProg==='mile'){const m=mileInfoHtml();if(!((state.spec||[]).length||state.mode==='camp'))return m;state.infoProg='boni';const b=infoHtml(h,cur);state.infoProg='mile';return m+'<hr class="infhr">'+b}
   if(state.infoProg==='money')return moneyInfoHtml(cur);
@@ -3653,9 +3661,14 @@ function openShop(){state.phase='shop';state.shopSub=null;state.mappe=null;try{c
 // 0.91 Bewerbermappe: 3 zufällige Spezialisten, einen einstellen; 25 Taler, jede weitere im selben Zoo +10
 const EINMAL={futter:{icon:'🥕',name:'Futterlieferung',price:15,text:'Ein zufälliges Gehege deines Decks bekommt eine zufällige Verbesserung (Prägung).'},
   zeitung:{icon:'📰',name:'Zeitungsartikel',price:20,text:'Alle Showtiere zählen bis zum Ende dieses Zoos ×1,5.'},
+  radio:{icon:'🎙️',name:'Radiobeitrag „Die Stillen im Zoo“',price:20,text:'Alle scheuen Tiere zählen bis zum Ende dieses Zoos ×1,5.'},
+  doku:{icon:'📺',name:'Naturdoku',price:20,text:'Alle Beutetiere zählen bis zum Ende dieses Zoos ×1,5.'},
+  foto:{icon:'📸',name:'Fotoreportage „Jäger der Wildnis“',price:20,text:'Alle Raubtiere zählen bis zum Ende dieses Zoos ×1,5.'},
   glueckslos:{icon:'🎟️',name:'Glückslos',price:12,text:'Am ersten Tag der nächsten Jahreszeit sind alle Chancen doppelt.'}};
 const AUSBAU={hand:{icon:'🖐️',name:'Größere Hand',text:'+1 Handkarte, für den ganzen Lauf.'},team:{icon:'🪑',name:'Mehr Büros',text:'+1 Platz im Team, für den ganzen Lauf.'},rd:{icon:'🔄',name:'Kartenautomat',text:'+1 Gratis-Neuziehen in jeder Jahreszeit, für den ganzen Lauf.'},mappe:{icon:'📂',name:'Personalbüro',text:'Bewerbermappen haben 4 statt 3 Bewerbungen, für den ganzen Lauf.'}};
-function genEinmal(){const n=state.mode==='camp'?2+(runAus('shop')?1:0):0;return shuffle(Object.keys(EINMAL).filter(k=>!(k==='futter'&&foodOn())&&!(k==='zeitung'&&state.zl&&state.zl.news)&&!(k==='glueckslos'&&state.luckNext))/* 0.92a: nicht doppelt */).slice(0,n).map(k=>({kind:'einmal',key:k,price:priced(EINMAL[k].price)}))}
+// 0.9902a: Einmal-Angebote je Merkmal (×1,5 B und N bis Zoo-Ende): Schlüssel → [Merker in state.zl, Merkmal]
+const EINM_TAG={zeitung:['news','show'],radio:['radio','scheu'],doku:['doku','beute'],foto:['foto','raubtier']},EINM_PL={show:'Showtiere',scheu:'Scheue Tiere',beute:'Beutetiere',raubtier:'Raubtiere'};
+function genEinmal(){const n=state.mode==='camp'?3+(runAus('shop')?1:0):0;return shuffle(Object.keys(EINMAL).filter(k=>!(k==='futter'&&foodOn())&&!(EINM_TAG[k]&&state.zl&&state.zl[EINM_TAG[k][0]])&&!(k==='glueckslos'&&state.luckNext))/* 0.92a: nicht doppelt */).slice(0,n).map(k=>({kind:'einmal',key:k,price:priced(EINMAL[k].price)}))}
 function ausbauItem(){if(state.mode!=='camp'||!state.zl)return null;const run=runOf();if(!run)return null;if(state.ausbauDone)return null;if(state.ausbauKey&&!AUSBAU[state.ausbauKey])state.ausbauKey=null;if(!state.ausbauKey){const av=Object.keys(AUSBAU).filter(k=>!(run.ausbau||[]).includes(k));if(!av.length)return null;state.ausbauKey=av[Math.floor(Math.random()*av.length)]}return{kind:'ausbau',key:state.ausbauKey,price:priced(40)}}
 const mappePrice=()=>Math.max(1,Math.round(((25+10*(state.mappeN||0))*stW('teurer',1)*(runDeck()==='geniesser'?.8:1)*(runDeck()==='freizeit'?1.25:1))*eroeffF()));
 // 0.64a Profi-Mappe: 3 Bewerbungen, mind. 1 selten/legendär, Selten/Legendär 3× so oft; ab Sommer, nicht im Tutorial
@@ -3721,7 +3734,7 @@ function buy(it){if(it.sold||!canPay(it.price)){Sfx.deny();return}
   if(it.kind==='einmal'&&it.key==='futter'){if(!canPay(it.price)){Sfx.deny();return}const L=[];for(const pile of['deck','discard','hand'])state[pile].forEach((k,i)=>{const c=CARDS[k];if(c&&c.cat==='gehege'&&!c.pr&&!c.jt&&!c.sig)L.push([pile,i,k])});if(!L.length){state.shop.note='🥕 Kein Gehege ohne Prägung im Deck.';Sfx.deny();render();return}
     const[pile,ix,k]=L[Math.floor(Math.random()*L.length)],P=Object.keys(PRAEG),pg=P[Math.floor(Math.random()*P.length)],nk=prKey(k,pg);state[pile][ix]=nk;{const run=runOf();if(run){const j=run.deck.indexOf(k);if(j>=0)run.deck[j]=nk}}etatAdd(it);state.money-=it.price;state.stats.spent+=it.price;it.sold=true;state.shop.note=`🥕 Futterlieferung: ${CARDS[k].name} bekommt ${PRAEG[pg].icon} ${PRAEG[pg].name}: ${PRAEG[pg].text}.`;Sfx.till();Sfx.win();render();return}
   if(it.kind==='einmal'&&it.key==='tierarzt'){state.shopSub='remove';state.pendItem=it;render();return}
-  if(it.kind==='einmal'){state.money-=it.price;state.stats.spent+=it.price;it.sold=true;Sfx.till();if(it.key==='zeitung'){state.zl.news=1;state.shop.note='📰 Der Artikel erscheint: Showtiere zählen bis Zoo-Ende ×1,5.'}else if(it.key==='glueckslos'){state.luckNext=1;state.shop.note='🎟️ Glückslos gekauft: Am ersten Tag der nächsten Jahreszeit sind alle Chancen doppelt.'}else if(it.key==='bauplan'){state.bpWish=(state.bpWish||0)+1;state.bpWhy=(state.bpWhy||[]).concat('📐 Bauplan');state.shop.note='📐 Bauplan: +1 Baupunkt am ersten Tag der nächsten Jahreszeit.'}syncCtx();render();return}
+  if(it.kind==='einmal'){state.money-=it.price;state.stats.spent+=it.price;it.sold=true;Sfx.till();if(EINM_TAG[it.key]){const[fl,tg]=EINM_TAG[it.key],E=EINMAL[it.key];state.zl[fl]=1;state.shop.note=`${E.icon} ${E.name} erscheint: ${EINM_PL[tg]||tg} zählen bis Zoo-Ende ×1,5.`;try{syncCtx()}catch(e){}}else if(it.key==='glueckslos'){state.luckNext=1;state.shop.note='🎟️ Glückslos gekauft: Am ersten Tag der nächsten Jahreszeit sind alle Chancen doppelt.'}else if(it.key==='bauplan'){state.bpWish=(state.bpWish||0)+1;state.bpWhy=(state.bpWhy||[]).concat('📐 Bauplan');state.shop.note='📐 Bauplan: +1 Baupunkt am ersten Tag der nächsten Jahreszeit.'}syncCtx();render();return}
   if(it.kind==='ausbau'){state.money-=it.price;state.stats.spent+=it.price;it.sold=true;state.ausbauDone=1;const run=runOf();run.ausbau=(run.ausbau||[]).concat([it.key]);Sfx.till();Sfx.win();state.shop.note=`${AUSBAU[it.key].icon} Zoo-Ausbau „${AUSBAU[it.key].name}“ gilt jetzt für den ganzen Lauf.`;syncCtx();render();return}
   if(it.kind==='umbau'){etatAdd(it);state.money-=it.price;state.stats.spent+=it.price;state.umbOpts=TUTNOW?['x2','krone','x4']:rollUmb(3);state.umbRep=null;state.shopSub='umbau';state.shop.note=null;Sfx.till();Sfx.shop();render();return}
   if(EARLYG[it.kind]){const r=runOf();if(!r)return;r.gifts=(r.gifts||[]).filter((g,i)=>i!==it.gi);Sfx.till();Sfx.shop();state.shop.note=null;
@@ -3854,7 +3867,7 @@ const UMB={
   woist:{icon:'❓',name:'Wo ist es hin?',text:'Ein zufälliges Gebäude (kein Gehege) verschwindet. Dafür +40 Taler und am nächsten Tag +2 Baupunkte.',t:null},
   tierweg:{icon:'🐾',name:'Das Tier ist weg',text:'Ein zufälliges Gehege verschwindet. Dafür +40 Taler und am nächsten Tag +2 Baupunkte.',t:null},
   x2:{icon:'✨',name:'×2-Feld',text:'Auf einem zufälligen freien Feld erscheint ein goldenes ×2-Feld.',t:null},
-  krone:{icon:'👑',name:'Mehr Kronen',text:'Auf einem zufälligen freien Feld erscheint ein weiteres Kronenfeld (×1,3 Besucher mit einem 4-Feld-Gehege darauf).',t:null},
+  krone:{icon:'👑',name:'Mehr Kronen',text:'Auf einem zufälligen freien Feld erscheint ein weiteres Kronenfeld (×1,3 Besucher mit einem 4-Feld-Gehege darauf, ab Stufe 4 ×1,15).',t:null},
   x4:{icon:'💥',name:'×4?!',text:'Mit 20 % Chance erscheint ein ×4-Feld. Sonst passiert nichts.',t:null},
   luck:{icon:'🍀',name:'Good Luck',text:'Eine seltene oder legendäre Karte deiner Lebensräume kommt auf die Hand.',t:null},
   bauplan:{icon:'📜',name:'Bauplan',text:'+1 Baupunkt für den laufenden Tag (im Shop eingesetzt: am nächsten Spieltag).',t:null},
@@ -3897,25 +3910,44 @@ function umbUse(i,force){const inv=umbInv(),id=inv[i],U=UMB[id];if(!U||!umbOn())
   if(!force&&!umbOk(id)){state.umbAsk=i;render();return}state.umbAsk=null;
   if(!U.t||!umbOk(id)){inv.splice(i,1);const t=umbNow(id);state.umbNote=null;umbMsg([`${U.icon} ${U.name}`,t]);state.umbOpen=false;Sfx.till&&Sfx.till();saveSoon();render();return}
   state.umbT={i,id,step:0};state.umbOpen=false;state.selected=null;state.preview=null;state.info=null;Sfx.select();render()}
-function umbCancel(){state.umbT=null;state.umbPick=null;Sfx.select();render()}
-function umbDone(t){const T=state.umbT,inv=umbInv();if(T){const U=UMB[T.id];inv.splice(T.i,1);umbMsg([`${U.icon} ${U.name}`,t])}state.umbT=null;state.umbPick=null;state.undo=[];syncCtx();Sfx.build();saveSoon();render()}
+function umbCancel(){state.umbT=null;state.umbPick=null;state.umbPend=null;Sfx.select();render()}
+function umbDone(t){const T=state.umbT,inv=umbInv();if(T){const U=UMB[T.id];inv.splice(T.i,1);umbMsg([`${U.icon} ${U.name}`,t])}state.umbT=null;state.umbPick=null;state.umbPend=null;state.undo=[];syncCtx();Sfx.build();saveSoon();render()}
 // Klick aufs Spielfeld im Zielmodus
 function umbClick(q,r){const T=state.umbT;if(!T)return false;const U=UMB[T.id],k=hk(q,r),idx=mkIndex(state.buildings),b=idx.get(k),blk=TERR.get(k)==='block';
   if(!ONBOARD.has(k)){Sfx.deny();return true}
-  if(T.id==='vergr'&&T.step===1){const g=state.buildings.find(x=>x.id===T.b);if(!g||!growCells(g,idx).includes(k)){Sfx.deny();return true}g.cells=g.cells.concat([[q,r]]);umbDone(`${CARDS[g.key].name} ist um 1 Feld gewachsen.`);return true}
+  if(T.id==='vergr'&&T.step===1){const g=state.buildings.find(x=>x.id===T.b);if(!g||!growCells(g,idx).includes(k)){Sfx.deny();return true}state.umbPend={k};Sfx.select();render();return true} // 0.9902a: erst Vorschau
   if(U.t==='free'&&(b||blk)){Sfx.deny();return true}
   if(U.nat==='leer'&&TERR.get(k)||U.nat==='nur'&&!TERR.get(k)){Sfx.deny();return true} // 0.95a: Mehr Natur nur Felder ohne Natur, Naturfläche ändern nur bestehende
   if(U.t==='cell'&&b){Sfx.deny();return true}
   if((U.t==='geh'||U.t==='bld')&&(!b||CARDS[b.key].ms||(U.t==='geh'&&!isCat(b,'gehege')))){Sfx.deny();return true}
-  if(T.id==='fels'){if(blk){TERR.delete(k);state.terr=[...TERR];umbDone('Der Felsen ist weg.')}else{TERR.set(k,'block');state.terr=[...TERR];umbDone('Ein Felsen steht jetzt hier.')}return true}
-  if(T.id==='abbau'){state.buildings=state.buildings.filter(x=>x!==b);state.deck.splice(Math.floor(Math.random()*(state.deck.length+1)),0,b.key);umbDone(`${CARDS[b.key].name} ist abgebaut, die Karte ist zurück im Deck.`);return true}
-  if(T.id==='aufst'){if((b.lvl||1)>=MAXLVL){Sfx.deny();return true}b.lvl=(b.lvl||1)+1;umbDone(`${CARDS[b.key].name} ist jetzt Stufe ${['','I','II','III'][b.lvl]}.`);return true}
+  if(T.id==='fels'||T.id==='abbau'||T.id==='aufst'){if(T.id==='aufst'&&(b.lvl||1)>=MAXLVL){state.umbPend={k,max:1};Sfx.deny();render();return true}state.umbPend={k};Sfx.select();render();return true} // 0.9902a: erst Vorschau, „✅ Einsetzen“ führt aus
   if(T.id==='vergr'){if(!growCells(b,idx).length){Sfx.deny();return true}T.step=1;T.b=b.id;Sfx.select();render();return true}
   if(T.id==='neu'){const src=K(b).hab,H=habsNow(),to=pickRnd(H);let n=0;for(const x of state.buildings){if(!isCat(x,'gehege')||CARDS[x.key].ms||K(x).hab!==src)continue;n++;if(to===src)continue;x.hab=to;if(to===CARDS[x.key].hab)delete x.hab}umbDone(to===src?`🎲 Ausgelost: ${HAB[to].label}. Alles bleibt, wie es war.`:`🎲 Alle ${n} ${HAB[src].label}-Gehege sind jetzt ${HAB[to].label}-Gehege!`);return true}
   if(U.n>1){const S=T.sel=T.sel||[],i=S.indexOf(k);if(i>=0)S.splice(i,1);else if(S.length<U.n)S.push(k);else{Sfx.deny();return true}Sfx.select();render();return true} // 0.87a: mehrere Felder wählen, „Fertig“ → Lebensraum
   if(U.pick==='hab'){state.umbPick={k,b:b?b.id:null};Sfx.select();render();return true}
   return true}
-const umbSelOverlay=()=>{const S=state&&state.umbT&&state.umbT.sel;if(!S||!S.length)return'';return S.map(k=>{const[x,y]=px(...k.split(',').map(Number));return`<polygon class="umbsel" points="${hexPts(x,y,SZ*.86)}" pointer-events="none"/><text class="tic" x="${x}" y="${y}">🌿</text>`}).join('')}; // 0.87a
+// 0.9902a: Umbau-Vorschau – ausgewähltes Ziel (state.umbPend) wird erst mit „✅ Einsetzen“ umgesetzt
+function umbApply(){const T=state.umbT,P=state.umbPend;if(!T||!P||P.max){Sfx.deny();return}const k=P.k,b=mkIndex(state.buildings).get(k);state.umbPend=null;
+  if(T.id==='vergr'){const g=state.buildings.find(x=>x.id===T.b);if(!g)return umbCancel();g.cells=g.cells.concat([k.split(',').map(Number)]);umbDone(`${CARDS[g.key].name} ist um 1 Feld gewachsen.`);return}
+  if(T.id==='fels'){if(TERR.get(k)==='block'){TERR.delete(k);state.terr=[...TERR];umbDone('Der Felsen ist weg.')}else{TERR.set(k,'block');state.terr=[...TERR];umbDone('Ein Felsen steht jetzt hier.')}return}
+  if(!b)return umbCancel();
+  if(T.id==='abbau'){state.buildings=state.buildings.filter(x=>x!==b);state.deck.splice(Math.floor(Math.random()*(state.deck.length+1)),0,b.key);umbDone(`${CARDS[b.key].name} ist abgebaut, die Karte ist zurück im Deck.`);return}
+  if(T.id==='aufst'){if((b.lvl||1)>=MAXLVL){Sfx.deny();return}b.lvl=(b.lvl||1)+1;umbDone(`${CARDS[b.key].name} ist jetzt Stufe ${['','I','II','III'][b.lvl]}.`);return}}
+// Simulation auf Kopien: Brett (neues Array, neue Objekte), Gelände (eigene Map, TERR nur in try/finally getauscht)
+function umbSim(id,o){const bs=state.buildings.map(b=>Object.assign({},b,{cells:b.cells.map(c=>c.slice())})),tr=new Map(TERR);let tid=null;
+  const byK=k=>{const ix=mkIndex(bs);return ix.get(k)};
+  if(id==='aufst'){const b=byK(o.k);if(b){b.lvl=(b.lvl||1)+1;tid=b.id}}
+  else if(id==='abbau'){const b=byK(o.k);if(b)bs.splice(bs.indexOf(b),1)}
+  else if(id==='vergr'){const b=bs.find(x=>x.id===o.b);if(b){b.cells.push(o.k.split(',').map(Number));tid=b.id}}
+  else if(id==='fels'){if(tr.get(o.k)==='block')tr.delete(o.k);else tr.set(o.k,'block')}
+  else if(id==='habw'){const b=bs.find(x=>x.id===o.b);if(b){b.hab=o.h;if(o.h===CARDS[b.key].hab)delete b.hab;tid=b.id}}
+  else if(id==='natur'||id==='natur3'){for(const k of o.ks){if(o.h)tr.set(k,o.h);else tr.delete(k)}}
+  const T0=TERR;let r1;TERR=tr;try{r1=scoreZoo(bs)}finally{TERR=T0}const r0=scoreZoo(state.buildings.slice());
+  const s0=tid!=null?r0.steps.find(x=>x.id===tid):null,s1=tid!=null?r1.steps.find(x=>x.id===tid):null;return{d0:r0.total,d1:r1.total,b0:s0,b1:s1,tid}}
+const umbDelta=v=>`<b class="${v<0?'umbneg':'umbpos'}">${v<0?'−':'+'}${fmt(Math.abs(v))}</b>`;
+function umbPrevHtml(R){if(!R)return'';const b=R.b0&&R.b1?`<p class="umbpv">B ${fmt(Math.round(R.b0.a))} → ${fmt(Math.round(R.b1.a))} · N ${fmt(Math.round(R.b0.s))} → ${fmt(Math.round(R.b1.s))}</p>`:'';
+  return`<div class="umbprev">${b}<p class="umbpv">Zoo pro Tag: jetzt ${fmt(R.d0)} → danach ${fmt(R.d1)} (${umbDelta(R.d1-R.d0)})</p></div>`}
+const umbSelOverlay=()=>{const S0=state&&state.umbT&&state.umbT.sel,PK=state&&state.umbT&&state.umbPend&&state.umbPend.k,S=(S0||[]).concat(PK&&!(S0||[]).includes(PK)?[PK]:[]);if(!S.length)return'';return S.map(k=>{const[x,y]=px(...k.split(',').map(Number));return`<polygon class="umbsel" points="${hexPts(x,y,SZ*.86)}" pointer-events="none"/>${k===PK?'':`<text class="tic" x="${x}" y="${y}">🌿</text>`}`}).join('')}; // 0.87a; 0.9902a: auch das gewählte Umbau-Ziel
 function umbHab(h){const P=state.umbPick,T=state.umbT;if(!P||!T)return;if(T.id==='natur'||T.id==='natur3'){const ks=P.ks||[P.k];for(const k of ks){if(h)TERR.set(k,h);else TERR.delete(k)}state.terr=[...TERR];const m=ks.length>1;umbDone(h?(m?`${ks.length} Felder sind jetzt ${HAB[h].label}-Naturflächen.`:`Das Feld ist jetzt ${HAB[h].label}-Naturfläche.`):(m?'Die Naturflächen sind weg.':'Die Naturfläche ist weg.'))}
   else{const b=state.buildings.find(x=>x.id===P.b);if(!b)return umbCancel();b.hab=h;if(h===CARDS[b.key].hab)delete b.hab;umbDone(`${CARDS[b.key].name} zählt jetzt als ${HAB[h].label}-Gehege.`)}}
 // Hand-Ziel: Karte tauschen
@@ -3930,16 +3962,21 @@ function umbConfHtml(){const C=state.umbConf,id=C&&umbInv()[C.i];if(!C||id!==C.i
 function umbConfOk(){const C=state.umbConf;state.umbConf=null;if(!C||umbInv()[C.i]!==C.id){render();return}umbUse(C.i,true)}
 function umbTrayHtml(shop){const inv=umbInv();return`<div class="umbtray ${shop?'inshop':''}">${inv.map((id,i)=>{const U=UMB[id],ask=state.umbAsk===i;return`<button class="ub" data-umbuse="${i}" title="${U.text}"><span class="ti">${U.icon}</span><span class="nm">${U.name}</span><span class="tv">${ask?'Kein Platz – trotzdem?':shop&&U.t?'nur auf dem Spielfeld':'einsetzen'}</span></button>`}).join('')}${Array.from({length:Math.max(0,UMBMAX-inv.length)},()=>'<span class="ub empty">＋ frei</span>').join('')}</div>${state.umbNote?`<p class="umbnote">${state.umbNote}</p>`:''}`}
 function umbHintHtml(){const T=state.umbT;if(!T)return'';const U=UMB[T.id];
-  if(state.umbPick){const P=state.umbPick,H=habsNow();return`<h3>${U.icon} ${U.name}</h3><p class="hint">Welcher Lebensraum?</p><div class="umbhabs">${H.map(h=>`<button class="btn sub" data-umbhab="${h}">${HAB[h].icon} ${HAB[h].label}</button>`).join('')}${T.id==='natur'?'<button class="btn sub" data-umbhab="">✕ keine Naturfläche</button>':''}<button class="btn sub" data-umbx="1">Abbrechen</button></div>`}
+  if(state.umbPick){const P=state.umbPick,H=habsNow(),sel=P.h!==undefined?P.h:undefined,o=h=>T.id==='habw'?{b:P.b,h}:{ks:P.ks||[P.k],h},pv=h=>{try{const R=umbSim(T.id,o(h));return umbDelta(R.d1-R.d0)}catch(e){return''}};
+    const opt=(h,lab)=>`<button class="btn ${sel===h?'main':'sub'}" data-umbhab="${h||''}">${lab}<small class="umbhd">${pv(h)}</small></button>`;let R=null;if(sel!==undefined)try{R=umbSim(T.id,o(sel))}catch(e){}
+    return`<h3>${U.icon} ${U.name}</h3><p class="hint">Welcher Lebensraum? Die Zahl zeigt, wie sich die Punkte pro Tag ändern.</p><div class="umbhabs">${H.map(h=>opt(h,`${HAB[h].icon} ${HAB[h].label}`)).join('')}${T.id==='natur'?opt(null,'✕ keine Naturfläche'):''}</div>${umbPrevHtml(R)}<div class="umbhabs"><button class="btn main" data-umbok="1" ${sel===undefined?'disabled':''}>✅ Einsetzen</button><button class="btn sub" data-umbx="1">Abbrechen</button></div>`}
+  if(state.umbPend&&['fels','abbau','aufst','vergr'].includes(T.id)){const P=state.umbPend;if(P.max)return`<h3>${U.icon} ${U.name}</h3><p class="hint">Das ist schon Stufe III, höher geht es nicht. Tippe ein anderes Gehege oder Gebäude an.</p><button class="btn sub" data-umbx="1">Abbrechen</button>`;
+    let R=null;try{R=umbSim(T.id,T.id==='vergr'?{b:T.b,k:P.k}:{k:P.k})}catch(e){}return`<h3>${U.icon} ${U.name}</h3><p class="hint">Vorschau. Ein anderes Ziel antippen wechselt die Auswahl.</p>${umbPrevHtml(R)}<div class="umbhabs"><button class="btn main" data-umbok="1">✅ Einsetzen</button><button class="btn sub" data-umbx="1">Abbrechen</button></div>`}
   const w={free:'ein freies Feld',cell:'einen Felsen oder ein freies Feld',geh:'ein Gehege',bld:'ein Gehege oder Gebäude',hand:'eine Karte in deiner Hand'}[U.t]||'';
   if(U.n>1){const n=(T.sel||[]).length;return`<h3>${U.icon} ${U.name}</h3><p class="hint">Tippe bis zu ${U.n} ${U.nat==='nur'?'unbebaute Naturflächen':U.nat==='leer'?'freie Felder ohne Natur':'freie Felder'} an (nochmal tippen = abwählen). ${U.text}</p><p class="hint"><b>Gewählt: ${n} von ${U.n}</b></p><div class="umbhabs"><button class="btn main" data-umbfin="1" ${n?'':'disabled'}>Fertig ▸</button><button class="btn sub" data-umbx="1">Abbrechen</button></div>`}
   return`<h3>${U.icon} ${U.name}</h3><p class="hint">${T.id==='vergr'&&T.step===1?'Tippe jetzt ein freies Feld direkt neben dem Gehege an.':'Tippe '+w+' an.'} ${U.text}</p><button class="btn sub" data-umbx="1">Abbrechen</button>`}
 // Klicks rund um Umbauten (Kartenleiste, Info-Kasten, Shop)
-document.addEventListener('click',e=>{const t=e.target.closest('[data-umbuse],[data-umbhab],[data-umbx],[data-umbfin],[data-umbtake],[data-umbrep],[data-umbskip],#btnUmb');if(!t||!state)return;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-umbuse],[data-umbhab],[data-umbok],[data-umbx],[data-umbfin],[data-umbtake],[data-umbrep],[data-umbskip],#btnUmb');if(!t||!state)return;
   if(t.id==='btnUmb'){if(!umbOn()||state.phase!=='play'){Sfx.deny();return}state.umbOpen=!state.umbOpen;state.umbAsk=null;state.umbNote=null;Sfx.select();render();return}
   const d=t.dataset;e.stopPropagation();
   if(d.umbuse!=null){const i=+d.umbuse;if(!UMB[umbInv()[i]])return;state.umbConf={i,id:umbInv()[i]};state.umbAsk=null;Sfx.select();render();return} // 0.89a: erst Detail-Fenster, „Einsetzen“ löst aus
-  if(d.umbhab!=null){umbHab(d.umbhab||null);return}
+  if(d.umbhab!=null){if(state.umbPick){state.umbPick.h=d.umbhab||null;Sfx.select();render()}return} // 0.9902a: erst wählen (Vorschau), dann Einsetzen
+  if(d.umbok){if(state.umbPick&&state.umbPick.h!==undefined){umbHab(state.umbPick.h)}else if(state.umbPend)umbApply();else Sfx.deny();return}
   if(d.umbx){umbCancel();return}
   if(d.umbfin){const T=state.umbT;if(!T||!(T.sel||[]).length){Sfx.deny();return}state.umbPick={ks:T.sel.slice()};Sfx.select();render();return}
   if(d.umbtake){const inv=umbInv();if(inv.length>=UMBMAX){state.umbRep=d.umbtake;Sfx.select();render();return}inv.push(d.umbtake);state.umbOpts=null;state.shopSub=null;Sfx.win();saveSoon();render();return}
@@ -4015,7 +4052,7 @@ function tutSlides(){return withRot(false,()=>{
    svg:svg([['🌱','Frühling'],['☀️','Sommer'],['🍂','Herbst'],['❄️','Winter']].map(([i,n],k)=>`<rect class="tt-chip ${k===3?'w':''}" x="${10+k*56}" y="14" width="52" height="40" rx="8"/><text class="tt-ic" x="${36+k*56}" y="30" style="font-size:14px">${i}</text><text class="tt-cn lt" x="${36+k*56}" y="47">${n}</text>`).join('')
      +t(120,72,'Ziel früh erreicht: +5 🪙 je übrigem Tag','gold')
      +btn(14,90,40,'↶')+btn(62,90,86,'🚚 Umziehen · 1 BP')+btn(156,90,70,'☰ Menü'))},
-  {title:'Zoolatro: Sonderfelder',text:'Auf dem Gelände liegen drei goldene <b>×2-Felder</b> (was darauf steht, zählt doppelt) und ein <b>Kronenfeld 👑</b> (×1,3 Besucher für den Zoo mit einem 4-Felder-Gehege darauf). Alles steht hinter dem Knopf „Zoo ▾“ oben links.',
+  {title:'Zoolatro: Sonderfelder',text:'Auf dem Gelände liegen drei goldene <b>×2-Felder</b> (was darauf steht, zählt doppelt) und ein <b>Kronenfeld 👑</b> (×1,3 Besucher für den Zoo mit einem 4-Felder-Gehege darauf, ab Stufe 4 ×1,15). Alles steht hinter dem Knopf „Zoo ▾“ oben links.',
    svg:svg(grass(120,66,W)+spf(120,66,-1,0,'×2','#ffd166')+spf(120,66,1,-1,'👑','#b06cff')+shp(120,66,[[0,0]],'hab-wald','🐒')+badge(at(120,66,-1,0)[0],at(120,66,-1,0)[1]+24,[{t:'zählt doppelt',c:''}])+badge(at(120,66,1,-1)[0]+22,at(120,66,1,-1)[1]-22,[{t:'×1,3 B mit 4 Feldern',c:''}]))},
   {title:'Zoolatro: Veredelungen und Reinheit',text:'<b>Veredelte Karten:</b> 🪙 Gold ×1,2 Besucher, ✨ Schimmernd zählt doppelt, 🌈 Regenbogen ×1,2 Besucher für den Zoo. Bis zu drei pro Gehege, sie bleiben beim Ausbauen. <b>🧬 Reinheit:</b> Ab 4 verschiedenen zusammenhängenden Gehege-Arten eines Lebensraums (Wüste: irgendwo im Zoo) ×1,15 Natur, je weiterer Art +0,15 (höchstens ×1,6).',
    svg:svg(grass(120,66,W)+shp(120,66,[[-2,0]],'hab-wasser','🐧')+shp(120,66,[[-1,0],[0,0]],'hab-wasser','🦭')+shp(120,66,[[1,0]],'hab-wasser','🐢')+shp(120,66,[[0,-1],[1,-1]],'hab-wasser','🦩')+t(at(120,66,-0.5,0)[0]+9,at(120,66,0,0)[1]-9,'🪙')+badge(120,at(120,66,0,1)[1]+14,[{t:'4 Wasser-Gehege zusammen',c:'b'},{t:'×1,1 Natur für den Zoo',c:''}]))},
@@ -4276,7 +4313,7 @@ const zooStress=bs=>{const idx=mkIndex(bs);let n=0;for(const b of bs){const c=CA
 // ===== 0.86: Saison-Wünsche (Frühling bis Herbst, nur Belohnung, kein Malus; nicht im Tutorial) =====
 const wNew=W=>state.buildings.filter(b=>!(W.ids0||[]).includes(b.id)),wGeh=b=>CARDS[b.key].cat==='gehege',wKinds=cat=>new Set(state.buildings.filter(b=>CARDS[b.key].cat===cat).map(b=>baseK(b.key))).size;
 const wSchutzGrp=()=>{const bs=state.buildings.filter(b=>CARDS[b.key].cat==='schutz'),idx=mkIndex(bs),seen=new Set();let best=0;for(const b of bs){if(seen.has(b))continue;let n=0;const st=[b];seen.add(b);while(st.length){const x=st.pop();n++;for(const y of nbrs(x,idx))if(!seen.has(y)){seen.add(y);st.push(y)}}best=Math.max(best,n)}return best};
-const wShowFull=()=>{const idx=mkIndex(state.buildings);return cnt(state.buildings,b=>wGeh(b)&&CARDS[b.key].tags.includes('show')&&cnt(nbrs(b,idx),n=>isCat(n,'essen')||isCat(n,'attr'))>=2)};
+const wShowFull=()=>{const idx=mkIndex(state.buildings);return cnt(state.buildings,b=>wGeh(b)&&CARDS[b.key].tags.includes('show')&&cnt(nbrs(b,idx),n=>(isCat(n,'essen')||isCat(n,'attr'))&&trubelC(n))>=2)}; // 0.9902a: nur trubelige zählen (seit 0.99a Show-Regel)
 const wCalmN=()=>cnt(state.buildings,b=>wGeh(b)&&(CARDS[b.key].tags.includes('beute')||CARDS[b.key].tags.includes('scheu')));
 const WISH={
   hab2:{hab:1,ic:W=>HAB[W.h].icon,t:W=>`Baue 2 ${HABADJ[W.h]}-Gehege`,need:2,n:W=>cnt(wNew(W),b=>wGeh(b)&&CARDS[b.key].hab===W.h),rw:['tal',15]},
@@ -4286,7 +4323,7 @@ const WISH={
   rote2:{ic:()=>'🔴',t:()=>'2 verschiedene bedrohte Arten im Zoo',need:2,n:()=>new Set(state.buildings.filter(b=>wGeh(b)&&CARDS[b.key].tags.includes('bedroht')).map(b=>spK(baseK(b.key)))).size,rw:['tal',20]},
   small4:{ic:()=>'🐭',t:()=>'4 Gehege mit nur 1 Feld im Zoo',need:4,n:()=>cnt(state.buildings,b=>wGeh(b)&&b.cells.length===1),rw:['bp',1]},
   schutz3:{ic:()=>'🌳',t:()=>'3 Naturschutz-Gebäude, die zusammenhängen',need:3,n:()=>wSchutzGrp(),rw:['star',1]},
-  show:{ic:()=>'🎭',t:()=>'Ein Showtier mit vollem Show-Bonus (2 Gastro-Gebäude oder Attraktionen daneben)',need:1,n:()=>wShowFull(),rw:['tal',15]},
+  show:{ic:()=>'🎭',t:()=>'Ein Showtier mit 2 trubeligen Gastro-Gebäuden oder Attraktionen daneben',need:1,n:()=>wShowFull(),rw:['tal',15]},
   arten5:{get se(){return wrOn()?[0,1]:[0]},ic:()=>'🦓',t:()=>`${wrOn()?6:5} verschiedene Tierarten im Zoo`,get need(){return wrOn()?6:5},n:()=>new Set(state.buildings.filter(wGeh).map(b=>spK(baseK(b.key)))).size,rw:['rd',1]},
   day4:{se:[1,2],ic:()=>'🏗️',t:()=>'Baue an einem Tag 4 Karten',need:4,n:W=>Math.max(W.best||0,state.builtToday||0),rw:['rd',1]},
   calm:{se:[1,2],end:1,ic:()=>'😌',t:()=>'Beende die Jahreszeit mit mindestens 3 Beute- oder scheuen Tieren, keins davon gestresst',need:1,n:()=>wCalmN()>=3&&!zooStress(state.buildings)?1:0,rw:['bp',1]},
@@ -4750,7 +4787,7 @@ function extra92(b,c,nb,bs,idx){const o=[];if(!state||!state.zl)return o;if(habR
   if(state.vline&&hasSpec('vermesser')&&cells.some(k=>state.vline.includes(k)))o.push(['📏 Vermesser-Linie',2,2]);
   if(hasSpec('rand')){const P=panoSet(),e=cnt(b.cells,([q,r])=>P.has(hk(q,r)));if(e){const f=+(1+e/b.cells.length).toFixed(2);o.push([`🌄 Panorama-Lage (${e} von ${b.cells.length} Feldern)`,f,f])}}
   if(state.foto===b.id)o.push(['📸 Fotograf',3,3]);
-  if(geh&&state.zl.news&&c.tags.includes('show'))o.push(['📰 Zeitungsartikel',1.5,1.5]);
+  if(geh)for(const k in EINM_TAG){const[fl,tg]=EINM_TAG[k];if(state.zl[fl]&&c.tags.includes(tg))o.push([EINMAL[k].icon+' '+EINMAL[k].name.split(' „')[0],1.5,1.5])} // 0.9902a: Zeitung, Radio, Doku, Fotoreportage
   if(b.pr==='wackel')o.push(['🫙 Wackelig',2,2]);
   if(L){if(L.lucky.includes(b.id))o.push(['🎲 GLÜCK!',3,3]);if(L.encore.includes(b.id))o.push(['🔂 Zugabe',2,2]);if(L.zirkus&&geh&&c.tags.includes('show'))o.push(['🎪 Zirkus-Zelt',2,2])}
   return o}
@@ -4837,7 +4874,7 @@ function todayHtml(){if(!state||!state.zl)return'';const L=[],B=id=>{const b=sta
   for(const n of state.news||[])L.push(n);
   // 0.94a: Zoo-Boni als kurze helle Schilder (antippen = Sprechblase) und die Winter-Zahl (statt Schilder auf dem Brett)
   const Zb=[],Z=state.zl,tut=(()=>{try{const r=runOf();return!!(r&&r.tut)}catch(e){return false}})(),tip=(cls,t,txt)=>`<span class="zb ${cls}" data-tip="${esc(txt)}" role="button" tabindex="0">${t}</span>`;
-  if(!tut){if(Z.news)Zb.push(tip('zn','📰🎭×1,5','📰 Zeitungsartikel: Showtiere ×1,5 bis Zoo-Ende'));
+  if(!tut){for(const k in EINM_TAG){const[fl,tg]=EINM_TAG[k];if(Z[fl])Zb.push(tip(k==='zeitung'?'zn':'z'+k,EINMAL[k].icon+(TRAITIC[tg]||'')+'×1,5',EINMAL[k].icon+' '+EINMAL[k].name+': '+(EINM_PL[tg]||tg)+' ×1,5 bis Zoo-Ende'))}
     if(state.luckBoost===state.day+'/'+state.season)Zb.push(tip('zl now','🎟️×2','🎟️ Glückslos: heute sind alle Chancen doppelt'));else if(state.luckNext)Zb.push(tip('zl','🎟️⏭️','🎟️ Glückslos: am ersten Tag der nächsten Jahreszeit sind alle Chancen doppelt'));
     if(Z.ban){const ic=HAB[Z.ban]?HAB[Z.ban].icon:({attr:'🎡',essen:'🍔',schutz:'🌳',gehege:'🐾',verst:'⚡'})[Z.ban]||'🃏';Zb.push(tip('zc',`💸${ic}+1`,`💸 Teuerung: ${zlTypeName(Z.ban)} kosten 1 Baupunkt mehr`))}
     if(Z.gift&&CARDS[Z.gift])Zb.push(tip('zg',`🎁${CARDS[Z.gift].icon}`,`🎁 Geschenk: ${CARDS[Z.gift].name}`))
@@ -5197,7 +5234,7 @@ function rpHtml(){const a=screenArg,E=rpList().find(x=>x.date===+a.date)||(RPTMP
   if(!S)return`<div class="bar2"><h2>🔍 Rückblick</h2><button class="btn sub" data-rpback="1">Zurück</button></div>${hdr}${tabs}`;
   const nav=`<div class="rpnav"><button class="btn sub" data-rps="-1" ${ok.indexOf(si)<=0?'disabled':''}>◂</button><b>${RPSE[si]||''}</b><button class="btn sub" data-rps="1" ${ok.indexOf(si)>=ok.length-1?'disabled':''}>▸</button></div>`,
     ch=(l,v)=>v?`<span><i>${l}</i> ${v}</span>`:'',info=`<div class="rpinfo">${S.rg&&S.rg[0]?ch('🌍',esc(S.rg[0])+(S.rg[1]?' · '+esc(S.rg[1]):'')):''}${ch('Auflage',esc(S.au))}${S.wg?ch('Ziel-Auflage',esc(S.wg[0])+' '+S.wg[1]+'/'+S.wg[2]+(S.wg[3]?' ✓':' ✗')):''}${ch('Winter',esc(S.ws))}${S.wi?ch('Wunsch',esc(S.wi[0])+(S.wi[1]?' ✓':' ✗')):''}${S.ev.length?ch('Ereignisse',S.ev.map(esc).join(', ')):''}${S.sp.length?ch('Team',S.sp.map(esc).join(', ')):''}${S.pg.length?ch('Förderung',S.pg.map(esc).join(', ')):''}</div>
-      <p class="rpsum"><b>${fmt(S.p)}</b> / ${fmt(S.t)} Punkte (${S.t?Math.round(100*S.p/S.t):0} %) ${S.o?'✓':'✗'} · Tag ${S.d} · 🪙 ${fmt(S.m)}${S.dp.length?' · Tage: '+S.dp.map(fmt).join(' · '):''}</p>`;
+      <p class="rpsum"><b>${fmt(S.p)}</b> / ${fmt(S.t)} Punkte (${S.t?Math.round(100*S.p/S.t):0} %) ${S.o?'✓':'✗'} · Tag ${S.d} · 🪙 ${fmt(S.m)}${S.dp.length>1&&S.t?' · Verlauf '+(()=>{let c=0;return S.dp.map(v=>{c+=v||0;return Math.round(100*c/S.t)+' %'}).join(' → ')})():''}</p>`;
   const bi=a.b!=null&&S.b[a.b]?a.b:null,B=bi!=null?S.b[bi]:null,det=B?`<div class="rpdet"><h3>${CARDS[B[0]]?CARDS[B[0]].icon+' '+CARDS[B[0]].name:B[0]}${B[2]>1?' · Stufe '+ROMAN[B[2]]:''}</h3><p class="rpval"><span class="a">${fmt(B[5])} B</span> <span class="s">${fmt(B[6])} N</span></p><ul class="rplines">${B[7].map(([l,x,y])=>`<li>${esc(l)}${x||y?` <b>${x?(x>0?'+':'')+fmt(x)+' B':''}${x&&y?' ':''}${y?(y>0?'+':'')+fmt(y)+' N':''}</b>`:''}</li>`).join('')}</ul></div>`:'<p class="hint" style="margin:0">Tippe ein Gehege oder Gebäude an, um seine Wertung zu sehen.</p>';
   const zf=`<details class="rpzf"><summary>Zoo-Faktoren: ${fmt(S.A)} B × ${fmt(S.S)} N = ${fmt(S.A*S.S)}</summary><ul class="rplines">${S.x.map(([i,l,ma,ms])=>`<li>${i} ${esc(l)} <b>${ma?'×'+mxs(ma)+' B':''}${ma&&ms?' ':''}${ms?'×'+mxs(ms)+' N':''}</b></li>`).join('')||'<li>keine</li>'}</ul></details>`;
   return`<div class="bar2"><h2>🔍 Rückblick</h2><button class="btn sub" data-rpback="1">Zurück</button></div>${hdr}${tabs}${nav}${info}<div class="rplay">${rpBoard(S,bi)}<div class="rpside">${det}${zf}</div></div>${rpHas(a.date)?`<button class="btn sub" data-rpdel="${a.date}" data-rpthen="back" style="align-self:center">🗑️ Rückblick löschen</button>`:''}`}

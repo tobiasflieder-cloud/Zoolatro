@@ -378,7 +378,7 @@ function extra92(b,c,nb,bs,idx){const o=[];if(!state||!state.zl)return o;if(habR
   if(state.vline&&hasSpec('vermesser')&&cells.some(k=>state.vline.includes(k)))o.push(['📏 Vermesser-Linie',2,2]);
   if(hasSpec('rand')){const P=panoSet(),e=cnt(b.cells,([q,r])=>P.has(hk(q,r)));if(e){const f=+(1+e/b.cells.length).toFixed(2);o.push([`🌄 Panorama-Lage (${e} von ${b.cells.length} Feldern)`,f,f])}}
   if(state.foto===b.id)o.push(['📸 Fotograf',3,3]);
-  if(geh&&state.zl.news&&c.tags.includes('show'))o.push(['📰 Zeitungsartikel',1.5,1.5]);
+  if(geh)for(const k in EINM_TAG){const[fl,tg]=EINM_TAG[k];if(state.zl[fl]&&c.tags.includes(tg))o.push([EINMAL[k].icon+' '+EINMAL[k].name.split(' „')[0],1.5,1.5])} // 0.9902a: Zeitung, Radio, Doku, Fotoreportage
   if(b.pr==='wackel')o.push(['🫙 Wackelig',2,2]);
   if(L){if(L.lucky.includes(b.id))o.push(['🎲 GLÜCK!',3,3]);if(L.encore.includes(b.id))o.push(['🔂 Zugabe',2,2]);if(L.zirkus&&geh&&c.tags.includes('show'))o.push(['🎪 Zirkus-Zelt',2,2])}
   return o}
@@ -465,7 +465,7 @@ function todayHtml(){if(!state||!state.zl)return'';const L=[],B=id=>{const b=sta
   for(const n of state.news||[])L.push(n);
   // 0.94a: Zoo-Boni als kurze helle Schilder (antippen = Sprechblase) und die Winter-Zahl (statt Schilder auf dem Brett)
   const Zb=[],Z=state.zl,tut=(()=>{try{const r=runOf();return!!(r&&r.tut)}catch(e){return false}})(),tip=(cls,t,txt)=>`<span class="zb ${cls}" data-tip="${esc(txt)}" role="button" tabindex="0">${t}</span>`;
-  if(!tut){if(Z.news)Zb.push(tip('zn','📰🎭×1,5','📰 Zeitungsartikel: Showtiere ×1,5 bis Zoo-Ende'));
+  if(!tut){for(const k in EINM_TAG){const[fl,tg]=EINM_TAG[k];if(Z[fl])Zb.push(tip(k==='zeitung'?'zn':'z'+k,EINMAL[k].icon+(TRAITIC[tg]||'')+'×1,5',EINMAL[k].icon+' '+EINMAL[k].name+': '+(EINM_PL[tg]||tg)+' ×1,5 bis Zoo-Ende'))}
     if(state.luckBoost===state.day+'/'+state.season)Zb.push(tip('zl now','🎟️×2','🎟️ Glückslos: heute sind alle Chancen doppelt'));else if(state.luckNext)Zb.push(tip('zl','🎟️⏭️','🎟️ Glückslos: am ersten Tag der nächsten Jahreszeit sind alle Chancen doppelt'));
     if(Z.ban){const ic=HAB[Z.ban]?HAB[Z.ban].icon:({attr:'🎡',essen:'🍔',schutz:'🌳',gehege:'🐾',verst:'⚡'})[Z.ban]||'🃏';Zb.push(tip('zc',`💸${ic}+1`,`💸 Teuerung: ${zlTypeName(Z.ban)} kosten 1 Baupunkt mehr`))}
     if(Z.gift&&CARDS[Z.gift])Zb.push(tip('zg',`🎁${CARDS[Z.gift].icon}`,`🎁 Geschenk: ${CARDS[Z.gift].name}`))

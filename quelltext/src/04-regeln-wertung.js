@@ -333,6 +333,8 @@ function vsPick(b,c,nb,bs,idx){if(VSFORCE.has(b.id)){const k=VSFORCE.get(b.id);r
   for(const k of keys){VSFORCE.set(b.id,k);let v=-Infinity;try{const r=evalB(b,bs,idx);v=r.a+r.s}catch(e){}finally{VSFORCE.delete(b.id)}if(v>bv){bv=v;best=k}}C.pick.set(ck,best);return new Set([best])}
 // welcher Verstärker wirkt auf Ziel n (für Anzeige): Schlüssel oder null
 function vsActive(n,bs,idx){const c=K(n);return[...vsPick(n,c,nbrs(n,idx),bs,idx)][0]||null}
+// 0.9902a: Abweichung Kronenfeld zwischen Wertungs-Kopie (CTX) und echtem Zoo einmal je Zoo im Fehlerprotokoll vermerken
+let KRWARN=null;function kroneWarn(a,b){const k=(typeof state!=='undefined'&&state?state.zoo:'')+'|'+a+'|'+b;if(KRWARN===k)return;KRWARN=k;try{META.lastErr={t:Date.now(),v:VERSION,m:'Kronenfeld-Abweichung: Kopie '+a+' / Zoo '+b+' (Zoo '+((state&&state.zoo||0)+1)+', Stufe '+stOf()+')'}}catch(e){}}
 function scoreZoo(bs){const idx=mkIndex(bs);let A=0,S=0;const steps=[],mults=[];KING=null;if(CTX.zl&&CTX.zl.insp==='koenig'&&CTX.winter)KING={bs,set:kingSet0(bs)};try{return scoreZoo0(bs,idx,A,S,steps,mults)}finally{KING=null}}
 // Summe aller Gehege/Gebäude einer Auswahl (ohne Multiplikatoren)
 function rawSum(set){const ix=mkIndex(set);let a=0,s=0;for(const b of set){const v=evalB(b,set,ix);a+=v.a;s+=v.s}return[a,s]}
@@ -349,7 +351,11 @@ function scoreZoo0(bs,idx,A,S,steps,mults){STRZ=strzNow();const V=bs.map(b=>eval
   for(const id of CTX.ads){const m=ADS[id].mult&&ADS[id].mult(bs);if(m)mults.push({id:null,label:ADS[id].name,icon:ADS[id].icon,...m})}
   if(!strike())for(const id of CTX.spec||[]){const S=SPEC[id],m=S&&S.mult&&S.mult(bs);if(m)mults.push({id:null,label:S.name,icon:S.icon,spec:id,...m})}
   if(CTX.zl){const Z=CTX.zl,rb=bs.reduce((t,b)=>t+edN(b,'r'),0);if(rb)mults.push({id:null,label:rb>1?`Regenbogen ×${rb}`:'Regenbogen',icon:'🌈',ma:+Math.pow(1.2,rb).toFixed(2)});
-    for(const ck of[Z.crown,...(Z.crown2||[])]){if(!ck)continue;const cb=idx.get(ck);if(cb&&isCat(cb,'gehege')&&cb.cells.length>=4)mults.push({id:cb.id,label:'Kronenfeld',icon:'👑',ma:CROWNF})}
+    // 0.9902a: Kronenfeld nur aus dem echten Zoo (state.zl, nicht aus einer alten CTX-Kopie), Stufenwert frisch; auf Stufen mit „keine Krone“ zählt nur ein gekauftes (crown2)
+    {try{CROWNF=stW('krone',1.3);PURN=stW('reinheit',4)}catch(e){}}
+    const LZ=(typeof state!=='undefined'&&state&&state.zl)?state.zl:Z,cr1=stAb('keine_krone')?null:LZ.crown,CR=[cr1,...(LZ.crown2||[])];
+    if(LZ!==Z&&(Z.crown||null)!==(LZ.crown||null))try{kroneWarn(Z.crown,LZ.crown)}catch(e){}
+    for(const ck of CR){if(!ck)continue;const cb=idx.get(ck);if(cb&&isCat(cb,'gehege')&&cb.cells.length>=4)mults.push({id:cb.id,label:'Kronenfeld',icon:'👑',ma:CROWNF})}
     const pu=zlPurity(bs,idx),vf=vielfalt(bs),pf=pu.n>=PURN?purF(pu.n):1;if(vf.f>1&&vf.f>pf)mults.push({id:null,label:`Vielfalt: alle Lebensräume, je ${vf.lvl}+ Arten`,icon:'🎨',ms:+vf.f.toFixed(2)});else if(pu.n>=PURN)mults.push({id:null,label:`Reinheit: ${pu.n} ${HAB[pu.hab].label}-Gehege`,icon:HAB[pu.hab].icon,ms:+purF(pu.n).toFixed(2)});
     {const bv=besVielfalt(bs);if(bv.f>1)mults.push({id:null,label:`${bv.cat==='attr'?'Attraktions':'Gastro'}-Vielfalt: ${bv.n} Arten`,icon:bv.cat==='attr'?'🎡':'🍔',ma:bv.f})}
     if(Z.tv){const f=Z.tv();mults.push({id:null,label:f>1?'Fernsehteam: gelungen':'Fernsehteam: zu wenig gebaut',icon:'📺',ma:f})}}
