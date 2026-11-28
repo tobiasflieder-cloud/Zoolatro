@@ -106,6 +106,15 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
    - 📸 **Fotoreportage** „Jäger der Wildnis“ → Raubtiere ×1,5 (Merker `state.zl.foto`)
    Je Merker: Filter in `genEinmal` (nicht doppelt), Kauf in `buy` (`it.kind==='einmal'`, Shop-Notiz), Faktor in der Wertung wie Zeitung, Chip in der Zoo-Übersicht, Glossar/Zoo-Buch-Regeln, Lauf-Protokoll.
    Namen und Texte in die Daten (falls `EINMAL` noch im Code steht: so lassen wie Zeitung, Texte aber knapp). **Neu: 3 Einmal-Angebote je Shop statt 2** (Tobi 28.11.; mit Ausbau `runAus('shop')` 4 statt 3) in `genEinmal` (`n`); prüfen, dass die Shop-Leiste/der Reiter am Handy (360 px) mit 3–4 Angeboten nicht überläuft. Im Tutorial (Showtiere/Zeitung) prüfen, ob ein erzwungenes Angebot betroffen ist.
+2. **Vorschau bei Umbauten** (Tobi 28.11.): Heute wirken Umbauten auf dem Brett sofort beim Antippen (`umbClick`, Modul 08 Z. ~119): `aufst` erhöht `b.lvl` direkt, `habw` zeigt nur die Lebensraum-Auswahl (`umbPick` → `umbHab`),
+   `vergr` wächst beim 2. Tippen, `abbau` baut sofort ab, `natur`/`natur3` setzen die Felder. Man sieht vorher nicht, wie sich die Punkte ändern.
+   Neu: **erst antippen = auswählen + Vorschau, dann bestätigen** (Knopf „✅ Einsetzen“, anderes Ziel antippen wechselt, Abbrechen wie bisher). Vorschau-Kasten (Stil Info-Feld):
+   Gehege „B a → a' · N s → s'“ und **Zoo pro Tag „jetzt X → danach Y (±Z)“**, gerechnet mit `scoreZoo` auf einer Kopie (wie `hypo`/`yieldCmp`, nichts am echten Brett ändern).
+   - `aufst`: Vorschau für das angetippte Gebäude (Stufe I → II usw.).
+   - `habw`: jeder Lebensraum-Knopf in der Auswahl zeigt das Ergebnis pro Tag (±Z), Wahl + Bestätigen.
+   - `vergr`: Vorschau nach dem Antippen des freien Feldes.
+   - `abbau`, `natur`/`natur3` (nach der Feldwahl bzw. je Lebensraum-Knopf), `fels`: ebenso, soweit sie Punkte ändern.
+   Nur für das, was der Spieler antippt – **kein** Hervorheben des besten Ziels (Knobel-Regel). Im Querformat und am Handy (360 px) prüfen, dass Kasten und Knöpfe passen.
 
 **Promi-Namen vorläufig (0.9901a):** Wanda Wildnis (`tarnzelt`), Rocco Revier (`faehrte`), Rosa Rettung (`artengala`) – Tobi darf sie ändern (nur `daten/texte_de.json`).
 
