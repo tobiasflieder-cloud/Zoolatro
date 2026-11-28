@@ -115,6 +115,9 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
    - `vergr`: Vorschau nach dem Antippen des freien Feldes.
    - `abbau`, `natur`/`natur3` (nach der Feldwahl bzw. je Lebensraum-Knopf), `fels`: ebenso, soweit sie Punkte ändern.
    Nur für das, was der Spieler antippt – **kein** Hervorheben des besten Ziels (Knobel-Regel). Im Querformat und am Handy (360 px) prüfen, dass Kasten und Knöpfe passen.
+3. **Tagesverlauf im Lauf-Protokoll** (Tobi 28.11.: „oft kam erst am letzten Tag die rettende Kombi“): `logSeason` (Modul 06 Z. ~30) speichert nur den Endstand `p` und die Tage `d`.
+   Neu: nach jedem gewerteten Tag den Stand `state.seasonScore` merken (z. B. `state.dayPts=[…]`, beim Jahreszeit-Start leeren, im Spielstand mitspeichern) und in `logSeason` als `tg` (Prozente, gerundet) ablegen.
+   Ausgabe in `runText` (Z. ~60): „Sommer: 337.283 / 325.000 (104 %, 3 Tage · Verlauf 18 % → 41 % → 104 %)“. Alte Läufe ohne `tg` wie bisher. Auch im Feedback-Text (`fbText`) und im Rückblick (falls Platz) zeigen.
 
 **Promi-Namen vorläufig (0.9901a):** Wanda Wildnis (`tarnzelt`), Rocco Revier (`faehrte`), Rosa Rettung (`artengala`) – Tobi darf sie ändern (nur `daten/texte_de.json`).
 
