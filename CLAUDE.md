@@ -123,6 +123,9 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
    `krone` 1,15 (Stufe 4) noch `keine_krone` angewendet, und `Z.crown` war gesetzt, aber offenbar nicht sichtbar. Verdacht: Weltreise-Pläne (`wrRollOpts`, Modul 06 Z. ~85, `initZl` beim Vorab-Auslosen)
    werden gewürfelt, bevor `run.stage` bzw. der Stufen-Test greift, oder `stOf()` liefert in einem Zwischenzustand 0 → `pl.crown` kommt über `zl0.crown` (Modul 09 Z. 29) in den Zoo; Anzeige (Z. ~478) und Wertung (Modul 04 Z. 352) prüfen.
    Nachstellen: Stufen-Test-Lauf Stufe 5 Weltreise, Zoo 3/4 planen, `state.zl.crown`, `CROWNF`, `stOf()` ausgeben. Beheben: Pläne mit der richtigen Stufe würfeln, `CROWNF` vor jeder Wertung aus der Stufe; Test dazu.
+   Nachtrag 28.11.: Auch im **Rückblick** (gespeicherter Lauf) zeigen Zoo 3/4 kein 👑 (`rpSnap` speichert `cr` aus `Z.crown`/`crown2`, `rpBoard` zeichnet sie) – trotzdem steht „Kronenfeld ×1,3 B“ im Endstand (`zlog.mult`, Modul 06 Z. 45, aus `scoreZoo` Modul 04 Z. 352).
+   Also prüfen, ob `Z.crown` beim Rückblick-Schnappschuss (Ende jeder Jahreszeit) und bei der Zoo-Endwertung verschieden ist (z. B. `state.zl` neu aus dem Plan, `zl0.crown`), und ob ein Kronenfeld unter einem großen Gehege in Brett und Rückblick unsichtbar wird.
+   Nebenbei: Brett-Beschriftung des freien Kronenfelds ist fest „×1,3“ (Modul 06 Z. ~478) – soll `CROWNF` zeigen (Stufe 4+: ×1,15).
 
 **Promi-Namen vorläufig (0.9901a):** Wanda Wildnis (`tarnzelt`), Rocco Revier (`faehrte`), Rosa Rettung (`artengala`) – Tobi darf sie ändern (nur `daten/texte_de.json`).
 
