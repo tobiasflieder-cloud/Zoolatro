@@ -118,6 +118,11 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
 3. **Tagesverlauf im Lauf-Protokoll** (Tobi 28.11.: „oft kam erst am letzten Tag die rettende Kombi“): `logSeason` (Modul 06 Z. ~30) speichert nur den Endstand `p` und die Tage `d`.
    Neu: nach jedem gewerteten Tag den Stand `state.seasonScore` merken (z. B. `state.dayPts=[…]`, beim Jahreszeit-Start leeren, im Spielstand mitspeichern) und in `logSeason` als `tg` (Prozente, gerundet) ablegen.
    Ausgabe in `runText` (Z. ~60): „Sommer: 337.283 / 325.000 (104 %, 3 Tage · Verlauf 18 % → 41 % → 104 %)“. Alte Läufe ohne `tg` wie bisher. Auch im Feedback-Text (`fbText`) und im Rückblick (falls Platz) zeigen.
+4. **Fehler prüfen: „Kronenfeld ×1,3 B“ ohne Kronenfeld** (Tobi 28.11., Weltreise Stufe 5 als Stufen-Test, 0.9901a): Protokoll zeigt in Zoo 3 und 4 im Endstand „Kronenfeld ×1,3 B“,
+   Tobi hatte dort aber **kein** Kronenfeld (Stufe 5 = `keine_krone`, Umbau „Mehr Kronen“ nur in Zoo 6, dort korrekt ×1,15). ×1,3 ist der Grundwert `CROWNF` – also wurde beim Werten weder
+   `krone` 1,15 (Stufe 4) noch `keine_krone` angewendet, und `Z.crown` war gesetzt, aber offenbar nicht sichtbar. Verdacht: Weltreise-Pläne (`wrRollOpts`, Modul 06 Z. ~85, `initZl` beim Vorab-Auslosen)
+   werden gewürfelt, bevor `run.stage` bzw. der Stufen-Test greift, oder `stOf()` liefert in einem Zwischenzustand 0 → `pl.crown` kommt über `zl0.crown` (Modul 09 Z. 29) in den Zoo; Anzeige (Z. ~478) und Wertung (Modul 04 Z. 352) prüfen.
+   Nachstellen: Stufen-Test-Lauf Stufe 5 Weltreise, Zoo 3/4 planen, `state.zl.crown`, `CROWNF`, `stOf()` ausgeben. Beheben: Pläne mit der richtigen Stufe würfeln, `CROWNF` vor jeder Wertung aus der Stufe; Test dazu.
 
 **Promi-Namen vorläufig (0.9901a):** Wanda Wildnis (`tarnzelt`), Rocco Revier (`faehrte`), Rosa Rettung (`artengala`) – Tobi darf sie ändern (nur `daten/texte_de.json`).
 
