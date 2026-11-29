@@ -36,7 +36,7 @@ var tg=t=>(c=>(c.tags||[]).includes(t));var bd=()=>{render();const B=document.ge
  T(z2.board===88&&z2.cells&&z2.map==='bucht'&&z2.crown==='0,1'&&z2.gold==='2,-1 -3,1 4,-4'&&z2.wald==='wald','Zoo 2: Gelände „Bucht“ aus dem Zooplan (88 Felder, Krone 0,1, Gold, Dschungel)');
  T(z2.rule==='insel'&&z2.insp==='ruhe'&&z2.intro,'Zoo 2: Auflage Inselzoo (mit Einblendung), Winter-Bedingung Winterruhe');
  T(!z2.TUTNOW&&/show/.test(z2.tr)&&z2.luck&&z2.prof,'Zoo 2: Merkmale, Freundschaften und Profil-Knopf an');
- T(z2.tt==='1300/14000/40000/60000'&&z2.ev===0,'Zoo 2: Ziele aus tutorial.json, keine Ereignisse');
+ T(z2.tt==='1200/14000/40000/60000'&&z2.ev===0,'Zoo 2: Ziele aus tutorial.json, keine Ereignisse');
  ev(`state.ruleIntro=0;render()`);T(ev('state.tut&&state.tut.ch')==='z2fr','Kapitel z2fr startet nach der Auflage-Einblendung');
  // Ende: nichts eingetragen, nichts freigeschaltet
  const en=J(`(()=>{const n0=(META.cscores||[]).length,fs0=JSON.stringify(META.slots.map(s=>s&&s.fs));const r=runOf();r.zoo=4;endRun(true);return{n:(META.cscores||[]).length-n0,fs:JSON.stringify(META.slots.map(s=>s&&s.fs))===fs0,slot:!!META.slots.tut,done:!!(META.tutDone||{}).zl,scr:screen}})()`);

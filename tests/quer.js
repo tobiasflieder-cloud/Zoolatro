@@ -88,8 +88,8 @@ async function bisUebersicht(p,wo,seen){for(const re of[/^Spielen/,/Neuer Zoo/,/
   if(p._errs.length)T(false,`${wo}: Seitenfehler: ${p._errs.slice(0,3).join(' | ')}`);await p.close();
   // 5b) 0.9903a: Tutorial Zoo 2 (Europa): Häppchen mit großer Karte, Zoo-/Profil-Fenster, Merkmal-Band in der Vorschau (Bild nach build/)
   p=await seite(b,vp);await p.evaluate(()=>{screen='tut';screenArg={};renderAll();startGuide();const r=runOf();r.zoo=1;r.wrOpts=null;r.reward={step:'wr'};screenArg=r.reward;renderScreen()});
-  if(!await klick(p,'[data-wrgo]'))T(false,`${wo}: Tutorial Zoo 2: Weltkarte ohne Europa-Knopf`);else{await p.evaluate(()=>{state.ruleIntro=0;render()});let st='',ok=false;
-   for(let i=0;i<40;i++){st=await p.evaluate(()=>state.tut?state.tut.ch+':'+state.tut.i+'.'+(state.tut.k||0):'-');await pruefe(p,`${wo} Tutorial Zoo 2 ${st}`,seen);
+  if(!await klick(p,'[data-wrgo]'))T(false,`${wo}: Tutorial Zoo 2: Weltkarte ohne Europa-Knopf`);else{await p.waitForTimeout(500);for(let k=0;k<3;k++){const bp=await p.$('.bigpop button');if(!bp)break;await bp.click();await p.waitForTimeout(150)}let st='',ok=false;
+   for(let i=0;i<40;i++){st=await p.evaluate(()=>state.tut?state.tut.ch+':'+state.tut.i+'.'+(state.tut.k||0):'-');if(!await p.evaluate(()=>!!modal))await pruefe(p,`${wo} Tutorial Zoo 2 ${st}`,seen); // offenes Zoo-/Profil-Fenster verdeckt Jasper absichtlich
      const S=await p.evaluate(()=>{const s=tutStep();return s?{only:s.only,at:s.at||null,glow:tutGlowAll(s)}:null});if(!S)break;
      if(await klick(p,'#tutMore')||await klick(p,'#tutBtn'))continue;
      if(S.glow.includes('.zoob')){if(await p.evaluate(()=>modal==='zoo'))await klick(p,'#mClose');else await klick(p,'.zoob');continue}

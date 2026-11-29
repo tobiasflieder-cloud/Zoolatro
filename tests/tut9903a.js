@@ -52,7 +52,7 @@ const w=dom.window,d=w.document,sleep=ms=>new Promise(r=>setTimeout(r,ms));const
      if(S&&S.read&&d.querySelector('[data-gmore]')){ck('[data-gmore]');continue}
      if(S&&!S.read&&ph==='seasonWon'&&S.only==='-'&&!S.btn){/* Text nach dem Ziel */}
      const cum=ev('JSON.stringify(state.dayPts.slice(0,state.day+1).reduce((a,x,i)=>{a.push((a[i-1]||0)+x);return a},[]))');res.push({z:ev('state.zoo'),s:ev('state.season'),ph,days:JSON.parse(ev('JSON.stringify(state.dayPts.slice(0,state.day+1))')),cum:JSON.parse(cum),ziel:ev('seOf(state.season).target')});L('SEASON zoo',ev('state.zoo')+1,ev('state.season'),ph,'tage',ev('state.dayPts.slice(0,state.day+1).join("/")'),'summe',JSON.parse(cum).pop(),'ziel',ev('seOf(state.season).target'),'tag',ev('state.day')+1,'step',s);
-     if(ph==='lost'){L('LOST');break}
+     if(ph==='lost'){const f=d.querySelector('#mFinish');L('LOST zoo',ev('state.zoo')+1,'(Bot verloren, kein Absturz)');if(f){ck(f);await sleep(30);L('LOST-ENDE screen',ev('screen'),'tutslot',ev('!!META.slots.tut'))}break}
      if(ph==='win'){const g=d.querySelector('[data-gend]'),f=d.querySelector('#mFinish');L('WIN zoo',ev('state.zoo')+1,'jasper',/Jasper/.test(d.getElementById('modalRoot').textContent),'gend',!!g,'finish',!!f);
        if(g){ck(g);await sleep(30);L('GEND screen',ev('screen'),'tutslot',ev('!!META.slots.tut'),'tutDone',ev('JSON.stringify(META.tutDone)'));break}
        if(f){ck(f);await sleep(30);continue}

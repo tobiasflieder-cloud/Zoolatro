@@ -315,7 +315,7 @@
    70000
   ],
   [
-   1300,
+   1200,
    14000,
    40000,
    60000
@@ -1264,7 +1264,13 @@
       {
        "t": "Steht keins daneben, langweilt sich das Showtier und bekommt nur {x:bored} B.",
        "karte": "affen"
-      },
+      }
+     ],
+     "btn": "Weiter",
+     "only": "-"
+    },
+    {
+     "t": [
       {
        "t": "Das Gegenteil davon sind scheue Tiere wie das Faultierhaus.",
        "karte": "faultiere"

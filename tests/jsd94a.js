@@ -25,7 +25,7 @@ var lines=b=>breakdown(b,state.buildings).parts.map(p=>p.label).join(' | ');var 
  T(r4.days===4&&r4.d4&&r4.D===4&&!r4.test&&r4.tf===.6&&!/🧪/.test(r4.sn+r4.rt),`neuer Lauf: 4 Tage, Ziele ×0,6, kein 🧪 (${r4.sn})`);
  T(J(`(()=>{const sl=activeSlot(),r=runOf(),S=statOf(sl),b0=S.bestZoo;state.totalScore=999999;statZoo(sl,r,true);return S.bestZoo>b0&&!statOff(r)})()`),'4-Tage-Lauf zählt für Bestwerte');
  w.eval(base.replace('META.d5=0','META.d5=1')+`META.wr=0;META.klassik=(0)?0:1;enterCamp(0,true,'grund','z2',['wasser','savanne','wueste'],NOPROF,1);modal=null`);T(J(`(()=>{const r=runOf();return r.days===5&&!isD4(r)&&DAYS===5&&d4TF()===1&&/🐢 5 Tage/.test(runText(r))})()`),'Schalter 🐢 5 Tage: 5 Tage, Ziele ×1, im Protokoll');ev(`META.d5=0`);
- T(J(`(()=>{const a={d4:1,z2:1},b={z2:1};return isD4(a)&&!isD4(b)&&runDays(a)===4&&runDays(b)===5&&!isD4({tut:1,days:4})})()`),'alter Spielstand: mit run.d4 → 4 Tage, ohne → 5 Tage; Tutorial 5 Tage');
+ T(J(`(()=>{const a={d4:1,z2:1},b={z2:1};return isD4(a)&&!isD4(b)&&runDays(a)===4&&runDays(b)===5&&isD4({tut:1,days:4})&&!isD4({tut:1})})()`),'alter Spielstand: mit run.d4 → 4 Tage, ohne → 5 Tage; neues Tutorial 4 Tage, altes 5 Tage (0.9903a)');
  // 4. Futter auf gebaute Gehege
  start(w);ev(H+`state.rule=null;team([])`);
  const fd=J(`(()=>{const g=one(c=>c.cat==='gehege'&&!c.tags.includes('show')&&c.a>0)[0];put([[g,A0],[g,NB[0]]]);runOf().deck.push(g,g); /* 0.9901a: beide gebauten Gehege brauchen eine Lauf-Deck-Karte */const f=Object.keys(FOOD).find(f=>fdFits(f,g)&&FOOD[f].r===0&&!FOOD[f].se&&f!=='ho');const v0=scoreZoo(state.buildings).total;state.phase='shop';state.shop={items:[],note:null};state.feedF=f;state.shopSub='feed';modal='shop';renderModal();
