@@ -116,6 +116,8 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
    - **Futter als kleines Kästchen in der Kopfzeile** statt der langen Zeile darunter (`fdSlotsHtml` → `.fdslot`): zeigt die Futter-Icons, die das Gehege hat (`fdOf(b.key)` → `FOOD[f].icon`), und freie Plätze als leere Kreise, z. B. „🍎 ◯“; voll = nur Icons. Antippen zeigt die Namen (title/Tooltip).
    - **Zoo-Multiplikator mit Icon:** `.mknb` zeigt heute nur „×1,3 B Zoo“ (`m.ma`/`m.ms`) – das Icon aus `mults` (`m.icon`, z. B. 👑 Kronenfeld) davor setzen, auch bei Reinheit/Vielfalt usw.
    - **Details öffnen wie bei nicht gebauten Karten:** links das kleine Kärtchen mit Icon und Pfeil ▾/▴ (`.pc-sm`, `data-det`, Z. ~281) statt des Knopfs „Details ▾“ (`mkDetB`, Z. ~212); Inhalt des Detail-Teils bleibt.
+   Probe-Screenshot 29.11. (nur zum Anschauen gebaut, nicht im Repo): Papier-Hintergrund mit `.pc-row`/`.pc-sm`/`.pc-strip`, Futter-Kästchen rechts **in der obersten Zeile** (Tobi: Futter gehört in die oberste Zeile), Name ohne Futter-Emoji, Zoo-Chip „👑 ×1,3 B Zoo“ mit hellem Hintergrund.
+   Dabei aufgefallen: Die Merkmal-Chips (`chipRow`, z. B. „🎭 ×1,55“, „×0,5“) sind auf Papier zu blass – Farben für hellen Hintergrund anpassen. Futter-Emoji steht heute auch im Namen („Yakweide 🍎“) – dort weglassen, wenn das Kästchen es zeigt.
    Skizze im Chat 29.11.: Kärtchen mit Icon+Pfeil links · „Yakweide“ + „II“ + 🎭 · rechts Futter-Kästchen „🍎 ◯“ · darunter „533 B 376 N“, „Nachbarn +12 B“, „👑 ×1,15 B Zoo“ · darunter die Chips.
    Am Handy (360 px) und im Querformat prüfen.
 
