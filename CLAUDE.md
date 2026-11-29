@@ -115,7 +115,9 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
    - Kopfzeile: Icon + Name + Ausbaustufe + **Merkmal-Symbole direkt neben dem Namen** (`mktr`, z. B. 🎭 Showtier). **Lebensraum-Angabe weg** (`mkWhere`: „⛰️ Gebirge · Form“) – sieht man an der Farbe; Form ggf. auch weg.
    - **Futter als kleines Kästchen in der Kopfzeile** statt der langen Zeile darunter (`fdSlotsHtml` → `.fdslot`): zeigt die Futter-Icons, die das Gehege hat (`fdOf(b.key)` → `FOOD[f].icon`), und freie Plätze als leere Kreise, z. B. „🍎 ◯“; voll = nur Icons. Antippen zeigt die Namen (title/Tooltip).
    - **Zoo-Multiplikator mit Icon:** `.mknb` zeigt heute nur „×1,3 B Zoo“ (`m.ma`/`m.ms`) – das Icon aus `mults` (`m.icon`, z. B. 👑 Kronenfeld) davor setzen, auch bei Reinheit/Vielfalt usw.
-   Am Handy (360 px) und im Querformat prüfen; Detail-Fenster (`data-det`) unverändert.
+   - **Details öffnen wie bei nicht gebauten Karten:** links das kleine Kärtchen mit Icon und Pfeil ▾/▴ (`.pc-sm`, `data-det`, Z. ~281) statt des Knopfs „Details ▾“ (`mkDetB`, Z. ~212); Inhalt des Detail-Teils bleibt.
+   Skizze im Chat 29.11.: Kärtchen mit Icon+Pfeil links · „Yakweide“ + „II“ + 🎭 · rechts Futter-Kästchen „🍎 ◯“ · darunter „533 B 376 N“, „Nachbarn +12 B“, „👑 ×1,15 B Zoo“ · darunter die Chips.
+   Am Handy (360 px) und im Querformat prüfen.
 
 **Promi-Namen vorläufig (0.9901a):** Wanda Wildnis (`tarnzelt`), Rocco Revier (`faehrte`), Rosa Rettung (`artengala`) – Tobi darf sie ändern (nur `daten/texte_de.json`).
 
