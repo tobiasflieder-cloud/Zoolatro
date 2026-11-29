@@ -94,6 +94,15 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
 
 ## 6. Liste fürs nächste Bauen (wird 0.9904a) – erst bauen, wenn Tobi „bauen“ sagt
 
+1. **Tutorial-Rückmeldungen 0.9903a** (Tobi 29.11., Screenshots vom Handy) – **noch kein Bauauftrag:**
+   a) **Sommer-Ziel Zoo 1 auf 30 000** (heute 18 000, `daten/tutorial.json` `ziele[0][1]`), damit man es nicht schon an Tag 3 schafft. Herbst 45 000 / Winter 70 000 bleiben darüber.
+   b) **Waldtiere in Zoo 1 (Winter):** Ursache: `startGuide` startet mit `DEFHABS` (wasser, savanne, **wald**, wueste) → Lauf-Deck = Grund-Deck mit Waldkarten. In den geführten Tagen sind die Hände fest, im freien Teil (Herbst ab Tag 2, Winter) wird normal gezogen. Pantanal hat aber keine Waldfelder.
+      Vorschlag: Tutorial-Zoo 1 ohne Wald (Lauf-Deck nur Wasser/Savanne/Wüste); Waldkarten des Grund-Decks kommen beim Start von Zoo 2 (Europa, Affen/Faultiere) ins Lauf-Deck. Am saubersten als `habs` je Zoo in `tutorial.json` `zoos`.
+   c) **Große Karte im Tutorial nur halb zu sehen** (Affeninsel, Picknickwiese): `#tutCard`/`.tcard` (Modul 10 `tutCardRender`, CSS `.tcard{inset:0;place-items:center}`) liegt mittig im Brett, Jaspers Kasten `#coach` deckt die untere Hälfte ab – genau dort stehen die Merkmal-Texte, auf die Jasper zeigt.
+      Vorschlag: am Handy (nicht `body.land`) die Karte im Bereich **über** dem Jasper-Kasten zentrieren (`.tcard` unten bis Oberkante `#coach`, per JS messen) und die Karte bei Bedarf verkleinern (max. Höhe = freier Platz), damit sie ganz zu sehen ist. Im Tutorial-Test prüfen: Karte endet über `#coach`.
+   d) **Raubtier ↔ Beute: man sieht nicht, wo es den Revier-Bonus gibt.** Heute: `revierMarks` (Ring in 2 Feldern Abstand) nur, wenn ein **Raubtier** gewählt/angetippt ist; beim Platzieren eines **Beutetiers** sieht man nur die alten roten Stress-Felder mit 🦷 (`strzMarks`) und das alte Schild „🦷 ×0,95“ am Raubtier (`labs`/`trm`, Modul 07 Z. ~72) – neben dem neuen Stress-Band doppelt.
+      Vorschlag: Ist ein Beutetier gewählt, um jedes gebaute Raubtier den Revier-Ring (2 Felder Abstand) zeigen, **grün gestrichelt** wie das Revier-Band (ohne Werte, knobeln bleibt); die roten Stress-Felder (direkt daneben) bleiben. Steht die Vorschau im Ring, zeigt das Revier-Band „×1,4“ wie bisher. Das alte Schild „🦷 ×0,95“ (und andere alte Merkmal-Schilder, für die es jetzt Bänder gibt) entfällt. Unter `pvHide` und `TUTTR` wie die Bänder.
+
 2. **Kurzübersicht gebauter Gehege aufräumen** (Tobi 29.11., Beispiel Yakweide) – **noch kein Bauauftrag.** Info-Feld beim Antippen eines Gebäudes (`infoHtml`, Modul 07 Z. ~286–289: `.mk` mit `mkHead`, `fdSlotsHtml`, `.mkr`, Chips):
    - **Weißer „Papier“-Hintergrund** wie bei nicht gebauten Karten (Vorschau `<!--paper-->` + `.pc-row` mit `--mkc`, Z. ~281/283).
    - Kopfzeile: Icon + Name + Ausbaustufe + **Merkmal-Symbole direkt neben dem Namen** (`mktr`, z. B. 🎭 Showtier). **Lebensraum-Angabe weg** (`mkWhere`: „⛰️ Gebirge · Form“) – sieht man an der Farbe; Form ggf. auch weg.
