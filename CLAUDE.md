@@ -110,6 +110,13 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
    Bänder nur für direkte Nachbarn bzw. Revier (2 Felder); Verstärker/Promis nicht als Band (haben schon Strahlen `vstMarks`). Am Handy prüfen, dass Bänder und Faktor-Schilder lesbar sind und Ensemble-Umrandungen nicht verdecken.
    Bleibt unter dem Schalter „Vorschau aus“ (`pvHide`), die dauerhaften Stress-Bänder ebenfalls.
 
+2. **Kurzübersicht gebauter Gehege aufräumen** (Tobi 29.11., Beispiel Yakweide) – **noch kein Bauauftrag.** Info-Feld beim Antippen eines Gebäudes (`infoHtml`, Modul 07 Z. ~286–289: `.mk` mit `mkHead`, `fdSlotsHtml`, `.mkr`, Chips):
+   - **Weißer „Papier“-Hintergrund** wie bei nicht gebauten Karten (Vorschau `<!--paper-->` + `.pc-row` mit `--mkc`, Z. ~281/283).
+   - Kopfzeile: Icon + Name + Ausbaustufe + **Merkmal-Symbole direkt neben dem Namen** (`mktr`, z. B. 🎭 Showtier). **Lebensraum-Angabe weg** (`mkWhere`: „⛰️ Gebirge · Form“) – sieht man an der Farbe; Form ggf. auch weg.
+   - **Futter als kleines Kästchen in der Kopfzeile** statt der langen Zeile darunter (`fdSlotsHtml` → `.fdslot`): zeigt die Futter-Icons, die das Gehege hat (`fdOf(b.key)` → `FOOD[f].icon`), und freie Plätze als leere Kreise, z. B. „🍎 ◯“; voll = nur Icons. Antippen zeigt die Namen (title/Tooltip).
+   - **Zoo-Multiplikator mit Icon:** `.mknb` zeigt heute nur „×1,3 B Zoo“ (`m.ma`/`m.ms`) – das Icon aus `mults` (`m.icon`, z. B. 👑 Kronenfeld) davor setzen, auch bei Reinheit/Vielfalt usw.
+   Am Handy (360 px) und im Querformat prüfen; Detail-Fenster (`data-det`) unverändert.
+
 **Promi-Namen vorläufig (0.9901a):** Wanda Wildnis (`tarnzelt`), Rocco Revier (`faehrte`), Rosa Rettung (`artengala`) – Tobi darf sie ändern (nur `daten/texte_de.json`).
 
 **Neues Tutorial (2 geführte Zoos, 4 Tage) – in Planung, noch kein Bauauftrag:** Plan `docs/tutorial/Zoolatro-Tutorial-Planung.xlsx` (Stand 24.11.),
