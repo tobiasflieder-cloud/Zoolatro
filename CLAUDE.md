@@ -94,6 +94,17 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
 
 ## 6. Liste fürs nächste Bauen (wird 0.9904a) – erst bauen, wenn Tobi „bauen“ sagt
 
+2. **Kurzübersicht gebauter Gehege aufräumen** (Tobi 29.11., Beispiel Yakweide) – **noch kein Bauauftrag.** Info-Feld beim Antippen eines Gebäudes (`infoHtml`, Modul 07 Z. ~286–289: `.mk` mit `mkHead`, `fdSlotsHtml`, `.mkr`, Chips):
+   - **Weißer „Papier“-Hintergrund** wie bei nicht gebauten Karten (Vorschau `<!--paper-->` + `.pc-row` mit `--mkc`, Z. ~281/283).
+   - Kopfzeile: Icon + Name + Ausbaustufe + **Merkmal-Symbole direkt neben dem Namen** (`mktr`, z. B. 🎭 Showtier). **Lebensraum-Angabe weg** (`mkWhere`: „⛰️ Gebirge · Form“) – sieht man an der Farbe; Form ggf. auch weg.
+   - **Futter als kleines Kästchen in der Kopfzeile** statt der langen Zeile darunter (`fdSlotsHtml` → `.fdslot`): zeigt die Futter-Icons, die das Gehege hat (`fdOf(b.key)` → `FOOD[f].icon`), und freie Plätze als leere Kreise, z. B. „🍎 ◯“; voll = nur Icons. Antippen zeigt die Namen (title/Tooltip).
+   - **Zoo-Multiplikator mit Icon:** `.mknb` zeigt heute nur „×1,3 B Zoo“ (`m.ma`/`m.ms`) – das Icon aus `mults` (`m.icon`, z. B. 👑 Kronenfeld) davor setzen, auch bei Reinheit/Vielfalt usw.
+   - **Details öffnen wie bei nicht gebauten Karten:** links das kleine Kärtchen mit Icon und Pfeil ▾/▴ (`.pc-sm`, `data-det`, Z. ~281) statt des Knopfs „Details ▾“ (`mkDetB`, Z. ~212); Inhalt des Detail-Teils bleibt.
+   Probe-Screenshot 29.11. (nur zum Anschauen gebaut, nicht im Repo): Papier-Hintergrund mit `.pc-row`/`.pc-sm`/`.pc-strip`, Futter-Kästchen rechts **in der obersten Zeile** (Tobi: Futter gehört in die oberste Zeile), Name ohne Futter-Emoji, Zoo-Chip „👑 ×1,3 B Zoo“ mit hellem Hintergrund.
+   Dabei aufgefallen: Die Merkmal-Chips (`chipRow`, z. B. „🎭 ×1,55“, „×0,5“) sind auf Papier zu blass – Farben für hellen Hintergrund anpassen (Tobi 29.11. „find ich gut“: `.mkc.g` #dff3d6/#2e6b1f/Rand #7cc46a, `.mkc.b` #fde0e0/#b3261e/Rand #e88a8a, `.mkc.w` #fff0d0/#8a5a00, `.mkc.n` #eef0ea/#4a5246; Zoo-Chip #efe6ff/#3c3489). Futter-Emoji steht heute auch im Namen („Yakweide 🍎“) – dort weglassen, wenn das Kästchen es zeigt.
+   Skizze im Chat 29.11.: Kärtchen mit Icon+Pfeil links · „Yakweide“ + „II“ + 🎭 · rechts Futter-Kästchen „🍎 ◯“ · darunter „533 B 376 N“, „Nachbarn +12 B“, „👑 ×1,15 B Zoo“ · darunter die Chips.
+   Am Handy (360 px) und im Querformat prüfen.
+
 **Promi-Namen vorläufig (0.9901a):** Wanda Wildnis (`tarnzelt`), Rocco Revier (`faehrte`), Rosa Rettung (`artengala`) – Tobi darf sie ändern (nur `daten/texte_de.json`).
 
 **Nach 0.9903a beobachten (Tutorial):** Ziele der freien Jahreszeiten – Bot (4 Tage, `MEAS=1 node tests/tut9903a.js`) liegt weit darüber: Zoo 1 Herbst/Winter 155 000/516 000 (Ziel 45 000/70 000), Zoo 2 Sommer/Herbst/Winter 105 000/706 000/2,1 Mio. (14 000/40 000/60 000), Zoo 3 je ×4–7, Zoo 4 ×1,1–4; Vorschlag an Tobi, noch nicht geändert. Zoo 2 Frühling 1 200 (gemessen 1 563–1 710), Sprung Zoo 2 → Zoo 3, Länge des Tutorials (Stand wird nicht gespeichert – bei Bedarf speichern),
