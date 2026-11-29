@@ -43,6 +43,6 @@ var lines=b=>breakdown(b,state.buildings).parts.map(p=>p.label).join(' | ');var 
  T(/😴 Showtier gelangweilt: ×0,8 B/.test(sp.zl)&&!/gelangweilt/.test(sp.el)&&/Showtier: ×1,4/.test(sp.el),'Showtier allein ×0,8 B, mit 1 trubeligem Gastro ×1,4 (0.9901a)');
  T(!/gelangweilt/.test(sp.tut)&&sp.tsp==='','nicht im Tutorial');T(sp.mark&&!sp.mark0,'Schild „😴 ×0,8“ nur mit Vorschau');
  // Tutorial: kein Knopf
- ev(base+`screen='tut';screenArg={};renderAll()`);d.querySelector('[data-tutch]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));ev('render()');await wait(50);T(d.getElementById('btnProf').hidden,'Profil-Knopf im Tutorial weg');
+ ev(base+`screen='tut';screenArg={};renderAll()`);d.querySelector('[data-tutch]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));d.querySelector('[data-wrgo]')&&d.querySelector('[data-wrgo]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));ev('render()');await wait(50);T(d.getElementById('btnProf').hidden,'Profil-Knopf im Tutorial weg');
  dom.window.close();
 }catch(e){L('EXC',e.stack)}process.exit(0)})();

@@ -48,10 +48,10 @@ const neu=()=>new JSDOM('<!doctype html><html><body>'+html+'</body></html>',{url
  dom.window.close();
  // 5. nicht im Tutorial; 4. große Karte in der Mitte
  dom=neu();w=dom.window;d=w.document;await wait(200);
- w.eval(`for(const k in Sfx)if(typeof Sfx[k]==='function')Sfx[k]=function(){};SCFAST=1;screen='tut';screenArg={};renderAll()`);klick(d.querySelector('[data-tutch]'));await wait(30);w.eval('render()');
+ w.eval(`for(const k in Sfx)if(typeof Sfx[k]==='function')Sfx[k]=function(){};SCFAST=1;screen='tut';screenArg={};renderAll()`);klick(d.querySelector('[data-tutch]'));d.querySelector('[data-wrgo]')&&d.querySelector('[data-wrgo]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));await wait(30);w.eval('render()');
  T(!w.eval('state.ruleIntro')&&!d.getElementById('rulePop'),'keine Auflage-Einblendung im Tutorial');
  T(!d.getElementById('tutCard'),'ohne Karten-Häppchen keine große Karte');
- w.eval(`TUT.zl.steps[state.tut.i].t=[{t:'Schauen Sie sich die Giraffe an.',karte:'giraffen',leuchten:['werte','form']},'Und jetzt weiter.'];state.tut.k=0;render()`);
+ w.eval(`TUT.z1fr.steps[state.tut.i].t=[{t:'Schauen Sie sich die Giraffe an.',karte:'giraffen',leuchten:['werte','form']},'Und jetzt weiter.'];state.tut.k=0;render()`);
  const tc=d.getElementById('tutCard');T(!!tc&&!!tc.querySelector('.ocard')&&tc.textContent.includes(w.eval('CARDS.giraffen.name')),'Häppchen mit karte zeigt die Karte groß in der Mitte');
  T(!!tc&&!!tc.querySelector('.st.tutglow')&&!!tc.querySelector('.shape.tutglow'),'leuchten hebt Werte und Form hervor');
  T(!!tc&&tc.nextElementSibling===d.getElementById('coach'),'Karte liegt unter Jaspers Textbox (Textbox bleibt bedienbar)');

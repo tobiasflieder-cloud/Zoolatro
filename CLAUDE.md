@@ -72,49 +72,32 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
 - **Gelände:** `genMap0` (Form, Felsen) → `shrinkMap` → `natPlace` (18 Naturfelder nach `natQuota`, gewählte Lebensräume `GENHABS`).
 - **Früh geschafft:** `earlyReward(left)` → `run.bpCarry`, Geschenke `run.gifts` (`gsack`/`gumb`/`gprofi`), Anzeige `earlyInfo` im Sieg-Fenster.
 
-### Tutorial (Modul 10) – Jasper, Zoo 1
-- **Alles in `daten/tutorial.json`** (Gelände `TUTMAP`, Ziele `TUTT`, Kartenwahl `TUTOFF`, Phasen-Texte, Kapitel mit Schritten); `tutSchritt` baut daraus die Schritte.
-  Schritt-Arten in der JSON: `bau` (→ `tPut`), `tag_ende` (→ `tEndS`), `ausbau` (→ `tUp`), sonst normale Felder. Bedingungen/Vorbereitungen/Markierungen,
-  die Code sind, stehen in `TUT_WIRKUNG` (`done`, `setup`, `mark`) und werden per Kennung genannt; `done:{steht:[Karte,Feld]}`, `mark` auch als Feldliste.
-- Kapitel `TUT.zl` (Frühling), `zlsh` (Frühlings-Shop), `zs` (Sommer), `zssh` (Sommer-Shop), `zh` (Herbst Tag 1 + Abschied).
-  `TUTGUIDED=['zl','zs','zh']`, Start über `TUTCH`. Herbst ab Tag 2 und Winter spielt man frei; Ende = Jasper-Endtext, Knopf `data-gend`.
-- Schritt-Felder: `t` (Text oder Häppchen-Liste, Häppchen auch `{t,glow,mark,karte,leuchten}`, `karte` = große Karte in der Mitte), `h`, `only` (Karte), `at` (Zielfelder), `rot`, `setup`, `done`,
-  `btn`, `end`, `glow`, `mark`, `undo`, `redraw`, `mv`, `up`, `lock` (Shop-Sperre `{tab,kind}`), `spec` (erzwungener Bewerber), `food` (erzwungenes Futter), `leave`, `arot`,
-  `pv` (Häppchen, solange die Karte genau auf `at` liegt; 🔨 gesperrt bis zum letzten, Zähler `state.tut.pk`; `tutPvOn`/`tutPvLock`).
-  Helfer `tPut(key,at,t,o)`, `tDay`, `tNat`, `tRock`, `tEndS`, `tSetHand`.
-- Häppchen: am Handy einzeln (`tutStep()` liefert ein Lese-Objekt `_read` mit „Weiter ▸“ und ab dem 2. „◂ Zurück“), im Querformat (`body.land`) alles in einer Box.
-  Markierungen über `tutMarkAll`, Leuchten über `tutGlowAll`.
-- Im Tutorial aus: Merkmale (`TUTTR=false`), Stress-Felder, Rote Liste, Zucht, Winter-Bedingung (`INSP.frei`), Lebensraum-Regeln außer Savanne,
-  Früh-geschafft-Bonus, Prägungen/Veredelungen/fremde Lebensräume in der Kartenwahl. Gelände wird nie gedreht.
-- Ziele `TUTT=[5000,50000,80000,150000]`. Zoo 2 des Tutorials plant Tobi noch (dort Merkmale/Regeln einschalten).
+### Tutorial (Modul 10) – Jasper, Weltreise mit 4 Zoos (seit 0.9903a)
+- **Alles in `daten/tutorial.json`**: feste Pläne `zoos` (Zoo 1 Pantanal `sechseck5`, Zoo 2 Europa „Bucht“ mit Inselzoo/Winterruhe, `ausgegraut` = graue Ziele auf der Weltkarte), Ziele `ziele` je Zoo (4 Zoos),
+  Kartenwahl `kartenwahl[zoo]`, Jasper-Texte `weltkarte`/`abschluss`, Kapitel mit Schritten; `tutSchritt` baut daraus die Schritte. Schritt-Arten: `bau` (→ `tPut`), `tag_ende` (→ `tEndS`, mit eigenem `t`), `ausbau` (→ `tUp`), sonst normale Felder.
+  Code-Bedingungen in `TUT_WIRKUNG` (`done`, `setup`, `mark`) per Kennung; `done:{steht:[Karte,Feld]}`, `done:{weg:Karte}`, `mark` auch als Feldliste. Texte mit `{x:show}`/`{x:ruhe}`/`{x:max}`/`{x:bored}`… = Faktor aus dem Spiel (`tutX`).
+- Lauf: `startGuide` → `enterCamp('tut',true,'grund','z2',DEFHABS,…,1)` = Weltreise (`run.tut`, `run.wr`, `run.days=4`), Weltkarte `tutWrOpts`/`tutWrHtml`, Zoo-Start `tutZooStart` (Ziele, keine Ereignisse in Zoo 1/2), Sieg-Fenster `tutWinHtml`.
+- Kapitel (`TUTCH`, je Zoo): `z1fr`, `z1frsh`, `z1so`, `z1sosh`, `z1he` (Zoo 1), `z2fr` (nach der Auflage-Einblendung), `z2sh`, `z2he` (nach dem Wetterbericht). `TUTGUIDED=['z1fr','z1so','z1he','z2fr']` (feste Hand + Kartenwahl `tutOffer`, Saison endet erst am letzten Tag).
+- Schritt-Felder: `t` (Text oder Häppchen-Liste, Häppchen auch `{t,glow,mark,karte,leuchten}`), `h`, `only`, `at`, `rot`, `setup`, `done`, `btn`, `end`, `glow`, `mark`, `undo`, `redraw`, `mv`, `up`, `lock`, `spec`, `food`, `leave`, `arot`,
+  `pv` (Häppchen, solange die Karte genau auf `at` liegt; 🔨 gesperrt bis zum letzten). Helfer `tPut`, `tDay`, `tNat`, `tRock`, `tEndS`, `tSetHand`. Häppchen am Handy einzeln, im Querformat in einer Box.
+- **Vereinfacht nur in Zoo 1** (`TUTNOW` = Tutorial und Zoo 1): keine Merkmale/Stress/Bänder, keine Freundschaften, Lebensraum-Regel nur Savanne (`tutHerd`), keine Rote Liste, kein Früh-geschafft-Bonus, Gelände nie gedreht.
+  Ab Zoo 2 normale Regeln. Im ganzen Tutorial: nichts freischalten, keine Bestwerte/Highscores/Feedback. Tutorial-Stand wird nicht gespeichert (Slot `META.slots.tut` liegt neben dem Array). Alter Tutorial-Stand → `tutOldFix`.
 
 ## 5. Bekannte Eigenheiten
 
-- `bot7.js` ersetzt `render` durch eine leere Funktion → in UI-Tests vorher sichern und danach zurücksetzen (siehe `tutcal5.js`).
+- `bot7.js` ersetzt `render` durch eine leere Funktion → in UI-Tests vorher sichern und danach zurücksetzen (siehe `tut9903a.js`).
 - Tests prüfen oft die Versionsnummer → nach dem Hochzählen schlagen „Version“/„Neuigkeiten“-Prüfungen erwartungsgemäß fehl
   (`pruefen.sh` blendet sie aus).
 - Im freien Teil des Tutorials ist der Spielverlauf zufällig; der Durchlauf kann an verschiedenen Tagen enden.
 - GitHub Pages: Die Veröffentlichung („pages build and deployment“) kann auf GitHubs Seite mit `startup_failure` scheitern oder in der Warteschlange hängen
   (so bei 0.78a). Dann Lauf abbrechen und mit dem nächsten echten Commit neu auslösen; Stand prüfen über die Actions-Liste.
 
-## 6. Liste fürs nächste Bauen (wird 0.9903a) – erst bauen, wenn Tobi „bauen“ sagt
-
-**Bauauftrag erteilt (Tobi 29.11.): [docs/auftraege/0.9903a-tutorial-neu.md](docs/auftraege/0.9903a-tutorial-neu.md) – Teil A neues Tutorial (Weltreise, 4 Zoos, 4 Tage), Teil B Merkmal-Bänder (Punkt 1).**
-
-1. **Merkmal-Paare beim Platzieren deutlicher zeigen** (Tobi 29.11., „bei den Ensembles sieht man es ja direkt“) – **beauftragt mit 0.9903a (Teil B).**
-   Heute: beim Auswählen einer Karte nur kleine Schilder an den Nachbargebäuden (`labs`/`trm`, Modul 07 Z. ~55–66: „Show ×1,4“, „Ruhe ×1,4“, „Scheu Zoo ×0,95 N“ …).
-   Ensembles zeichnen eine leuchtende Umrandung + Namensschild (`ensMarks`, Modul 06 Z. ~449).
-   Vorschlag: In der Vorschau (Karte liegt auf einem Feld) zwischen neuer Karte und jedem Partner eine **Verbindung über die gemeinsame Kante** (kurzes leuchtendes Band wie `ensl`, Farbe je Merkmal:
-   🎭 Show orange, 🤫 Ruhe blau, 🌿 Versteck grün, 🦷 Revier gestrichelt über 2 Felder) mit Faktor „×1,4“ in der Mitte; Stress-Paare rot. Bei gebauten Gehegen dieselben Bänder beim Antippen.
-   Sichtbarkeit (Tobi 29.11., „probieren wir aus“): **Bonus-Bänder** nur beim Platzieren und beim Antippen eines Gebäudes; **rote Stress-Bänder dauerhaft** auf dem Brett (gestresstes Tier ↔ Auslöser), damit man Stress nicht übersieht.
-   Bänder nur für direkte Nachbarn bzw. Revier (2 Felder); Verstärker/Promis nicht als Band (haben schon Strahlen `vstMarks`). Am Handy prüfen, dass Bänder und Faktor-Schilder lesbar sind und Ensemble-Umrandungen nicht verdecken.
-   Bleibt unter dem Schalter „Vorschau aus“ (`pvHide`), die dauerhaften Stress-Bänder ebenfalls.
+## 6. Liste fürs nächste Bauen (wird 0.9904a) – erst bauen, wenn Tobi „bauen“ sagt
 
 **Promi-Namen vorläufig (0.9901a):** Wanda Wildnis (`tarnzelt`), Rocco Revier (`faehrte`), Rosa Rettung (`artengala`) – Tobi darf sie ändern (nur `daten/texte_de.json`).
 
-**Neues Tutorial (2 geführte Zoos, 4 Tage) – in Planung, noch kein Bauauftrag:** Plan `docs/tutorial/Zoolatro-Tutorial-Planung.xlsx` (Stand 24.11.),
-  Entscheidungen, Gelände Pantanal/Europa, Bauplan je Tag und Ziel-Vorschläge in `docs/tutorial/tutorial-neu-entscheidungen.md`, Gelände im Zooplan-Tool (`Zoolatro-Tutorial-Zooplan.html`,
-  auch als Artifact „Tutorial-Zooplan“ in claude.ai – Änderungen am Tool immer in beiden). Ziele für Zoo 3/4 dort ebenfalls (Faktor ×0,5/×0,7 auf Stufe 1).
+**Nach 0.9903a beobachten (Tutorial):** Ziele der freien Jahreszeiten (Messwerte in der Zusammenfassung 0.9903a), Sprung Zoo 2 → Zoo 3, Länge des Tutorials (Stand wird nicht gespeichert – bei Bedarf speichern),
+  Merkmal-Bänder am Handy (Lesbarkeit, Überlappung mit Ensemble-Schildern und Vorschau-Schildern), Texte: erfundener Satz auf der ersten Weltkarte und Abschluss nach Zoo 4 (Tobi prüfen).
 
 **Nach 0.94a beobachten:** 4 Tage als Standard (Ziele ×0,6 passend?), die drei Legendären (×1,75). Ensembles (mit Öko-Viertel) (Stärke, wie oft sie entstehen), Promi-Verstärker (Preis +1 genug?), Vorlieben-Auflagen (×1,5/×0,5), Kleiner Etat, Schwerpunkt-Pflicht. Neue Stufen (0.95a: ×1,15/×1,32/×1,6/×2,0) und Sommer ×1,45 je Zoo beobachten. Tobi testet Stufe 4 (×1,6) – Protokoll abwarten. Chat 23.11. bewusst **nicht** geändert: Sammlerin (kein Deckel), Stella Starr ×2,5, Papageien-Voliere (falls sie zu oft trägt: 5 B → 4 B), Seltenheit seit 0.98a wieder 5/2 (Promis 3). Neu beobachten: Besucher-Vielfalt (×1,1–×1,3 B) – stark genug für Gastro/Attraktionen? Promis legendär mit Gewicht 3 – passend? Eröffnungsangebot ×0,75. Seit 0.99a: Merkmale-Ausgleich (Show ×1,5 genug gedämpft? Ruhe/Versteck/Revier genutzt?), Speichergröße Rückblick. Namen Rudelführerin/Tierflüsterer/Artenpatin sind vorläufig.
 
@@ -122,7 +105,6 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
    Nach ein paar Reisen prüfen: Schwierigkeit der Ziel-Auflagen (z. B. Nachwuchs, Vorzeigegehege), Natur-Anteil 0,4 und Fleckgröße; Savanne nach der Abschwächung beobachten; Meilensteine auf Felsen weiter testen.
 
 **Offen / zur Entscheidung:**
-- Dingo hat im Tutorial keinen Wirkungstext (Bonus hing an Beutetieren) – prüfen, ob eine andere Karte besser passt.
 
 **Godot-Vorbereitung (Stand):** 2a–2c fertig und mit 0.74a in main. Nächster Schritt laut `docs/godot-plan.md`: Wertung in Godot gegen die Referenzfälle.
   Werkzeuge: Textvergleich alt/neu `bash tests/textvergleich.sh`, Querformat-Test `node tests/quer.js` (auch in `pruefen.sh`).
@@ -142,6 +124,10 @@ Feedback per Online-Formular (vor Veröffentlichung, mit Datenschutz-Hinweis) ·
 am 1. Wintertag werden 2 zufällige Tiere ausgewildert (Gehege und Karte weg); Bauverbot für Gastro, Attraktionen oder Naturschutz.
 
 ## 7. Erledigt (zuletzt)
+
+- **0.9903a** ([Auftrag](docs/auftraege/0.9903a-tutorial-neu.md), Regeln `docs/regeln.md` 32): Tutorial als Weltreise (`run.tut`+`run.wr`, 4 Tage, 4 Zoos), feste Pläne `tutorial.json` `zoos` (`tutPlan`/`tutWrOpts`/`tutZooStart`/`tutWinHtml`/`tutOffer`/`tutOldFix`),
+  Kapitel `z1fr`…`z2he`, `TUTNOW` nur Zoo 1, ab Zoo 2 Profil/Wetter/Wunsch/Zucht/Hinweise; Merkmal-Bänder `bandsAnimal`/`bandsOf`/`bandPreview`/`bandList`/`bandMarks` (Modul 06, CSS `.mband`/`.mbtag`), `labs` ohne Doppel.
+  Tests: neu `tut9903a.js` (ersetzt `tutcal5.js`, in `pruefen.sh`), `jsd9903a.js`, `quer.js` Schritt 5 (Weltkarte) und 5b (Zoo 2, Band-Bild `build/quer-baender-*.png`); angepasst `jsd67a`/`68a`/`70a`/`71a`/`75a`/`93a` (Weltkarte, Kapitelnamen, Ziele, Füllkarte), `textbild-tutorial.js`.
 
 - **0.9902a** ([Auftrag](docs/auftraege/0.9902a-einmal-angebote-umbau-vorschau-verlauf-krone.md), Regeln `docs/regeln.md` 31): Einmal-Angebote `radio`/`doku`/`foto` (`EINM_TAG`, `genEinmal` 3/4); Umbau-Vorschau `umbPend`/`umbApply`/`umbSim`/`umbPrevHtml`, `data-umbok`; Verlauf `tg` in `logSeason`/`runText`/Rückblick;
   Kronenfeld nur aus `state.zl` (Stufe `keine_krone` → nur `crown2`), `CROWNF`/`PURN` frisch in `scoreZoo`, `kroneWarn` → `META.lastErr`; `wShowFull` nur Trubel. Test neu `jsd9902a.js`.

@@ -253,7 +253,7 @@ mindestens 1. Dazu Extra-Baupunkte (`bpWish`), z. B. „früh geschafft“: je �
   - `deckSF`: Profil Polar Sommer ×1,15, Winter ×0,85,
   - `stTF` (Stufen, 0.95a): ab Sommer ×1,15 ab Stufe 2, ×1,32 ab 3, ×1,6 ab 4, ×2,0 ab 5 (Frühling ×1).
   - Rundung: ab 100.000 auf Tausender, sonst auf Hunderter.
-- Freies Spiel: `Grund · tmult`. Tutorial: feste Ziele `TUTT`.
+- Freies Spiel: `Grund · tmult`. Tutorial: feste Ziele je Zoo aus `daten/tutorial.json` `ziele` (`state.tT`, 0.9903a).
 - Ereignisse je Jahreszeit (`rollSeason`, `EVENTS`), im Zoolatro statt Ereignissen Besucherwünsche (`wishEval`).
 
 ---
@@ -555,3 +555,20 @@ Referenzfall `51-gold-schimmernd`. 3. Show: Code bleibt (Trubel doppelt, höchst
 - **Tagesverlauf** (`06:logSeason`): `tg` = kumulierte Tagespunkte (`state.dayPts`) in % des Saisonziels; `runText` „Verlauf a % → b % → …“, Rückblick ebenso.
 - **Kronenfeld** (`04:scoreZoo`): Kronenfelder nur aus dem sichtbaren Zoo (`state.zl`, nicht aus der `CTX`-Kopie), auf Stufen mit `keine_krone` nur gekaufte (`crown2`); `CROWNF`/`PURN` vor der Wertung frisch aus der Stufe. Abweichung zwischen Kopie und Zoo → `META.lastErr` („Kronenfeld-Abweichung …“, `kroneWarn`). Beschriftungen zeigen `CROWNF`.
 - Besucherwunsch „volle Show“ (`wShowFull`) zählt nur trubelige Nachbarn.
+
+## 32. 0.9903a
+- **Tutorial = Weltreise** (`09:enterCamp('tut',…,'z2',DEFHABS,…,1)`, `run.tut`+`run.wr`, `run.days=4`, `run.wrN` = Anzahl `ziele` = 4; `01:isD4` zählt `run.days` jetzt auch im Tutorial).
+  Zoo 1 und 2 haben feste Pläne `daten/tutorial.json` `zoos` (`10:tutPlan`: `felder` Feldliste oder `sechseck5`, `terr`, `gold`, `krone`, `auflage`, `winter`, `gelaende`);
+  `06:wrRollOpts` liefert im Tutorial `10:tutWrOpts` (festes Ziel + `ausgegraut` mit `off:1`, nicht wählbar, Pin grau mit 🔒), Zoo 3/4 normal gelost. Ziele je Zoo `state.tT` (`10:tutZooStart`), geführte Zoos ohne Ereignisse.
+- **Vereinfachte Regeln nur in Tutorial-Zoo 1** (`05:syncCtx`: `TUTNOW = run.tut && zoo 0`): Merkmale, Stress, Lebensraum-Regeln außer Savanne, Ensembles, Freundschaften/Glück (`09:luckOn`), Rote Liste, Früh-geschafft-Bonus, Drehen aus.
+  Ab Zoo 2 normale Regeln: Profil-Knopf (`06:profOn`), Wetterbericht im Herbst, Besucherwunsch mit Einblendung, Zucht (`z2Breed`/`zuchtNow`/`z2Marks`), Erstmal-Hinweise außerhalb geführter Kapitel (`08:hintOk`).
+  Weiter aus im ganzen Tutorial: Freischaltungen, Bestwerte, Highscores, Feedback, Fleiß-Zähler (`statOff`, `fsSl`, `flSl`, `fbAsk`, `endRun` → `guideEnd`).
+- **Kapitel** (`10:TUTCH`, je Zoo): `z1fr` (Zoo 1 Frühling, Start), `z1frsh`, `z1so`, `z1sosh`, `z1he` (Herbst Tag 1, danach frei), `z2fr` (Zoo 2 Frühling, startet nach der Auflage-Einblendung), `z2sh` (Shop-Text), `z2he` (Herbst Tag 1 nach dem Wetterbericht).
+  Geführt (`TUTGUIDED`, feste Hand, Kartenwahl `kartenwahl[zoo]` über `10:tutOffer`, Saison endet erst am letzten Tag): `z1fr`, `z1so`, `z1he`, `z2fr`. Texte mit `{x:show}` usw. = Faktor aus `MERK`/`SHOWBORED` (`10:tutX`).
+  Neue Kennungen: `done` `zoofenster_zu`/`profil_zu` (mit `setup` `fenster_merken`), `{weg:Karte}`; `mark` `winterruhe`; `tag_ende` mit eigenem Text.
+- **Ende:** Sieg-Fenster je Zoo aus `abschluss` (`10:tutWinHtml`): Zoo 1/2 Jasper + „Weiter zur Belohnung“, Zoo 4 Abschluss + `data-gend`. Alter Tutorial-Stand ohne `run.wr` → `10:tutOldFix` (beim Laden), Hinweis `erneuert` im Tutorial-Menü (`META.tutNeu`).
+- **Merkmal-Bänder** (`06:bandsAnimal`/`bandsOf`/`bandPreview`/`bandList`/`bandMarks`, in `zlMarks` vor `ensMarks`):
+  Paare wie in `evalB`: Show (Showtier + trubeliges Gastro/Attraktion daneben, Faktor `showF`), Ruhe (scheu + ruhig, `merkF(ruheN)`), Versteck (Beute + Naturschutz, `merkF(versteckN)`), Revier (Raubtier + Beute in genau 2 Feldern, `merkF(revierN)`, gestrichelt Mitte–Mitte),
+  Stress (`strOf`: `pr1` Raubtier daneben, `sc1` Trubel daneben; Schild ×(1−`STRZ0`) N; Tierarzt, Ruhepol, Partyzoo, Dompteur, Friedensstifter … ohne Band). Promis (`verst`) nie.
+  Sichtbar: Vorschau (gedachtes Brett mit der neuen/umziehenden Karte, alle Bänder), angetipptes Gebäude (`state.info`), Stress-Bänder immer. Aus mit `pvHide()` und in Tutorial-Zoo 1.
+  Merkmal-Schilder (`07:labs`) entfallen für Partner, die schon ein Band haben.

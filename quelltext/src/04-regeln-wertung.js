@@ -124,7 +124,7 @@ const CAMP=JSON.parse(JSON.stringify(GELAENDE_DATEN.kampagne));
 const CAMP_GOAL=CAMP.length;
 // ab 0.85: Gelände je Zoo gewürfelt (ohne Wiederholung, Zerklüftet erst ab Zoo 3), gespeichert in run.maps
 const MAPPOOL=GELAENDE_DATEN.wuerfel_pool.slice();
-function mapRoll(run){if(!run||!run.zl||run.tut)return;run.maps=run.maps||{};if(run.maps[run.zoo])return;const used=Object.keys(run.maps).filter(k=>+k<run.zoo).map(k=>run.maps[k]);
+function mapRoll(run){if(!run||!run.zl||(run.tut&&run.zoo<2))return;run.maps=run.maps||{};if(run.maps[run.zoo])return;const used=Object.keys(run.maps).filter(k=>+k<run.zoo).map(k=>run.maps[k]);
   const vb=m=>typeof WRCTX!=='undefined'&&WRCTX&&paarVerboten(m,WRCTX.rule); /* 0.89a: Weltreise-Auflage steht vorher fest */
   let pool=MAPPOOL.filter(m=>!used.includes(m)&&!(m==='zerkluftet'&&run.zoo<2)&&!vb(m));if(!pool.length)pool=MAPPOOL.filter(m=>!(m==='zerkluftet'&&run.zoo<2)&&!vb(m));run.maps[run.zoo]=pool[Math.floor(Math.random()*pool.length)]}
 const MAPROCKS={...GELAENDE_DATEN.felsen};

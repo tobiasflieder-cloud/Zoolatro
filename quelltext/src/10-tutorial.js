@@ -8,9 +8,10 @@ const gB=f=>state.buildings.some(b=>f(CARDS[b.key],b)),gH=f=>state.hand.some(k=>
 // ===== Godot-Vorbereitung 2c: Tutorial (Gelände, Ziele, Kartenwahl, Texte, Schritte) steht in daten/tutorial.json (von mache.py eingebaut).
 // Bedingungen und Vorbereitungen, die Code sind, stehen unten in TUT_WIRKUNG und werden über eine Kennung angesprochen.
 const TUT_DATEN=/*@@DATEN:tutorial@@*/null;
-const TUTMAP=JSON.parse(JSON.stringify(TUT_DATEN.gelaende)); // festes Übungsgelände: Naturfelder/Felsen, ×2-Felder, Kronenfeld
-const TUTT=TUT_DATEN.ziele.slice();
-const TUTOFF=TUT_DATEN.kartenwahl.map(x=>x.slice()); // Karten der nächsten Tage zuerst
+// 0.9903a: Tutorial = Weltreise mit 4 Zoos; Zoo 1 (Pantanal) und Zoo 2 (Europa, Bucht) haben feste Pläne (TUT_DATEN.zoos), Ziele je Zoo, Kartenwahl je geführtem Zoo
+const TUTOFF=TUT_DATEN.kartenwahl.map(z=>z.map(x=>x.slice())); // Karten der nächsten Tage zuerst
+// Faktoren in Texten aus dem Spiel: {x:show} = ×1,4 usw.
+const tutX=s=>typeof s!=='string'?s:s.replace(/\{x:(\w+)\}/g,(m,k)=>{const v={show:1+MERK.show,ruhe:1+MERK.ruhe,versteck:1+MERK.versteck,revier:1+MERK.revier,max:MERK.max,bored:SHOWBORED,krone:1.3}[k];return v==null?m:'×'+String(Math.round(v*100)/100).replace('.',',')});
 const tFree=k=>!mkIndex(state.buildings).has(k)&&ONBOARD.has(k)&&TERR.get(k)!=='block',tNb=(b)=>{const o=new Set();for(const[q,r]of b.cells)for(const[dq,dr]of DIRS){const k=hk(q+dq,r+dr);if(tFree(k))o.add(k)}return[...o]};
 const tAt=(k,cell)=>tB(k).some(b=>b.cells.some(([q,r])=>hk(q,r)===cell)),tNear=(k)=>tB(k).flatMap(tNb);
 const tDay=(...ks)=>s=>{tHand(...ks)(s)},tBp=s=>{s.bp=Math.max(s.bp,s.bpMax)};
@@ -33,7 +34,8 @@ const TUT_WIRKUNG={
   mappe_offen:()=>state.shopSub==='mappe'||(state.spec||[]).length>0,
   pflegerin_da:()=>(state.spec||[]).includes('pfleger_savanne')||state.phase!=='shop',
   sommer_beginnt:()=>state.phase==='play'&&state.season>=1,
-  flamingos_weg:()=>!tB('flamingos').length,
+  zoofenster_zu:()=>{if(modal==='zoo')state.tut.saw=1;return!!state.tut.saw&&modal!=='zoo'},
+  profil_zu:()=>{if(modal==='prof')state.tut.saw=1;return!!state.tut.saw&&modal!=='prof'},
   neu_gezogen:()=>!!state.tut.redrawn,
   futtersack_offen:()=>state.shopSub==='sack'||((runOf()||{}).fdl||{}).savanne>0,
   steppenheu_da:()=>((runOf()||{}).fdl||{}).savanne>0,
@@ -43,26 +45,31 @@ const TUT_WIRKUNG={
   mappe_vorbereiten:s=>{s.money=Math.max(s.money,60);META.shopT='run'},
   neu_ziehen_vorbereiten:s=>{s.tut.redrawn=false},
   reiter_umbau:s=>{META.shopT='umb'},
+  fenster_merken:s=>{s.tut.saw=0},
   futtersack_vorbereiten:s=>{META.shopT='umb';const it=(fixedItems()||[]).find(i=>i.kind==='sack');s.money=Math.max(s.money,it?it.price:30)}},
   mark:{natur:tNat,felsen:tRock,goldfelder:()=>(state.zl.gold||[]),krone:()=>[state.zl.crown],
-  korallenriff_umziehen:()=>state.moving==null?tB('korallenriff').flatMap(b=>b.cells.map(c=>hk(...c))):[]}};
+  korallenriff_umziehen:()=>state.moving==null?tB('korallenriff').flatMap(b=>b.cells.map(c=>hk(...c))):[],
+  winterruhe:()=>[...tB('popcorn'),...tB('lotterie')].flatMap(b=>b.cells.map(c=>hk(...c)))}};
 const tutW=(art,k)=>{const f=TUT_WIRKUNG[art][k];if(!f)throw new Error('Wirkung fehlt: '+art+' '+k);return f};
 const tutMk=m=>Array.isArray(m)?(()=>m.slice()):tutW('mark',m);
-const tutHp=x=>typeof x==='string'?x:Object.assign({},x,x.mark?{mark:tutMk(x.mark)}:{});
-const tutDone=d=>typeof d==='string'?tutW('done',d):()=>tAt(d.steht[0],d.steht[1]);
+const tutHp=x=>typeof x==='string'?tutX(x):Object.assign({},x,{t:tutX(x.t)},x.mark?{mark:tutMk(x.mark)}:{});
+const tutDone=d=>typeof d==='string'?tutW('done',d):d.weg?()=>!tB(d.weg).length:()=>tAt(d.steht[0],d.steht[1]);
 // Vorbereitung: neue Hand (hand), Hand austauschen (hand_setzen), danach die Vorbereitung mit Kennung (setup)
 const tutSetup=d=>{const f=d.setup?tutW('setup',d.setup):null;if(d.hand_setzen)return tSetHand(...d.hand_setzen);if(d.hand){const h=tDay(...d.hand);return f?s=>{h(s);f(s)}:h}return f};
 function tutSchritt(d){
   if(d.bau){const x={},su=tutSetup(d);if(su)x.setup=su;if(d.pv)x.pv=d.pv.map(tutHp);if(d.arot)x.arot=true;if(d.done)x.done=tutDone(d.done);const o={x};if(d.h)o.h=d.h;if(d.drehen===false)o.rot=false;return tPut(d.bau,d.at.slice(),d.t.map(tutHp),o)}
-  if(d.tag_ende!=null)return tEndS(d.tag_ende);
+  if(d.tag_ende!=null)return tEndS(d.tag_ende,d.t?d.t.map(tutHp):null);
   if(d.ausbau)return Object.assign(tUp(d.ausbau,'',d.h,d.stufe,d.hand?{day:d.hand.slice()}:{}),{t:d.t.map(tutHp)});
   const st={};for(const p in d){const v=d[p];if(p==='hand'||p==='hand_setzen')continue;if(p==='t')st.t=v.map(tutHp);else if(p==='mark')st.mark=tutMk(v);else if(p==='done')st.done=tutDone(v);else if(p==='setup')continue;else st[p]=Array.isArray(v)?v.slice():v&&typeof v==='object'?{...v}:v}
   const su=tutSetup(d);if(su)st.setup=su;return st}
 for(const ch in TUT_DATEN.kapitel){const K=TUT_DATEN.kapitel[ch];TUT[ch]={name:K.name,steps:K.schritte.map(tutSchritt)}}
 // Kapitel starten automatisch, sobald ihre Jahreszeit oder ihr Shop beginnt
-const TUTCH=[['zlsh',()=>state.season===0&&state.phase==='shop'],['zs',()=>state.season===1&&state.day===0&&state.phase==='play'],['zssh',()=>state.season===1&&state.phase==='shop'],['zh',()=>state.season===2&&state.day===0&&state.phase==='play']];
+// 0.9903a: je Zoo; Zoo 2 startet erst, wenn die Auflage-Einblendung zu ist, die Herbst-Meldung nach dem Wetterbericht
+const tZ=z=>(state.zoo||0)===z,tPlay=(s,d)=>state.season===s&&state.day===d&&state.phase==='play';
+const TUTCH=[['z1fr',()=>tZ(0)&&tPlay(0,0)],['z1frsh',()=>tZ(0)&&state.season===0&&state.phase==='shop'],['z1so',()=>tZ(0)&&tPlay(1,0)],['z1sosh',()=>tZ(0)&&state.season===1&&state.phase==='shop'],['z1he',()=>tZ(0)&&tPlay(2,0)],
+  ['z2fr',()=>tZ(1)&&tPlay(0,0)&&!state.ruleIntro],['z2sh',()=>tZ(1)&&state.season===0&&state.phase==='shop'],['z2he',()=>tZ(1)&&tPlay(2,0)]];
 const tMark=()=>{if(state.tut){state.tut.ids=state.buildings.map(b=>b.id);state.tut.nb=state.buildings.length}},tNew=k=>tB(k).some(b=>!(state.tut&&state.tut.ids||[]).includes(b.id));
-const TUTGUIDED=['zl','zs','zh'],tutGuided=()=>!!(state&&state.tut&&TUTGUIDED.includes(state.tut.ch)&&typeof gRun==='function'&&gRun());
+const TUTGUIDED=['z1fr','z1so','z1he','z2fr'],tutGuided=()=>!!(state&&state.tut&&TUTGUIDED.includes(state.tut.ch)&&typeof gRun==='function'&&gRun());
 function tutChapter(){const run=gRun();if(!run||state.tut||modal)return;const G=run.guide=run.guide||{seen:{}};G.ch=G.ch||{};for(const[ch,f]of TUTCH){if(G.ch[ch])continue;let ok=false;try{ok=f()}catch(e){}if(!ok)continue;G.ch[ch]=1;state.tut={ch,i:0};tMark();const st=tutStep();if(st&&st.setup)st.setup(state);setTimeout(()=>{if(state)render()},0);return}}
 const guideHint=()=>null; // 0.73a: alte Tutorial-Hinweise (GUIDE) und Kapitel zls/zlh/zlw entfernt
 // Tutorial: Schritt-Wechsel merken; passt die Spielphase nicht zum Schritt, gibt es einen neutralen Text (gilt für den Kasten unten und für die Kästen in Fenstern)
@@ -72,7 +79,7 @@ function tutGen(st){tutKey(st);const phG=p=>['play','scoring','review'].includes
 const guideHtml=()=>{const h=guideHint(),st=!h&&gRun()&&state&&!screen&&state.tut?tutStep():null;if(st){const g=tutGen(st);if(g!==null)return g?`<div class="ghint"><div class="gh1">🎓 Tutorial</div><p>${g}</p></div>`:''}if(st)return`<div class="ghint"><div class="gh1">🧑‍💼 Jasper</div>${tutText(st)}${tutNav(st,'data-gback="1"','data-gmore="1"',st.btn?`<button class="btn main" data-gstep="1">${st.btn}</button>`:'')}</div>`;return h?`<div class="ghint"><div class="gh1">🎓 Tutorial</div><p>${h.t}</p>${h.go?'':`<button class="btn main" data-gok="${h.id}">Verstanden</button>`}</div>`:''};
 document.addEventListener('click',e=>{const t=e.target&&e.target.closest?e.target:null;if(!t)return;const b=t.closest('[data-gok]'),q=t.closest('[data-gend]'),g=t.closest('[data-gstep]'),gm=t.closest('[data-gmore]'),gb=t.closest('[data-gback]');if(!b&&!q&&!g&&!gm&&!gb)return;const run=gRun();if(!run)return;e.stopPropagation();e.preventDefault();if(gm){tutKAdd(1);Sfx.select();renderAll();return}if(gb){tutKAdd(-1);Sfx.select();renderAll();return}if(g){tutNext();return}
   if(q){Sfx.win();guideEnd(true);return}(run.guide=run.guide||{seen:{}}).seen[b.dataset.gok]=1;Sfx.select();saveMeta();renderAll()},true);
-function startGuide(){const lm=META.lastMode,ls=META.lastSlot;META.tutPrev=META.active==='tut'?null:META.active;META.slots.tut={name:'Tutorial',created:1,last:1,game:null,perks:{},games:0,ctype:{}};enterCamp('tut',true,'grund',true);META.lastMode=lm;META.lastSlot=ls;saveMeta()}
+function startGuide(){META.tutNeu=0;const lm=META.lastMode,ls=META.lastSlot;META.tutPrev=META.active==='tut'?null:META.active;META.slots.tut={name:'Tutorial',created:1,last:1,game:null,perks:{},games:0,ctype:{}};enterCamp('tut',true,'grund','z2',DEFHABS.slice(),undefined,1);META.lastMode=lm;META.lastSlot=ls;saveMeta()}
 function guideEnd(done){if(done){META.tutDone=META.tutDone||{};META.tutDone.zl=1}delete META.slots.tut;META.active=META.tutPrev!=null&&META.slots[META.tutPrev]?META.tutPrev:null;state=null;modal=null;screen='tut';screenArg={done:!!done};document.body.classList.remove('tutmode');$('coach').classList.remove('gshow');$('coach').innerHTML='';
   const sl=activeSlot()||(META.lastSlot!=null?META.slots[META.lastSlot]:null);if(sl)applySlot(sl);else{applyPerks({});UNLOCK=new Set()}saveMeta();renderAll()}
 const tutFix=()=>{const st=tutStep();return st&&tutGuided()&&state.phase==='play'?st:null},tutCellsEq=(cells,at)=>cells.map(c=>hk(...c)).sort().join('|')===at.slice().sort().join('|');
@@ -103,6 +110,23 @@ function tutCardRender(){const co=$('coach');let el=$('tutCard');let K=null;try{
   el.querySelectorAll('.tutglow').forEach(e=>e.classList.remove('tutglow'));
   for(const l of K.leuchten){if(TUTLEUCHT[l])el.querySelectorAll(TUTLEUCHT[l]).forEach(e=>e.classList.add('tutglow'));
     else if(TRAITIC[l])el.querySelectorAll('.tx > *').forEach(e=>{if(e.textContent.includes(TRAITIC[l]))e.classList.add('tutglow')})}}
+// ===== 0.9903a: Tutorial-Weltreise =====
+// fester Plan eines geführten Zoos (wie rollPlan1 ihn liefert)
+function tutPlan(z){const P=TUT_DATEN.zoos[z],cells=P.felder==='sechseck5'?hexDisc(5):P.felder.map(k=>k.split(',').map(Number));
+  return{zoo:z,cells,terr:P.terr.map(x=>x.slice()),ev:[],rule:P.auflage?{id:P.auflage}:null,gold:P.gold.slice(),crown:P.krone,opts:null,insp:P.winter||'frei',prof:NOPROF,ban:null,map:P.gelaende}}
+// Weltkarte im Tutorial: das feste Ziel, dazu ausgegraute (nicht wählbar)
+function tutWrOpts(run){const z=run.zoo||0,P=TUT_DATEN.zoos[z],plan=tutPlan(z),K=wrK(P.kontinent);
+  const o={k:P.kontinent,r:P.region||undefined,ort:P.ort,foc:P.schwerpunkt||null,eu:K.ruhe?1:undefined,rule:P.auflage||null,lv:P.auflage?WRLV[P.auflage]||null:null,rw:null,plan,nat:wrNatOf(plan.terr)};
+  return[o,...(P.ausgegraut||[]).map(x=>({k:x.kontinent,r:x.region,ort:x.ort,foc:x.schwerpunkt||null,off:1}))]}
+const tutWrHtml=run=>{const L=run&&run.tut&&TUT_DATEN.weltkarte[run.zoo||0];return L?`<div class="tutwr"><span class="twj">🧑‍💼</span><div><b>Jasper</b>${L.map(t=>`<p>${t}</p>`).join('')}</div></div>`:''};
+// Zoo-Start: Ziele je Zoo; geführte Zoos ohne Ereignisse
+function tutZooStart(run){const z=run.zoo||0,T=TUT_DATEN.ziele[z];if(T)state.tT=T.slice();if(TUT_DATEN.zoos[z])state.events=[];const G=run.guide=run.guide||{seen:{}};G.oz=z;G.oi=0;syncCtx()}
+// Kartenwahl in geführten Kapiteln: feste Reihenfolge je Zoo
+function tutOffer(gr){const G=gr.guide=gr.guide||{seen:{}},L=TUTOFF[state.zoo||0]||TUTOFF[0];if(G.oz!==(state.zoo||0)){G.oz=state.zoo||0;G.oi=0}const o=L[Math.min(G.oi||0,L.length-1)];G.oi=(G.oi||0)+1;return o.slice()}
+// Jasper-Fenster am Ende eines Tutorial-Zoos (null = normales Fenster)
+function tutWinHtml(){const run=gRun(),A=run&&TUT_DATEN.abschluss[state.zoo||0];if(!A)return null;return`<div class="fliv"><div class="fheart">🧑‍💼</div><h2 style="color:var(--gold)">${A.titel}</h2>${A.t.map(t=>`<p style="margin:0;text-align:left">${t}</p>`).join('')}<p style="margin:0;text-align:right;color:var(--muted)">– Jasper</p>${A.ende?`<button class="btn main big" data-gend="1">${A.knopf}</button>`:`<button class="btn main big" id="mFinish">${A.knopf}</button>`}</div>`}
+// Spielstand mit altem Tutorial (vor 0.9903a, ohne Weltreise): sauber beenden
+function tutOldFix(){const s=META.slots&&META.slots.tut;if(!s||!s.run||!s.run.tut||s.run.wr)return;delete META.slots.tut;META.tutNeu=1;if(META.active==='tut')META.active=META.tutPrev!=null&&META.slots[META.tutPrev]?META.tutPrev:null;if(META.lastSlot==='tut')META.lastSlot=META.active}
 function tutRotFor(key,at){for(let rot=0;rot<6;rot++)for(const[q,r]of BOARD){const c=placeCells(key,rot,q,r);if(c&&tutCellsEq(c,at))return rot}return null}
 function tutMarks(){const st=tutStep();if(!st||state.phase!=='play')return'';const mk=tutMarkAll(st);if(!st.at&&!mk.length)return'';const cs=st.at&&(!st.mv||state.moving!=null)?st.at:[];const fc=cs.filter(tFree);let ar='';if(fc.length){const[cx,cy]=centroid(fc.map(k=>k.split(',').map(Number)));ar=`<text class="tgar" x="${cx.toFixed(2)}" y="${(cy-SZ*1.25).toFixed(2)}" pointer-events="none">👇</text>`}return[...fc,...mk].map(k=>{const[q,r]=k.split(',').map(Number),[x,y]=px(q,r);return`<polygon class="tgo" points="${hexPts(x,y,SZ*.86)}" pointer-events="none"/>`}).join('')+ar}
 function exitTut(done){if(done&&state&&state.tut){META.tutDone=META.tutDone||{};META.tutDone[state.tut.ch]=1}state=null;modal=null;screen='tut';screenArg={};document.body.classList.remove('tutmode');
@@ -130,8 +154,8 @@ function renderCoach(){const gr0=state&&gRun();if(gr0)tutChapter();
 $('coach').addEventListener('click',e=>{if(e.target.closest('#tutMore')){tutKAdd(1);Sfx.select();render();return}if(e.target.closest('#tutBack')){tutKAdd(-1);Sfx.select();render();return}if(e.target.closest('[data-cmin]')&&!e.target.closest('#tutSkip,#tutQuit,#tutBtn')){coachMin=!coachMin;Sfx.select();render();return}if(e.target.closest('#tutSkip')){if(gRun()&&state.tut){state.tut=null;state.bp=Math.max(state.bp,1);Sfx.select();render()}return}if(e.target.closest('#tutQuit')){if(gRun())guideEnd(false);else exitTut(false);return}if(!e.target.closest('#tutBtn'))return;const st=tutStep();if(!st)return;
   if(st.fin){Sfx.win();exitTut(true);return}if(st.act){const a=st.act;state.tut.i++;const n=tutStep();if(n&&n.setup)n.setup(state);a(state);return}tutNext()});
 function tutMenuHtml(){const dn=(META.tutDone||{}).zl;
-  return`<div class="bar2"><h2>🎓 Tutorial</h2><button class="btn sub" data-go="title">Zurück</button></div>${screenArg&&screenArg.done?'<p style="margin:0;color:var(--gold);font-weight:700">🎓 Tutorial geschafft! Jetzt kann ein echter Lauf starten.</p>':''}
-    <div class="slot zlm"><h3>${dn?'✅':'🎓'} Dein erster Zoo</h3><p>Ihr Berater <b>Jasper</b> führt Sie durch Ihren ersten Zoo: Frühling und Sommer Tag für Tag, dazu die ersten Herbsttage. Was zu tun ist, leuchtet. Den Rest des Jahres bauen Sie selbst. Etwa 20 Minuten, Ihre Spielstände bleiben unberührt.</p><div class="acts"><button class="btn main" data-tutch="zl">${dn?'Noch einmal spielen':'Tutorial starten'}</button></div></div>
+  return`<div class="bar2"><h2>🎓 Tutorial</h2><button class="btn sub" data-go="title">Zurück</button></div>${screenArg&&screenArg.done?'<p style="margin:0;color:var(--gold);font-weight:700">🎓 Tutorial geschafft! Jetzt kann ein echter Lauf starten.</p>':''}${META.tutNeu?`<p style="margin:0;color:var(--gold);font-weight:700">${TUT_DATEN.erneuert}</p>`:''}
+    <div class="slot zlm"><h3>${dn?'✅':'🎓'} Dein erster Zoo</h3><p>Eine kleine 🌍 Weltreise mit 4 Zoos: Ihr Berater <b>Jasper</b> führt Sie durch die ersten beiden Zoos, Tag für Tag. Was zu tun ist, leuchtet. Zoo 3 und 4 spielen Sie allein. Im Tutorial wird nichts freigeschaltet, Ihre Spielstände bleiben unberührt.</p><div class="acts"><button class="btn main" data-tutch="z1fr">${dn?'Noch einmal spielen':'Tutorial starten'}</button></div></div>
     <button class="btn sub" id="sTut">🖼️ Kurzübersicht in Bildern</button>`}
 function deckChips(deck,hl,trimBtn){const m={};deck.forEach(k=>m[k]=(m[k]||0)+1);const ord={gehege:0,attr:1,essen:2,schutz:3,verst:4},ks=Object.keys(m).sort((a,b)=>ord[CARDS[a].cat]-ord[CARDS[b].cat]||CARDS[a].name.localeCompare(CARDS[b].name,'de'));
   const n=c=>cnt(deck,k=>CARDS[k].cat===c);

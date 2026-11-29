@@ -17,11 +17,11 @@ const L=(...a)=>console.log(...a);const w=dom.window,d=w.document;setTimeout(()=
  T(ev(`natQuota('huegel',['wald','savanne','wasser']).wald===8&&natQuota('huegel',['savanne','wasser','wueste']).savanne===8`),'Hügel: Wald 8, sonst Savanne 8');
  T(ev(`natQuota('zerkluftet',['wueste','wasser','wald']).wueste===8`),'Zerklüftet Wüste 8');
  // Tutorial: Weiter rechts, Tag 2
- ck('[data-tutch]');ev('render()');
+ ck('[data-tutch]');d.querySelector('[data-wrgo]')&&d.querySelector('[data-wrgo]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));ev('render()');
  T(!!d.querySelector('#coach .tnav #tutMore')||!!d.querySelector('#coach .tnav #tutBtn'),'Weiter-Knopf steht in der rechten Knopfzeile');
- const ai=ev(`TUT.zl.steps.findIndex(s=>/Abrechnung des Tages/.test(JSON.stringify(s.t)))`),bi=ev(`TUT.zl.steps.findIndex(s=>s.only==='bratwurst')`);
+ const ai=ev(`TUT.z1fr.steps.findIndex(s=>/Abrechnung des Tages/.test(JSON.stringify(s.t)))`),bi=ev(`TUT.z1fr.steps.findIndex(s=>s.only==='bratwurst')`);
  ev(`state.tut.i=${ai};state.tut.k=9;state.phase='play';state.day=1;state.hand=['cafe','papageien','popcorn'];render()`);
- T(ev('state.tut.i')===bi&&ev(`state.hand.join()`)==='bratwurst,giraffen','Tag 2: nach einem Zeichnen gleich Bratwurst-Schritt mit richtiger Hand ('+ev('state.hand.join()')+')');
+ T(ev('state.tut.i')===bi&&ev(`state.hand.join()`)==='bratwurst,giraffen,eiswagen','Tag 2: nach einem Zeichnen gleich Bratwurst-Schritt mit richtiger Hand + Füllkarte ('+ev('state.hand.join()')+')');
  // Zoolatro-2.0-Lauf für Futter/Seltenheit
  ev(`META.noHints=1;META.klassik=1;META.slots[0]={name:'T',created:1,last:1,game:null,perks:{},games:0,ctype:{},v91:1};META.lastSlot=0;META.active=0;screen=null;enterCamp(0,true,'grund',true,['wasser','savanne','wueste'],NOPROF);modal=null;syncCtx();render()`);
  const sel=ev(`Object.keys(CARDS).find(k=>CARDS[k].cat==='gehege'&&CARDS[k].rar==='selten'&&!CARDS[k].ms)`),com='zebras';

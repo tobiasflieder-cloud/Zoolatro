@@ -363,7 +363,7 @@ function renderModal0(){const root=$('modalRoot'),se=state?seOf(state.season):nu
   else if(inGame&&(state.phase==='seasonWon'||state.phase==='win')&&(state.z2born||[]).length&&!state.z2bornSeen){let conf='';if(!reduced)for(let i=0;i<40;i++){const d=(2.4+Math.random()*2.4).toFixed(2);conf+=`<i style="left:${(Math.random()*100).toFixed(1)}%;background:${['#ffd166','#9be7a0','#ff9ec4','#fff','#7cc6ff'][i%5]};animation-duration:${d}s;animation-delay:${(Math.random()*1.2).toFixed(2)}s"></i>`}
     if(!state.z2bornSnd){state.z2bornSnd=1;Sfx.combo()}const nB=state.z2born.length;
     h=`<div class="wconf" aria-hidden="true">${conf}</div><h2>🍼 Nachwuchs!</h2><p style="margin:0">${nB>1?'Zwei Zuchtpaare haben':'Ein Zuchtpaar hat'} Nachwuchs bekommen. ${nB>1?'Die Jungtiere kommen':'Das Jungtier kommt'} in dein Lauf-Deck und ${nB>1?'liegen':'liegt'} am ersten Tag der nächsten Jahreszeit auf deiner Hand.</p><div class="bornrow">${state.z2born.map(k=>{const c=CARDS[k];return`<div class="milecard"><span class="ic">${icB(c)}</span><span class="nm">${c.name}</span><span style="font-size:12px;font-weight:600;color:#5d6b60">Jungtier · ${costOf(k)} BP</span><span class="vals3"><span class="a">${c.a} B</span><span class="s">${c.s} N</span>${miniShape(k)}</span>${fxHtml(c)}</div>`}).join('')}</div><p class="hint" style="margin:0">💞 Zucht: zwei gleiche Gehege nebeneinander, eines davon mindestens Stufe II, am Ende jedes Tages. Eins pro Art und Zoo, höchstens 3 Jungtiere im Deck.</p><button class="btn main big" id="mBornOk">Willkommen!</button>`}
-  else if(inGame&&state.phase==='win'&&gRun()){h=`<div class="fliv"><div class="fheart">🧑‍💼</div><h2 style="color:var(--gold)">Sie haben es geschafft!</h2><p style="margin:0;text-align:left">„Fantastisch, der Zoo sieht wirklich super aus! Ich sehe schon, Sie lernen schnell. Lassen Sie uns weiterziehen, ich bringe Ihnen die nächste Stufe einer erfolgreichen Zooplanung bei.“ – Jasper</p><p class="hint" style="margin:0;text-align:left">Der zweite Tutorial-Zoo kommt mit einem der nächsten Updates. Bis dahin kann ein echter Lauf starten.</p><button class="btn main big" data-gend="1">🎓 Tutorial abschließen</button></div>`}
+  else if(inGame&&state.phase==='win'&&gRun()&&tutWinHtml())h=tutWinHtml(); // 0.9903a: Jasper nach Zoo 1, 2 und 4
   else if(inGame&&state.phase==='seasonWon'){const nx=seOf(state.season+1);
     h=`<h2>${se.name} geschafft${state.day<DAYS-1?` an Tag ${state.day+1}`:''}!</h2><div class="bigscore">${fmt(state.seasonScore)}</div><p>Ziel war ${fmt(se.target)}.${state.earlyBonus&&!state.earlyR?` Früh fertig: <b>+🪙 ${state.earlyBonus}</b> für ${state.earlyBonus/EARLY_BONUS} übrige Tag${state.earlyBonus/EARLY_BONUS>1?'e':''}${state.earlyInfo||''}.`:''} In der Kasse: 🪙 ${fmt(state.money)}. Nach deinen neuen Karten geht es in den Shop. Im ${nx.name} brauchst du <b>${fmt(nx.target)}</b> Punkte.</p>${earlyBoxHtml()}${bestHtml()}${evLine(state.eventsNext,'im '+nx.name)}<button class="btn main" id="mNext">Weiter</button>`}
   else if(inGame&&state.phase==='lost'&&state.wrFail){const G=wrGoal()||{Z:{icon:'🌍',name:'Auflage',text:''},n:0,need:0,unit:''};h=`<h2>${G.Z.icon} Auflage nicht erfüllt</h2><div class="bigscore">${G.n} / ${G.need}${G.unit}</div><p>Das Saisonziel im Winter hast du geschafft, aber die Auflage <b>${G.Z.name}</b> des Reiseziels ist bis zum Ende des Winters offen geblieben: ${G.Z.text} Gesamtpunkte: <b>${fmt(state.totalScore)}</b>. Deine Weltreise endet in Zoo ${state.zoo+1} und kommt in die Zoolatro-Bestenliste.</p><button class="btn main" id="mFinish">Weiter zur Zusammenfassung</button>`}
@@ -447,7 +447,7 @@ function loadMeta(){let old5=false;try{const raw=localStorage.getItem(SAVE_KEY);
   // 0.95a: einmalig 8 Stufen → 5 Stufen umrechnen (freigeschaltete Stufen je Profil, laufende Läufe, Highscores, Feedback), Merker META.st5
   if(old5){for(const sl of META.slots){if(!sl)continue;const Z=sl.z2&&sl.z2.st;if(Z)for(const d in Z)Z[d]=st5(Z[d]);for(const r of[sl.run,sl.runAlt])if(r&&r.stage)r.stage=st5(r.stage)}
     for(const e of META.cscores||[]){if(e.stage)e.stage=st5(e.stage);if(e.sum&&e.sum.stage)e.sum.stage=st5(e.sum.stage)}for(const f of META.fbHist||[])if(f&&f.stage)f.stage=st5(f.stage)}
-  META.st5=1}
+  META.st5=1;try{tutOldFix()}catch(e){}}
 function saveMeta(){if(RESETTING)return;try{const sl=activeSlot();if(sl&&state&&state.mode!=='tut'){if(state.mode==='camp'){if(sl.run)sl.run.game=state}else sl.game=state;sl.last=Date.now()}localStorage.setItem(SAVE_KEY,JSON.stringify(META))}catch(e){}}
 // 0.80a: „Alles zurücksetzen“ mit doppelter Abfrage (eigenes Fenster), danach nichts mehr speichern und neu laden
 var RESETTING=false;
@@ -496,7 +496,7 @@ const rbHow=id=>{const c=Object.keys(CHAL).find(c=>CHAL[c].rb===id);return c?`He
 function z2Rb(run,opts){if(!run||!run.z2||(run.spec||[]).some(id=>SPEC[id]&&SPEC[id].rb)||Math.random()>=.25)return;const sl=activeSlot(),av=Object.keys(SPEC).filter(id=>SPEC[id].rb&&rbOpen(sl,id)&&!opts.includes(id));if(av.length)opts[opts.length-1]=av[Math.floor(Math.random()*av.length)]}
 // Zucht: zwei gleiche Gehege nebeneinander (gleiche Art, Futter egal), eines mindestens Stufe II -> 0.96a: am Ende jedes Tages ein Jungtier
 // (eins pro Art und Zoo, höchstens 3 im Deck); es kommt ins Lauf-Deck und liegt am nächsten Tag zusätzlich auf der Hand (state.jtNext)
-function z2Breed(){state.z2born=[];const sl=activeSlot(),run=sl&&sl.run;if(!run||!run.z2||run.tut||state.mode!=='camp')return[];const idx=mkIndex(state.buildings),born=[];state.z2jt=state.z2jt||[];
+function z2Breed(){state.z2born=[];const sl=activeSlot(),run=sl&&sl.run;if(!run||!run.z2||(run.tut&&!(run.zoo>0))||state.mode!=='camp')return[];const idx=mkIndex(state.buildings),born=[];state.z2jt=state.z2jt||[];
   for(const b of state.buildings){const c=CARDS[b.key],bk=baseK(b.key);if(c.cat!=='gehege'||c.jt||c.ms||state.z2jt.includes(bk)||born.includes(bk+'~j'))continue;
     if(cnt(run.deck,k=>CARDS[k]&&CARDS[k].jt)+born.length>=3)break;
     const mate=nbrs(b,idx).find(n=>sameArt(n.key,b.key));if(!mate||Math.max(b.lvl||1,mate.lvl||1)<2||!CARDS[bk+'~j'])continue;born.push(bk+'~j')}
@@ -533,14 +533,14 @@ const WISH={
   early:{gone:1,se:[1,2],end:1, // 0.84a: wird nicht mehr ausgelost (laufende Spielstände spielen ihn zu Ende)
    ic:()=>'⏱️',t:()=>'Schaffe das Saisonziel mindestens 2 Tage früher',need:1,n:W=>W.early?1:0,rw:['tal',25]}};
 const wRwTxt=r=>({umb:'1 Umbau-Kiste gratis im nächsten Shop',sack:'1 Futtersack gratis im nächsten Shop',mappe:'1 Bewerbermappe gratis im nächsten Shop',bp2:'+1 Baupunkt an den nächsten 2 Spieltagen',starW:'eine Karte deiner Wahl wird ⭐ Star (×1,25)',goldW:'eine Karte deiner Wahl wird 🪙 Gold (×1,2 B)'})[r[0]]||(r[0]==='rd'&&r[1]>1?r[1]+' Gratis-Neuziehen':'')||(r[0]==='tal'?`+${r[1]} Taler`:r[0]==='rd'?'1 Gratis-Neuziehen':r[0]==='bp'?'+1 Baupunkt am nächsten Spieltag':r[0]==='gold'?'eine Karte deines Decks wird 🪙 Gold (×1,2 B)':'eine Karte deines Decks wird ⭐ Star (×1,25)');
-const wishOn=()=>{try{const r=runOf();return!!(state&&state.zl&&state.mode==='camp'&&r&&r.zl&&!r.tut&&(r.wr?state.season===1:state.season<3)&&!stAb('keine_wuensche'))}catch(e){return false}}; // 0.85a: Weltreise nur im Sommer
+const wishOn=()=>{try{const r=runOf();return!!(state&&state.zl&&state.mode==='camp'&&r&&r.zl&&!(r.tut&&!(r.zoo>0))&&(r.wr?state.season===1:state.season<3)&&!stAb('keine_wuensche'))}catch(e){return false}}; // 0.85a: Weltreise nur im Sommer
 // 0.85a: Weltreise – stärkere Belohnungen (Wunsch nur einmal pro Zoo)
 const WRWISH={hab2:['tal',30],gastro3:['rd',2],arten5:['rd',2],big4:['umb',1],rote2:['tal',40],show:['tal',35],small4:['bp2',1],day4:['sack',1],schutz3:['starW',1],lvl3:['goldW',1],calm:['mappe',1]};
 const wRw=W=>(wrOn()&&WRWISH[W.id])||WISH[W.id].rw;
 function wishRoll(){if(!wishOn()){state.wish=null;return}if(state.wish&&state.wish.s===state.season&&state.wish.z===(state.zoo||0))return;const run=runOf(),seen=run?(run.wishSeen=run.wishSeen||[]):(state.wishSeen=state.wishSeen||[]);
   const f=()=>{const H=habsNow(),ids=Object.keys(WISH).filter(id=>{const D=WISH[id];if(D.gone)return false;if(D.se&&!D.se.includes(state.season))return false;if(seen.includes(id))return false;return true});const sh=shuffle(ids);
     for(const id of sh){const D=WISH[id],W={id,s:state.season,z:state.zoo||0,ids0:state.buildings.map(b=>b.id)};if(D.hab)W.h=H[Math.floor(Math.random()*H.length)];if(!D.end&&D.n(W)>=D.need)continue;return W}return null};
-  let W=run&&run.seed?withSeed(run.seed+'|w|'+(state.zoo||0)+'|'+state.season+'|'+(run.stage||1),f):f();if(!W&&seen.length){seen.length=0;W=f()}state.wish=W;if(W){seen.push(W.id);if(!(run&&run.tut))state.wishIntro=1}}
+  let W=run&&run.seed?withSeed(run.seed+'|w|'+(state.zoo||0)+'|'+state.season+'|'+(run.stage||1),f):f();if(!W&&seen.length){seen.length=0;W=f()}state.wish=W;if(W){seen.push(W.id);if(!(run&&run.tut&&!(run.zoo>0)))state.wishIntro=1}}
 // 0.85a: „Karte nach Wahl“ (Weltreise-Wunsch ⭐ Star / 🪙 Gold): Karten aus Nachziehstapel und Ablage
 const wpickOk=k=>{const c=CARDS[k];return!!c&&c.cat!=='verst'&&!String(k).includes('~')&&!String(k).includes('^')&&!c.ms};
 const wpickKeys=()=>[...new Set(['deck','discard'].flatMap(p=>state[p]).filter(wpickOk))];
@@ -578,7 +578,7 @@ const HINTS=[
  ['foerd','📣','Förderung','Mit Förderung bekommst du mehr B oder N. Schau mal rein! (Reiter 🎟️ Extras)',()=>foerdOk()],
  ['debt','🪙','Schulden','Im Minus kosten dich Zinsen Taler (1 je 10 Schulden), du kannst nichts kaufen und deine Spezialisten streiken. Plane die nächsten Tage etwas sparsamer.',()=>state.money<0]
 ].map(([id,ic,t,x,w])=>({id,ic,t,x,w}));
-const TUTH=['jagd','scheu','show','zucht'],hintOk=(sl,id)=>!sl.run.tut; // 0.67a: im Tutorial erklärt Jasper alles selbst
+const TUTH=['jagd','scheu','show','zucht'],hintOk=(sl,id)=>!sl.run.tut||(!(state&&state.tut)&&!(TUTNOW&&TUTH.includes(id))); // 0.67a: im Tutorial erklärt Jasper alles selbst; 0.9903a: außerhalb der geführten Kapitel die normalen Erstmal-Hinweise
 function hintSlot(){try{const sl=activeSlot();return sl&&sl.run?sl:null}catch(e){return null}}
 function hintHide(){const el=$('hintBox');if(el){el.className='';el.innerHTML=''}}
 function hintCheck(cur){let el=$('hintBox');if(!el){el=document.createElement('div');el.id='hintBox';el.setAttribute('role','status');document.body.appendChild(el)}
@@ -591,7 +591,7 @@ function hintCheck(cur){let el=$('hintBox');if(!el){el=document.createElement('d
   el.innerHTML=`<div class="hic">${H.ic}</div><div class="htx"><b>${H.t}</b><span>${typeof H.x==='function'?H.x(X):H.x}</span><div class="hbt"><button class="btn main" id="hOk">Verstanden</button><button class="btn sub" id="hOff">Keine Hinweise mehr</button></div></div>`;
   const done=off=>{sl.hints[H.id]=1;if(off)META.noHints=1;state.hintNow=null;el.dataset.h='';Sfx.select();saveMeta();render()};$('hOk').onclick=()=>done(false);$('hOff').onclick=()=>done(true)}
 // Zuchtpaare im Zoo (2.0): 💞 zwischen zwei gleichen benachbarten Gehegen, eines Stufe II, wenn noch Zucht möglich ist
-function z2Marks(){const sl=activeSlot(),run=sl&&sl.run;if(!run||!run.z2||run.tut||state.mode!=='camp'||state.phase!=='play')return'';if(cnt(run.deck,k=>CARDS[k]&&CARDS[k].jt)>=3)return'';const idx=mkIndex(state.buildings),done=new Set(),jt=state.z2jt||[];let o='';
+function z2Marks(){const sl=activeSlot(),run=sl&&sl.run;if(!run||!run.z2||(run.tut&&!(run.zoo>0))||state.mode!=='camp'||state.phase!=='play')return'';if(cnt(run.deck,k=>CARDS[k]&&CARDS[k].jt)>=3)return'';const idx=mkIndex(state.buildings),done=new Set(),jt=state.z2jt||[];let o='';
   const ctr=b=>{let x=0,y=0;for(const[q,r]of b.cells){const[a,c]=px(q,r);x+=a;y+=c}return[x/b.cells.length,y/b.cells.length]};
   for(const b of state.buildings){const c=CARDS[b.key];const bk=baseK(b.key);if(c.cat!=='gehege'||c.jt||c.ms||jt.includes(bk)||done.has(bk)||!CARDS[bk+'~j'])continue;const m=nbrs(b,idx).find(n=>sameArt(n.key,b.key)&&Math.max(b.lvl||1,n.lvl||1)>=2);if(!m)continue;done.add(bk);const[x1,y1]=ctr(b),[x2,y2]=ctr(m);o+=`<text class="z2pair" x="${(x1+x2)/2}" y="${(y1+y2)/2+2}" pointer-events="none">💞</text>`}return o}
 // Punktebringer der Jahreszeit (Anteil an Besuchern + Natur), beste Kombo, bester Tag

@@ -52,7 +52,7 @@ function crewardHtml(){const a=screenArg,sl=activeSlot(),run=sl.run;if((run.vNow
     ${teamHtml(full&&!hired?'cfire':null)}
     ${fsRunHtml(run,sl,'🔓 Deine Freischalt-Ziele in diesem Lauf')}
     <p style="margin:0;color:var(--muted);font-size:13px">Zoo und Taler beginnen wieder bei null. Bisher ${fmt(run.total)} Punkte in diesem Lauf.</p>
-    ${run.tut?`<button class="btn main big" data-gend="1">🎓 Tutorial abschließen</button>`:run.wr?`<button class="btn main big" data-cwr="1">Weiter: Reiseziel wählen 🌍</button><button class="btn sub" data-go="title">Später weiterspielen</button>`:`<button class="btn main big" data-cstart="1">Zoo ${run.zoo+1} starten${hired||full?'':' (ohne neuen Spezialisten)'}</button><button class="btn sub" data-go="title">Später weiterspielen</button>`}`}
+    ${run.tut&&!run.wr?`<button class="btn main big" data-gend="1">🎓 Tutorial abschließen</button>`:run.wr?`<button class="btn main big" data-cwr="1">Weiter: Reiseziel wählen 🌍</button><button class="btn sub" data-go="title">Später weiterspielen</button>`:`<button class="btn main big" data-cstart="1">Zoo ${run.zoo+1} starten${hired||full?'':' (ohne neuen Spezialisten)'}</button><button class="btn sub" data-go="title">Später weiterspielen</button>`}`}
   const cf=cfOf(run),lv=['','mild','mittel','hart'][cf.k];
   return`${head}<h3 class="sh">Zoo ${run.zoo+1}: ${MAPS[cf.map].icon} ${MAPS[cf.map].name}</h3><p style="margin:0">${MAPS[cf.map].text}</p>
     <div class="sumgrid"><div class="sumbox"><span class="k">Saisonziele</span><span class="v">×${String(cf.mult).replace('.',',')}</span><span class="d">Winter: ${fmt(Math.round(SEASONS[3].target*cf.mult/100)*100)}</span></div>
@@ -308,7 +308,7 @@ $('screenRoot').addEventListener('click',e=>{const t=e.target.closest('button,[d
     if(d.cend){endRun(true);return}
     // 0.85a: Weltreise – Kontinent-Wahl, Mitbringsel, Zurück vor Zoo 1
     if(d.cwr){Sfx.select();crewardStep('wr');window.scrollTo(0,0);return}
-    if(d.wrsel!=null){a.wrSel=+d.wrsel;Sfx.select();saveMeta();renderScreen();return}
+    if(d.wrsel!=null){if((run.wrOpts||[])[+d.wrsel]&&run.wrOpts[+d.wrsel].off){Sfx.deny();return}a.wrSel=+d.wrsel;Sfx.select();saveMeta();renderScreen();return}
     if(d.wrgo){if(a.wrSel==null){Sfx.deny();return}Sfx.select();wrGo(run,a,a.wrSel);return}
     if(d.wrback){if(ZSTART)zlBack();return}
     if(d.wrgk){if(d.wrgk!=='-'&&(a.wrCards||[]).includes(d.wrgk)){run.deck.push(d.wrgk);(run.added=run.added||[]).push(d.wrgk);try{flRare(d.wrgk)}catch(e){}if(CARDS[d.wrgk].bonus_&&!run.cards.includes(baseK(d.wrgk)))run.cards.push(baseK(d.wrgk));applyRun(run);Sfx.win()}a.wrCards=null;wrStart();return}

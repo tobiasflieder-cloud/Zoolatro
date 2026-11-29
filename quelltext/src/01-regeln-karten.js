@@ -1,17 +1,17 @@
 //@@ modul: 01-regeln-karten
 //ENGINE-START
 let VERTAP={n:0,t:0};
-const VERSION='0.9902a';
+const VERSION='0.9903a';
 // 0.66a Neuigkeiten: gleiche Texte wie CHANGELOG.md (nur die letzten Versionen). Bei jedem Bauen oben ergänzen.
 const CHANGES=[
+ {v:'0.9903a',d:'29.11.2026',t:'Neues Tutorial, Merkmal-Bänder',i:['🎓 Neues Tutorial: eine kleine Weltreise mit 4 Zoos und 4 Tagen je Jahreszeit. Jasper führt Sie durchs Pantanal und durch einen Zoo an der Bucht in Europa, Zoo 3 und 4 spielen Sie allein.','🔗 Merkmal-Bänder: Beim Platzieren und beim Antippen leuchtet zwischen Partnern ein Band mit dem Faktor (Show orange, Ruhe blau, Versteck grün, Revier gestrichelt).','😣 Gestresste Tiere zeigen dauerhaft ein rotes Band zu ihrem Auslöser.']},
  {v:'0.9902a',d:'28.11.2026',t:'Einmal-Angebote, Umbau-Vorschau, Verlauf',i:['🎙️📺📸 Neue Einmal-Angebote im Shop: Radiobeitrag (scheue Tiere), Naturdoku (Beutetiere), Fotoreportage (Raubtiere), je ×1,5 bis Zoo-Ende. Im Shop liegen jetzt 3 Einmal-Angebote.','🔍 Umbauten zeigen vor dem Einsetzen, wie sich die Punkte pro Tag ändern.','📈 Das Lauf-Protokoll zeigt den Verlauf je Jahreszeit (z. B. 18 % → 41 % → 104 %).','👑 Fehler behoben: Kronenfeld-Bonus ohne Kronenfeld.']},
- {v:'0.9901a',d:'28.11.2026',t:'Merkmale ausgeglichen, neue Promis',i:['🎭🤫🌿🦷 Show, Ruhe, Versteck und Revier bringen jetzt alle ×1,4 je Auslöser (bis ×2,25).','⚡ Neue Promis: 🏕️ Wanda Wildnis (Beute), 🥾 Rocco Revier (Raubtiere), 🩺 Rosa Rettung (bedrohte Tiere). 🧘 Luna Lotus wirkt jetzt wie Nova: Ruhe doppelt.','🦓 Auswilderung: nur noch ein Gehege, am 1. Herbsttag.','🥕 Futter gibt es nur noch für Karten, die du in den nächsten Zoo mitnimmst.','🦌 Tiere mit zwei Symbolen (Addax, Schneeleoparden) zeigen das zweite klein in der Ecke.']},
- {v:'0.99a',d:'26.11.2026',t:'Merkmale, Stella, Rückblick',i:['🎬 Stella Starr setzt jetzt wirklich das stärkste Gehege in Szene.','❄️ Lebensraum-Prüfung im Winter milder: ×0,75, ab Zoo 3 ×0,5 statt gar nicht.','🎉🤫 Jedes Gastro-Gebäude und jede Attraktion ist ruhig oder trubelig: Showtiere lieben Trubel (×1,5), scheue Tiere Ruhe (×1,5).','🌿🦷 Beute versteckt sich gern neben Naturschutz (×1,3), Raubtiere mögen Beute zwei Felder entfernt (×1,25).','😣 Stress nur noch durch direkte Nachbarn; die Dschungel-Tiere des Dschungelforschers bleiben ganz entspannt.','⚡ Pro Gehege wirkt nur noch ein Promi, der stärkste.','💾 Neu: Lauf speichern und im Rückblick Zoo für Zoo durchklicken.']}];
+ {v:'0.9901a',d:'28.11.2026',t:'Merkmale ausgeglichen, neue Promis',i:['🎭🤫🌿🦷 Show, Ruhe, Versteck und Revier bringen jetzt alle ×1,4 je Auslöser (bis ×2,25).','⚡ Neue Promis: 🏕️ Wanda Wildnis (Beute), 🥾 Rocco Revier (Raubtiere), 🩺 Rosa Rettung (bedrohte Tiere). 🧘 Luna Lotus wirkt jetzt wie Nova: Ruhe doppelt.','🦓 Auswilderung: nur noch ein Gehege, am 1. Herbsttag.','🥕 Futter gibt es nur noch für Karten, die du in den nächsten Zoo mitnimmst.','🦌 Tiere mit zwei Symbolen (Addax, Schneeleoparden) zeigen das zweite klein in der Ecke.']}];
 let NEWSPEND=0;
 function showNews(){let o=document.getElementById('newsOv');if(o)o.remove();o=document.createElement('div');o.id='newsOv';o.className='newsov';
   o.innerHTML=`<div class="newsbox"><h2>📜 Neu in Zoolatro ${VERSION}</h2>${CHANGES.map((c,j)=>`<div class="newsv${j?' old':''}"><h3>${c.v} · ${c.t}<small>${c.d}</small></h3><ul>${c.i.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}<button class="btn main big" id="newsOk">Los geht’s</button></div>`;
   document.body.appendChild(o);o.querySelector('#newsOk').onclick=()=>o.remove();o.onclick=e=>{if(e.target===o)o.remove()}}
-const DAYS0=5;let DAYS=DAYS0,TUTNOW=false;const isD4=r=>!!r&&!r.tut&&(r.days?r.days===4:!!r.d4); // 0.94a: 4 Tage sind Standard (run.days 4/5); alte Spielstände ohne days: run.d4 → 4 Tage, sonst 5. 4 Tage: Feld/Naturfelder ×0,8, Ziele ×0,6, Preise ×0,8
+const DAYS0=5;let DAYS=DAYS0,TUTNOW=false;const isD4=r=>!!r&&(r.days?r.days===4:!r.tut&&!!r.d4); // 0.94a: 4 Tage sind Standard (run.days 4/5); alte Spielstände ohne days: run.d4 → 4 Tage, sonst 5. 4 Tage: Feld/Naturfelder ×0,8, Ziele ×0,6, Preise ×0,8
 const runDays=r=>isD4(r)?4:5;
 const HAND=5,BP=4,MAXPROGS=4,MAXLVL=3,OFFER=2,MINDECK=14,MINSKIP=5;
 const ROMAN=['','I','II','III'];

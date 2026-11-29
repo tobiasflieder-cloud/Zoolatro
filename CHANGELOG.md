@@ -5,6 +5,14 @@ Neueste Version oben. Nach 0.96 hat die Zählung neu begonnen: Auf 0.96 folgt 0.
 
 ---
 
+## 0.9903a · 29.11.2026 · Neues Tutorial (Weltreise), Merkmal-Bänder
+- 🎓 **Neues Tutorial:** eine kleine 🌍 Weltreise mit 4 Zoos und 4 Tagen je Jahreszeit. Jasper führt Sie durch den ersten Zoo im Pantanal (Frühling und Sommer Tag für Tag, Shops, Herbst Tag 1) und durch den zweiten Zoo an einer Bucht in Europa (Frühling Tag für Tag, Herbst-Meldung). Zoo 3 und 4 spielen Sie allein.
+- 🧭 Im ersten Zoo bleibt es einfach (keine Merkmale, keine Freundschaften). Ab dem zweiten Zoo gibt es Show, Ruhe, Versteck, Revier und Stress, Lebensraum-Regeln, Freundschaften, die Auflage Inselzoo und die Winterruhe.
+- 🗺️ Nach dem ersten Zoo zeigt die Weltkarte drei Ziele. Im Tutorial ist nur Europa wählbar, die anderen sind ausgegraut.
+- 🏁 Im Tutorial wird nichts freigeschaltet und nichts in Bestenlisten eingetragen. Ein angefangenes altes Tutorial wird beendet („Das Tutorial wurde erneuert, bitte neu starten“).
+- 🔗 **Merkmal-Bänder:** Beim Platzieren leuchtet zwischen der neuen Karte und ihren Partnern ein Band über der gemeinsamen Kante, mit dem Faktor in der Mitte: 🎭 Show orange, 🤫 Ruhe blau, 🌿 Versteck grün, 🦷 Revier gestrichelt (2 Felder Abstand). Antippen eines Gebäudes zeigt alle seine Bänder.
+- 😣 **Stress immer sichtbar:** Ein gestresstes Tier hat ein rotes Band „×0,95 N“ zu seinem Auslöser, auch nach dem Bauen. Mit „Vorschau aus“ sind alle Bänder aus.
+
 ## 0.9902a · 28.11.2026 · Einmal-Angebote je Merkmal, Umbau-Vorschau, Tagesverlauf, Kronenfeld-Fehler
 - 🎙️📺📸 **Neue Einmal-Angebote im Shop** (je 20 Taler, bis Zoo-Ende ×1,5 B und N): 🎙️ Radiobeitrag „Die Stillen im Zoo“ für scheue Tiere, 📺 Naturdoku für Beutetiere, 📸 Fotoreportage „Jäger der Wildnis“ für Raubtiere, dazu wie bisher 📰 Zeitungsartikel für Showtiere. Im Shop liegen jetzt 3 Einmal-Angebote (mit Shop-Ausbau 4).
 - 🔍 **Umbauten mit Vorschau:** Aufstieg, Abbau, Gehege vergrößern, Felsen, Lebensraum ändern, Naturfläche ändern und Mehr Natur zeigen nach dem Antippen, wie sich das Gebäude und die Punkte pro Tag ändern. Erst „✅ Einsetzen“ führt den Umbau aus; ein anderes Ziel antippen wechselt die Auswahl.

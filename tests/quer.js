@@ -78,13 +78,32 @@ async function bisUebersicht(p,wo,seen){for(const re of[/^Spielen/,/Neuer Zoo/,/
   p=await seite(b,vp);if(await bisUebersicht(p,wo+' (Zurück)',new Set())){await klick(p,'#zlBack');T((await zu(p)).startsWith('cdeck/'),`${wo}: „◂ Zurück“ in der Zoo-Übersicht führt zur Stufenwahl (${await zu(p)})`)}await p.close();
   // 5) Tutorial: Häppchen und Bau-Schritte im Querformat
   p=await seite(b,vp);await p.evaluate(()=>{screen='tut';screenArg={};renderAll()});if(!await klick(p,'[data-tutch]')){T(false,`${wo}: Tutorial startet nicht`)}
+  else if(await pruefe(p,`${wo} Tutorial-Weltkarte`,seen),!await klick(p,'[data-wrgo]')){T(false,`${wo}: Tutorial-Weltkarte: „Nach Pantanal reisen“ fehlt`)}
   else{let n=0;for(let i=0;i<14;i++){const st=await p.evaluate(()=>state&&state.tut?state.tut.ch+':'+state.tut.i:'-');await pruefe(p,`${wo} Tutorial ${st}`,seen);
      if(await klick(p,'#tutMore')||await klick(p,'#tutBtn')||await klick(p,'[data-gstep]')){n++;continue}
      const S=await p.evaluate(()=>{const s=tutStep();return s&&s.only&&s.only!=='-'&&s.at?{only:s.only,at:s.at}:null});if(!S)break;
      await p.evaluate(S=>{const i=state.hand.indexOf(S.only);selectCard(i);const rot=tutRotFor(S.only,S.at);state.rot=rot;for(const[q,r]of BOARD){const c=placeCells(S.only,rot,q,r);if(c&&tutCellsEq(c,S.at)){state.preview=previewAt({q,r});render();break}}},S);
      await pruefe(p,`${wo} Tutorial-Vorschau ${st}`,seen);for(let k=0;k<6&&await klick(p,'#tutMore');k++);if(!await klick(p,'#btnBuild')){T(false,`${wo}: Tutorial 🔨 nicht klickbar (${st})`);break}n++}
-   const jetzt=await p.evaluate(()=>state.tut&&state.tut.ch+':'+state.tut.i);T(jetzt==='zl:5',`${wo}: Tutorial-Knöpfe reagieren bis zum ersten Tagesende (${n} Klicks, Schritt ${jetzt})`)}
+   const jetzt=await p.evaluate(()=>state.tut&&state.tut.ch+':'+state.tut.i);T(jetzt==='z1fr:5',`${wo}: Tutorial-Knöpfe reagieren bis zum ersten Tagesende (${n} Klicks, Schritt ${jetzt})`)}
   if(p._errs.length)T(false,`${wo}: Seitenfehler: ${p._errs.slice(0,3).join(' | ')}`);await p.close();
+  // 5b) 0.9903a: Tutorial Zoo 2 (Europa): Häppchen mit großer Karte, Zoo-/Profil-Fenster, Merkmal-Band in der Vorschau (Bild nach build/)
+  p=await seite(b,vp);await p.evaluate(()=>{screen='tut';screenArg={};renderAll();startGuide();const r=runOf();r.zoo=1;r.wrOpts=null;r.reward={step:'wr'};screenArg=r.reward;renderScreen()});
+  if(!await klick(p,'[data-wrgo]'))T(false,`${wo}: Tutorial Zoo 2: Weltkarte ohne Europa-Knopf`);else{await p.evaluate(()=>{state.ruleIntro=0;render()});let st='',ok=false;
+   for(let i=0;i<40;i++){st=await p.evaluate(()=>state.tut?state.tut.ch+':'+state.tut.i+'.'+(state.tut.k||0):'-');await pruefe(p,`${wo} Tutorial Zoo 2 ${st}`,seen);
+     const S=await p.evaluate(()=>{const s=tutStep();return s?{only:s.only,at:s.at||null,glow:tutGlowAll(s)}:null});if(!S)break;
+     if(await klick(p,'#tutMore')||await klick(p,'#tutBtn'))continue;
+     if(S.glow.includes('.zoob')){if(await p.evaluate(()=>modal==='zoo'))await klick(p,'#mClose');else await klick(p,'.zoob');continue}
+     if(S.glow.includes('btnProf')){if(await p.evaluate(()=>modal==='prof'))await p.evaluate(()=>{modal=null;render()});else await klick(p,'#btnProf');continue}
+     if(S.only&&S.only!=='-'&&S.at){await p.evaluate(S=>{const i=state.hand.indexOf(S.only);selectCard(i);const rot=tutRotFor(S.only,S.at);state.rot=rot;for(const[q,r]of BOARD){const c=placeCells(S.only,rot,q,r);if(c&&tutCellsEq(c,S.at)){state.preview=previewAt({q,r});render();break}}},S);
+       if(S.only==='popcorn'){const B=await p.evaluate(()=>{const t=[...document.querySelectorAll('#board .mbtag')].map(g=>{const r=g.getBoundingClientRect();return{k:g.dataset.band,t:g.textContent,w:r.width,h:r.height,x:r.left,y:r.top}});return t});
+         const sh=B.filter(x=>x.k==='show');T(sh.length>=1&&/×1,4/.test(sh[0].t),`${wo}: Tutorial Zoo 2: oranges Band Affeninsel–Popcornstand mit ×1,4 (${B.map(x=>x.k+' '+x.t).join(', ')})`);
+         if(sh.length&&sh[0].h<7)T(false,`${wo}: Band-Schild zu klein (${sh[0].h.toFixed(1)} px hoch)`);
+         for(let a=0;a<B.length;a++)for(let c=a+1;c<B.length;c++){const u=B[a],v=B[c];if(u.x<v.x+v.w&&v.x<u.x+u.w&&u.y<v.y+v.h&&v.y<u.y+u.h)T(false,`${wo}: Band-Schilder überlappen (${u.t} / ${v.t})`)}
+         await p.screenshot({path:require('path').join(__dirname,'..','build','quer-baender-'+wo.replace(/[^A-Za-z0-9]+/g,'_')+'.png')});ok=true;break}
+       for(let k=0;k<6&&await klick(p,'#tutMore');k++);if(!await klick(p,'#btnBuild')){T(false,`${wo}: Tutorial Zoo 2 🔨 nicht klickbar (${st})`);break}continue}
+     break}
+   T(ok,`${wo}: Tutorial Zoo 2 bis zum Popcornstand mit Band (Schritt ${st})`)}
+  if(p._errs.length)T(false,`${wo}: Seitenfehler (Tutorial Zoo 2): ${p._errs.slice(0,3).join(' | ')}`);await p.close();
   // 6) 0.77a Zoo-Buch: vom Startbildschirm öffnen, alle Reiter antippen, keine Querverschiebung, Zurück
   p=await seite(b,vp);await p.evaluate(()=>{META.slots[0]={name:'T',created:1,last:1,game:null,perks:{},games:0,ctype:{},v91:1};META.lastSlot=0;screen='title';screenArg={};modal=null;renderAll()});
   if(!await klick(p,'[data-go="buch"]'))T(false,`${wo}: Zoo-Buch-Knopf fehlt`);else{const tabs=await p.evaluate(()=>[...document.querySelectorAll('.bktabs [data-tab]')].map(b=>b.dataset.tab));let n=0;

@@ -29,7 +29,7 @@ for t in jsd*.js; do
 done
 echo "== Referenzfälle Wertung"; node referenz/referenz.js 2>&1 | grep -E "FAIL|EXC|Fälle gleich" | cut -c1-200
 if [ -z "${SCHNELL:-}" ]; then
-  echo "== Tutorial-Durchlauf (tutcal5)"; timeout 1200 node tutcal5.js 2>&1 | grep -E "SEASON|GEND|$F|BADOFFER|NO " | cut -c1-160
+  echo "== Tutorial-Durchlauf (tut9903a)"; timeout 1500 node tut9903a.js 2>&1 | grep -E "SEASON|GEND|KAPITEL|WELTKARTE|$F|BADOFFER|NO |STUCK|MISSING|UNHANDLED|LOST" | grep -v "data-ccard" | cut -c1-200
   echo "== Bot-Lauf (Absturz-Test)"; Z2=1 timeout 900 node sim94.js 1 "$TMP/bot.json" 2>&1 | grep -E "$F|done" | cut -c1-160
   # Querformat im echten Chromium (nur neuer Stand): FAIL = Knopf verdeckt/doppelte id/ohne Wirkung, HINWEIS = Platzierung
   if node -e "require('playwright')" 2>/dev/null; then echo "== Querformat (Playwright, nur neuer Stand)"; timeout 900 node quer.js 2>&1 | grep -E "FAIL|EXC|HINWEIS" | cut -c1-200; else echo "== Querformat: übersprungen (Playwright fehlt)"; fi
