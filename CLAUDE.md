@@ -99,7 +99,14 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
 
 ## 6. Liste fürs nächste Bauen (wird 0.9903a) – erst bauen, wenn Tobi „bauen“ sagt
 
-(leer)
+**Bauauftrag erteilt (Tobi 29.11.): [docs/auftraege/0.9903a-tutorial-neu.md](docs/auftraege/0.9903a-tutorial-neu.md) – neues Tutorial (Weltreise, 4 Zoos, 4 Tage).**
+
+1. **Merkmal-Paare beim Platzieren deutlicher zeigen** (Tobi 29.11., „bei den Ensembles sieht man es ja direkt“) – **noch kein Bauauftrag, Form abstimmen.**
+   Heute: beim Auswählen einer Karte nur kleine Schilder an den Nachbargebäuden (`labs`/`trm`, Modul 07 Z. ~55–66: „Show ×1,4“, „Ruhe ×1,4“, „Scheu Zoo ×0,95 N“ …).
+   Ensembles zeichnen eine leuchtende Umrandung + Namensschild (`ensMarks`, Modul 06 Z. ~449).
+   Vorschlag: In der Vorschau (Karte liegt auf einem Feld) zwischen neuer Karte und jedem Partner eine **Verbindung über die gemeinsame Kante** (kurzes leuchtendes Band wie `ensl`, Farbe je Merkmal:
+   🎭 Show orange, 🤫 Ruhe blau, 🌿 Versteck grün, 🦷 Revier gestrichelt über 2 Felder) mit Faktor „×1,4“ in der Mitte; Stress-Paare rot. Bei gebauten Gehegen dieselben Bänder beim Antippen.
+   Bleibt unter dem Schalter „Vorschau aus“ (`pvHide`).
 
 **Promi-Namen vorläufig (0.9901a):** Wanda Wildnis (`tarnzelt`), Rocco Revier (`faehrte`), Rosa Rettung (`artengala`) – Tobi darf sie ändern (nur `daten/texte_de.json`).
 
