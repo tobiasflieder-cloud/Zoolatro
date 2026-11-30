@@ -20,7 +20,7 @@ var tg=t=>(c=>(c.tags||[]).includes(t));var bd=()=>{render();const B=document.ge
  ev(`document.querySelector('[data-wrgo]').dispatchEvent(new MouseEvent('click',{bubbles:true}))`);await wait(30);
  const z1=J(`(()=>{const P=TUT_DATEN.zoos[0],t=new Map(P.terr);return{board:BOARD.length,terr:[...TERR.entries()].filter(([k,v])=>v).length===t.size&&[...t].every(([k,v])=>TERR.get(k)===v),gold:state.zl.gold.join(' '),crown:state.zl.crown,insp:state.zl.insp,rule:state.rule?state.rule.id:null,tt:[0,1,2,3].map(i=>seOf(i).target),DAYS,TUTNOW,tr:traitsOf(CARDS.affen).length,luck:luckOn(),ch:state.tut&&state.tut.ch,map:runOf().maps[0],ort:runOf().wrDest.ort,wasser:t.get('3,-1'),fels:t.get('4,1')}})()`);
  T(z1.board===91&&z1.terr&&z1.gold==='0,0 0,3 2,-4'&&z1.crown==='2,1'&&z1.wasser==='wasser'&&z1.fels==='block','Gelände Pantanal: Sechseck, Naturfelder 6/6/2, Felsen, ×2-Felder, Krone 2,1');
- T(z1.insp==='frei'&&!z1.rule&&z1.tt.join('/')==='1800/18000/45000/70000'&&z1.DAYS===4&&z1.ort==='Pantanal','Zoo 1 ohne Auflage und Winter-Bedingung, Ziele 1.800/18.000/45.000/70.000, 4 Tage');
+ T(z1.insp==='frei'&&!z1.rule&&z1.tt.join('/')==='1800/30000/45000/70000'&&z1.DAYS===4&&z1.ort==='Pantanal','Zoo 1 ohne Auflage und Winter-Bedingung, Ziele 1.800/18.000/45.000/70.000, 4 Tage');
  T(z1.TUTNOW&&z1.tr===0&&!z1.luck,'Zoo 1: Merkmale und Freundschaften aus');
  T(z1.ch==='z1fr','Kapitel z1fr startet von selbst');
  const no=J(`(()=>{const r=runOf();return{st:statOff(r),fs:fsSl()===null,fb:fbAsk(r),prof:profOn()}})()`);

@@ -572,3 +572,12 @@ Referenzfall `51-gold-schimmernd`. 3. Show: Code bleibt (Trubel doppelt, höchst
   Stress (`strOf`: `pr1` Raubtier daneben, `sc1` Trubel daneben; Schild ×(1−`STRZ0`) N; Tierarzt, Ruhepol, Partyzoo, Dompteur, Friedensstifter … ohne Band). Promis (`verst`) nie.
   Sichtbar: Vorschau (gedachtes Brett mit der neuen/umziehenden Karte, alle Bänder), angetipptes Gebäude (`state.info`), Stress-Bänder immer. Aus mit `pvHide()` und in Tutorial-Zoo 1.
   Merkmal-Schilder (`07:labs`) entfallen für Partner, die schon ein Band haben.
+
+## 33. 0.9904a
+- **Tutorial:** `tutorial.json` `ziele[0][1]` = 30 000; `zoos[n].habs` = Lebensräume des Lauf-Decks ab Zoo n (Zoo 1 ohne Wald). `10:tutHabs(run)` am Anfang von `09:startZoo`: neue Lebensräume → `run.habs` und `gehege3(neu)` ins Lauf-Deck.
+  Große Karte `10:tutCardFit`: am Handy unterer Rand = Oberkante `#coach`, zu hoch → `--tcs` (Skalierung).
+- **Revier-Ring** (`06:revierMarks`): Raubtier gewählt (Vorschau/Umzug) oder angetippt → Ring um dieses; **Beutetier gewählt** (Hand oder Umzug, Gehege) → Ring um jedes gebaute Raubtier. Nur freie, bebaubare Felder in genau 2 Feldern Abstand, jedes Feld einmal (`.revz`, grün gestrichelt). Aus bei `pvHide()` und `TUTNOW&&!TUTTR`.
+  Alte Stress-Schilder in `07:labs` (Raubtier/Beute, Scheu/Trubel) entfallen, solange `bandsOn()` (außer mit Jagdrevier/Partyzoo).
+- **Kurzübersicht gebauter Gebäude** (`07:infoHtml`, `state.info`): `<!--paper-->` + `.pc-row.bmk` (Kärtchen `.pc-sm` mit `data-det`), Kopf `.bmh` = `bldName` (ohne Futter-Emoji) + Stufe + Merkmale + `fdBoxHtml` (Futter-Icons + ◯ je freiem Platz, `fdMaxK`);
+  Zeile `.mkr` mit Wert, Nachbarn und allen Zoo-Faktoren des Gebäudes aus `mults` mit `icon`; `chipRow(…,noDet)` ohne „Details ▾“; Papier-Farben `.paper .mkc.*`. `setInfo` setzt `--mkc` auch für das angetippte Gebäude.
+

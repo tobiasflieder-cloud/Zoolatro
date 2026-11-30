@@ -259,5 +259,29 @@ async function bisUebersicht(p,wo,seen){for(const re of[/^Spielen/,/Neuer Zoo/,/
   {const r=await p.evaluate(()=>{const D=document.querySelector('.rpdet');if(!D)return null;const q=D.getBoundingClientRect();return{n:D.querySelectorAll('.rplines li').length,in:q.left>=-1&&q.right<=innerWidth+1,qx:document.documentElement.scrollWidth-innerWidth}});
     T(!!r&&r.n>=1&&r.in&&r.qx<=2,`${wo}: Rückblick: Gebäude antippen zeigt ${r?r.n:0} Wertungszeilen im Bildschirm`)}
   if(!await klick(p,'[data-rps="1"]'))T(false,`${wo}: Rückblick: ▸ nicht antippbar`);
-  if(p._errs.length)T(false,`${wo}: Seitenfehler (0.99a): ${p._errs.slice(0,3).join(' | ')}`);await p.close()}
+  if(p._errs.length)T(false,`${wo}: Seitenfehler (0.99a): ${p._errs.slice(0,3).join(' | ')}`);await p.close();
+  // 19) 0.9904a: Kurzübersicht eines gebauten Geheges (Papier, Kärtchen, Futter-Kästchen in der ersten Zeile, kein „Details ▾“), Bild nach build/
+  {const p=await seite(b,vp);await p.evaluate(()=>{META.noHints=1;META.klassik=1;META.wr=0;META.slots[0]={name:'T',created:1,last:1,game:null,perks:{},games:0,ctype:{},v91:1};META.lastSlot=0;META.active=0;screen=null;
+    enterCamp(0,true,'grund','z2',['wasser','savanne','wueste'],NOPROF,1);modal=null;state.ruleIntro=0;state.wishIntro=0;state.surprise=null;state.phase='play';runOf().spec=['futtermeister'];state.spec=['futtermeister'];
+    const f=Object.keys(FOOD).find(f=>{try{return fdOf('elefanten#'+f).length===1}catch(e){return false}}),key='elefanten#'+f;let cells=null;for(let rot=0;rot<6&&!cells;rot++)for(const[q,r]of BOARD){const c=placeCells('elefanten',rot,q,r);if(c&&c.every(([a,b])=>ONBOARD.has(hk(a,b))&&TERR.get(hk(a,b))!=='block')){cells=c;break}}
+    state.rule=null;state.infoProg=null;state.selected=null;state.preview=null;state.buildings=[{id:900,key,cells,lvl:3}];syncCtx();state.info=900;render()});await p.waitForTimeout(200);
+   const r=await p.evaluate(()=>{const I=document.getElementById('info'),h=I.querySelector('.bmh'),fb=I.querySelector('.bmh .fdbox');if(!h)return null;const a=h.getBoundingClientRect(),q=fb&&fb.getBoundingClientRect(),ib=I.getBoundingClientRect();
+     return{paper:I.classList.contains('paper'),fb:!!fb,same:!!q&&q.top<a.top+a.height/2,inr:!!q&&q.right<=ib.right+1,detb:!!I.querySelector('.mkdet'),qx:document.documentElement.scrollWidth-innerWidth}});
+   T(!!r&&r.paper&&r.fb&&r.same&&r.inr&&!r.detb&&r.qx<=2,`${wo}: Kurzübersicht: Papier, Futter-Kästchen in der ersten Zeile, kein „Details ▾“ (${JSON.stringify(r)})`);
+   await p.screenshot({path:require('path').join(__dirname,'..','build','quer-kurz-'+wo.replace(/[^A-Za-z0-9]+/g,'_')+'.png')});
+   if(p._errs.length)T(false,`${wo}: Seitenfehler (0.9904a): ${p._errs.slice(0,3).join(' | ')}`);await p.close()}
+ }
+ // 20) 0.9904a: große Tutorial-Karte am Handy ganz über Jaspers Kasten (360×740 und Pixel 7)
+ for(const vp of[{width:360,height:740},{dev:'Pixel 7'}]){const wo=vp.dev?'Handy '+vp.dev:vp.width+'×'+vp.height,p=await seite(b,vp);
+  await p.evaluate(()=>{screen='tut';screenArg={};renderAll();startGuide();const r=runOf();r.zoo=1;r.wrOpts=null;r.reward={step:'wr'};screenArg=r.reward;renderScreen()});
+  await klick(p,'[data-wrgo]');await p.waitForTimeout(500);for(let k=0;k<3;k++){const bp=await p.$('.bigpop button');if(!bp)break;await bp.click();await p.waitForTimeout(150)}
+  let n=0,bad=0;for(let i=0;i<40;i++){await p.waitForTimeout(80);const tc=await p.evaluate(()=>{const t=document.querySelector('#tutCard .ocard'),c=document.getElementById('coach');if(!t)return null;const a=t.getBoundingClientRect(),q=c.getBoundingClientRect();return{bot:a.bottom,top:q.top,tp:a.top,k:document.getElementById('tutCard').dataset.k}});
+    if(tc){n++;if(tc.bot>tc.top+1||tc.tp<0){bad++;T(false,`${wo}: große Karte ${tc.k} nicht ganz sichtbar (unten ${tc.bot|0}, Jasper ab ${tc.top|0}, oben ${tc.tp|0})`)}if(n===1)await p.screenshot({path:require('path').join(__dirname,'..','build','quer-tutkarte-'+wo.replace(/[^A-Za-z0-9]+/g,'_')+'.png')})}
+    const S=await p.evaluate(()=>{const s=tutStep();return s?{glow:tutGlowAll(s)}:null});if(!S)break;
+    if(await klick(p,'#tutMore')||await klick(p,'#tutBtn'))continue;
+    if(S.glow.includes('.zoob')){if(await p.evaluate(()=>modal==='zoo'))await klick(p,'#mClose');else await klick(p,'.zoob');continue}
+    if(S.glow.includes('btnProf')){if(await p.evaluate(()=>modal==='prof'))await p.evaluate(()=>{modal=null;render()});else await klick(p,'#btnProf');continue}
+    break}
+  T(n>=3&&!bad,`${wo}: große Tutorial-Karte ${n}× geprüft, immer ganz über Jaspers Kasten`);
+  if(p._errs.length)T(false,`${wo}: Seitenfehler (Tutorial-Karte): ${p._errs.slice(0,3).join(' | ')}`);await p.close()}
 }catch(e){L('EXC',e.stack)}await b.close();process.exit(0)})();

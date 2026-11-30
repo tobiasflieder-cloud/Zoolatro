@@ -1,7 +1,7 @@
 {
  "hinweis": "Tutorial mit Jasper: Weltreise mit 4 Zoos, 4 Tage je Jahreszeit (0.9903a). Zoo 1 (Pantanal) und Zoo 2 (Europa, Bucht) sind geführt, Zoo 3 und 4 frei. Wird von quelltext/mache.py ins Spiel eingebaut (quelltext/src/10-tutorial.js). Bedingungen und Vorbereitungen, die Code sind, stehen in TUT_WIRKUNG und werden über eine Kennung angesprochen.",
  "felder": {
-  "zoos": "feste Pläne der geführten Zoos (Index = Zoo): felder = Feldliste oder 'sechseck5', terr = [Feld, Lebensraum oder block], gold = ×2-Felder, krone = Kronenfeld, auflage = Auflage (RULES), winter = Winter-Bedingung (frei = keine), start = erstes Kapitel, ausgegraut = weitere Ziele auf der Weltkarte (nicht wählbar)",
+  "zoos": "feste Pläne der geführten Zoos (Index = Zoo): felder = Feldliste oder 'sechseck5', terr = [Feld, Lebensraum oder block], gold = ×2-Felder, krone = Kronenfeld, auflage = Auflage (RULES), winter = Winter-Bedingung (frei = keine), start = erstes Kapitel, ausgegraut = weitere Ziele auf der Weltkarte (nicht wählbar); habs = Lebensräume des Lauf-Decks ab diesem Zoo (Zoo 1 ohne Wald, ab Zoo 2 alle vier)",
   "ziele": "Saisonziele je Zoo (Frühling, Sommer, Herbst, Winter); Anzahl = Zoos der Tutorial-Weltreise",
   "kartenwahl": "Kartenwahl je geführtem Zoo der Reihe nach (eine Wahl je gebautem Gebäude, die erste Karte leuchtet)",
   "phasen_texte": "Text, wenn die Spielphase nicht zum Schritt passt",
@@ -115,7 +115,12 @@
    "krone": "2,1",
    "auflage": null,
    "winter": "frei",
-   "start": "z1fr"
+   "start": "z1fr",
+   "habs": [
+    "wasser",
+    "savanne",
+    "wueste"
+   ]
   },
   {
    "kontinent": "europa",
@@ -304,13 +309,19 @@
      "ort": "Borneo",
      "schwerpunkt": "wald"
     }
+   ],
+   "habs": [
+    "wasser",
+    "savanne",
+    "wald",
+    "wueste"
    ]
   }
  ],
  "ziele": [
   [
    1800,
-   18000,
+   30000,
    45000,
    70000
   ],

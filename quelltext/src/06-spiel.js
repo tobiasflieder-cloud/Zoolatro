@@ -490,12 +490,15 @@ function vorlMarks(){if(!state||!state.zl||!vorlRule())return'';let o='';for(con
 function boredMarks(idx){if(!state||!state.zl||(TUTNOW&&!TUTTR)||pvHide())return'';let o='';for(const b of state.buildings){if(b.id===state.moving)continue;const c=K(b);if(c.cat!=='gehege'||!(c.tags||[]).includes('show'))continue;const nb=nbrs(b,idx),vs=new Set(nb.filter(n=>K(n).cat==='verst').map(n=>n.key));if(showN(b,c,nb,idx,vs))continue;
   const[cx,cy]=centroid(b.cells),t='😴 ×'+mxs(SHOWBORED),w=(t.length-1)*2.5+5,y=cy-(b.cells.length>1?5:4.2);o+=`<g class="trl neg bored"><rect x="${(cx-w/2).toFixed(2)}" y="${(y-3.1).toFixed(2)}" width="${w.toFixed(2)}" height="6.2" rx="3.1"/><text x="${cx.toFixed(2)}" y="${y.toFixed(2)}">${t}</text></g>`}return o}
 // 0.99a: 🦷 Revier andeuten – Felder in genau 2 Feldern Abstand um ein gewähltes (Vorschau) oder angetipptes Raubtier, ohne Bewertung (knobeln)
-function revierMarks(idx){if(!state||(TUTNOW&&!TUTTR)||state.phase!=='play')return'';let cells=null;
-  const sk=state.selected!=null?state.hand[state.selected]:null;if(sk&&CARDS[sk]&&(CARDS[sk].tags||[]).includes('raubtier')&&state.preview)cells=ghostCells();
-  else if(state.info!=null){const b=state.buildings.find(x=>x.id===state.info);if(b&&has(b,'raubtier'))cells=b.cells}
-  if(!cells||!cells.length)return'';const own=new Set(cells.map(c=>hk(...c))),n1=new Set(own),bk=new Set(BOARD.map(([q,r])=>hk(q,r)));
-  for(const[q,r]of cells)for(const[a,c]of DIRS)n1.add(hk(q+a,r+c));const ring=new Set();
-  for(const k of n1){const[q,r]=k.split(',').map(Number);for(const[a,c]of DIRS){const k2=hk(q+a,r+c);if(!n1.has(k2)&&bk.has(k2)&&TERR.get(k2)!=='block')ring.add(k2)}}
+function revierMarks(idx){if(!state||(TUTNOW&&!TUTTR)||state.phase!=='play'||pvHide())return'';const groups=[];
+  const mb=movingB(),sk=mb?mb.key:state.selected!=null?state.hand[state.selected]:null,sc=sk&&CARDS[sk],T=t=>!!sc&&(sc.tags||[]).includes(t);
+  if(T('raubtier')&&(state.preview||mb)){const g=state.preview?ghostCells():mb.cells;if(g&&g.length)groups.push(g)}
+  else if(state.info!=null&&!sk){const b=state.buildings.find(x=>x.id===state.info);if(b&&has(b,'raubtier'))groups.push(b.cells)}
+  // 0.9904a: Beutetier gewählt (Hand, Vorschau oder Umzug): Revier-Ring um jedes gebaute Raubtier
+  if(T('beute')&&sc.cat==='gehege')for(const b of state.buildings)if(b!==mb&&has(b,'raubtier'))groups.push(b.cells);
+  if(!groups.length)return'';const bk=new Set(BOARD.map(([q,r])=>hk(q,r))),ring=new Set();
+  for(const cells of groups){const own=new Set(cells.map(c=>hk(...c))),n1=new Set(own);for(const[q,r]of cells)for(const[a,c]of DIRS)n1.add(hk(q+a,r+c));
+    for(const k of n1){const[q,r]=k.split(',').map(Number);for(const[a,c]of DIRS){const k2=hk(q+a,r+c),o=idx.get(k2);if(!n1.has(k2)&&bk.has(k2)&&TERR.get(k2)!=='block'&&(!o||o===mb))ring.add(k2)}}}
   let o='';for(const k of ring){const[q,r]=k.split(',').map(Number),[x,y]=px(q,r);o+=`<polygon class="revz" points="${hexPts(x,y,SZ*.72)}" pointer-events="none"/>`}return o}
 // 0.96a: gebauter Verstärker angetippt – auf welche Nachbarn er gerade wirkt (Scheinwerfer nur auf das stärkste Gehege, Winterquartier nur im Winter), mit Zuwachs
 function vstTargets(v,idx){const bs=state.buildings;if(!v||K(v).cat!=='verst')return[];idx=idx||mkIndex(bs);const bs2=bs.filter(x=>x!==v),i2=mkIndex(bs2),L=[];

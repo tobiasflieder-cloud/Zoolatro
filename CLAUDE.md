@@ -92,33 +92,11 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
 - GitHub Pages: Die Veröffentlichung („pages build and deployment“) kann auf GitHubs Seite mit `startup_failure` scheitern oder in der Warteschlange hängen
   (so bei 0.78a). Dann Lauf abbrechen und mit dem nächsten echten Commit neu auslösen; Stand prüfen über die Actions-Liste.
 
-## 6. Liste fürs nächste Bauen (wird 0.9904a) – erst bauen, wenn Tobi „bauen“ sagt
-
-**Bauauftrag erteilt (Tobi 30.11.): [docs/auftraege/0.9904a-tutorial-schliff-revier-kurzuebersicht.md](docs/auftraege/0.9904a-tutorial-schliff-revier-kurzuebersicht.md) – Punkte 1 (a–d) und 2.**
-
-1. **Tutorial-Rückmeldungen 0.9903a** (Tobi 29.11., Screenshots vom Handy) – **beauftragt mit 0.9904a:**
-   a) **Sommer-Ziel Zoo 1 auf 30 000** (heute 18 000, `daten/tutorial.json` `ziele[0][1]`), damit man es nicht schon an Tag 3 schafft. Herbst 45 000 / Winter 70 000 bleiben darüber.
-   b) **Waldtiere in Zoo 1 (Winter):** Ursache: `startGuide` startet mit `DEFHABS` (wasser, savanne, **wald**, wueste) → Lauf-Deck = Grund-Deck mit Waldkarten. In den geführten Tagen sind die Hände fest, im freien Teil (Herbst ab Tag 2, Winter) wird normal gezogen. Pantanal hat aber keine Waldfelder.
-      Vorschlag: Tutorial-Zoo 1 ohne Wald (Lauf-Deck nur Wasser/Savanne/Wüste); Waldkarten des Grund-Decks kommen beim Start von Zoo 2 (Europa, Affen/Faultiere) ins Lauf-Deck. Am saubersten als `habs` je Zoo in `tutorial.json` `zoos`.
-   c) **Große Karte im Tutorial nur halb zu sehen** (Affeninsel, Picknickwiese): `#tutCard`/`.tcard` (Modul 10 `tutCardRender`, CSS `.tcard{inset:0;place-items:center}`) liegt mittig im Brett, Jaspers Kasten `#coach` deckt die untere Hälfte ab – genau dort stehen die Merkmal-Texte, auf die Jasper zeigt.
-      Vorschlag: am Handy (nicht `body.land`) die Karte im Bereich **über** dem Jasper-Kasten zentrieren (`.tcard` unten bis Oberkante `#coach`, per JS messen) und die Karte bei Bedarf verkleinern (max. Höhe = freier Platz), damit sie ganz zu sehen ist. Im Tutorial-Test prüfen: Karte endet über `#coach`.
-   d) **Raubtier ↔ Beute: man sieht nicht, wo es den Revier-Bonus gibt** – **gilt im ganzen Spiel** (jeder Lauf, Tutorial ab Zoo 2 nur nebenbei; Tobi 30.11.), also in den allgemeinen Anzeige-Funktionen ändern, nicht im Tutorial-Code. Heute: `revierMarks` (Ring in 2 Feldern Abstand) nur, wenn ein **Raubtier** gewählt/angetippt ist; beim Platzieren eines **Beutetiers** sieht man nur die alten roten Stress-Felder mit 🦷 (`strzMarks`) und das alte Schild „🦷 ×0,95“ am Raubtier (`labs`/`trm`, Modul 07 Z. ~72) – neben dem neuen Stress-Band doppelt.
-      Vorschlag: Ist ein Beutetier gewählt, um jedes gebaute Raubtier den Revier-Ring (2 Felder Abstand) zeigen, **grün gestrichelt** wie das Revier-Band (ohne Werte, knobeln bleibt); die roten Stress-Felder (direkt daneben) bleiben. Steht die Vorschau im Ring, zeigt das Revier-Band „×1,4“ wie bisher. Das alte Schild „🦷 ×0,95“ (und andere alte Merkmal-Schilder, für die es jetzt Bänder gibt) entfällt. Unter `pvHide` und `TUTTR` wie die Bänder.
-
-2. **Kurzübersicht gebauter Gehege aufräumen** (Tobi 29.11., Beispiel Yakweide) – **beauftragt mit 0.9904a (Teil C).** Info-Feld beim Antippen eines Gebäudes (`infoHtml`, Modul 07 Z. ~286–289: `.mk` mit `mkHead`, `fdSlotsHtml`, `.mkr`, Chips):
-   - **Weißer „Papier“-Hintergrund** wie bei nicht gebauten Karten (Vorschau `<!--paper-->` + `.pc-row` mit `--mkc`, Z. ~281/283).
-   - Kopfzeile: Icon + Name + Ausbaustufe + **Merkmal-Symbole direkt neben dem Namen** (`mktr`, z. B. 🎭 Showtier). **Lebensraum-Angabe weg** (`mkWhere`: „⛰️ Gebirge · Form“) – sieht man an der Farbe; Form ggf. auch weg.
-   - **Futter als kleines Kästchen in der Kopfzeile** statt der langen Zeile darunter (`fdSlotsHtml` → `.fdslot`): zeigt die Futter-Icons, die das Gehege hat (`fdOf(b.key)` → `FOOD[f].icon`), und freie Plätze als leere Kreise, z. B. „🍎 ◯“; voll = nur Icons. Antippen zeigt die Namen (title/Tooltip).
-   - **Zoo-Multiplikator mit Icon:** `.mknb` zeigt heute nur „×1,3 B Zoo“ (`m.ma`/`m.ms`) – das Icon aus `mults` (`m.icon`, z. B. 👑 Kronenfeld) davor setzen, auch bei Reinheit/Vielfalt usw.
-   - **Details öffnen wie bei nicht gebauten Karten:** links das kleine Kärtchen mit Icon und Pfeil ▾/▴ (`.pc-sm`, `data-det`, Z. ~281) statt des Knopfs „Details ▾“ (`mkDetB`, Z. ~212); Inhalt des Detail-Teils bleibt.
-   Probe-Screenshot 29.11. (nur zum Anschauen gebaut, nicht im Repo): Papier-Hintergrund mit `.pc-row`/`.pc-sm`/`.pc-strip`, Futter-Kästchen rechts **in der obersten Zeile** (Tobi: Futter gehört in die oberste Zeile), Name ohne Futter-Emoji, Zoo-Chip „👑 ×1,3 B Zoo“ mit hellem Hintergrund.
-   Dabei aufgefallen: Die Merkmal-Chips (`chipRow`, z. B. „🎭 ×1,55“, „×0,5“) sind auf Papier zu blass – Farben für hellen Hintergrund anpassen (Tobi 29.11. „find ich gut“: `.mkc.g` #dff3d6/#2e6b1f/Rand #7cc46a, `.mkc.b` #fde0e0/#b3261e/Rand #e88a8a, `.mkc.w` #fff0d0/#8a5a00, `.mkc.n` #eef0ea/#4a5246; Zoo-Chip #efe6ff/#3c3489). Futter-Emoji steht heute auch im Namen („Yakweide 🍎“) – dort weglassen, wenn das Kästchen es zeigt.
-   Skizze im Chat 29.11.: Kärtchen mit Icon+Pfeil links · „Yakweide“ + „II“ + 🎭 · rechts Futter-Kästchen „🍎 ◯“ · darunter „533 B 376 N“, „Nachbarn +12 B“, „👑 ×1,15 B Zoo“ · darunter die Chips.
-   Am Handy (360 px) und im Querformat prüfen.
+## 6. Liste fürs nächste Bauen (wird 0.9905a) – erst bauen, wenn Tobi „bauen“ sagt
 
 **Promi-Namen vorläufig (0.9901a):** Wanda Wildnis (`tarnzelt`), Rocco Revier (`faehrte`), Rosa Rettung (`artengala`) – Tobi darf sie ändern (nur `daten/texte_de.json`).
 
-**Nach 0.9903a beobachten (Tutorial):** Ziele der freien Jahreszeiten – Bot (4 Tage, `MEAS=1 node tests/tut9903a.js`) liegt weit darüber: Zoo 1 Herbst/Winter 155 000/516 000 (Ziel 45 000/70 000), Zoo 2 Sommer/Herbst/Winter 105 000/706 000/2,1 Mio. (14 000/40 000/60 000), Zoo 3 je ×4–7, Zoo 4 ×1,1–4; Vorschlag an Tobi, noch nicht geändert. Zoo 2 Frühling 1 200 (gemessen 1 563–1 710), Sprung Zoo 2 → Zoo 3, Länge des Tutorials (Stand wird nicht gespeichert – bei Bedarf speichern),
+**Nach 0.9903a beobachten (Tutorial):** Ziele der freien Jahreszeiten – Bot (4 Tage, `MEAS=1 node tests/tut9903a.js`) liegt weit darüber: Zoo 1 Sommer 38 000 (Ziel seit 0.9904a 30 000), Herbst/Winter 155 000/516 000 (Ziel 45 000/70 000), Zoo 2 Sommer/Herbst/Winter 105 000/706 000/2,1 Mio. (14 000/40 000/60 000), Zoo 3 je ×4–7, Zoo 4 ×1,1–4; Vorschlag an Tobi, noch nicht geändert. Zoo 2 Frühling 1 200 (gemessen 1 563–1 710), Sprung Zoo 2 → Zoo 3, Länge des Tutorials (Stand wird nicht gespeichert – bei Bedarf speichern),
   Merkmal-Bänder am Handy (Lesbarkeit, Überlappung mit Ensemble-Schildern und Vorschau-Schildern), Texte: erfundener Satz auf der ersten Weltkarte und Abschluss nach Zoo 4 (Tobi prüfen).
 
 **Nach 0.94a beobachten:** 4 Tage als Standard (Ziele ×0,6 passend?), die drei Legendären (×1,75). Ensembles (mit Öko-Viertel) (Stärke, wie oft sie entstehen), Promi-Verstärker (Preis +1 genug?), Vorlieben-Auflagen (×1,5/×0,5), Kleiner Etat, Schwerpunkt-Pflicht. Neue Stufen (0.95a: ×1,15/×1,32/×1,6/×2,0) und Sommer ×1,45 je Zoo beobachten. Tobi testet Stufe 4 (×1,6) – Protokoll abwarten. Chat 23.11. bewusst **nicht** geändert: Sammlerin (kein Deckel), Stella Starr ×2,5, Papageien-Voliere (falls sie zu oft trägt: 5 B → 4 B), Seltenheit seit 0.98a wieder 5/2 (Promis 3). Neu beobachten: Besucher-Vielfalt (×1,1–×1,3 B) – stark genug für Gastro/Attraktionen? Promis legendär mit Gewicht 3 – passend? Eröffnungsangebot ×0,75. Seit 0.99a: Merkmale-Ausgleich (Show ×1,5 genug gedämpft? Ruhe/Versteck/Revier genutzt?), Speichergröße Rückblick. Namen Rudelführerin/Tierflüsterer/Artenpatin sind vorläufig.
@@ -146,6 +124,10 @@ Feedback per Online-Formular (vor Veröffentlichung, mit Datenschutz-Hinweis) ·
 am 1. Wintertag werden 2 zufällige Tiere ausgewildert (Gehege und Karte weg); Bauverbot für Gastro, Attraktionen oder Naturschutz.
 
 ## 7. Erledigt (zuletzt)
+
+- **0.9904a** ([Auftrag](docs/auftraege/0.9904a-tutorial-schliff-revier-kurzuebersicht.md), Regeln `docs/regeln.md` 33): Tutorial Sommerziel 30 000, `zoos[n].habs` + `tutHabs` (Zoo 1 ohne Wald), `tutCardFit`;
+  Revier-Ring für Beutetiere in `revierMarks` (grün gestrichelt `.revz`, Revier-Band grün), alte Stress-Schilder in `labs` weg (`bOn`); Kurzübersicht gebauter Gebäude (`bldName`, `fdBoxHtml`, `.bmk`/`.bmh`, `chipRow(…,noDet)`, Papier-Farben).
+  Tests: neu `jsd9904a.js`, `quer.js` Schritt 19 (Kurzübersicht, Bild `build/quer-kurz-*.png`) und 20 (große Karte 360×740/Pixel 7, Bild `build/quer-tutkarte-*.png`); angepasst `jsd9903a`/`jsd67a` (Sommerziel).
 
 - **0.9903a** ([Auftrag](docs/auftraege/0.9903a-tutorial-neu.md), Regeln `docs/regeln.md` 32): Tutorial als Weltreise (`run.tut`+`run.wr`, 4 Tage, 4 Zoos), feste Pläne `tutorial.json` `zoos` (`tutPlan`/`tutWrOpts`/`tutZooStart`/`tutWinHtml`/`tutOffer`/`tutOldFix`),
   Kapitel `z1fr`…`z2he`, `TUTNOW` nur Zoo 1, ab Zoo 2 Profil/Wetter/Wunsch/Zucht/Hinweise; Merkmal-Bänder `bandsAnimal`/`bandsOf`/`bandPreview`/`bandList`/`bandMarks` (Modul 06, CSS `.mband`/`.mbtag`), `labs` ohne Doppel.

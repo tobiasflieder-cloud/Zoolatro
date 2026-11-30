@@ -5,6 +5,12 @@ Neueste Version oben. Nach 0.96 hat die Zählung neu begonnen: Auf 0.96 folgt 0.
 
 ---
 
+## 0.9904a · 30.11.2026 · Revier-Ring, Kurzübersicht gebauter Gehege, Tutorial-Schliff
+- 🦷 **Revier-Ring beim Beutetier:** Wählt man ein Beutetier (auch beim Umziehen), zeigt ein grün gestrichelter Ring um jedes Raubtier die Felder in genau 2 Feldern Abstand, wo es Revier-Bonus gäbe (ohne Zahlen). Die roten Stress-Felder direkt daneben bleiben. Das Revier-Band ist jetzt ebenfalls grün gestrichelt.
+- 🧹 Die alten Schilder „🦷 ×0,95“ und andere Stress-Schilder an Nachbarn sind weg, das zeigen jetzt Ring, rote Felder und Bänder.
+- 📋 **Kurzübersicht beim Antippen eines Gebäudes:** heller Papier-Hintergrund wie bei Handkarten, links das Kärtchen mit Pfeil für die Details, oben Name, Stufe und Merkmal-Symbole, rechts daneben das Futter-Kästchen (Futter-Symbole und freie Plätze ◯). Lebensraum und Form stehen nicht mehr dabei, der Zoo-Faktor hat ein Symbol (z. B. 👑 ×1,3 B Zoo), die Chips haben kräftigere Farben.
+- 🎓 **Tutorial:** Sommerziel im ersten Zoo 30.000 (vorher 18.000). Im Pantanal gibt es keine Waldtiere mehr im Deck, sie kommen erst in Zoo 2 dazu. Die große Karte, die Jasper zeigt, bleibt am Handy ganz über Jaspers Kasten sichtbar (wird bei Bedarf verkleinert).
+
 ## 0.9903a · 29.11.2026 · Neues Tutorial (Weltreise), Merkmal-Bänder
 - 🎓 **Neues Tutorial:** eine kleine 🌍 Weltreise mit 4 Zoos und 4 Tagen je Jahreszeit. Jasper führt Sie durch den ersten Zoo im Pantanal (Frühling und Sommer Tag für Tag, Shops, Herbst Tag 1) und durch den zweiten Zoo an einer Bucht in Europa (Frühling Tag für Tag, Herbst-Meldung). Zoo 3 und 4 spielen Sie allein.
 - 🧭 Im ersten Zoo bleibt es einfach (keine Merkmale, keine Freundschaften). Ab dem zweiten Zoo gibt es Show, Ruhe, Versteck, Revier und Stress, Lebensraum-Regeln, Freundschaften, die Auflage Inselzoo und die Winterruhe.

@@ -79,7 +79,7 @@ function tutGen(st){tutKey(st);const phG=p=>['play','scoring','review'].includes
 const guideHtml=()=>{const h=guideHint(),st=!h&&gRun()&&state&&!screen&&state.tut?tutStep():null;if(st){const g=tutGen(st);if(g!==null)return g?`<div class="ghint"><div class="gh1">🎓 Tutorial</div><p>${g}</p></div>`:''}if(st)return`<div class="ghint"><div class="gh1">🧑‍💼 Jasper</div>${tutText(st)}${tutNav(st,'data-gback="1"','data-gmore="1"',st.btn?`<button class="btn main" data-gstep="1">${st.btn}</button>`:'')}</div>`;return h?`<div class="ghint"><div class="gh1">🎓 Tutorial</div><p>${h.t}</p>${h.go?'':`<button class="btn main" data-gok="${h.id}">Verstanden</button>`}</div>`:''};
 document.addEventListener('click',e=>{const t=e.target&&e.target.closest?e.target:null;if(!t)return;const b=t.closest('[data-gok]'),q=t.closest('[data-gend]'),g=t.closest('[data-gstep]'),gm=t.closest('[data-gmore]'),gb=t.closest('[data-gback]');if(!b&&!q&&!g&&!gm&&!gb)return;const run=gRun();if(!run)return;e.stopPropagation();e.preventDefault();if(gm){tutKAdd(1);Sfx.select();renderAll();return}if(gb){tutKAdd(-1);Sfx.select();renderAll();return}if(g){tutNext();return}
   if(q){Sfx.win();guideEnd(true);return}(run.guide=run.guide||{seen:{}}).seen[b.dataset.gok]=1;Sfx.select();saveMeta();renderAll()},true);
-function startGuide(){META.tutNeu=0;const lm=META.lastMode,ls=META.lastSlot;META.tutPrev=META.active==='tut'?null:META.active;META.slots.tut={name:'Tutorial',created:1,last:1,game:null,perks:{},games:0,ctype:{}};enterCamp('tut',true,'grund','z2',DEFHABS.slice(),undefined,1);META.lastMode=lm;META.lastSlot=ls;saveMeta()}
+function startGuide(){META.tutNeu=0;const lm=META.lastMode,ls=META.lastSlot;META.tutPrev=META.active==='tut'?null:META.active;META.slots.tut={name:'Tutorial',created:1,last:1,game:null,perks:{},games:0,ctype:{}};enterCamp('tut',true,'grund','z2',(TUT_DATEN.zoos[0].habs||DEFHABS).slice(),undefined,1);META.lastMode=lm;META.lastSlot=ls;saveMeta()}
 function guideEnd(done){if(done){META.tutDone=META.tutDone||{};META.tutDone.zl=1}delete META.slots.tut;META.active=META.tutPrev!=null&&META.slots[META.tutPrev]?META.tutPrev:null;state=null;modal=null;screen='tut';screenArg={done:!!done};document.body.classList.remove('tutmode');$('coach').classList.remove('gshow');$('coach').innerHTML='';
   const sl=activeSlot()||(META.lastSlot!=null?META.slots[META.lastSlot]:null);if(sl)applySlot(sl);else{applyPerks({});UNLOCK=new Set()}saveMeta();renderAll()}
 const tutFix=()=>{const st=tutStep();return st&&tutGuided()&&state.phase==='play'?st:null},tutCellsEq=(cells,at)=>cells.map(c=>hk(...c)).sort().join('|')===at.slice().sort().join('|');
@@ -109,7 +109,12 @@ function tutCardRender(){const co=$('coach');let el=$('tutCard');let K=null;try{
   if(el.dataset.k!==K.karte){el.dataset.k=K.karte;el.innerHTML=offerCard(K.karte,0).replace(/ data-pick="0"/,' tabindex="-1"')}
   el.querySelectorAll('.tutglow').forEach(e=>e.classList.remove('tutglow'));
   for(const l of K.leuchten){if(TUTLEUCHT[l])el.querySelectorAll(TUTLEUCHT[l]).forEach(e=>e.classList.add('tutglow'));
-    else if(TRAITIC[l])el.querySelectorAll('.tx > *').forEach(e=>{if(e.textContent.includes(TRAITIC[l]))e.classList.add('tutglow')})}}
+    else if(TRAITIC[l])el.querySelectorAll('.tx > *').forEach(e=>{if(e.textContent.includes(TRAITIC[l]))e.classList.add('tutglow')})}
+  tutCardFit(el,co)}
+// 0.9904a: am Handy nur bis zur Oberkante von Jaspers Kasten; passt die Karte nicht, wird sie verkleinert (ganz sichtbar, auch die Merkmal-Texte)
+function tutCardFit(el,co){try{const oc=el.querySelector('.ocard');if(!oc)return;if(tutWide()){el.style.bottom='';el.style.setProperty('--tcs',1);return}
+  const P=el.parentNode.getBoundingClientRect(),c=co.getBoundingClientRect(),bot=c.height>0&&c.top>P.top?Math.max(0,P.bottom-c.top+6):0;el.style.bottom=bot+'px';
+  const av=P.height-bot-12,h=oc.offsetHeight;el.style.setProperty('--tcs',h>0&&av>0&&h>av?(av/h).toFixed(3):1)}catch(e){}}
 // ===== 0.9903a: Tutorial-Weltreise =====
 // fester Plan eines geführten Zoos (wie rollPlan1 ihn liefert)
 function tutPlan(z){const P=TUT_DATEN.zoos[z],cells=P.felder==='sechseck5'?hexDisc(5):P.felder.map(k=>k.split(',').map(Number));
@@ -119,6 +124,8 @@ function tutWrOpts(run){const z=run.zoo||0,P=TUT_DATEN.zoos[z],plan=tutPlan(z),K
   const o={k:P.kontinent,r:P.region||undefined,ort:P.ort,foc:P.schwerpunkt||null,eu:K.ruhe?1:undefined,rule:P.auflage||null,lv:P.auflage?WRLV[P.auflage]||null:null,rw:null,plan,nat:wrNatOf(plan.terr)};
   return[o,...(P.ausgegraut||[]).map(x=>({k:x.kontinent,r:x.region,ort:x.ort,foc:x.schwerpunkt||null,off:1}))]}
 const tutWrHtml=run=>{const L=run&&run.tut&&TUT_DATEN.weltkarte[run.zoo||0];return L?`<div class="tutwr"><span class="twj">🧑‍💼</span><div><b>Jasper</b>${L.map(t=>`<p>${t}</p>`).join('')}</div></div>`:''};
+// 0.9904a: Lebensräume des Lauf-Decks je Zoo (Zoo 1 ohne Wald); neue Lebensräume bringen ihre 3 Grund-Gehege ins Lauf-Deck (vor newGame)
+function tutHabs(run){let H=null;for(let z=Math.min(run.zoo||0,TUT_DATEN.zoos.length-1);z>=0&&!H;z--)H=TUT_DATEN.zoos[z].habs;if(!H)H=DEFHABS;const add=H.filter(h=>!(run.habs||[]).includes(h));if(!add.length)return;run.habs=(run.habs||[]).concat(add);run.deck.push(...gehege3(add))}
 // Zoo-Start: Ziele je Zoo; geführte Zoos ohne Ereignisse
 function tutZooStart(run){const z=run.zoo||0,T=TUT_DATEN.ziele[z];if(T)state.tT=T.slice();if(TUT_DATEN.zoos[z])state.events=[];const G=run.guide=run.guide||{seen:{}};G.oz=z;G.oi=0;syncCtx()}
 // Kartenwahl in geführten Kapiteln: feste Reihenfolge je Zoo

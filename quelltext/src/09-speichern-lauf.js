@@ -24,7 +24,7 @@ function enterCamp(i,fresh,deckId,zl,habs,prof,stage){META.active=i;META.lastSlo
   if(run.game&&restoreGame(run.game)){run.game=state;screen=null;modal=null;saveMeta();renderAll();return}
   if(run.wr&&!(run.plan&&run.plan.zoo===run.zoo)){run.reward={step:'wr',first:run.zoo===0?1:undefined};wrRollOpts(run);state=null;modal=null;screen='creward';screenArg=run.reward;saveMeta();renderAll();return} // 0.85a: Kontinent-Wahl vor Zoo 1
   startZoo()}
-function startZoo(){const sl=activeSlot(),run=sl.run;if(run&&(run.spec||[]).includes('floss')&&!run.flossGot){run.flossGot=1;for(let i=0;i<6;i++)run.deck.push('flossteil')}mapRoll(run);const cf=cfOf(run),pl=run.plan&&run.plan.zoo===run.zoo&&Array.isArray(run.plan.cells)?run.plan:null,ev0=pl?pl.ev:(run.reward&&run.reward.ev);run.reward=null;run.plan=null;applyRun(run);modal=null;
+function startZoo(){const sl=activeSlot(),run=sl.run;if(run&&run.tut)try{tutHabs(run)}catch(e){console.warn(e)}if(run&&(run.spec||[]).includes('floss')&&!run.flossGot){run.flossGot=1;for(let i=0;i<6;i++)run.deck.push('flossteil')}mapRoll(run);const cf=cfOf(run),pl=run.plan&&run.plan.zoo===run.zoo&&Array.isArray(run.plan.cells)?run.plan:null,ev0=pl?pl.ev:(run.reward&&run.reward.ev);run.reward=null;run.plan=null;applyRun(run);modal=null;
   const zl0={prof:null,opts:null,fix:false,gold:[],crown:null,insp:null,ban:null,tv:false,tvNext:false,edq:{},grow:Object.fromEntries(Object.entries(run.grow||{}).filter(([k])=>!/^z_(wald|wasser|wueste|savanne|arktis|gebirge)$/.test(k)))};
   if(pl&&run.zl)Object.assign(zl0,{prof:pl.prof||run.prof||null,opts:pl.opts,gold:pl.gold,crown:pl.crown,insp:pl.insp||(pl.inspOpts&&pl.inspOpts[0]),inspOpts:undefined,ban:null});
   if(run.zl)zl0.prof=run.prof||NOPROF;

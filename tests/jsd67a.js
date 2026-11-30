@@ -8,7 +8,7 @@ const L=(...a)=>console.log(...a);const w=dom.window,d=w.document;setTimeout(()=
  d.querySelector('[data-tutch]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));d.querySelector('[data-wrgo]')&&d.querySelector('[data-wrgo]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
  T(ev('runOf().tut&&state.tut&&state.tut.ch')==='z1fr','Kapitel z1fr startet');
  T(ev('state.zl.insp')==='frei'&&!ev('modal'),'Keine Winter-Bedingung, kein Zoo-Fenster');
- T(ev('[0,1,2,3].map(i=>seOf(i).target).join()')==='1800,18000,45000,70000','Ziele Zoo 1: 1800/18000/45000/70000 (0.9903a)');
+ T(ev('[0,1,2,3].map(i=>seOf(i).target).join()')==='1800,30000,45000,70000','Ziele Zoo 1: 1800/30000/45000/70000 (0.9903a)');
  ev('render()');T(/Jasper/.test(d.getElementById('coach').textContent),'Coach: Jasper');
  const mob=ev('!document.body.classList.contains("land")');
  if(mob){T(!!d.getElementById('tutMore'),'Handy: Häppchen mit Weiter-Knopf');const t1=d.getElementById('coach').textContent;d.getElementById('tutMore').click();ev('render()');T(d.getElementById('coach').textContent!==t1,'Weiter zeigt nächstes Häppchen')}
