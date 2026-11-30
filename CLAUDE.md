@@ -100,6 +100,13 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
    Vorschlag: (a) Schritt 0 sperrt den Shop (`lock` ohne kaufbares Teil bzw. alle Käufe aus, bis „Weiter“); (b) Absicherung: Ist der Sack offen und verlangt der aktuelle Schritt `food`, das nicht unter `state.sack.opts` ist, wird es als erste Wahl eingesetzt (z. B. in `tutCheck`/beim Rendern des Sacks). Gleiches für `spec` (erzwungener Bewerber in der Mappe) prüfen und absichern, und alle Tutorial-Shop-Kapitel (`z1frsh`, `z1sosh`, `z2sh`) auf Schritte ohne Sperre durchsehen.
    Test (`tut9903a.js`): Sack schon in Schritt 0 kaufen → Steppenheu liegt im Sack, Tutorial läuft weiter.
 
+2. **Doppelte Gehege im Startdeck** (Tobi 30.11.: Lauf mit Arktis, 2 Polarfüchse auf der Hand an Tag 1 von Zoo 1) – **noch kein Bauauftrag.**
+   Ursache (Code, `deckCards`, Modul 04 Z. ~116–119): Bei Profilen mit festem Deck (Küste, Steppe, Dschungel, Oase, Polar, Alpen …) werden Platzhalter `_o1/_o2` bzw. Gehege aus nicht gewählten Lebensräumen durch Tiere aus `HABSUB` (`profile.json` `startdeck.habsub`) ersetzt: `L.find(x=>!used.has(x)&&okK(x))||L.find(okK)||L[0]`.
+   Sind die anderen Kandidaten noch **gesperrt** (z. B. Schneehasen, Lemminge), greift `L.find(okK)` und nimmt ein **schon benutztes** Tier → Doppel. Probe mit allem gesperrt: Küste/Steppe/Dschungel/Oase/Alpen mit Arktis → 2× Polarfuchs; Küste/Polar mit Gebirge → 2× Murmeltiere, 2× Schneegänse.
+   (Das Grunddeck `gehege3` hat das Problem nicht, es weicht auf andere Größen aus.)
+   Vorschlag: Ersatz wie in `gehege3`: erst ungenutzt + frei in passender Größe, dann ungenutzt + frei in anderer Größe desselben Lebensraums, dann ungenutzt + frei aus einem anderen gewählten Lebensraum; erst ganz zuletzt ein Doppel. Hinweis: dafür werden ggf. gesperrte Tiere nicht benutzt (bleibt so).
+   Test: für alle Profile × mehrere Lebensraum-Kombinationen (mit Arktis/Gebirge, alles gesperrt und alles frei) kein doppeltes Gehege im Startdeck.
+
 **Promi-Namen vorläufig (0.9901a):** Wanda Wildnis (`tarnzelt`), Rocco Revier (`faehrte`), Rosa Rettung (`artengala`) – Tobi darf sie ändern (nur `daten/texte_de.json`).
 
 **Nach 0.9903a beobachten (Tutorial):** Ziele der freien Jahreszeiten – Bot (4 Tage, `MEAS=1 node tests/tut9903a.js`) liegt weit darüber: Zoo 1 Sommer 38 000 (Ziel seit 0.9904a 30 000), Herbst/Winter 155 000/516 000 (Ziel 45 000/70 000), Zoo 2 Sommer/Herbst/Winter 105 000/706 000/2,1 Mio. (14 000/40 000/60 000), Zoo 3 je ×4–7, Zoo 4 ×1,1–4; Vorschlag an Tobi, noch nicht geändert. Zoo 2 Frühling 1 200 (gemessen 1 563–1 710), Sprung Zoo 2 → Zoo 3, Länge des Tutorials (Stand wird nicht gespeichert – bei Bedarf speichern),
