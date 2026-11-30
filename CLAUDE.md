@@ -94,6 +94,12 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
 
 ## 6. Liste fürs nächste Bauen (wird 0.9905a) – erst bauen, wenn Tobi „bauen“ sagt
 
+1. **Tutorial hängt im Futtersack (Zoo 1, Sommer-Shop)** (Tobi 30.11., Screenshot: Sack zeigt Frühlingsgras + Überraschungsfutter, Jasper sagt „Steppenheu! … Nehmen Sie es.“) – **noch kein Bauauftrag.**
+   Ursache (Code): Kapitel `z1sosh` Schritt 0 („Schauen wir uns nun den Reiter Umbau & Futter an“, nur `btn`) hat **keine Shop-Sperre** (`lock`) – der Futtersack ist schon kaufbar. Kauft man ihn vor „Weiter“, würfelt `buy` (Modul 07 Z. ~757) normal, weil das erzwungene Futter (`food:"h:savanne"`) erst an Schritt 1 hängt.
+   Schritt 1 ist dann sofort erledigt (`futtersack_offen` = Sack offen), Schritt 2 verlangt Steppenheu, das nicht im Sack liegt; „Nehmen“ wird abgelehnt (`data-fdpick` prüft `ts.food`), „Keins nehmen“ auch (`data-fdskip`) → **festgefahren**, nur Neustart des Tutorials hilft.
+   Vorschlag: (a) Schritt 0 sperrt den Shop (`lock` ohne kaufbares Teil bzw. alle Käufe aus, bis „Weiter“); (b) Absicherung: Ist der Sack offen und verlangt der aktuelle Schritt `food`, das nicht unter `state.sack.opts` ist, wird es als erste Wahl eingesetzt (z. B. in `tutCheck`/beim Rendern des Sacks). Gleiches für `spec` (erzwungener Bewerber in der Mappe) prüfen und absichern, und alle Tutorial-Shop-Kapitel (`z1frsh`, `z1sosh`, `z2sh`) auf Schritte ohne Sperre durchsehen.
+   Test (`tut9903a.js`): Sack schon in Schritt 0 kaufen → Steppenheu liegt im Sack, Tutorial läuft weiter.
+
 **Promi-Namen vorläufig (0.9901a):** Wanda Wildnis (`tarnzelt`), Rocco Revier (`faehrte`), Rosa Rettung (`artengala`) – Tobi darf sie ändern (nur `daten/texte_de.json`).
 
 **Nach 0.9903a beobachten (Tutorial):** Ziele der freien Jahreszeiten – Bot (4 Tage, `MEAS=1 node tests/tut9903a.js`) liegt weit darüber: Zoo 1 Sommer 38 000 (Ziel seit 0.9904a 30 000), Herbst/Winter 155 000/516 000 (Ziel 45 000/70 000), Zoo 2 Sommer/Herbst/Winter 105 000/706 000/2,1 Mio. (14 000/40 000/60 000), Zoo 3 je ×4–7, Zoo 4 ×1,1–4; Vorschlag an Tobi, noch nicht geändert. Zoo 2 Frühling 1 200 (gemessen 1 563–1 710), Sprung Zoo 2 → Zoo 3, Länge des Tutorials (Stand wird nicht gespeichert – bei Bedarf speichern),
