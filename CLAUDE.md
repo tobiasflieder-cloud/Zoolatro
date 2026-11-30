@@ -94,20 +94,22 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
 
 ## 6. Liste fürs nächste Bauen (wird 0.9905a) – erst bauen, wenn Tobi „bauen“ sagt
 
-1. **Tutorial hängt im Futtersack (Zoo 1, Sommer-Shop)** (Tobi 30.11., Screenshot: Sack zeigt Frühlingsgras + Überraschungsfutter, Jasper sagt „Steppenheu! … Nehmen Sie es.“) – **noch kein Bauauftrag.**
+**Bauauftrag erteilt (Tobi 30.11.): [docs/auftraege/0.9905a-futtersack-startdeck-safari.md](docs/auftraege/0.9905a-futtersack-startdeck-safari.md) – Punkte 1–3.**
+
+1. **Tutorial hängt im Futtersack (Zoo 1, Sommer-Shop)** (Tobi 30.11., Screenshot: Sack zeigt Frühlingsgras + Überraschungsfutter, Jasper sagt „Steppenheu! … Nehmen Sie es.“) – **beauftragt mit 0.9905a.**
    Ursache (Code): Kapitel `z1sosh` Schritt 0 („Schauen wir uns nun den Reiter Umbau & Futter an“, nur `btn`) hat **keine Shop-Sperre** (`lock`) – der Futtersack ist schon kaufbar. Kauft man ihn vor „Weiter“, würfelt `buy` (Modul 07 Z. ~757) normal, weil das erzwungene Futter (`food:"h:savanne"`) erst an Schritt 1 hängt.
    Schritt 1 ist dann sofort erledigt (`futtersack_offen` = Sack offen), Schritt 2 verlangt Steppenheu, das nicht im Sack liegt; „Nehmen“ wird abgelehnt (`data-fdpick` prüft `ts.food`), „Keins nehmen“ auch (`data-fdskip`) → **festgefahren**, nur Neustart des Tutorials hilft.
    Vorschlag: (a) Schritt 0 sperrt den Shop (`lock` ohne kaufbares Teil bzw. alle Käufe aus, bis „Weiter“); (b) Absicherung: Ist der Sack offen und verlangt der aktuelle Schritt `food`, das nicht unter `state.sack.opts` ist, wird es als erste Wahl eingesetzt (z. B. in `tutCheck`/beim Rendern des Sacks). Gleiches für `spec` (erzwungener Bewerber in der Mappe) prüfen und absichern, und alle Tutorial-Shop-Kapitel (`z1frsh`, `z1sosh`, `z2sh`) auf Schritte ohne Sperre durchsehen.
    Test (`tut9903a.js`): Sack schon in Schritt 0 kaufen → Steppenheu liegt im Sack, Tutorial läuft weiter.
 
-2. **Doppelte Gehege im Startdeck** (Tobi 30.11.: Lauf mit Arktis, 2 Polarfüchse auf der Hand an Tag 1 von Zoo 1) – **noch kein Bauauftrag.**
+2. **Doppelte Gehege im Startdeck** (Tobi 30.11.: Lauf mit Arktis, 2 Polarfüchse auf der Hand an Tag 1 von Zoo 1) – **beauftragt mit 0.9905a.**
    Ursache (Code, `deckCards`, Modul 04 Z. ~116–119): Bei Profilen mit festem Deck (Küste, Steppe, Dschungel, Oase, Polar, Alpen …) werden Platzhalter `_o1/_o2` bzw. Gehege aus nicht gewählten Lebensräumen durch Tiere aus `HABSUB` (`profile.json` `startdeck.habsub`) ersetzt: `L.find(x=>!used.has(x)&&okK(x))||L.find(okK)||L[0]`.
    Sind die anderen Kandidaten noch **gesperrt** (z. B. Schneehasen, Lemminge), greift `L.find(okK)` und nimmt ein **schon benutztes** Tier → Doppel. Probe mit allem gesperrt: Küste/Steppe/Dschungel/Oase/Alpen mit Arktis → 2× Polarfuchs; Küste/Polar mit Gebirge → 2× Murmeltiere, 2× Schneegänse.
    (Das Grunddeck `gehege3` hat das Problem nicht, es weicht auf andere Größen aus.)
    Vorschlag: Ersatz wie in `gehege3`: erst ungenutzt + frei in passender Größe, dann ungenutzt + frei in anderer Größe desselben Lebensraums, dann ungenutzt + frei aus einem anderen gewählten Lebensraum; erst ganz zuletzt ein Doppel. Hinweis: dafür werden ggf. gesperrte Tiere nicht benutzt (bleibt so).
    Test: für alle Profile × mehrere Lebensraum-Kombinationen (mit Arktis/Gebirge, alles gesperrt und alles frei) kein doppeltes Gehege im Startdeck.
 
-3. **Safari-Ranger (Profil `steppe`) zu schwer** (Tobi 30.11.: zweimal direkt in Zoo 1 im Frühling gescheitert) – **entschieden (Tobi 30.11., „wir testen 3“), noch kein Bauauftrag.**
+3. **Safari-Ranger (Profil `steppe`) zu schwer** (Tobi 30.11.: zweimal direkt in Zoo 1 im Frühling gescheitert) – **entschieden (Tobi 30.11., „wir testen 3“), beauftragt mit 0.9905a.**
    Heute: „＋ Herde stärker (+0,15 statt +0,1). － Gehege mit 1 Feld kosten 1 BP mehr.“ Die 1-Feld-Gehege sind die billigen Starter → im Frühling kaum Tempo.
    **Neu:** Kehrseite „－ Gastro-Gebäude kosten 1 BP mehr.“ (Er schläft lieber im Freien als im Café.) Code: `costParts` (Modul 01 Z. 42) `dk==='steppe'&&C.cat==='gehege'&&cl===1` → `dk==='steppe'&&C.cat==='essen'` (wie Dschungel bei `attr`);
    Text `regel` in `daten/profile.json` (`steppe`) und ggf. Regeln-/Glossar-Texte anpassen. Herde-Plus bleibt. Danach beobachten (Tobi testet).
