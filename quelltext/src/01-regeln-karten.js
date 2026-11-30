@@ -1,12 +1,12 @@
 //@@ modul: 01-regeln-karten
 //ENGINE-START
 let VERTAP={n:0,t:0};
-const VERSION='0.9904a';
+const VERSION='0.9905a';
 // 0.66a Neuigkeiten: gleiche Texte wie CHANGELOG.md (nur die letzten Versionen). Bei jedem Bauen oben ergänzen.
 const CHANGES=[
+ {v:'0.9905a',d:'30.11.2026',t:'Startdeck, Safari-Ranger, Tutorial',i:['🎴 Im Startdeck liegt kein Gehege mehr doppelt, wenn Ersatz-Tiere gesperrt sind (z. B. 2 Polarfüchse mit Arktis).','🤠 Safari-Ranger: Statt der 1-Feld-Gehege kosten jetzt Gastro-Gebäude 1 BP mehr.','🎓 Tutorial: Im Sommer-Shop lässt sich der Futtersack erst kaufen, wenn Jasper fertig erklärt hat, das Steppenheu liegt sicher drin.']},
  {v:'0.9904a',d:'30.11.2026',t:'Revier-Ring, Kurzübersicht, Tutorial-Schliff',i:['🦷 Beim Legen eines Beutetiers zeigt ein grün gestrichelter Ring um jedes Raubtier, wo es Revier-Bonus gäbe. Die alten 🦷-Schilder sind weg.','📋 Antippen eines Gebäudes zeigt eine aufgeräumte Kurzübersicht: Futter als Kästchen, Zoo-Faktor mit Symbol, Details über das Kärtchen links.','🎓 Tutorial: Sommerziel im ersten Zoo höher, keine Waldtiere im Pantanal, die große Karte bleibt am Handy ganz sichtbar.']},
- {v:'0.9903a',d:'29.11.2026',t:'Neues Tutorial, Merkmal-Bänder',i:['🎓 Neues Tutorial: eine kleine Weltreise mit 4 Zoos und 4 Tagen je Jahreszeit. Jasper führt Sie durchs Pantanal und durch einen Zoo an der Bucht in Europa, Zoo 3 und 4 spielen Sie allein.','🔗 Merkmal-Bänder: Beim Platzieren und beim Antippen leuchtet zwischen Partnern ein Band mit dem Faktor (Show orange, Ruhe blau, Versteck grün, Revier gestrichelt).','😣 Gestresste Tiere zeigen dauerhaft ein rotes Band zu ihrem Auslöser.']},
- {v:'0.9902a',d:'28.11.2026',t:'Einmal-Angebote, Umbau-Vorschau, Verlauf',i:['🎙️📺📸 Neue Einmal-Angebote im Shop: Radiobeitrag (scheue Tiere), Naturdoku (Beutetiere), Fotoreportage (Raubtiere), je ×1,5 bis Zoo-Ende. Im Shop liegen jetzt 3 Einmal-Angebote.','🔍 Umbauten zeigen vor dem Einsetzen, wie sich die Punkte pro Tag ändern.','📈 Das Lauf-Protokoll zeigt den Verlauf je Jahreszeit (z. B. 18 % → 41 % → 104 %).','👑 Fehler behoben: Kronenfeld-Bonus ohne Kronenfeld.']}];
+ {v:'0.9903a',d:'29.11.2026',t:'Neues Tutorial, Merkmal-Bänder',i:['🎓 Neues Tutorial: eine kleine Weltreise mit 4 Zoos und 4 Tagen je Jahreszeit. Jasper führt Sie durchs Pantanal und durch einen Zoo an der Bucht in Europa, Zoo 3 und 4 spielen Sie allein.','🔗 Merkmal-Bänder: Beim Platzieren und beim Antippen leuchtet zwischen Partnern ein Band mit dem Faktor (Show orange, Ruhe blau, Versteck grün, Revier gestrichelt).','😣 Gestresste Tiere zeigen dauerhaft ein rotes Band zu ihrem Auslöser.']}];
 let NEWSPEND=0;
 function showNews(){let o=document.getElementById('newsOv');if(o)o.remove();o=document.createElement('div');o.id='newsOv';o.className='newsov';
   o.innerHTML=`<div class="newsbox"><h2>📜 Neu in Zoolatro ${VERSION}</h2>${CHANGES.map((c,j)=>`<div class="newsv${j?' old':''}"><h3>${c.v} · ${c.t}<small>${c.d}</small></h3><ul>${c.i.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}<button class="btn main big" id="newsOk">Los geht’s</button></div>`;
@@ -39,7 +39,7 @@ const SHAPES={
 };
 function rotCells(cells,rot){let c=cells.map(x=>x.slice());for(let i=0;i<((rot%6)+6)%6;i++)c=c.map(([q,r])=>[-r,q+r]);return c}
 function placeCells(key,rot,q,r){return rotCells(SHAPES[CARDS[key].shape].cells,rot).map(([a,b])=>[a+q,b+r])}
-const costParts=key=>{const cl=SHAPES[CARDS[key].shape].cells.length,C=CARDS[key],dk=typeof dkNow==='function'?dkNow():'',n=Math.max(1,cl-(C.cat==='gehege'&&cl>=4?1:0)-(dk==='freizeit'&&C.cat==='attr'?1:0)+(dk==='steppe'&&C.cat==='gehege'&&cl===1?1:0)+(dk==='dschungel'&&C.cat==='attr'?1:0))+(C.preis||0),x=[];if(cl===1&&hasSpec('polier')&&typeof state!=='undefined'&&state&&state.day===0)x.push(['🧱','Polier']);if(taxed(key))x.push(['💸','Teuerung']);return{n,x}};
+const costParts=key=>{const cl=SHAPES[CARDS[key].shape].cells.length,C=CARDS[key],dk=typeof dkNow==='function'?dkNow():'',n=Math.max(1,cl-(C.cat==='gehege'&&cl>=4?1:0)-(dk==='freizeit'&&C.cat==='attr'?1:0)+(dk==='steppe'&&C.cat==='essen'?1:0)+(dk==='dschungel'&&C.cat==='attr'?1:0))+(C.preis||0),x=[];if(cl===1&&hasSpec('polier')&&typeof state!=='undefined'&&state&&state.day===0)x.push(['🧱','Polier']);if(taxed(key))x.push(['💸','Teuerung']);return{n,x}};
 const costOf=key=>{if(typeof umbBm==='function'&&umbBm()&&CARDS[key]&&CARDS[key].cat!=='verst')return 0;const p=costParts(key);if(p.n===1&&hasSpec('rb_leicht')&&CARDS[key].cat!=='verst'&&typeof state!=='undefined'&&state&&(state.free1||0)<2)return 0;return Math.max(1,p.n+p.x.length-(CARDS[key].pr==='leicht'?1:0))};
 const costTxt=key=>{const p=costParts(key);return`${costOf(key)} BP${CARDS[key].pr==='leicht'?' (🪶 −1)':''}${p.x.length?` <b class="cx">(${p.x.map(e=>e[0]+' '+e[1]+': +1').join(' · ')})</b>`:''}`};
 const costDots=key=>{const p=costParts(key);return'<i></i>'.repeat(p.n)+'<i class="x"></i>'.repeat(p.x.length)+(p.x.length?`<em>${p.x.map(e=>e[0]).join('')}</em>`:'')};
@@ -52,7 +52,8 @@ const HAB={wasser:{label:'Wasser',icon:'💧',col:'var(--h-wasser)',terr:'Wasser
   arktis:{label:'Arktis',icon:'🧊',col:'var(--h-arktis)',terr:'Arktis'},gebirge:{label:'Gebirge',icon:'⛰️',col:'var(--h-gebirge)',terr:'Gebirge'}};
 const DEFHABS=['wasser','savanne','wald','wueste'],NEWHABS=['arktis','gebirge'];let GENHABS=null;
 // Lebensräume: im Spiel aus CTX, zwischen den Zoos (kein state) aus dem gespeicherten Lauf, sonst Standard
-const habsNow=()=>{const live=typeof state!=='undefined'&&state&&typeof CTX!=='undefined'&&CTX&&CTX.habs;if(live)return CTX.habs;try{const sl=activeSlot();if(sl&&sl.run&&sl.run.habs)return sl.run.habs}catch(e){}return(typeof CTX!=='undefined'&&CTX&&CTX.habs)||DEFHABS};
+let DKHABS=null; // 0.9905a: Lebensräume des Decks, das gerade gebaut wird (sonst gälten deren Tiere als gesperrt)
+const habsNow=()=>{if(DKHABS)return DKHABS;const live=typeof state!=='undefined'&&state&&typeof CTX!=='undefined'&&CTX&&CTX.habs;if(live)return CTX.habs;try{const sl=activeSlot();if(sl&&sl.run&&sl.run.habs)return sl.run.habs}catch(e){}return(typeof CTX!=='undefined'&&CTX&&CTX.habs)||DEFHABS};
 // Felsen und Rand für Gebirgs-Karten
 const rocksR2=b=>{if(!b)return 0;const own=new Set(b.cells.map(([q,r])=>hk(q,r))),seen=new Set();for(const[q,r]of b.cells)for(let dq=-2;dq<=2;dq++)for(let dr=-2;dr<=2;dr++){if(Math.abs(dq)+Math.abs(dr)+Math.abs(dq+dr)>4)continue;const k=hk(q+dq,r+dr);if(!own.has(k)&&TERR.get(k)==='block')seen.add(k)}return seen.size};
 const rocksNb=b=>{const own=new Set(b.cells.map(([q,r])=>hk(q,r))),seen=new Set();for(const[q,r]of b.cells)for(const[dq,dr]of DIRS){const k=hk(q+dq,r+dr);if(!own.has(k)&&TERR.get(k)==='block')seen.add(k)}return seen.size};

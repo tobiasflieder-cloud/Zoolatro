@@ -59,7 +59,7 @@ const start=(w,wr,habs,deck)=>w.eval(base+`META.wr=${wr?1:0};META.klassik=(${wr?
  T(hf(4,'steppe')===1.3&&hf(7,'steppe')===1.75,'Steppe: +0,15 je weiteres, auch höchstens ×1,75');
  // 3. Steppe: 4-Felder-Gehege 3 BP
  start(w,0,['wasser','savanne','wueste'],'steppe');
- T(J(`(()=>{const k4=Object.keys(CARDS).find(x=>CARDS[x].cat==='gehege'&&!CARDS[x].ms&&SHAPES[CARDS[x].shape].cells.length===4&&!CARDS[x].pr&&!String(x).includes('~')),k1=Object.keys(CARDS).find(x=>CARDS[x].cat==='gehege'&&!CARDS[x].ms&&SHAPES[CARDS[x].shape].cells.length===1&&!CARDS[x].pr&&!String(x).includes('~'));return[dkNow(),costParts(k4).n,costParts(k1).n]})()`).join()==='steppe,3,2','Steppe: 4-Felder-Gehege 3 BP, 1-Feld 2 BP');
+ T(J(`(()=>{const k4=Object.keys(CARDS).find(x=>CARDS[x].cat==='gehege'&&!CARDS[x].ms&&SHAPES[CARDS[x].shape].cells.length===4&&!CARDS[x].pr&&!String(x).includes('~')),k1=Object.keys(CARDS).find(x=>CARDS[x].cat==='gehege'&&!CARDS[x].ms&&SHAPES[CARDS[x].shape].cells.length===1&&!CARDS[x].pr&&!String(x).includes('~'));return[dkNow(),costParts(k4).n,costParts(k1).n]})()`).join()==='steppe,3,1','Steppe: 4-Felder-Gehege 3 BP, 1-Feld 1 BP (0.9905a: Gastro statt 1-Feld teurer)');
  // 4. Kartenwerte
  const W={nilpferde:[7,4],tiger:[7,4],addax:[6,3],nashoerner:[3,7],koalas:[5,3],eisbaeren:[8,3],krokodile:[6,3],schneeleoparden:[6,4],kaengurus:[6,3],antilopen:[6,4],kraken:[2,5],dingos:[5,2],rentiere:[6,3],braunbaeren:[7,3],rotepandas:[5,3],gorillas:null,bueffel:null,belugas:null};
  const cv=J(`Object.fromEntries(${JSON.stringify(Object.keys(W))}.map(k=>[k,CARDS[k]?[CARDS[k].a,CARDS[k].s]:null]))`);

@@ -41,7 +41,7 @@ Jede Karte hat: `cat` (Kategorie), `a` (Grund-Besucher B), `s` (Grund-Natur N), 
   Ausnahme: Wildhüterin `rb_wild` gibt alle Naturflächen auch für fremde Gehege frei, der Natur-Bonus gilt aber nur auf der passenden.
 - `einmalig`-Karten nur einmal je Zoo.
 - **Baupunkte-Kosten** (`costParts`/`costOf`): Anzahl Felder, Gehege mit ≥4 Feldern 1 weniger, mindestens 1.
-  Dazu Profil-Regeln (Freizeit: Attraktion −1, Steppe: 4-Feld-Gehege −1 und 1-Feld-Gehege +1, Dschungel: Attraktion +1),
+  Dazu Profil-Regeln (Freizeit: Attraktion −1, Steppe: Gastro +1 (seit 0.9905a), Dschungel: Attraktion +1),
   Zuschläge (Polier an Tag 1 bei 1-Feld-Karten +1, Teuerung +1), Prägung `leicht` −1, Leichtbauer `rb_leicht`: 1-Feld-Karten 0 BP
   (höchstens 2 je Tag). In der Bau-Modus-Phase des Umbaus (`umbBm`) kostet alles 0.
 
@@ -288,7 +288,7 @@ Nach jeder gewonnenen Jahreszeit (außer Winter). Reiter: 👥 Team · 🧰 Umba
 ### 10.2 Profile (Decks) `daten/profile.json` → `04:DECKS`, `04:DECKRULE`
 Startdeck mit 16 Karten (`deckCards`, `grundDeck`: Gehege passend zu den 3 gewählten Lebensräumen + Grundgebäude). Themen-Profile
 bringen Themen- und Signatur-Karten und eine Regel mit Vorteil und Kehrseite:
-Grund (2× gratis neu ziehen) · Küste (Schwarm, Wüste −1 N) · Steppe (Herde stärker, 1-Feld +1 BP; seit 0.86a kein 4-Feld-Rabatt mehr) ·
+Grund (2× gratis neu ziehen) · Küste (Schwarm, Wüste −1 N) · Steppe (Herde stärker, Gastro +1 BP seit 0.9905a, vorher 1-Feld-Gehege +1 BP; seit 0.86a kein 4-Feld-Rabatt mehr) ·
 Dschungel (Trubel-Stress nur direkt daneben, Attraktion +1 BP) · Oase (+40 Taler je Zoo, Pflege −25 %, Eintritt −10 %) ·
 Freizeit (Attraktion −1 BP, +1 Team-Platz, Spezialisten +25 %) · Genießer (Eintritt +20 %, Shop −20 %, Pflege +25 %) ·
 Forscher (Meilensteine 1 Art weniger, 1 Karte weniger zur Auswahl) · Polar (Winterziel −15 %, Arktis ohne Winter-Bedingung, Sommerziel +15 %) ·
@@ -580,4 +580,10 @@ Referenzfall `51-gold-schimmernd`. 3. Show: Code bleibt (Trubel doppelt, höchst
   Alte Stress-Schilder in `07:labs` (Raubtier/Beute, Scheu/Trubel) entfallen, solange `bandsOn()` (außer mit Jagdrevier/Partyzoo).
 - **Kurzübersicht gebauter Gebäude** (`07:infoHtml`, `state.info`): `<!--paper-->` + `.pc-row.bmk` (Kärtchen `.pc-sm` mit `data-det`), Kopf `.bmh` = `bldName` (ohne Futter-Emoji) + Stufe + Merkmale + `fdBoxHtml` (Futter-Icons + ◯ je freiem Platz, `fdMaxK`);
   Zeile `.mkr` mit Wert, Nachbarn und allen Zoo-Faktoren des Gebäudes aus `mults` mit `icon`; `chipRow(…,noDet)` ohne „Details ▾“; Papier-Farben `.paper .mkc.*`. `setInfo` setzt `--mkc` auch für das angetippte Gebäude.
+
+## 34. 0.9905a
+- **Tutorial-Shop** (`07:tShopLk`): Schritte mit `btn` oder ungelesenen Häppchen (`_read`) ohne `leave` sperren alle Shop-Teile (`{tab:META.shopT,kind:'-'}`), bis Jasper fertig ist. `07:tutShopFix` (am Anfang von `08:shopHtml`): verlangt der Schritt `food`/`spec`, das nicht in `state.sack.opts`/`state.mappe.opts` liegt, ersetzt es `opts[0]`.
+- **Startdeck** (`04:deckCards`): Während des Baus gilt `habsNow()` = die gewählten Lebensräume (`01:DKHABS`); vorher lief der Bau mit den Lebensräumen des alten Laufs/Grund, dadurch galten Arktis-/Gebirgstiere als gesperrt (`habOff`) und Ersatz-Platzhalter wurden doppelt (2× Polarfuchs).
+  Ersatz `04:subPick`: ungenutzt+frei aus der Liste → ungenutzt+frei desselben Lebensraums (andere Größe, auch außerhalb `habsub`) → ungenutzt+frei aus einem anderen gewählten Lebensraum (gleiche Größe zuerst) → wie bisher. Kein Zufall.
+- **Safari-Ranger** (`steppe`, `01:costParts`): Gastro (`essen`) +1 BP statt 1-Feld-Gehege +1 BP; Herde +0,15 bleibt.
 

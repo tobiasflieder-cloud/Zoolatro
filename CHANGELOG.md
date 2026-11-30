@@ -5,6 +5,11 @@ Neueste Version oben. Nach 0.96 hat die Zählung neu begonnen: Auf 0.96 folgt 0.
 
 ---
 
+## 0.9905a · 30.11.2026 · Futtersack im Tutorial, Startdeck ohne Doppel, Safari-Ranger
+- 🎓 **Tutorial hängt nicht mehr im Futtersack:** Solange Jasper im Shop erklärt, ist nichts kaufbar. Verlangt Jasper ein bestimmtes Futter oder einen bestimmten Bewerber, liegt es immer im Sack bzw. in der Mappe.
+- 🎴 **Kein doppeltes Gehege im Startdeck:** Sind Ersatz-Tiere eines Lebensraums noch gesperrt, nimmt das Startdeck ein anderes freies Tier (andere Größe oder anderer gewählter Lebensraum) statt zweimal dasselbe, z. B. nicht mehr 2 Polarfüchse.
+- 🤠 **Safari-Ranger:** neue Kehrseite: Gastro-Gebäude kosten 1 BP mehr (vorher Gehege mit 1 Feld). Die stärkere Herde bleibt.
+
 ## 0.9904a · 30.11.2026 · Revier-Ring, Kurzübersicht gebauter Gehege, Tutorial-Schliff
 - 🦷 **Revier-Ring beim Beutetier:** Wählt man ein Beutetier (auch beim Umziehen), zeigt ein grün gestrichelter Ring um jedes Raubtier die Felder in genau 2 Feldern Abstand, wo es Revier-Bonus gäbe (ohne Zahlen). Die roten Stress-Felder direkt daneben bleiben. Das Revier-Band ist jetzt ebenfalls grün gestrichelt.
 - 🧹 Die alten Schilder „🦷 ×0,95“ und andere Stress-Schilder an Nachbarn sind weg, das zeigen jetzt Ring, rote Felder und Bänder.

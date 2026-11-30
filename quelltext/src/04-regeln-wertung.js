@@ -113,10 +113,16 @@ function gehege3(H){const out=[],used=new Set();for(const h of H){const all=[...
 const RQS1={...PROFIL_DATEN.startdeck.ersatz};
 const bldFix=(L,H)=>L.map(k=>CARDS[k]&&CARDS[k].rq&&!H.includes(CARDS[k].rq)?(RQS1[k]||'gruen'):k);
 function grundDeck(H){return gehege3(H).concat(bldFix(GRBLD,H))}
-const deckCards=(id,habs)=>{const D=DECKS[id]||DECKS.grund;if(!D.type&&habs)return grundDeck(habs);if(D.type&&!HAB[D.type]&&habs)return gehege3(habs).concat(bldFix([...(D.core||[]),...D.inn],habs));const d=deckCards0(id),H=habs||DEFHABS,used=new Set(d.filter(k=>k[0]!=='_'));
-  if(D.type&&HAB[D.type]){const oth=H.filter(h=>h!==D.type);let oi=0;return d.map(k=>{if(k[0]!=='_')return k;const n=+k.slice(2),h=oth[oi++%Math.max(1,oth.length)]||H[0],L=[...(HABSUB[h][n]||[]),...(HABSUB[h][1]||[]),...(HABSUB[h][2]||[])],pick=L.find(x=>!used.has(x)&&okK(x))||L.find(okK)||L[0];used.add(pick);return pick})}
+// 0.9905a: Ersatz-Gehege ohne Doppel: (1) ungenutzt+frei aus der Liste, (2) ungenutzt+frei desselben Lebensraums in anderer Größe, (3) ungenutzt+frei aus einem anderen gewählten Lebensraum (gleiche Größe zuerst), (4) wie bisher (Doppel/gesperrt). Kein Zufall.
+const subGeh=hb=>Object.keys(CARDS).filter(k=>{const c=CARDS[k];return c&&c.cat==='gehege'&&c.hab===hb&&!c.sig&&!c.gone&&!c.ms&&!c.jt&&!/[~#^]/.test(k)});
+const subPick=(L,h,n,used,H)=>{const ok=x=>!!x&&!!CARDS[x]&&!used.has(x)&&okK(x),ext=hb=>[...[n,1,2,3].flatMap(s=>(HABSUB[hb]&&HABSUB[hb][s])||[]),...subGeh(hb)];let p=L.find(ok)||ext(h).find(ok);
+  if(!p)for(const h2 of H||[]){if(h2===h)continue;const E=ext(h2);p=E.find(x=>ok(x)&&SHAPES[CARDS[x].shape].cells.length===n)||E.find(ok);if(p)break}
+  return p||L.find(okK)||L[0]};
+const deckCards=(id,habs)=>{const o=DKHABS;DKHABS=habs||o;try{return deckCards1(id,habs)}finally{DKHABS=o}};
+const deckCards1=(id,habs)=>{const D=DECKS[id]||DECKS.grund;if(!D.type&&habs)return grundDeck(habs);if(D.type&&!HAB[D.type]&&habs)return gehege3(habs).concat(bldFix([...(D.core||[]),...D.inn],habs));const d=deckCards0(id),H=habs||DEFHABS,used=new Set(d.filter(k=>k[0]!=='_'));
+  if(D.type&&HAB[D.type]){const oth=H.filter(h=>h!==D.type);let oi=0;return d.map(k=>{if(k[0]!=='_')return k;const n=+k.slice(2),h=oth[oi++%Math.max(1,oth.length)]||H[0],L=[...(HABSUB[h][n]||[]),...(HABSUB[h][1]||[]),...(HABSUB[h][2]||[])],pick=subPick(L,h,n,used,H);used.add(pick);return pick})}
   if(!habs)return d;const U=DEFHABS.filter(h=>!habs.includes(h)),N=NEWHABS.filter(h=>habs.includes(h)),RQS={bratwurst:'popcorn',delfinshow:'lehrpfad',baumschule:'gruen',wasserfall:'gruen',wasserloch:'gruen',oase:'gruen',beduinen:'popcorn',teestube:'popcorn',berghuette:'popcorn',glashaus:'turm',polarstation:'gruen',bergwacht:'gruen',seilbahn:'turm'};
-  return d.map(k=>{const rq=CARDS[k].rq;if(rq&&!habs.includes(rq))return RQS[k]||'gruen';const h=CARDS[k].hab;if(!h||habs.includes(h))return k;const to=N[U.indexOf(h)]||habs[Math.max(0,U.indexOf(h))%habs.length],n=Math.min(3,SHAPES[CARDS[k].shape].cells.length),L=[...(HABSUB[to][n]||[]),...(HABSUB[to][2]||[]),...(HABSUB[to][1]||[])],pick=L.find(x=>!used.has(x)&&okK(x))||L.find(okK)||L[0];used.add(pick);return pick})};
+  return d.map(k=>{const rq=CARDS[k].rq;if(rq&&!habs.includes(rq))return RQS[k]||'gruen';const h=CARDS[k].hab;if(!h||habs.includes(h))return k;const to=N[U.indexOf(h)]||habs[Math.max(0,U.indexOf(h))%habs.length],n=Math.min(3,SHAPES[CARDS[k].shape].cells.length),L=[...(HABSUB[to][n]||[]),...(HABSUB[to][2]||[]),...(HABSUB[to][1]||[])],pick=subPick(L,to,n,used,habs);used.add(pick);return pick})};
 const typeOfCard=c=>c.hab||c.cat;
 // Kampagne: jeder Zoo wird schwerer (Gelände, Felsen, Ereignisse, Ziele)
 // Godot-Vorbereitung 2b: Kampagne, Würfel-Pool, Felsen, Schrumpfen und Naturfelder stehen in daten/gelaende.json
