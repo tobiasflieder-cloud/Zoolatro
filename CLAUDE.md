@@ -107,6 +107,11 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
    Vorschlag: Ersatz wie in `gehege3`: erst ungenutzt + frei in passender Größe, dann ungenutzt + frei in anderer Größe desselben Lebensraums, dann ungenutzt + frei aus einem anderen gewählten Lebensraum; erst ganz zuletzt ein Doppel. Hinweis: dafür werden ggf. gesperrte Tiere nicht benutzt (bleibt so).
    Test: für alle Profile × mehrere Lebensraum-Kombinationen (mit Arktis/Gebirge, alles gesperrt und alles frei) kein doppeltes Gehege im Startdeck.
 
+3. **Safari-Ranger (Profil `steppe`) zu schwer** (Tobi 30.11.: zweimal direkt in Zoo 1 im Frühling gescheitert) – **noch kein Bauauftrag, Entscheidung offen.**
+   Heute: „＋ Herde stärker (+0,15 statt +0,1). － Gehege mit 1 Feld kosten 1 BP mehr.“ Startdeck (z. B. Wasser/Savanne/Wald): 1-Feld-Gehege sind gerade die billigen Starter (Affeninsel, Faultierhaus, Warzenschweine → je 2 BP),
+   dazu große Gehege (Giraffen 3 F, Gnu 4 F) → im Frühling kaum Tempo. Die Kehrseite trifft genau den Anfang.
+   Vorschläge: (A, empfohlen) „Gehege mit 1 Feld −1 B“ statt +1 BP (Thema bleibt, kein Tempo-Verlust); (B) „Wald-Gehege −1 N“ wie bei der Küste (Wüste −1 N); (C) +1 BP erst ab Zoo 2.
+
 **Promi-Namen vorläufig (0.9901a):** Wanda Wildnis (`tarnzelt`), Rocco Revier (`faehrte`), Rosa Rettung (`artengala`) – Tobi darf sie ändern (nur `daten/texte_de.json`).
 
 **Nach 0.9903a beobachten (Tutorial):** Ziele der freien Jahreszeiten – Bot (4 Tage, `MEAS=1 node tests/tut9903a.js`) liegt weit darüber: Zoo 1 Sommer 38 000 (Ziel seit 0.9904a 30 000), Herbst/Winter 155 000/516 000 (Ziel 45 000/70 000), Zoo 2 Sommer/Herbst/Winter 105 000/706 000/2,1 Mio. (14 000/40 000/60 000), Zoo 3 je ×4–7, Zoo 4 ×1,1–4; Vorschlag an Tobi, noch nicht geändert. Zoo 2 Frühling 1 200 (gemessen 1 563–1 710), Sprung Zoo 2 → Zoo 3, Länge des Tutorials (Stand wird nicht gespeichert – bei Bedarf speichern),
