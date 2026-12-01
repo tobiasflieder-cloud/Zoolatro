@@ -94,6 +94,13 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
 
 ## 6. Liste fürs nächste Bauen (wird 0.9906a) – erst bauen, wenn Tobi „bauen“ sagt
 
+1. **Kein Streik mehr bei Kasse im Minus** (Tobi 01.12.: „Spezialisten arbeiten trotzdem“, sonst ist z. B. der Genießer mit Pflege ×1,25 dauernd im Minus und ohne Team) – **noch kein Bauauftrag.**
+   Heute: `strike()` (Modul 01 Z. 64–69, `CTX.strike`) schaltet bei Taler < 0 alle Spezialisten ab (`evalB` Modul 04 Z. 266, `scoreZoo` Z. 358 und weitere `strike()`-Stellen, insgesamt 8).
+   Ändern: Streik ganz streichen (Spezialisten wirken immer). **Bleiben:** im Minus nichts kaufen, Zinsen (1 je 10 Schulden), Warnung „Kasse rutscht ins Minus“ (`mwarn`).
+   Texte anpassen bzw. streichen: Hinweis-Fenster `strikeNote` („🪧 Dein Team streikt“/„arbeitet wieder“), Fenster `modal==='strike'` (Modul 08 Z. ~341, Punkt „Dein Team streikt“ raus), Shop-Hinweis Schulden (Modul 08 Z. 32), Tipp `debt` (Modul 08 Z. 579),
+   Team-Fenster (Modul 07 Z. 275), Hinweis Modul 07 Z. 238, Spezialisten-Text Modul 11 Z. 201, Spekulant „−5 Taler jeden Tag, auch im Streik“ → „jeden Tag“ (`texte_de.json`), `docs/regeln.md` (Z. 74, 137, 243).
+   Tutorial: In `daten/tutorial.json` und der Tutorial-Tabelle steht nichts zum Streik (geprüft 01.12.); falls Jasper-Texte über Code-Hinweise (`hintCheck`, `debt`) den Streik nennen, dort mit anpassen. Test: Kasse −50, Spezialist mit `mult` wirkt weiter.
+
 **Nach 0.9905a beobachten:** Safari-Ranger mit Gastro +1 BP (Zoo 1 Frühling schaffbar?).
 
 **Promi-Namen vorläufig (0.9901a):** Wanda Wildnis (`tarnzelt`), Rocco Revier (`faehrte`), Rosa Rettung (`artengala`) – Tobi darf sie ändern (nur `daten/texte_de.json`).
