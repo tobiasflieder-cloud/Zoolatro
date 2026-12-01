@@ -94,7 +94,9 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
 
 ## 6. Liste fürs nächste Bauen (wird 0.9906a) – erst bauen, wenn Tobi „bauen“ sagt
 
-1. **Kein Streik mehr bei Kasse im Minus** (Tobi 01.12.: „Spezialisten arbeiten trotzdem“, sonst ist z. B. der Genießer mit Pflege ×1,25 dauernd im Minus und ohne Team) – **noch kein Bauauftrag.**
+**Bauauftrag erteilt (Tobi 01.12.): [docs/auftraege/0.9906a-kein-streik.md](docs/auftraege/0.9906a-kein-streik.md) – Punkt 1.**
+
+1. **Kein Streik mehr bei Kasse im Minus** (Tobi 01.12.: „Spezialisten arbeiten trotzdem“, sonst ist z. B. der Genießer mit Pflege ×1,25 dauernd im Minus und ohne Team) – **beauftragt mit 0.9906a.**
    Heute: `strike()` (Modul 01 Z. 64–69, `CTX.strike`) schaltet bei Taler < 0 alle Spezialisten ab (`evalB` Modul 04 Z. 266, `scoreZoo` Z. 358 und weitere `strike()`-Stellen, insgesamt 8).
    Ändern: Streik ganz streichen (Spezialisten wirken immer). **Bleiben:** im Minus nichts kaufen, Zinsen (1 je 10 Schulden), Warnung „Kasse rutscht ins Minus“ (`mwarn`).
    Texte anpassen bzw. streichen: Hinweis-Fenster `strikeNote` („🪧 Dein Team streikt“/„arbeitet wieder“), Fenster `modal==='strike'` (Modul 08 Z. ~341, Punkt „Dein Team streikt“ raus), Shop-Hinweis Schulden (Modul 08 Z. 32), Tipp `debt` (Modul 08 Z. 579),
