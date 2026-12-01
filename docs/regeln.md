@@ -71,7 +71,7 @@ Betrag, das sind die Zeilen in den Referenzfällen.
    **Lebensraum-Futter** (`run.fdl[hab]=n`, nur Gehege): `+2^(n−1)` B und N (`04:fdLvB`: Stufe 1 → +1, 2 → +2, 3 → +4 …).
 5. **Feste Boni und Faktor-Boni sammeln** (seit 0.76a Faktoren statt Prozente):
    - Förderprogramme `PROGS[id].per`, Werbung `ADS[id].per`, Spezialisten `SPEC[id].per`: liefern entweder feste `{a,s}` (sofort addiert)
-     oder einen Satz `{pa,ps,n}` (gesammelt). Spezialisten wirken nicht im **Streik** (Taler < 0 und Team nicht leer, `01:strike`).
+     oder einen Satz `{pa,ps,n}` (gesammelt). Spezialisten wirken immer, auch bei Taler < 0 (Streik seit 0.9906a gestrichen).
    - Ereignisse der Jahreszeit `EVENTS[id].per` (fest; Eventmanager schneidet Minus ab), Lauf-Boni `RUNB` (fest, × Anzahl).
    - Umrechnung `04:pctF`: Satz X → Faktor **×(1 + 0,8·X), gerundet auf 0,05** (0,15 → ×1,1 · 0,2 → ×1,15 · 0,25 → ×1,2 · 0,3 → ×1,25 ·
      0,4 → ×1,3 · 0,5 → ×1,4 · 0,6 → ×1,5); Abzüge bleiben (−0,1 → ×0,9). „Je Stück“ (`n`): Faktor hoch n.
@@ -134,7 +134,7 @@ Ergebnis `{a,s}` (kann negativ sein), dazu `st` (gestresst 0/1).
 5. **Zoo-Multiplikatoren** (`mults`, jeweils `ma` für B oder `ms` für N):
    - Karten-Multiplikator `c.mult(nb,bs)` (z. B. Verstärker),
    - **Gestresste Tiere**: N × `(1 − min(0,4; Anzahl·0,05))`,
-   - Förderprogramme, Werbung, Spezialisten mit `mult` (nicht im Streik),
+   - Förderprogramme, Werbung, Spezialisten mit `mult`,
    - nur Zoolatro: **Regenbogen** ×1,2^n B (Veredelungen `r` im Zoo), **Kronenfeld** ×1,3 B je Krone (`Z.crown`, `Z.crown2`), wenn
      darauf ein **Gehege mit ≥4 Feldern** steht, **Vielfalt oder Reinheit** (das Bessere, Abschnitt 4.3), Fernsehteam.
 6. `A2 = round(A·Π ma)`, `S2 = round(S·Π ms)`, beide mindestens 0. **Tagespunkte `total = A2 · S2`.**
@@ -240,7 +240,7 @@ mindestens 1. Dazu Extra-Baupunkte (`bpWish`), z. B. „früh geschafft“: je �
 - Dazu: Schuldzinsen (−1 je angefangene 10 Taler Minus), Kassenwart +3, Spekulant −5, Spenden-Prägung, Karawane, `tal`-Karten,
   Besuchersnack +1.
 - **Früh geschafft**: `EARLY_BONUS=5` Taler je übrigen Tag, Geschenk ab 2/3/4 Tagen (Futtersack/Umbau-Kiste/Profi-Mappe, `01:earlyReward`).
-- Unter 0 Taler: **Streik**, Spezialisten wirken nicht.
+- Unter 0 Taler: nichts kaufen (Geschenke abholen geht), Zinsen 1 Taler je 10 Schulden. Spezialisten wirken weiter (bis 0.9905a: Streik).
 
 ---
 
@@ -586,4 +586,8 @@ Referenzfall `51-gold-schimmernd`. 3. Show: Code bleibt (Trubel doppelt, höchst
 - **Startdeck** (`04:deckCards`): Während des Baus gilt `habsNow()` = die gewählten Lebensräume (`01:DKHABS`); vorher lief der Bau mit den Lebensräumen des alten Laufs/Grund, dadurch galten Arktis-/Gebirgstiere als gesperrt (`habOff`) und Ersatz-Platzhalter wurden doppelt (2× Polarfuchs).
   Ersatz `04:subPick`: ungenutzt+frei aus der Liste → ungenutzt+frei desselben Lebensraums (andere Größe, auch außerhalb `habsub`) → ungenutzt+frei aus einem anderen gewählten Lebensraum (gleiche Größe zuerst) → wie bisher. Kein Zufall.
 - **Safari-Ranger** (`steppe`, `01:costParts`): Gastro (`essen`) +1 BP statt 1-Feld-Gehege +1 BP; Herde +0,15 bleibt.
+
+## 35. 0.9906a
+- **Kein Streik:** `strike`/`CTX.strike` gestrichen, Spezialisten (`per`, `mult`, `hasSpec`, Team-Anzeige, Auszählung) wirken immer. Im Minus bleiben Kaufsperre, Zinsen, Warnung `mwarn` und rote Kasse.
+  `01:debtNote` (statt `strikeNote`): beim ersten Mal ins Minus Fenster `modal==='strike'` (Kaufsperre + Zinsen), später kurzer Hinweis „🪙 Kasse im Minus“.
 

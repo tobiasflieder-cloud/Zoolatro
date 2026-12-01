@@ -5,6 +5,11 @@ Neueste Version oben. Nach 0.96 hat die Zählung neu begonnen: Auf 0.96 folgt 0.
 
 ---
 
+## 0.9906a · 01.12.2026 · Kein Streik mehr bei Kasse im Minus
+- 🎖️ **Spezialisten arbeiten immer:** Rutscht die Kasse ins Minus, wirkt dein Team weiter (vorher streikte es und brachte gar nichts).
+- 🪙 Unverändert im Minus: Du kannst nichts kaufen (Geschenke abholen geht), Schulden kosten Zinsen (1 Taler je 10), die Warnung vor dem Tagesende und die rote Kasse bleiben. Das Fenster beim ersten Mal im Minus nennt nur noch Kaufsperre und Zinsen.
+- Spekulant: „−5 Taler jeden Tag“ (der Zusatz „auch im Streik“ entfällt).
+
 ## 0.9905a · 30.11.2026 · Futtersack im Tutorial, Startdeck ohne Doppel, Safari-Ranger
 - 🎓 **Tutorial hängt nicht mehr im Futtersack:** Solange Jasper im Shop erklärt, ist nichts kaufbar. Verlangt Jasper ein bestimmtes Futter oder einen bestimmten Bewerber, liegt es immer im Sack bzw. in der Mappe.
 - 🎴 **Kein doppeltes Gehege im Startdeck:** Sind Ersatz-Tiere eines Lebensraums noch gesperrt, nimmt das Startdeck ein anderes freies Tier (andere Größe oder anderer gewählter Lebensraum) statt zweimal dasselbe, z. B. nicht mehr 2 Polarfüchse.

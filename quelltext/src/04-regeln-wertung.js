@@ -263,7 +263,7 @@ function evalB(b,bs,idx,parts){const c=K(b),nb=nbrs(b,idx);let a=c.a,s=c.s,stN=0
   for(const id of CTX.progs)pctAdd(PROGS[id].name,PROGS[id].per&&PROGS[id].per(b,c,nb));
   for(const id of CTX.ads)pctAdd(ADS[id].name,ADS[id].per&&ADS[id].per(b,c,nb));
   for(const ev of CTX.ev||[]){const E=EVENTS[ev.id],e=E&&E.per&&E.per(b,c,ev.k||1),em=hasSpec('eventmanager');if(e)add(ev.n||E.name,em?Math.max(0,e.a||0):e.a,em?Math.max(0,e.s||0):e.s)}
-  if(!strike())for(const id of CTX.spec||[]){const S=SPEC[id];if(!S)continue;const e=S.per&&S.per(b,c,nb,bs);pctAdd(e&&['gastro','gaertner','animateur'].includes(id)?`${S.name} (${(e.a||e.s)/2} andere ${(e.a||e.s)===2?'Art':'Arten'} daneben)`:e&&e.l?`${S.icon} ${S.name} (${e.l})`:e&&e.ic?`${S.icon} ${S.name}`:S.name,e)}
+  for(const id of CTX.spec||[]){const S=SPEC[id];if(!S)continue;const e=S.per&&S.per(b,c,nb,bs);pctAdd(e&&['gastro','gaertner','animateur'].includes(id)?`${S.name} (${(e.a||e.s)/2} andere ${(e.a||e.s)===2?'Art':'Arten'} daneben)`:e&&e.l?`${S.icon} ${S.name} (${e.l})`:e&&e.ic?`${S.icon} ${S.name}`:S.name,e)}
   for(const id in CTX.boni||{}){const R=RUNB[id],n=CTX.boni[id],e=R&&n&&R.per(b,c);if(e)add(R.name+(n>1?' ×'+n:''),(e.a||0)*n,(e.s||0)*n)}
   // 0.76a: Prozent-Boni werden Faktoren ×(1+0,8·X) (gerundet auf 0,05) und nacheinander multipliziert; je Stück hoch n
   if(vs.has('futterkueche')&&c.cat==='gehege')pct.push(['🧑‍🍳 Chef Carmen',1,1.5,1]);if(vs.has('artengala')&&c.cat==='gehege'&&c.tags.includes('bedroht'))pct.push(['🩺 Rosa Rettung',1,1.5,1]);if(wq&&c.cat!=='verst'&&CTX.winter)pct.push(['🧗 Sven Frost',1.2,1.2,1]);if(c.cat==='gehege'&&c.hab==='wasser'){const aq=cnt(nb,n=>n.key==='aquarium');if(aq)pct.push(['🐠 Aquarium'+(aq>1?' ×'+aq:''),1,pctF(.2),aq])}if(vs.has('besucherlotse')&&c.cat!=='verst')pct.push(['🤳 Mia Megaviral',1.5,1,1]);
@@ -355,7 +355,7 @@ function scoreZoo0(bs,idx,A,S,steps,mults){STRZ=strzNow();const V=bs.map(b=>eval
   if(stZ)mults.push({id:null,label:`Gestresste Tiere: ${stZ}`,icon:'😣',ms:+(1-Math.min(STRMAX,stZ*STRZ)).toFixed(2)});
   for(const id of CTX.progs){const m=PROGS[id].mult&&PROGS[id].mult(bs);if(m)mults.push({id:null,label:PROGS[id].name,icon:PROGS[id].icon,...m})}
   for(const id of CTX.ads){const m=ADS[id].mult&&ADS[id].mult(bs);if(m)mults.push({id:null,label:ADS[id].name,icon:ADS[id].icon,...m})}
-  if(!strike())for(const id of CTX.spec||[]){const S=SPEC[id],m=S&&S.mult&&S.mult(bs);if(m)mults.push({id:null,label:S.name,icon:S.icon,spec:id,...m})}
+  for(const id of CTX.spec||[]){const S=SPEC[id],m=S&&S.mult&&S.mult(bs);if(m)mults.push({id:null,label:S.name,icon:S.icon,spec:id,...m})}
   if(CTX.zl){const Z=CTX.zl,rb=bs.reduce((t,b)=>t+edN(b,'r'),0);if(rb)mults.push({id:null,label:rb>1?`Regenbogen ×${rb}`:'Regenbogen',icon:'🌈',ma:+Math.pow(1.2,rb).toFixed(2)});
     // 0.9902a: Kronenfeld nur aus dem echten Zoo (state.zl, nicht aus einer alten CTX-Kopie), Stufenwert frisch; auf Stufen mit „keine Krone“ zählt nur ein gekauftes (crown2)
     {try{CROWNF=stW('krone',1.3);PURN=stW('reinheit',4)}catch(e){}}

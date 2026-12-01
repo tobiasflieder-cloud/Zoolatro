@@ -92,16 +92,9 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
 - GitHub Pages: Die Veröffentlichung („pages build and deployment“) kann auf GitHubs Seite mit `startup_failure` scheitern oder in der Warteschlange hängen
   (so bei 0.78a). Dann Lauf abbrechen und mit dem nächsten echten Commit neu auslösen; Stand prüfen über die Actions-Liste.
 
-## 6. Liste fürs nächste Bauen (wird 0.9906a) – erst bauen, wenn Tobi „bauen“ sagt
+## 6. Liste fürs nächste Bauen (wird 0.9907a) – erst bauen, wenn Tobi „bauen“ sagt
 
-**Bauauftrag erteilt (Tobi 01.12.): [docs/auftraege/0.9906a-kein-streik.md](docs/auftraege/0.9906a-kein-streik.md) – Punkt 1.**
-
-1. **Kein Streik mehr bei Kasse im Minus** (Tobi 01.12.: „Spezialisten arbeiten trotzdem“, sonst ist z. B. der Genießer mit Pflege ×1,25 dauernd im Minus und ohne Team) – **beauftragt mit 0.9906a.**
-   Heute: `strike()` (Modul 01 Z. 64–69, `CTX.strike`) schaltet bei Taler < 0 alle Spezialisten ab (`evalB` Modul 04 Z. 266, `scoreZoo` Z. 358 und weitere `strike()`-Stellen, insgesamt 8).
-   Ändern: Streik ganz streichen (Spezialisten wirken immer). **Bleiben:** im Minus nichts kaufen, Zinsen (1 je 10 Schulden), Warnung „Kasse rutscht ins Minus“ (`mwarn`).
-   Texte anpassen bzw. streichen: Hinweis-Fenster `strikeNote` („🪧 Dein Team streikt“/„arbeitet wieder“), Fenster `modal==='strike'` (Modul 08 Z. ~341, Punkt „Dein Team streikt“ raus), Shop-Hinweis Schulden (Modul 08 Z. 32), Tipp `debt` (Modul 08 Z. 579),
-   Team-Fenster (Modul 07 Z. 275), Hinweis Modul 07 Z. 238, Spezialisten-Text Modul 11 Z. 201, Spekulant „−5 Taler jeden Tag, auch im Streik“ → „jeden Tag“ (`texte_de.json`), `docs/regeln.md` (Z. 74, 137, 243).
-   Tutorial: In `daten/tutorial.json` und der Tutorial-Tabelle steht nichts zum Streik (geprüft 01.12.); falls Jasper-Texte über Code-Hinweise (`hintCheck`, `debt`) den Streik nennen, dort mit anpassen. Test: Kasse −50, Spezialist mit `mult` wirkt weiter.
+**Nach 0.9906a beobachten:** ohne Streik – rutschen Genießer/teure Profile jetzt zu oft und zu tief ins Minus (Zinsen genug Bremse)?
 
 **Nach 0.9905a beobachten:** Safari-Ranger mit Gastro +1 BP (Zoo 1 Frühling schaffbar?).
 
@@ -135,6 +128,8 @@ Feedback per Online-Formular (vor Veröffentlichung, mit Datenschutz-Hinweis) ·
 am 1. Wintertag werden 2 zufällige Tiere ausgewildert (Gehege und Karte weg); Bauverbot für Gastro, Attraktionen oder Naturschutz.
 
 ## 7. Erledigt (zuletzt)
+
+- **0.9906a** ([Auftrag](docs/auftraege/0.9906a-kein-streik.md), Regeln `docs/regeln.md` 35): Streik gestrichen (`strike`, `CTX.strike`, alle Abfragen in `evalB`/`scoreZoo`/`hasSpec`/Team/Auszählung), `strikeNote` → `debtNote` (Fenster `strike` nur Kaufsperre + Zinsen, danach Hinweis „🪙 Kasse im Minus“), Texte ohne Streik. Test neu `jsd9906a.js`. Referenzfälle mit `aktualisiere`: nur 03 und 15 geändert (Kasse −2 bzw. −39 mit Team, früher Streik; Gesamt 227 900 → 368 804, 109 935 → 112 029).
 
 - **0.9905a** ([Auftrag](docs/auftraege/0.9905a-futtersack-startdeck-safari.md), Regeln `docs/regeln.md` 34): Tutorial-Shop gesperrt bei Erklär-Schritten (`tShopLk`), Absicherung `tutShopFix` (Futter/Bewerber); Startdeck `DKHABS` (Lebensräume beim Deckbau, Ursache der Doppel) + `subPick`/`subGeh`;
   Safari-Ranger Gastro +1 BP (`costParts`, `profile.json`). Test neu `jsd9905a.js` (Gegenprobe: alter Stand mit 2× Polarfuchs).

@@ -1563,9 +1563,9 @@
  ]
 },
 "erwartet":{
- "A": 315,
+ "A": 321,
  "S": 349,
- "total": 109935,
+ "total": 112029,
  "mults": [
   {
    "label": "Zoo-Stiftung",
@@ -1806,7 +1806,7 @@
   },
   {
    "id": 10,
-   "a": 10,
+   "a": 14,
    "s": 0,
    "parts": [
     [
@@ -1815,8 +1815,13 @@
      0
     ],
     [
+     "Animateur (1 andere Art daneben)",
+     2,
+     0
+    ],
+    [
      "★ Goldenes Feld: zählt doppelt",
-     5,
+     7,
      0
     ]
    ]
@@ -1974,12 +1979,17 @@
   },
   {
    "id": 17,
-   "a": 7,
+   "a": 9,
    "s": 0,
    "parts": [
     [
      "Kartenbonus",
      1,
+     0
+    ],
+    [
+     "Animateur (1 andere Art daneben)",
+     2,
      0
     ]
    ]

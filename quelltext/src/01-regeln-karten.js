@@ -1,12 +1,12 @@
 //@@ modul: 01-regeln-karten
 //ENGINE-START
 let VERTAP={n:0,t:0};
-const VERSION='0.9905a';
+const VERSION='0.9906a';
 // 0.66a Neuigkeiten: gleiche Texte wie CHANGELOG.md (nur die letzten Versionen). Bei jedem Bauen oben ergänzen.
 const CHANGES=[
+ {v:'0.9906a',d:'01.12.2026',t:'Kein Streik mehr',i:['🎖️ Deine Spezialisten arbeiten jetzt auch, wenn die Kasse im Minus ist. Im Minus kannst du weiter nichts kaufen und zahlst Zinsen.']},
  {v:'0.9905a',d:'30.11.2026',t:'Startdeck, Safari-Ranger, Tutorial',i:['🎴 Im Startdeck liegt kein Gehege mehr doppelt, wenn Ersatz-Tiere gesperrt sind (z. B. 2 Polarfüchse mit Arktis).','🤠 Safari-Ranger: Statt der 1-Feld-Gehege kosten jetzt Gastro-Gebäude 1 BP mehr.','🎓 Tutorial: Im Sommer-Shop lässt sich der Futtersack erst kaufen, wenn Jasper fertig erklärt hat, das Steppenheu liegt sicher drin.']},
- {v:'0.9904a',d:'30.11.2026',t:'Revier-Ring, Kurzübersicht, Tutorial-Schliff',i:['🦷 Beim Legen eines Beutetiers zeigt ein grün gestrichelter Ring um jedes Raubtier, wo es Revier-Bonus gäbe. Die alten 🦷-Schilder sind weg.','📋 Antippen eines Gebäudes zeigt eine aufgeräumte Kurzübersicht: Futter als Kästchen, Zoo-Faktor mit Symbol, Details über das Kärtchen links.','🎓 Tutorial: Sommerziel im ersten Zoo höher, keine Waldtiere im Pantanal, die große Karte bleibt am Handy ganz sichtbar.']},
- {v:'0.9903a',d:'29.11.2026',t:'Neues Tutorial, Merkmal-Bänder',i:['🎓 Neues Tutorial: eine kleine Weltreise mit 4 Zoos und 4 Tagen je Jahreszeit. Jasper führt Sie durchs Pantanal und durch einen Zoo an der Bucht in Europa, Zoo 3 und 4 spielen Sie allein.','🔗 Merkmal-Bänder: Beim Platzieren und beim Antippen leuchtet zwischen Partnern ein Band mit dem Faktor (Show orange, Ruhe blau, Versteck grün, Revier gestrichelt).','😣 Gestresste Tiere zeigen dauerhaft ein rotes Band zu ihrem Auslöser.']}];
+ {v:'0.9904a',d:'30.11.2026',t:'Revier-Ring, Kurzübersicht, Tutorial-Schliff',i:['🦷 Beim Legen eines Beutetiers zeigt ein grün gestrichelter Ring um jedes Raubtier, wo es Revier-Bonus gäbe. Die alten 🦷-Schilder sind weg.','📋 Antippen eines Gebäudes zeigt eine aufgeräumte Kurzübersicht: Futter als Kästchen, Zoo-Faktor mit Symbol, Details über das Kärtchen links.','🎓 Tutorial: Sommerziel im ersten Zoo höher, keine Waldtiere im Pantanal, die große Karte bleibt am Handy ganz sichtbar.']}];
 let NEWSPEND=0;
 function showNews(){let o=document.getElementById('newsOv');if(o)o.remove();o=document.createElement('div');o.id='newsOv';o.className='newsov';
   o.innerHTML=`<div class="newsbox"><h2>📜 Neu in Zoolatro ${VERSION}</h2>${CHANGES.map((c,j)=>`<div class="newsv${j?' old':''}"><h3>${c.v} · ${c.t}<small>${c.d}</small></h3><ul>${c.i.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}<button class="btn main big" id="newsOk">Los geht’s</button></div>`;
@@ -61,15 +61,13 @@ const edgeN=b=>cnt(b.cells,([q,r])=>isEdge(q,r));
 const RARW={gewöhnlich:10,selten:5,'sehr selten':2,promi:3,winter:0,saison:0,meilenstein:0,signatur:0,spezial:0};
 const SEANAME=['Frühling','Sommer','Herbst','Winter'];
 let CTX={winter:false,season:0,progs:[],ads:[],ev:[],boni:{},spec:[]};
-// Streik: ist die Kasse im Minus, arbeiten die Spezialisten nicht (der Spekulant kostet trotzdem)
-const strike=()=>!!(CTX.strike&&CTX.strike());
-// Hinweis, wenn die Kasse ins Minus rutscht (beim allerersten Mal als Fenster) oder wieder auf 0 steigt
-function strikeNote(before){if(!state||state.mode==='tut')return;const was=before<0,now=state.money<0;if(was===now)return;const team=(state.spec||[]).length>0;
-  if(now&&!META.strikeSeen){META.strikeSeen=1;saveMeta();modal='strike';return}if(!team)return;
-  state.msg=now?{title:'🪧 Dein Team streikt',text:'Die Kasse ist im Minus. Deine Spezialisten wirken nicht, bis du wieder bei 0 Talern bist.'}:{title:'✅ Dein Team arbeitet wieder',text:'Die Kasse ist wieder im Plus, deine Spezialisten wirken wieder.'};const m=state.msg;setTimeout(()=>{if(state&&state.msg===m){state.msg=null;render()}},4000)}
+// Hinweis, wenn die Kasse ins Minus rutscht (beim allerersten Mal als Fenster, sonst kurz). 0.9906a: Spezialisten wirken immer, auch im Minus
+function debtNote(before){if(!state||state.mode==='tut')return;if(before<0||state.money>=0)return;
+  if(!META.strikeSeen){META.strikeSeen=1;saveMeta();modal='strike';return}
+  state.msg={title:'🪙 Kasse im Minus',text:'Du kannst nichts kaufen und zahlst Zinsen, bis du wieder bei 0 bist.'};const m=state.msg;setTimeout(()=>{if(state&&state.msg===m){state.msg=null;render()}},4000)}
 const derive=(p,o)=>{const n=Object.create(p);for(const k in o)Object.defineProperty(n,k,{value:o[k],writable:true,enumerable:true,configurable:true});return n};
 const baseK=k=>(CARDS[k]&&CARDS[k].base)||k;
-const hasSpec=id=>(CTX.spec||[]).includes(id)&&!strike();
+const hasSpec=id=>(CTX.spec||[]).includes(id);
 const sea=i=>CTX.season===i;
 // 0.94: Umbau „Lebensraum ändern“/„Alles neu“: b.hab überschreibt den Lebensraum der Karte
 const HABC=new Map(),K=n=>{const c=CARDS[n.key];if(!n.hab||!c||c.hab===n.hab)return c;const k=n.key+'@'+n.hab;let x=HABC.get(k);if(!x){x={...c,hab:n.hab};HABC.set(k,x)}return x};

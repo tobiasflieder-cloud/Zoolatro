@@ -1501,15 +1501,15 @@
  ]
 },
 "erwartet":{
- "A": 530,
- "S": 430,
- "total": 227900,
+ "A": 548,
+ "S": 673,
+ "total": 368804,
  "mults": [
   {
-   "label": "Gestresste Tiere: 1",
+   "label": "Beute-Kennerin",
    "id": null,
    "ma": null,
-   "ms": 0.95
+   "ms": 1.42
   },
   {
    "label": "Kronenfeld",
@@ -1651,11 +1651,6 @@
      "🌿 Versteck: ×1,8",
      2,
      2
-    ],
-    [
-     "😣 Gestresst (Raubtier daneben): Zoo ×0,95 Natur",
-     0,
-     0
     ],
     [
      "🌾 Herde aus 5 ×1,45",
@@ -1930,14 +1925,30 @@
   },
   {
    "id": 12,
-   "a": 1,
-   "s": 0,
-   "parts": []
+   "a": 3,
+   "s": 1,
+   "parts": [
+    [
+     "Gastro-Chef (2 andere Arten daneben)",
+     4,
+     0
+    ],
+    [
+     "🍔 Ensemble Food Corner ×1,25",
+     1,
+     0
+    ],
+    [
+     "❄️ Platzprüfung: nur die Hälfte",
+     -2,
+     0
+    ]
+   ]
   },
   {
    "id": 13,
-   "a": 5,
-   "s": 0,
+   "a": 4,
+   "s": 1,
    "parts": [
     [
      "Kartenbonus",
@@ -1953,8 +1964,8 @@
   },
   {
    "id": 14,
-   "a": 5,
-   "s": 0,
+   "a": 11,
+   "s": 3,
    "parts": [
     [
      "Kartenbonus",
@@ -1962,8 +1973,13 @@
      0
     ],
     [
+     "Gastro-Chef (4 andere Arten daneben)",
+     8,
+     0
+    ],
+    [
      "🍔 Ensemble Food Corner ×1,25",
-     1,
+     2,
      0
     ]
    ]
@@ -2012,7 +2028,7 @@
   },
   {
    "id": 16,
-   "a": 4,
+   "a": 9,
    "s": 1,
    "parts": [
     [
@@ -2021,8 +2037,13 @@
      0
     ],
     [
+     "Gastro-Chef (2 andere Arten daneben)",
+     4,
+     0
+    ],
+    [
      "🍔 Ensemble Food Corner ×1,25",
-     1,
+     2,
      0
     ]
    ]
@@ -2111,9 +2132,14 @@
   },
   {
    "id": 21,
-   "a": 2,
-   "s": 0,
+   "a": 3,
+   "s": 1,
    "parts": [
+    [
+     "Gastro-Chef (2 andere Arten daneben)",
+     4,
+     0
+    ],
     [
      "🍔 Ensemble Food Corner ×1,25",
      1,
@@ -2121,8 +2147,8 @@
     ],
     [
      "❄️ Platzprüfung: nur die Hälfte",
-     -1,
-     0
+     -2,
+     -1
     ]
    ]
   },
@@ -2150,8 +2176,8 @@
   },
   {
    "id": 23,
-   "a": 6,
-   "s": 0,
+   "a": 8,
+   "s": 3,
    "parts": [
     [
      "Kartenbonus",
@@ -2159,8 +2185,13 @@
      0
     ],
     [
+     "Gastro-Chef (2 andere Arten daneben)",
+     4,
+     0
+    ],
+    [
      "🍔 Ensemble Food Corner ×1,25",
-     1,
+     2,
      0
     ]
    ]
@@ -2228,8 +2259,8 @@
   },
   {
    "id": 27,
-   "a": 6,
-   "s": 1,
+   "a": 5,
+   "s": 2,
    "parts": [
     [
      "Kartenbonus",
@@ -2298,8 +2329,8 @@
   },
   {
    "id": 30,
-   "a": 7,
-   "s": 0,
+   "a": 4,
+   "s": 3,
    "parts": [
     [
      "Kartenbonus",

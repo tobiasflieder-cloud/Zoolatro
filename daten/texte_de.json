@@ -181,7 +181,7 @@
 "eventmanager":{"name":"Eventmanagerin"},
 "zwilling":{"name":"Zwillingsforscher"},
 "polier":{"name":"Polier"},
-"spekulant":{"name":"Spekulant","fx":["×1,3 B|für den ganzen Zoo","−5 Taler|jeden Tag, auch im Streik"]},
+"spekulant":{"name":"Spekulant","fx":["×1,3 B|für den ganzen Zoo","−5 Taler|jeden Tag"]},
 "direktor":{"name":"Zoodirektorin","fx":["×1,15 B|für den ganzen Zoo","×1,15 N|für den ganzen Zoo"]},
 "z_wald":{"name":"Waldläuferin"},
 "z_wasser":{"name":"Gezeitenforscher"},
