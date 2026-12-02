@@ -94,6 +94,17 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
 
 ## 6. Liste fürs nächste Bauen (wird 0.9907a) – erst bauen, wenn Tobi „bauen“ sagt
 
+1. **Ausbau-Vorschau noch im alten Look** (Tobi 02.12., Screenshot Affeninsel → Stufe II) – **noch kein Bauauftrag.**
+   Ursache: Die neue Kurzübersicht (0.9904a, `.bmk`, Modul 07 Z. ~296) gilt nur fürs Antippen gebauter Gebäude. Beim Ausbauen (🔨/↑ auf ein Gebäude) läuft der eigene Zweig `if(h&&h.up)` (Modul 07 Z. 284): dunkler Kasten, „⬆ Ausbau: …“, `resHtml` mit Knopf „Details ▴“.
+   Vorschlag: gleiches Gerüst wie die Kurzübersicht (Papier, links Kärtchen mit ▾/▴ für Details, oben Name + „I → II“ + Merkmal-Symbole + Futter-Kästchen), darunter Zuwachs eigenes Gehege „+14 B +6 N“ und Zoo-Zuwachs „Zoo +18 B +9 N“, dann die Chips; Schneekönig-Zeile und „x BP, braucht keinen neuen Platz …“ bleiben unten. Kein „Details“-Knopf mehr.
+   Gleich mitprüfen: andere Vorschau-Zweige in `infoHtml` (Umziehen `mv`, Umbau-Vorschau `umbPrevHtml`), ob dort noch der alte Kasten erscheint – dann ebenso umstellen.
+
+2. **Zoo plötzlich gedreht („gespiegelt“)** (Tobi 02.12.: bei Fliv mitten im Lauf, Screenshot Winter Tag 1) – **noch kein Bauauftrag.**
+   Ursache (Code): Ob das Gelände hochkant gedreht wird, entscheidet `viewRotFor` (Modul 05 Z. 63) **bei jedem `computeView`** neu aus Bildschirmgröße und Höhe des Info-Kastens oben (`ov`). `computeView` läuft beim Zoo-Start, beim Laden des Spielstands (Modul 09 Z. 4, z. B. App wieder geöffnet), bei jedem `resize` (am Handy auch, wenn die Adressleiste/Tastatur ein- oder ausfährt; Modul 07 Z. 548) und bei Gelände-Erweiterung (Modul 08 Z. 99).
+   Ist der Info-Kasten in dem Moment höher oder niedriger (Winter-Chips, Hinweis), kippt die Entscheidung → das Brett steht auf einmal um 90° gedreht da. Die Arktis-Zone (`state.north`) bleibt dabei zum Glück fest.
+   Vorschlag: Drehung **einmal je Zoo** festlegen und in `state.vrot` speichern (beim Zoo-Start, wie `state.north`); Laden nimmt `state.vrot`; `resize` rechnet nur neu, wenn sich Hoch-/Querformat wirklich ändert (`body.land` wechselt), nicht bei kleinen Höhenänderungen. Alte Spielstände ohne `vrot`: einmal beim Laden berechnen und speichern.
+   Test: Zoo starten, Info-Kasten-Höhe ändern / `resize` mit leicht anderer Höhe / Speichern+Laden → `ROT` bleibt gleich; Wechsel hoch→quer→hoch darf neu entscheiden.
+
 **Nach 0.9906a beobachten:** ohne Streik – rutschen Genießer/teure Profile jetzt zu oft und zu tief ins Minus (Zinsen genug Bremse)?
 
 **Nach 0.9905a beobachten:** Safari-Ranger mit Gastro +1 BP (Zoo 1 Frühling schaffbar?).
