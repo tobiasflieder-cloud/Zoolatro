@@ -105,6 +105,26 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
    Vorschlag: Drehung **einmal je Zoo** festlegen und in `state.vrot` speichern (beim Zoo-Start, wie `state.north`); Laden nimmt `state.vrot`; `resize` rechnet nur neu, wenn sich Hoch-/Querformat wirklich ändert (`body.land` wechselt), nicht bei kleinen Höhenänderungen. Alte Spielstände ohne `vrot`: einmal beim Laden berechnen und speichern.
    Test: Zoo starten, Info-Kasten-Höhe ändern / `resize` mit leicht anderer Höhe / Speichern+Laden → `ROT` bleibt gleich; Wechsel hoch→quer→hoch darf neu entscheiden.
 
+3. **Frühling auf Stufe 5 zu hart** (Tobi 03./07.12.: Sterneköchin mit Dschungel/Wasser/Savanne 3× im Frühling von Zoo 1 gescheitert, Stufe 4 ging dank ×2-Feld) – **Entscheidung offen.**
+   Stufe 5 nimmt genau die Start-Hilfen weg: kein Gold-/Kronenfeld, nur 9 Naturfelder, keine Wünsche, dazu (ab Stufe 4) Tag 1 jeder Jahreszeit 1 BP weniger; Frühlingsziel selbst wird nicht erhöht (`stTF` Frühling 1).
+   Sterneköchin (`geniesser`, Typ `essen`): Startdeck = 9 Gehege (3 je Lebensraum, `gehege3`) + 7 Gebäude, davon 6 Gastro → wenig Kombos am Anfang.
+   Vorschläge: (A, Tobis Idee) **Frühling ist kein Aus mehr:** verfehlt = es geht weiter, nur ohne Frühlings-Boni (Früh-geschafft, Shop-Geschenk o. Ä.). (B) **Fehlbetrag wandert mit:** verfehlt man den Frühling, kommt der fehlende Rest aufs Sommerziel (Spannung bleibt, kein Spielende). (C) Frühlingsziel Zoo 1 senken / Stufe 5 erst ab Sommer greifen lassen (BP-Abzug und Gold/Krone im Frühling von Zoo 1 noch da).
+   (Tobi nannte „ca. 3 000“ – heute Zoo 1 Frühling Grundstufe 1 500; mit Profil/Einstieg ggf. anders, vor dem Bauen im Spiel nachsehen.)
+
+4. **Profile neu ausrichten, Lebensräume mit Fokus** (Tobi 07.12.) – **Entscheidung offen, erst besprechen.**
+   Heute: Lebensraum-Profile (Kapitänin, Safari, Dschungel, Oase, Polar, Alpen) = 6 eigene Karten + Kern + Ersatz-Tiere; Gebäude-Profile (Zirkus, Sterneköchin, Biologin) = `gehege3` (9 Gehege) + 7 Gebäude, davon 6 aus der eigenen Gruppe.
+   Idee: in allen Profilen mindestens ~10 Gehege und höchstens ~6 Gebäude; Gebäude-Profile mit nur 3–4 eigenen Spezial-Gebäuden. Lebensräume mit klarer Rolle (Vorschlag: Wasser = Nachbarschaft/Schwarm, Savanne = Herde, Wald = Show & Freundschaften, Wüste = wenig Natur/viel B, Arktis = Winter, Gebirge = Felsen/Rand) – vieles davon gibt es schon über `habRule`, müsste in Karten/Profilen deutlicher werden.
+
+5. **Keine Freundschafts-Paare im Startdeck** (Tobi 07.12.: „Papagei, Affen Kombi nicht im Startdeck“) – **noch kein Bauauftrag.**
+   Ursache: `FRIENDS` (Modul 09 Z. 328) enthält `['affen','papageien']`; Grunddeck nimmt für Wald nach `grund_vorzug` Affen (1 F) + Papageien (2 F) → Freundschaft ab Tag 1. Gleiches gilt für **Zebras + Giraffen** (Savanne) und im Dschungel-Profil (`inn` hat Affen und Papageien).
+   Vorschlag: `gehege3`/`deckCards` meiden zwei Freunde im Startdeck (zweites Tier der gleichen Größe aus dem Lebensraum nehmen, z. B. Eulen statt Papageien, Warzenschweine/Gnu statt Giraffen); Lebensraum-Profile: `inn` so ändern, dass kein Paar drin ist. Mit Tobi klären: nur Affe/Papagei oder alle Freundschaften?
+
+6. **Effekte von außerhalb des Geländes** (Tobi 07.12., Beispiel Autobahn → Stress) – **Idee, Entscheidung offen.**
+   Vorschlag: neue Weltreise-Auflagen „Lage“ in `auflagen.json`: eine Seite des Geländes grenzt an etwas (Streifen außerhalb des Bretts gezeichnet). Negativ: 🛣️ Autobahn – Gehege an diesem Rand gestresst (×0,95 N wie Stress) bzw. scheue Tiere dort ×0,5; positiv: 🌲 Wald/🏞️ See am Rand – scheue Tiere dort Ruhe-Bonus, Gastro am Rand zur 🚉 Bahnstation +B. Seite fest je Zoo (an `state.vrot`/`north` koppeln, siehe Punkt 2).
+
+7. **Englische Übersetzung** (Tobi 07.12.) – **größeres Vorhaben, Plan nötig.**
+   Stand: Namen/Texte großteils in `daten/texte_de.json` (`TXT.de`) und `tutorial.json`, aber viele Sätze stehen noch direkt im Code (Modul 07/08/10/11). Schritte: (1) restliche Texte aus dem Code nach `texte_de.json` ziehen (Textvergleich `tests/textvergleich.sh`), (2) `texte_en.json` + `tutorial_en` anlegen, Sprachschalter im Menü (`META.lang`), (3) Übersetzung (Claude) + Durchsicht durch Tobi. Reihenfolge und Umfang mit Tobi klären.
+
 **Nach 0.9906a beobachten:** ohne Streik – rutschen Genießer/teure Profile jetzt zu oft und zu tief ins Minus (Zinsen genug Bremse)?
 
 **Nach 0.9905a beobachten:** Safari-Ranger mit Gastro +1 BP (Zoo 1 Frühling schaffbar?).
