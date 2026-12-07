@@ -114,6 +114,8 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
 4. **Profile neu ausrichten, Lebensräume mit Fokus** (Tobi 07.12.) – **Ideen sammeln, noch nichts bauen.**
    Heute: Lebensraum-Profile (Kapitänin, Safari, Dschungel, Oase, Polar, Alpen) = 6 eigene Karten + Kern + Ersatz-Tiere; Gebäude-Profile (Zirkus, Sterneköchin, Biologin) = `gehege3` (9 Gehege) + 7 Gebäude, davon 6 aus der eigenen Gruppe.
    Erste Ideen: alle Profile mind. ~10 Gehege, höchstens ~6 Gebäude; Gebäude-Profile nur 3–4 eigene Spezial-Gebäude. Lebensräume mit klarer Rolle (Wasser = Nachbarschaft/Schwarm, Savanne = Herde, Wald = Show & Freundschaften, Wüste = wenig Natur/viel B, Arktis = Winter, Gebirge = Felsen/Rand). Weitere Ideen hier sammeln.
+   **Gebäude-Profile (Tobi 07.12.):** Zirkus, Sterneköchin, Biologin brauchen mehr Vielfalt – die 7 Startgebäude immer **2 Attraktion + 2 Gastro + 2 Naturschutz + 1 Spezial-Gebäude** des Profils; Regeln der drei Profile evtl. stärker anpassen. (Zirkus ×1,25 = Bewerbermappe, Profi-Mappe und Spezialisten-Preise, `mappePrice`/`profiPrice`/`specPrice` Modul 07 Z. 688–692.)
+   Ideensammlung als Tabelle (Claude Sheet „Zoolatro – Profile & Ideen“: https://claude.ai/artifact/1Nie6PBcBsxauDiPtQusLn), Spalte „Ideen / Änderungen“.
 
 5. **Freundschaften im Startdeck** (Tobi 07.12.) – **entschieden: alle Paare trennen außer Zebras+Giraffen (auch Dschungel, Oase, Polar), noch kein Bauauftrag.**
    Nur das **Startdeck** ändert sich. Kein Tier verschwindet aus dem Spiel, nichts wird neu zum Freischalten: das herausgenommene Tier bleibt ganz normal im Kartenpool (Kartenwahl zwischen den Zoos, Shop, Mappe, Wünsche) – die Freundschaft kann man sich also später selbst holen, nur nicht ab Tag 1.
@@ -122,8 +124,6 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
    Entscheidung Tobi 07.12.: „Freundschaften im Starterdeck sind zu stark“ – auch Profil-Kernpaare trennen, wo es eine Alternative gibt (Dschungel z. B. Papageien → Wölfe, Oase Fennek → Schlangen, Polar Pinguine → Lemminge/Schneehasen o. Ä., je nachdem was frei ist und kein neues Paar bildet; `inn` in `profile.json` entsprechend anpassen).
    Verteilung `FRIENDS` (15 Paare): Wasser 3 (Flamingo+Nilpferd, Otter+Schwan, Schildkröten+Korallenriff), Savanne 2, Wald 2, Wüste 2, Arktis 2, Gebirge 2, gemischt 2 (Pandas+Rote Pandas Wald/Gebirge, Seelöwen+Pinguine Wasser/Arktis).
    **Freundschaft Otter + Schwan streichen** (Tobi 07.12.: „Bei Wasser dann Otter und Schwan streichen“) – aus `FRIENDS` (Modul 09 Z. 328) entfernen, dazu Zoo-Buch/Freundschafts-Texte, Fleiß-/Freischalt-Ziele und Tests prüfen, die das Paar nennen; Wasser hat dann wie alle anderen 2 Paare.
-   (alt) Sonderfall **Dschungelforscher**: seine eigenen Karten sind Affen, Faultiere, Papageien – jede Wald-Alternative bildet wieder ein Paar (Eulen↔Faultiere). Tobi fragen: Papageien gegen eine andere Karte tauschen (z. B. Regenwald-Gebäude) oder hier ausnahmsweise lassen.
-   Offen: Oase (Kamel+Fennek) und Polar (Pinguin+Schneegans, Seelöwe+Pinguin) sind Profil-Kern – bleiben oder auch tauschen?
 
 6. **Effekte von außerhalb des Geländes („Lage“)** (Tobi 07.12.) – **als Test gewünscht, mit Schalter im Menü (Testphase), Werte noch festlegen.**
    Eine Seite grenzt an etwas außerhalb des Geländes; man muss im Zoo umplanen. Tobi: **etwa 1/3 der Randfelder** sind betroffen (ein zusammenhängender Randabschnitt), **Reichweite 3 Felder** nach innen (Felder mit Abstand ≤ 3 zu diesem Randabschnitt); außerhalb des Bretts **passende Grafik** (z. B. Straße mit Autos, Mall-Gebäude, Riesenrad, Bäume, Wasser).
