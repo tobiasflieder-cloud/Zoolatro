@@ -120,7 +120,7 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
    - Sterneköchin: Spezial Food-Court; ＋ statt Eintritt ×1,2: Gastro neben ≥ 2 verschiedenen Tierarten ×1,2 B, jedes Futter +1 B +1 N extra; － statt Pflege ×1,25: Gastro direkt neben Gastro ×0,8 B (Ensemble 🍔 lohnt dann kaum, Tobi ok).
    - Biologin: Spezial Forschungsstation; ＋ statt Meilenstein-Rabatt: Naturschutz neben bedrohten Tieren ×1,2 N; － Gastro +1 BP.
    - Lebensraum-Profile Startdeck: 10 Gehege (5 eigene + 3 + 2 aus den beiden anderen Lebensräumen) + 6 Gebäude (2 Gastro, 2 Naturschutz, 1 Attraktion, 1 Spezial), Gebäude passend zum Lebensraum.
-   - Kapitänin: － statt Wüsten-Gehege −1 N: Wasser-Gehege ohne Wasser-Nachbarn ×0,8 N. Dschungel: ＋ statt Wald ohne Stress: Freundschaften ×1,2. Oase: ＋ Wüsten-Gehege ×1,2 B, － Naturschutz ×0,8 N, Taler/Pflege/Eintritt weg (40 Taler: offen). Safari, Polar, Alpen bleiben.
+   - Kapitänin: － statt Wüsten-Gehege −1 N: Wasser-Gehege ohne Wasser-Nachbarn ×0,8 N. Dschungel: ＋ statt Wald ohne Stress: Freundschaften ×1,2. Oase: ＋ Wüsten-Gehege ×1,2 B, － Naturschutz ×0,8 N, Taler/Pflege/Eintritt und 40 Taler weg. Safari, Polar, Alpen bleiben.
    Ideensammlung als Tabelle (Claude Sheet „Zoolatro – Profile & Ideen“: https://claude.ai/artifact/1Nie6PBcBsxauDiPtQusLn), Spalte „Ideen / Änderungen“.
 
 5. **Freundschaften im Startdeck** (Tobi 07.12.) – **entschieden: alle Paare trennen außer Zebras+Giraffen (auch Dschungel, Oase, Polar), noch kein Bauauftrag.**
