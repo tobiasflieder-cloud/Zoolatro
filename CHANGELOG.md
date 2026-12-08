@@ -5,6 +5,20 @@ Neueste Version oben. Nach 0.96 hat die Zählung neu begonnen: Auf 0.96 folgt 0.
 
 ---
 
+## 0.9907a · 08.12.2026 · Profile neu, Frühling, feste Drehung, Lage am Rand
+- 🌱 **Frühlingsziel verfehlt? Kein Aus mehr.** Der Fehlbetrag kommt aufs Sommerziel (die Zielanzeige zeigt „+X aus dem Frühling“). Für einen verfehlten Frühling gibt es keine Belohnungen. Ab dem Sommer muss jedes Ziel geschafft werden.
+- 🎴 **Profile überarbeitet:**
+  - Zirkusdirektor, Sterneköchin und Biologin starten mit 9 Tieren, je 2 Attraktionen, Gastro-Gebäuden und Naturschutz-Gebäuden und ihrem Spezial-Gebäude.
+  - Die Lebensraum-Profile starten mit 10 Tieren (5 eigene, 3 + 2 aus den anderen Lebensräumen), 2 Gastro, 2 Naturschutz, 1 Attraktion und ihrem Spezial-Gebäude.
+  - 🎩 Zirkusdirektor: Showtiere neben einer Attraktion ×1,2 B, scheue Tiere daneben ×0,8 N (statt teurer Spezialisten).
+  - 🧑‍🍳 Sterneköchin: Gastro mit 2 verschiedenen Tierarten daneben ×1,2 B, jedes Futter +1 B und +1 N; Gastro direkt neben Gastro ×0,8 B (statt Eintritt/Shop/Pflege).
+  - 🧑‍🔬 Biologin: Naturschutz neben einem bedrohten Tier ×1,2 N; Gastro kostet 1 BP mehr (statt Meilenstein-Rabatt und weniger Karten).
+  - 🧑‍✈️ Kapitänin: Wasser-Gehege ohne Wasser-Nachbarn ×0,8 N (statt Wüste −1 N). 🧭 Dschungelforscher: Freundschaften ×1,2 stärker (statt stressfreiem Dschungel). 🧞 Oasen-Dschinn: Wüsten-Gehege ×1,2 B, Naturschutz ×0,8 N (statt 40 Taler, Pflege und Eintritt).
+- 🤝 **Keine Freundschaften mehr im Startdeck** (außer Zebras + Giraffen), es gibt dafür ein anderes Tier. Otter + Schwan sind keine Freunde mehr.
+- 🧭 **Das Gelände dreht sich nicht mehr mitten im Zoo**, nur noch beim echten Wechsel zwischen Hoch- und Querformat.
+- 📋 **Ausbau- und Umzugs-Vorschau im neuen Look** wie die Kurzübersicht (Papier, Kärtchen mit Pfeil, „I → II“, Zuwachs).
+- 🧪 **Test: Lage am Rand** (im Menü einschalten): Je Zoo kann eine Autobahn, Shopping-Mall, ein Freizeitpark, Wald, See oder Bahnhof an einem Rand liegen und Gebäude in bis zu 3 Feldern Abstand stärken oder schwächen.
+
 ## 0.9906a · 01.12.2026 · Kein Streik mehr bei Kasse im Minus
 - 🎖️ **Spezialisten arbeiten immer:** Rutscht die Kasse ins Minus, wirkt dein Team weiter (vorher streikte es und brachte gar nichts).
 - 🪙 Unverändert im Minus: Du kannst nichts kaufen (Geschenke abholen geht), Schulden kosten Zinsen (1 Taler je 10), die Warnung vor dem Tagesende und die rote Kasse bleiben. Das Fenster beim ersten Mal im Minus nennt nur noch Kaufsperre und Zinsen.

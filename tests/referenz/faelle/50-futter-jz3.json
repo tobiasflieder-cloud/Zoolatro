@@ -1627,8 +1627,8 @@
 },
 "erwartet":{
  "A": 499,
- "S": 386,
- "total": 192614,
+ "S": 383,
+ "total": 191117,
  "mults": [
   {
    "label": "Gestresste Tiere: 1",
@@ -2035,7 +2035,7 @@
   {
    "id": 17,
    "a": 9,
-   "s": 9,
+   "s": 7,
    "parts": [
     [
      "🐟 Wasser-Futter Fischmix (Stufe 3)",
@@ -2051,6 +2051,11 @@
      "😴 Showtier gelangweilt: ×0,8 B",
      -2,
      0
+    ],
+    [
+     "🧑‍✈️ Kapitänin: Wasser-Gehege ohne Wasser-Nachbar",
+     0,
+     -2
     ]
    ]
   },

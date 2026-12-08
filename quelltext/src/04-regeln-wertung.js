@@ -99,9 +99,6 @@ const maxSpec=()=>MAXSPEC+(runDeck()==='freizeit'?1:0)+(runAus('team')?1:0);
 const dkNow=()=>{try{if(typeof state==='undefined'||!state||state.mode!=='camp')return'';const sl=activeSlot(),r=sl&&sl.run;return r&&r.zl&&!r.tut?r.deckId||'grund':''}catch(e){return''}};
 const kuDisc=key=>false;
 const DECKS={};for(const d of PROFIL_DATEN.profile){const D={};for(const p in d)if(p!=='key'&&p!=='regel')D[p]=Array.isArray(d[p])?d[p].slice():d[p];DECKS[d.key]=D}
-// 0.90 Startdecks (16 Karten): Tier-Decks = 6 Kern-Gebäude + 4 Gehege aus den anderen Lebensräumen + 3 Themen-Tiere + Signatur + 2 Themen-Gebäude; Gebäude-Decks = 8 Gehege + 2 Kern + 5 Themen-Gebäude + Signatur
-const KERN=PROFIL_DATEN.startdeck.kern.slice(),G8=PROFIL_DATEN.startdeck.g8.slice();
-const deckCards0=id=>{const D=DECKS[id]||DECKS.grund;if(!D.type)return START_DECK.slice();if(HAB[D.type])return KERN.concat(['_o2','_o1','_o2','_o1'],D.inn);return G8.concat(D.core||[],D.inn)};
 // Profil an die gewählten Lebensräume anpassen: Gehege aus abgewählten Lebensräumen werden gegen gleich große aus den neuen getauscht; Platzhalter _o1/_o2 = Gehege (1/2 Felder) aus den anderen gewählten Lebensräumen
 const HABSUB=JSON.parse(JSON.stringify(PROFIL_DATEN.startdeck.habsub));
 // 0.96: Grunddeck = je gewähltem Lebensraum 3 Gehege (1 / 2 / 3–4 Felder) + 7 Gebäude; Ersatz-Gehege nie gesperrt
@@ -118,11 +115,30 @@ const subGeh=hb=>Object.keys(CARDS).filter(k=>{const c=CARDS[k];return c&&c.cat=
 const subPick=(L,h,n,used,H)=>{const ok=x=>!!x&&!!CARDS[x]&&!used.has(x)&&okK(x),ext=hb=>[...[n,1,2,3].flatMap(s=>(HABSUB[hb]&&HABSUB[hb][s])||[]),...subGeh(hb)];let p=L.find(ok)||ext(h).find(ok);
   if(!p)for(const h2 of H||[]){if(h2===h)continue;const E=ext(h2);p=E.find(x=>ok(x)&&SHAPES[CARDS[x].shape].cells.length===n)||E.find(ok);if(p)break}
   return p||L.find(okK)||L[0]};
-const deckCards=(id,habs)=>{const o=DKHABS;DKHABS=habs||o;try{return deckCards1(id,habs)}finally{DKHABS=o}};
-const deckCards1=(id,habs)=>{const D=DECKS[id]||DECKS.grund;if(!D.type&&habs)return grundDeck(habs);if(D.type&&!HAB[D.type]&&habs)return gehege3(habs).concat(bldFix([...(D.core||[]),...D.inn],habs));const d=deckCards0(id),H=habs||DEFHABS,used=new Set(d.filter(k=>k[0]!=='_'));
-  if(D.type&&HAB[D.type]){const oth=H.filter(h=>h!==D.type);let oi=0;return d.map(k=>{if(k[0]!=='_')return k;const n=+k.slice(2),h=oth[oi++%Math.max(1,oth.length)]||H[0],L=[...(HABSUB[h][n]||[]),...(HABSUB[h][1]||[]),...(HABSUB[h][2]||[])],pick=subPick(L,h,n,used,H);used.add(pick);return pick})}
-  if(!habs)return d;const U=DEFHABS.filter(h=>!habs.includes(h)),N=NEWHABS.filter(h=>habs.includes(h)),RQS={bratwurst:'popcorn',delfinshow:'lehrpfad',baumschule:'gruen',wasserfall:'gruen',wasserloch:'gruen',oase:'gruen',beduinen:'popcorn',teestube:'popcorn',berghuette:'popcorn',glashaus:'turm',polarstation:'gruen',bergwacht:'gruen',seilbahn:'turm'};
-  return d.map(k=>{const rq=CARDS[k].rq;if(rq&&!habs.includes(rq))return RQS[k]||'gruen';const h=CARDS[k].hab;if(!h||habs.includes(h))return k;const to=N[U.indexOf(h)]||habs[Math.max(0,U.indexOf(h))%habs.length],n=Math.min(3,SHAPES[CARDS[k].shape].cells.length),L=[...(HABSUB[to][n]||[]),...(HABSUB[to][2]||[]),...(HABSUB[to][1]||[])],pick=subPick(L,to,n,used,habs);used.add(pick);return pick})};
+const deckCards=(id,habs)=>{const o=DKHABS;DKHABS=habs||o;try{return friendSplit(deckCards1(id,habs),habs||DEFHABS)}finally{DKHABS=o}};
+// 0.9907a: keine Freundschaften im Startdeck (außer Zebras + Giraffen): das später hinzugekommene Tier wird ersetzt – gleicher Lebensraum und gleiche Größe, dann andere Größe, dann anderer gewählter Lebensraum; nur Freigeschaltetes, nicht schon im Deck, ohne neues Paar. Sonst bleibt das Paar.
+function friendSplit(d,H){if(typeof friendOf!=='function')return d;const out=d.slice(),isG=k=>!!CARDS[k]&&CARDS[k].cat==='gehege',pairOK=(a,b)=>{const i=friendOf(a,b);if(i<0)return true;const P=FRIENDS[i];return P.includes('zebras')&&P.includes('giraffen')};
+  const habL=h=>[...GRPREF.filter(k=>CARDS[k]&&CARDS[k].hab===h),...subGeh(h)].filter((k,i,a)=>a.indexOf(k)===i);
+  for(let j=0;j<out.length;j++){const k=out[j];if(!isG(k)||out.slice(0,j).every(x=>!isG(x)||pairOK(x,k)))continue;const h=CARDS[k].hab,n=gSz(k),inD=new Set(out),fine=x=>!inD.has(x)&&okK(x)&&out.every((y,i)=>i===j||!isG(y)||pairOK(y,x));
+    const S=habL(h),C=[...S.filter(x=>gSz(x)===n),...S,...H.filter(x=>x!==h).flatMap(h2=>{const L=habL(h2);return[...L.filter(x=>gSz(x)===n),...L]})],p=C.find(fine);if(p)out[j]=p}
+  return out}
+// 0.9907a: Startdecks neu. Gebäude-Profile: 9 Gehege (gehege3) + 2 Attraktionen, 2 Gastro, 2 Naturschutz (Wunschliste geb) + 1 Spezial.
+// Lebensraum-Profile: 10 Gehege (4 aus inn + 1 eigenes + 3 und 2 aus den anderen gewählten Lebensräumen, Reihenfolge der Wahl) + 2 Gastro, 2 Naturschutz, 1 Attraktion + 1 Spezial.
+// Fehlende/gesperrte Gebäude: zuerst passende zum Lebensraum (rq, gewöhnlich), dann Grundgebäude; nur Freigeschaltetes, keine Doppel. Kein Zufall.
+const BLDCAT=['attr','essen','schutz'],GRBALL=[...new Set([...PROFIL_DATEN.startdeck.kern,...PROFIL_DATEN.startdeck.grund_gebaeude])];
+const bldCands=(cat,own,H)=>{const ok0=k=>{const c=CARDS[k];return!!c&&c.cat===cat&&!c.sig&&!c.gone&&!c.ms&&!c.jt&&!/[~#^]/.test(k)&&(!c.rq||H.includes(c.rq))};
+  const R=own?Object.keys(CARDS).filter(k=>ok0(k)&&CARDS[k].rq===own&&CARDS[k].rar==='gewöhnlich'):[];return[...R,...GRBALL.filter(ok0),...Object.keys(CARDS).filter(k=>ok0(k)&&CARDS[k].rar==='gewöhnlich')].filter((k,i,a)=>a.indexOf(k)===i)};
+function bldSet(D,H){const own=HAB[D.type]?D.type:null,need=own?{attr:1,essen:2,schutz:2}:{attr:2,essen:2,schutz:2},out=[],used=new Set(),fix=k=>bldFix([k],H)[0];
+  const sp=D.spezial?fix(D.spezial):null;if(sp)used.add(sp);
+  for(const k of(D.geb||(D.inn||[]).filter(x=>CARDS[x]&&CARDS[x].cat!=='gehege'))){if(!CARDS[k]||k===D.spezial)continue;const f=fix(k),c=CARDS[f].cat;if(need[c]>0&&!used.has(f)&&(D.geb?okK(f)||CARDS[f].sig:true)){need[c]--;out.push(f);used.add(f)}}
+  for(const cat of BLDCAT)while(need[cat]>0){const L=bldCands(cat,own,H).filter(k=>!used.has(k)),p=L.find(okK)||L[0];if(!p)break;out.push(p);used.add(p);need[cat]--}
+  return(sp?[sp]:[]).concat(out)}
+function gehN(h,n,used,H){const out=[],all=[...GRPREF,...subGeh(h)].filter((k,i,a)=>a.indexOf(k)===i&&CARDS[k]&&CARDS[k].hab===h),S=[[1],[2],[3,4],[1,2,3,4],[1,2,3,4],[1,2,3,4]];
+  for(let i=0;i<n;i++){const sz=S[i%S.length],pick=all.find(k=>!used.has(k)&&sz.includes(gSz(k))&&okK(k))||all.find(k=>!used.has(k)&&okK(k))||subPick([],h,sz[0],used,H);if(!pick)break;used.add(pick);out.push(pick)}return out}
+const deckCards1=(id,habs)=>{const D=DECKS[id]||DECKS.grund,H=habs||DEFHABS;if(!D.type)return grundDeck(H);if(!HAB[D.type])return gehege3(H).concat(bldSet(D,H));
+  const own=D.type,G=(D.inn||[]).filter(k=>CARDS[k]&&CARDS[k].cat==='gehege'),used=new Set(G),oth=H.filter(h=>h!==own);G.push(...gehN(own,1,used,H));
+  if(oth.length>=2)G.push(...gehN(oth[0],3,used,H),...gehN(oth[1],2,used,H));else if(oth.length===1)G.push(...gehN(oth[0],5,used,H));else G.push(...gehN(own,5,used,H));
+  return G.concat(bldSet(D,H))};
 const typeOfCard=c=>c.hab||c.cat;
 // Kampagne: jeder Zoo wird schwerer (Gelände, Felsen, Ereignisse, Ziele)
 // Godot-Vorbereitung 2b: Kampagne, Würfel-Pool, Felsen, Schrumpfen und Naturfelder stehen in daten/gelaende.json
@@ -248,12 +264,32 @@ const ruheN=(c,nb,vs)=>(c.tags||[]).includes('scheu')?cnt(nb,n=>(isCat(n,'essen'
   revierN=(b,c,nb,idx,vs)=>(c.tags||[]).includes('raubtier')?cnt(nbrs2(b,idx),n=>!nb.includes(n)&&n!==b&&has(n,'beute'))+(vs&&vs.has('faehrte')?1:0):0; // 🦷 Revier: Beute in genau 2 Feldern Abstand
 const SHOWBORED=.8; // 0.93a: Showtier ohne Auslöser ×0,8 B
 const STRESS=.3,STRZ0=.05,STRMAX=.4;let STRZ=STRZ0;const strzNow=()=>STRZ0; // Show-Bonus je Auslöser; Stress: ×0,95 Natur (−0,05) für den ganzen Zoo je Störer, höchstens ×0,6
+// ===== 0.9907a: Lage am Rand (Testphase, META.lage) – Daten daten/lagen.json, Wirkung über Kennung =====
+const LAGE_DATEN=/*@@DATEN:lagen@@*/null,LAGE={};for(const L of LAGE_DATEN.lagen)LAGE[L.key]=L;
+const LAGE_WIRKUNG={
+  autobahn:(c,T)=>c.cat==='gehege'?[['×0,8 N',1,.8],...(T('scheu')?[['scheu ×0,8 N',1,.8]]:[])]:[],
+  mall:c=>c.cat==='essen'?[['×1,2 B',1.2,1]]:[],
+  freizeitpark:c=>c.cat==='attr'?[['×1,2 B',1.2,1]]:[],
+  wald:(c,T)=>c.cat==='gehege'&&T('scheu')?[['scheu ×1,2 N',1,1.2]]:[],
+  see:c=>c.cat==='gehege'&&c.hab==='wasser'?[['×1,2 N',1,1.2]]:[],
+  bahnhof:(c,T)=>[['×1,2 B',1.2,1],...(c.cat==='gehege'&&T('scheu')?[['scheu ×0,8 N',1,.8]]:[])]};
+let LAGESET=null,LAGEREF=null;
+function lageFx(b,c){const L=CTX.lage;if(!L||!LAGE[L.key]||!L.area)return[];if(LAGEREF!==L.area){LAGEREF=L.area;LAGESET=new Set(L.area)}if(!b.cells.some(([q,r])=>LAGESET.has(hk(q,r))))return[];
+  const D=LAGE[L.key],f=LAGE_WIRKUNG[D.wirkung];if(!f)return[];return f(c,t=>(c.tags||[]).includes(t)).map(([l,fa,fs])=>[`${D.icon} ${D.name}: ${l}`,fa,fs])}
+// 0.9907a: neue Profil-Regeln (Faktoren je Gebäude)
+function profFx(b,c,nb){const dk=CTX.dk,o=[],T=t=>(c.tags||[]).includes(t),geh=c.cat==='gehege';if(!dk)return o;
+  if(dk==='freizeit'&&geh&&nb.some(n=>isCat(n,'attr'))){if(T('show'))o.push(['🎩 Zirkusdirektor: Showtier neben Attraktion',1.2,1]);if(T('scheu'))o.push(['🎩 Zirkusdirektor: scheu neben Attraktion',1,.8])}
+  if(dk==='geniesser'&&c.cat==='essen'){const A=new Set(nb.filter(n=>isCat(n,'gehege')).map(n=>baseK(String(n.key).split('#')[0])));if(A.size>=2)o.push(['🧑‍🍳 Sterneköchin: 2+ Tierarten daneben',1.2,1]);if(nb.some(n=>isCat(n,'essen')))o.push(['🧑‍🍳 Konkurrenz: Gastro daneben',.8,1])}
+  if(dk==='forscher'&&c.cat==='schutz'&&nb.some(n=>isCat(n,'gehege')&&has(n,'bedroht')))o.push(['🧑‍🔬 Biologin: neben bedrohtem Tier',1,1.2]);
+  if(dk==='kueste'&&geh&&c.hab==='wasser'&&!nb.some(n=>isCat(n,'gehege')&&isHab(n,'wasser')))o.push(['🧑‍✈️ Kapitänin: Wasser-Gehege ohne Wasser-Nachbar',1,.8]);
+  if(dk==='oase'){if(geh&&c.hab==='wueste')o.push(['🧞 Dschinn: Wüsten-Gehege',1.2,1]);if(c.cat==='schutz')o.push(['🧞 Dschinn: Naturschutz',1,.8])}
+  return o}
 // value of one building, with a labelled breakdown
 function evalB(b,bs,idx,parts){const c=K(b),nb=nbrs(b,idx);let a=c.a,s=c.s,stN=0;if((c.cat==='attr'||c.cat==='essen')&&hasSpec('quer')){const t=a;a=s;s=t}const vs=vsPick(b,c,nb,bs,idx),wq=vs.has('winterquartier');const base0=[a,s];
   const add=(label,da,ds,m)=>{da=da||0;ds=ds||0;if(!da&&!ds)return;a+=da;s+=ds;if(parts)parts.push(m?{label,a:da,s:ds,fa:m.fa==null?1:m.fa,fs:m.fs==null?1:m.fs}:{label,a:da,s:ds})}; // 0.81a: m = Faktor (fa/fs) für das Detail-Fenster
   if(c.hab){add(`${HAB[c.hab].label}-Nachbarn`,cnt(nb,n=>isCat(n,'gehege')&&isHab(n,c.hab)),0);add(`${HAB[c.hab].label}-Naturfläche`,0,natCells(b.cells,c.hab));
     if(CTX.dk==='kueste'&&c.cat==='gehege'&&c.hab==='wasser')add('🐟 Schwarm (Die Kapitänin)',0,cnt(nb,n=>isCat(n,'gehege')&&isHab(n,'wasser')));
-    if(CTX.dk==='kueste'&&c.cat==='gehege'&&c.hab==='wueste')add('Die Kapitänin: Wüste',0,-1);
+    if(CTX.dk==='geniesser'&&c.cat==='gehege'){const nf=fdOf(b.key).length;if(nf)add(`🧑‍🍳 Futter +${nf}/+${nf} (Sterneköchin)`,nf,nf)} // 0.9907a
     if(CTX.dk==='alpen'&&c.cat==='gehege'){const r=Math.min(2,rocksNb(b));if(r)add('⛰️ Der Gipfelstürmer: Felsen',r,0)}
     if(CTX.winter&&cold(c.hab)&&!wq&&!hasSpec('rb_winter')&&!nb.some(n=>n.key==='tropenhaus'))add('Winterkälte',-1,0);if(CTX.season===1&&hot(c.hab)&&!(c.hab==='arktis'&&nb.some(n=>n.key==='polarstation')))add('Sommerhitze',-1,0)}
   if(c.bonus){const r=c.bonus(nb,bs,b);add('Kartenbonus',r.a,r.s)}
@@ -288,12 +324,14 @@ function evalB(b,bs,idx,parts){const c=K(b),nb=nbrs(b,idx);let a=c.a,s=c.s,stN=0
    if(pp){const f=pctF(STRESS*pp);add(`${jg&&c.tags.includes('beute')?'🦁 Jagdrevier':'🎉 Partyzoo'}: ×${mxs(f)}`,Math.round(ba*(f-1)),Math.round(bs0*(f-1)),{fa:f,fs:f})}
    if(st&&parts)parts.push({label:`😣 Gestresst (${pr1&&sc1?'Raubtier und Trubel':pr1?'Raubtier daneben':'Trubel daneben'}): Zoo ×${mxs(1-STRZ)} Natur`,a:0,s:0});stN=st}
   if(c.km&&!(TUTNOW&&!TUTTR&&/Beute|Raubtier|scheu|Show/i.test((c.fx||[]).join(' ')))){const m=c.km(nb,bs,b,{st:stN,idx});if(m){const fa=m.fa!=null?m.fa:m.f,fs=m.fs!=null?m.fs:m.f,aa=Math.max(0,a),ss=Math.max(0,s);add(`🔗 Kombo ×${String(Math.max(fa||1,fs||1)).replace('.',',')}: ${m.l}`,fa!=null?Math.round(aa*(fa-1)):0,fs!=null?Math.round(ss*(fs-1)):0,{fa:fa==null?1:fa,fs:fs==null?1:fs})}}
+  // 0.9907a: Profil-Regeln als eigene Faktor-Schritte (Detail-Fenster/Aufstellung)
+  {const pf=[...profFx(b,c,nb),...lageFx(b,c)];for(const[l,fa,fs]of pf){const aa=Math.max(0,a),ss=Math.max(0,s);add(l,Math.round(aa*(fa-1)),Math.round(ss*(fs-1)),{fa,fs})}}
   {const ex=extra92(b,c,nb,bs,idx);for(const e of ex){if(Array.isArray(e)){const[l,fa,fs]=e,aa=Math.max(0,a),ss=Math.max(0,s);add(l+(fa===fs&&!/×/.test(l)?' ×'+mxs(fa):''),Math.round(aa*(fa-1)),Math.round(ss*(fs-1)),{fa,fs})}else add(e.l,e.a,e.s)}}
   // TÜV-Prüfung im Winter: was Attraktionen ihren Nachbarn bringen, zählt nur zur Hälfte (nur Gewinne, Trubel bleibt)
   {const tc=CTX.zl&&CTX.winter?(CTX.zl.insp==='attr'?'attr':CTX.zl.insp==='essen'&&HARD(CTX.zl)?'essen':null):null;if(tc&&!CTX.ni&&!CTX.noTuv&&!wq&&c.cat!==tc&&nb.some(n=>isCat(n,tc))){CTX.noTuv=true;try{const bs2=bs.filter(n=>n===b||!isCat(n,tc)),v2=evalB(b,bs2,mkIndex(bs2)),k=hasSpec('rb_winter')?.25:.5,da=a-v2.a,ds=s-v2.s;add(tc==='attr'?'❄️ TÜV-Prüfung: Attraktions-Boni nur halb':'❄️ Lebensmittelaufsicht: Gastro-Boni nur halb',da>0?-Math.round(da*k):0,ds>0?-Math.round(ds*k):0)}finally{CTX.noTuv=false}}}
   return{a,s,nb,pa0,ps0,st:stN,a0:base0[0],s0:base0[1]}}
 // 0.90a: Stress-Zustand eines Gehege/Gebäudes (aus evalB herausgezogen, auch für die Ensembles „keins gestresst“)
-function strOf(b,c,nb,idx,vs){const vet=fdHas(b,'kr')||nb.some(n=>n.key==='tierarzt')||(c.tags.includes('scheu')&&nb.some(n=>n.key==='regenkuppel'))||(c.key==='antilopen'&&nb.some(n=>isCat(n,'schutz')))||(c.hab==='gebirge'&&c.tags.includes('scheu')&&nb.some(n=>n.key==='bergwacht')),dsch=CTX.dk==='dschungel'&&c.hab==='wald',n2=!vet&&!dsch&&(c.tags.includes('beute')||c.tags.includes('scheu'))?nb:[],pr=!vet&&c.tags.includes('beute')&&!hasSpec('dompteur')&&!hasSpec('frieden')?cnt(n2,n=>has(n,'raubtier')&&!fdHas(n,'kn'))*(hasEv('ausbruch')?2:1):0,sc=!vet&&!vs.has('ruhezone')&&!hasSpec('ruhepol')&&c.tags.includes('scheu')?cnt(n2,n=>((isCat(n,'essen')||isCat(n,'attr'))&&!ruhigC(n))):0,jg=hasSpec('rb_jagd'),py=hasSpec('rb_party'),pp=Math.min(2,(jg&&c.tags.includes('beute')?cnt(nb,n=>has(n,'raubtier')):0)+(py&&c.tags.includes('scheu')?cnt(nb,n=>((isCat(n,'essen')||isCat(n,'attr'))&&!ruhigC(n))):0)),pr1=jg?0:pr,sc1=py?0:sc,st=Math.min(1,pr1+sc1);return{pr1,sc1,st,pp,jg,py}}
+function strOf(b,c,nb,idx,vs){const vet=fdHas(b,'kr')||nb.some(n=>n.key==='tierarzt')||(c.tags.includes('scheu')&&nb.some(n=>n.key==='regenkuppel'))||(c.key==='antilopen'&&nb.some(n=>isCat(n,'schutz')))||(c.hab==='gebirge'&&c.tags.includes('scheu')&&nb.some(n=>n.key==='bergwacht')),n2=!vet&&(c.tags.includes('beute')||c.tags.includes('scheu'))?nb:[],pr=!vet&&c.tags.includes('beute')&&!hasSpec('dompteur')&&!hasSpec('frieden')?cnt(n2,n=>has(n,'raubtier')&&!fdHas(n,'kn'))*(hasEv('ausbruch')?2:1):0,sc=!vet&&!vs.has('ruhezone')&&!hasSpec('ruhepol')&&c.tags.includes('scheu')?cnt(n2,n=>((isCat(n,'essen')||isCat(n,'attr'))&&!ruhigC(n))):0,jg=hasSpec('rb_jagd'),py=hasSpec('rb_party'),pp=Math.min(2,(jg&&c.tags.includes('beute')?cnt(nb,n=>has(n,'raubtier')):0)+(py&&c.tags.includes('scheu')?cnt(nb,n=>((isCat(n,'essen')||isCat(n,'attr'))&&!ruhigC(n))):0)),pr1=jg?0:pr,sc1=py?0:sc,st=Math.min(1,pr1+sc1);return{pr1,sc1,st,pp,jg,py}}
 // ===== 0.90a: Ensembles (Daten daten/ensembles.json, Texte texte_de.json „ensemble“) =====
 // Zusammenhängende Gruppe ab 3 passenden Karten (Food Corner zusätzlich 3 verschiedene Karten); jedes Mitglied bekommt den Faktor einmal, zwei Ensembles multiplizieren sich.
 // „ruhig“: nur Mitglieder, die nicht gestresst sind (strOf wie in der Wertung). Aus im Tutorial; Ensemble-Regisseur hebt die Faktoren (regisseur).
@@ -387,7 +425,7 @@ function drawHand(st,rnd=Math.random){const HN=HAND+(st.mode==='camp'&&hasSpec('
 // money: 1 Taler je 9 Besucher, −1 je 8 Natur; Schulden kosten −1 je 10 Taler (Kredit)
 const ENTRY=9;
 const flatC=e=>CTX.zl?Math.min(e,30)+Math.min(Math.max(e-30,0),60)/2+Math.max(e-90,0)/4:e,entryOf=A=>flatC(A/ENTRY),careOf=S=>flatC(S/8);
-function dayIncome(A,S,money){const LW=LK(),wb=LW&&LW.spec.wb?2:1,lot=LW?LW.lotto:0;const ef=(CTX.dk==='geniesser'?1.2:CTX.dk==='oase'?.9:1),cf=(CTX.dk==='oase'?.75:CTX.dk==='geniesser'?1.25:1)*(CTX.zl&&CTX.winter&&CTX.zl.insp==='heiz'?(HARD(CTX.zl)?1.5:1.25):1);const base=Math.round(entryOf(A)*ef*wb-careOf(S)*cf),entry=Math.round(entryOf(A)*ef*wb),don=typeof state!=='undefined'&&state&&state.buildings?(2+(state.zoo||0))*state.buildings.filter(b=>b.pr==='spende').length:0;const interest=money>=0?0:-Math.floor(-money/10);const spec=(hasSpec('kassenwart')?3:0)-((CTX.spec||[]).includes('spekulant')?5:0);let kar=0,gas=0,snk=0,ens=0;if(typeof state!=='undefined'&&state&&state.buildings){snk=state.buildings.filter(b=>fdHas(b,'sn')).length;const ix=mkIndex(state.buildings);for(const b of state.buildings)if(b.key==='karawane')kar+=cnt(nbrs(b,ix),n=>isCat(n,'gehege')&&!isHab(n,'wueste'));gas=talOf(state.buildings);ens=ensTaler(state.buildings)}return{base,interest,spec,don:don+lot,kar,gas,lot,snk,ens,total:base+interest+spec+don+kar+gas+lot+snk+ens,entry,care:base-entry,A,S}}
+function dayIncome(A,S,money){const LW=LK(),wb=LW&&LW.spec.wb?2:1,lot=LW?LW.lotto:0;const ef=1,cf=(CTX.zl&&CTX.winter&&CTX.zl.insp==='heiz'?(HARD(CTX.zl)?1.5:1.25):1);const base=Math.round(entryOf(A)*ef*wb-careOf(S)*cf),entry=Math.round(entryOf(A)*ef*wb),don=typeof state!=='undefined'&&state&&state.buildings?(2+(state.zoo||0))*state.buildings.filter(b=>b.pr==='spende').length:0;const interest=money>=0?0:-Math.floor(-money/10);const spec=(hasSpec('kassenwart')?3:0)-((CTX.spec||[]).includes('spekulant')?5:0);let kar=0,gas=0,snk=0,ens=0;if(typeof state!=='undefined'&&state&&state.buildings){snk=state.buildings.filter(b=>fdHas(b,'sn')).length;const ix=mkIndex(state.buildings);for(const b of state.buildings)if(b.key==='karawane')kar+=cnt(nbrs(b,ix),n=>isCat(n,'gehege')&&!isHab(n,'wueste'));gas=talOf(state.buildings);ens=ensTaler(state.buildings)}return{base,interest,spec,don:don+lot,kar,gas,lot,snk,ens,total:base+interest+spec+don+kar+gas+lot+snk+ens,entry,care:base-entry,A,S}}
 applyLang(LANG);
 //ENGINE-END
 

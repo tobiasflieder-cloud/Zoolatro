@@ -11,7 +11,7 @@ const start=(w,deck)=>w.eval(`for(const k in Sfx)if(typeof Sfx[k]==='function')S
  const R=roll(200),cnt=R.map(x=>x.reduce((a,b)=>a+b,0));
  T(R.every(x=>x.length===3&&x[0]===1&&x[2]===0),'3 Karten: Platz 1 immer selten/legendär, Platz 3 gewöhnlich (200 Ziehungen)');
  T(cnt.every(c=>c===1||c===2),'genau 1 oder 2 seltene');const two=cnt.filter(c=>c===2).length;T(two>60&&two<140,`Platz 2 etwa zur Hälfte selten (${two} von 200)`);
- ev(`runOf().deckId='forscher'`);const F=roll(100);T(F.every(x=>x.length===2&&x[0]===1&&x.reduce((a,b)=>a+b,0)>=1),'Forscher: 2 Karten, 1–2 seltene');
+ ev(`runOf().deckId='forscher'`);const F=roll(100);T(F.every(x=>x.length===3&&x[0]===1),'Biologin (forscher): seit 0.9907a 3 Karten wie alle (keine Karte weniger)');
  ev(`runOf().deckId='grund'`);
  // early nie
  const ws=JSON.parse(ev(`JSON.stringify((()=>{const L=[];for(let i=0;i<300;i++){state.wish=null;state.season=1+(i%2);runOf().wishSeen=[];try{wishRoll()}catch(e){}if(state.wish)L.push(state.wish.id)}return L})())`));

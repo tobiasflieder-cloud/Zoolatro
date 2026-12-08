@@ -284,4 +284,15 @@ async function bisUebersicht(p,wo,seen){for(const re of[/^Spielen/,/Neuer Zoo/,/
     break}
   T(n>=3&&!bad,`${wo}: große Tutorial-Karte ${n}× geprüft, immer ganz über Jaspers Kasten`);
   if(p._errs.length)T(false,`${wo}: Seitenfehler (Tutorial-Karte): ${p._errs.slice(0,3).join(' | ')}`);await p.close()}
+ // 21) 0.9907a: Ausbau-Vorschau im Papier-Look am Handy (mit Lage am Rand), Bild nach build/
+ for(const vp of[{width:360,height:740},{dev:'Pixel 7'}]){const wo=vp.dev?'Handy '+vp.dev:vp.width+'×'+vp.height,p=await seite(b,vp);
+  await p.evaluate(()=>{META.noHints=1;META.klassik=1;META.wr=0;META.lage=1;LAGE_DATEN.chance=1;META.slots[0]={name:'T',created:1,last:1,game:null,perks:{},games:0,ctype:{},v91:1};META.lastSlot=0;META.active=0;screen=null;
+    enterCamp(0,true,'grund','z2',['wasser','savanne','wueste'],NOPROF,1);modal=null;state.ruleIntro=0;state.wishIntro=0;state.surprise=null;state.rule=null;state.infoProg=null;state.phase='play';state.bp=9;
+    const A0=BOARD.find(([q,r])=>DIRS.every(([a,c])=>ONBOARD.has(hk(q+a,r+c))&&!TERR.get(hk(q+a,r+c))));state.buildings=[{id:1,key:'zebras',cells:[A0,[A0[0]+DIRS[0][0],A0[1]+DIRS[0][1]]],lvl:1}];syncCtx();
+    state.hand=['zebras','popcorn'];selectCard(0);state.preview=previewAt({q:A0[0],r:A0[1]});render()});await p.waitForTimeout(300);
+  const r=await p.evaluate(()=>{const I=document.getElementById('info'),h=I.querySelector('.bmh'),g=I.querySelector('.mkr');if(!h)return null;const a=I.getBoundingClientRect();return{paper:I.classList.contains('paper'),head:h.textContent,gain:g?g.textContent:'',inr:a.right<=innerWidth+1&&a.left>=-1,qx:document.documentElement.scrollWidth-innerWidth,lage:document.querySelectorAll('#board .lagez').length,art:!!document.querySelector('#board .lageart')}});
+  T(!!r&&r.paper&&/I → II/.test(r.head)&&/Zoo/.test(r.gain)&&r.inr&&r.qx<=2,`${wo}: Ausbau-Vorschau im Papier-Look im Bildschirm (${r?r.head+' · '+r.gain:'-'})`);
+  T(!!r&&r.lage>0&&r.art,`${wo}: Lage am Rand: Bereich (${r?r.lage:0} Felder) und Rand-Grafik sichtbar`);
+  await p.screenshot({path:require('path').join(__dirname,'..','build','quer-ausbau-'+wo.replace(/[^A-Za-z0-9]+/g,'_')+'.png')});
+  if(p._errs.length)T(false,`${wo}: Seitenfehler (0.9907a): ${p._errs.slice(0,3).join(' | ')}`);await p.close()}
 }catch(e){L('EXC',e.stack)}await b.close();process.exit(0)})();

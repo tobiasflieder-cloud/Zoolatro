@@ -1,12 +1,12 @@
 //@@ modul: 01-regeln-karten
 //ENGINE-START
 let VERTAP={n:0,t:0};
-const VERSION='0.9906a';
+const VERSION='0.9907a';
 // 0.66a Neuigkeiten: gleiche Texte wie CHANGELOG.md (nur die letzten Versionen). Bei jedem Bauen oben ergänzen.
 const CHANGES=[
+ {v:'0.9907a',d:'08.12.2026',t:'Profile neu, Frühling, feste Drehung',i:['🌱 Frühlingsziel verfehlt? Kein Aus mehr – der Rest kommt aufs Sommerziel.','🎴 Profile überarbeitet: Zirkusdirektor, Sterneköchin und Biologin mit gemischtem Startdeck und neuen Regeln, Lebensraum-Profile mit 10 Tieren, neue Regeln für Kapitänin, Dschungelforscher und Oasen-Dschinn. Keine Freundschaften mehr im Startdeck (außer Zebras + Giraffen), Otter + Schwan sind keine Freunde mehr.','🧭 Das Gelände dreht sich nicht mehr mitten im Zoo. Ausbau-Vorschau im neuen Look. 🧪 Test: Lage am Rand (im Menü einschalten).']},
  {v:'0.9906a',d:'01.12.2026',t:'Kein Streik mehr',i:['🎖️ Deine Spezialisten arbeiten jetzt auch, wenn die Kasse im Minus ist. Im Minus kannst du weiter nichts kaufen und zahlst Zinsen.']},
- {v:'0.9905a',d:'30.11.2026',t:'Startdeck, Safari-Ranger, Tutorial',i:['🎴 Im Startdeck liegt kein Gehege mehr doppelt, wenn Ersatz-Tiere gesperrt sind (z. B. 2 Polarfüchse mit Arktis).','🤠 Safari-Ranger: Statt der 1-Feld-Gehege kosten jetzt Gastro-Gebäude 1 BP mehr.','🎓 Tutorial: Im Sommer-Shop lässt sich der Futtersack erst kaufen, wenn Jasper fertig erklärt hat, das Steppenheu liegt sicher drin.']},
- {v:'0.9904a',d:'30.11.2026',t:'Revier-Ring, Kurzübersicht, Tutorial-Schliff',i:['🦷 Beim Legen eines Beutetiers zeigt ein grün gestrichelter Ring um jedes Raubtier, wo es Revier-Bonus gäbe. Die alten 🦷-Schilder sind weg.','📋 Antippen eines Gebäudes zeigt eine aufgeräumte Kurzübersicht: Futter als Kästchen, Zoo-Faktor mit Symbol, Details über das Kärtchen links.','🎓 Tutorial: Sommerziel im ersten Zoo höher, keine Waldtiere im Pantanal, die große Karte bleibt am Handy ganz sichtbar.']}];
+ {v:'0.9905a',d:'30.11.2026',t:'Startdeck, Safari-Ranger, Tutorial',i:['🎴 Im Startdeck liegt kein Gehege mehr doppelt, wenn Ersatz-Tiere gesperrt sind (z. B. 2 Polarfüchse mit Arktis).','🤠 Safari-Ranger: Statt der 1-Feld-Gehege kosten jetzt Gastro-Gebäude 1 BP mehr.','🎓 Tutorial: Im Sommer-Shop lässt sich der Futtersack erst kaufen, wenn Jasper fertig erklärt hat, das Steppenheu liegt sicher drin.']}];
 let NEWSPEND=0;
 function showNews(){let o=document.getElementById('newsOv');if(o)o.remove();o=document.createElement('div');o.id='newsOv';o.className='newsov';
   o.innerHTML=`<div class="newsbox"><h2>📜 Neu in Zoolatro ${VERSION}</h2>${CHANGES.map((c,j)=>`<div class="newsv${j?' old':''}"><h3>${c.v} · ${c.t}<small>${c.d}</small></h3><ul>${c.i.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}<button class="btn main big" id="newsOk">Los geht’s</button></div>`;
@@ -39,7 +39,7 @@ const SHAPES={
 };
 function rotCells(cells,rot){let c=cells.map(x=>x.slice());for(let i=0;i<((rot%6)+6)%6;i++)c=c.map(([q,r])=>[-r,q+r]);return c}
 function placeCells(key,rot,q,r){return rotCells(SHAPES[CARDS[key].shape].cells,rot).map(([a,b])=>[a+q,b+r])}
-const costParts=key=>{const cl=SHAPES[CARDS[key].shape].cells.length,C=CARDS[key],dk=typeof dkNow==='function'?dkNow():'',n=Math.max(1,cl-(C.cat==='gehege'&&cl>=4?1:0)-(dk==='freizeit'&&C.cat==='attr'?1:0)+(dk==='steppe'&&C.cat==='essen'?1:0)+(dk==='dschungel'&&C.cat==='attr'?1:0))+(C.preis||0),x=[];if(cl===1&&hasSpec('polier')&&typeof state!=='undefined'&&state&&state.day===0)x.push(['🧱','Polier']);if(taxed(key))x.push(['💸','Teuerung']);return{n,x}};
+const costParts=key=>{const cl=SHAPES[CARDS[key].shape].cells.length,C=CARDS[key],dk=typeof dkNow==='function'?dkNow():'',n=Math.max(1,cl-(C.cat==='gehege'&&cl>=4?1:0)-(dk==='freizeit'&&C.cat==='attr'?1:0)+(dk==='steppe'&&C.cat==='essen'?1:0)+(dk==='dschungel'&&C.cat==='attr'?1:0)+(dk==='forscher'&&C.cat==='essen'?1:0))+(C.preis||0),x=[];if(cl===1&&hasSpec('polier')&&typeof state!=='undefined'&&state&&state.day===0)x.push(['🧱','Polier']);if(taxed(key))x.push(['💸','Teuerung']);return{n,x}};
 const costOf=key=>{if(typeof umbBm==='function'&&umbBm()&&CARDS[key]&&CARDS[key].cat!=='verst')return 0;const p=costParts(key);if(p.n===1&&hasSpec('rb_leicht')&&CARDS[key].cat!=='verst'&&typeof state!=='undefined'&&state&&(state.free1||0)<2)return 0;return Math.max(1,p.n+p.x.length-(CARDS[key].pr==='leicht'?1:0))};
 const costTxt=key=>{const p=costParts(key);return`${costOf(key)} BP${CARDS[key].pr==='leicht'?' (🪶 −1)':''}${p.x.length?` <b class="cx">(${p.x.map(e=>e[0]+' '+e[1]+': +1').join(' · ')})</b>`:''}`};
 const costDots=key=>{const p=costParts(key);return'<i></i>'.repeat(p.n)+'<i class="x"></i>'.repeat(p.x.length)+(p.x.length?`<em>${p.x.map(e=>e[0]).join('')}</em>`:'')};
@@ -193,7 +193,7 @@ for(const k in CARDS){CARDS[k].a0=CARDS[k].a;CARDS[k].s0=CARDS[k].s}
 const MAXPERK=3;let PERKS={},UNLOCK=new Set();
 const habOff=k=>{const c=CARDS[k],h=c.hab||c.rq;return!!h&&!habsNow().includes(h)};
 // Forscher-Deck: Meilensteine brauchen 1 Art weniger
-for(const t in MILE){const M=MILE[t],b0=M.n;Object.defineProperty(M,'n',{get:()=>{const b1=!TUTNOW&&(t==='attr'||t==='essen')?b0+1:b0;try{return b1-(dkNow()==='forscher'?1:0)}catch(e){return b1}},configurable:true})}
+for(const t in MILE){const M=MILE[t],b0=M.n;Object.defineProperty(M,'n',{get:()=>{const b1=!TUTNOW&&(t==='attr'||t==='essen')?b0+1:b0;return b1},configurable:true})}
 const VCOND={futterkueche:'Zoo 2 schaffen',besucherlotse:'Zoo 4 schaffen',winterquartier:'100 Arktis-Gehege bauen (über alle Läufe)',scheinwerfer:'Reinheit mit 7 Arten in einem Zoo',buehne:'5 Showtiere mit vollem Show-Bonus (je 2 trubelige Gastro-Gebäude oder Attraktionen daneben) in einem Zoo',ruhezone:'6 scheue Tiere ganz ohne Stress in einem Zoo',tarnzelt:'100 Beutetiere bauen (über alle Läufe)',faehrte:'60 Raubtiere bauen (über alle Läufe)',artengala:'100 bedrohte Arten bauen (über alle Läufe)'};
 const verstOn=k=>{try{const sl=activeSlot();return!!sl&&(sl.vu||{})[k]===1}catch(e){return false}};
 const isLocked=k=>!!CARDS[k].gone||!!CARDS[k].sig||(!!CARDS[k].bonus_&&!UNLOCK.has(k))||habOff(k)||fsLocked(k)||(CARDS[k].cat==='verst'&&!verstOn(baseK(k)));

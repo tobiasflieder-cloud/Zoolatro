@@ -10,7 +10,7 @@ function render0(){try{applyView()}catch(e){}try{const pb=$('btnProf'),on=profOn
   const se=seOf(state.season);
   $('seasonName').textContent=`${se.winter?'❄️ ':''}${se.name} · Tag ${Math.min(state.day+1,DAYS)}/${DAYS}`;
   $('dots').innerHTML=Array.from({length:DAYS},(_,i)=>`<span class="dot ${i<state.day?'done':i===state.day?'now':''}"></span>`).join('');
-  $('sScore').textContent=fmt(state.seasonScore);$('sTarget').textContent=fmt(se.target);
+  $('sScore').textContent=fmt(state.seasonScore);$('sTarget').innerHTML=fmt(se.target)+(se.rest?`<small class="frrest">+${fmt(se.rest)} aus dem Frühling</small>`:'');
   const p=Math.min(100,state.seasonScore/se.target*100);$('bar').firstElementChild.style.width=p+'%';$('bar').classList.toggle('full',p>=100);
   $('btnMute').textContent=Sfx.muted?'🔇':'🔊';
   {const nb=(state.spec||[]).length,mkOn=false;
@@ -51,7 +51,7 @@ function render0(){try{applyView()}catch(e){}try{const pb=$('btnProf'),on=profOn
     if(t==='block'){const pts=hexPts(x,y,SZ*.8);cellsSvg+=`<polygon class="block" data-terr="block" points="${pts}"/><polygon class="hatch" points="${pts}" pointer-events="none"/><text class="tic blk" x="${x}" y="${y}">🪨</text>`}
     else if(t){const ng=habSel&&habSel!==t&&!hasSpec('rb_wild'),go=habSel&&habSel===t;cellsSvg+=`<polygon class="cell t0" data-q="${q}" data-r="${r}" points="${hexPts(x,y,SZ*CK)}"/><polygon class="terr ${t} ${ng?'nogo':''} ${go?'go':''}" data-terr="${t}" data-q="${q}" data-r="${r}" points="${hexPts(x,y,SZ*CK)}"/><polygon class="tpat ${ng?'nogo':''}" fill="url(#pt-${t})" points="${hexPts(x,y,SZ*CK)}"/>${ng?`<text class="tic nogo" x="${x}" y="${y}">🚫</text>`:''}`}
     else cellsSvg+=`<polygon class="cell t${((q-r)%3+3)%3}" data-q="${q}" data-r="${r}" points="${hexPts(x,y,SZ*CK)}"/>`}
-  cellsSvg+=ruleOverlay()+umbSelOverlay();marks+=strzMarks(selC,idx)+revierMarks(idx)+vstMarks(idx)+zlMarks()+z2Marks()+twinMarks()+tutMarks();
+  cellsSvg+=ruleOverlay()+umbSelOverlay()+lageOverlay();marks+=strzMarks(selC,idx)+revierMarks(idx)+vstMarks(idx)+zlMarks()+z2Marks()+twinMarks()+tutMarks();
   const trm={};if(selC&&!pvHide()){const sc=selC,isFood=c=>c.cat==='essen'||c.cat==='attr',stressFood=c=>(c.cat==='essen'||c.cat==='attr')&&!ruhigC(c),stressedNow=b=>{try{return(evalB(b,state.buildings,idx).st||0)>=1}catch(e){return false}},has_=(c,t)=>(c.tags||[]).includes(t);
     // Wechselwirkungen: grün = gut, rot = schlecht, gelb = beides
     // dazu allgemein: was ein Gebäude als Nachbar der neuen Karte bringt (Symbol der neuen Karte) und was die neue Karte ihm bringt
@@ -113,8 +113,8 @@ function render0(){try{applyView()}catch(e){}try{const pb=$('btnProf'),on=profOn
   $('skiphint').textContent='';
   renderLog();renderModal();saveSoon();fitUnderInfo();renderCoach();tutCardRender();tutCheck();hintCheck(cur);
   // 0.75a: Auflage zu Beginn des Zoos groß einblenden (vor dem Besucherwunsch, nicht im Tutorial: dort gibt es keine Auflage)
-  if(state.wrDest&&wrOn()){bigPop('rulePop',state.ruleIntro&&state.phase==='play'&&!modal&&!screen?wrWelcomeHtml():'',()=>{state.ruleIntro=0;render()})} // 0.85a: Willkommen statt Auflage
-  else{const R=state.rule&&RULES[state.rule.id];bigPop('rulePop',state.ruleIntro&&R&&state.phase==='play'&&!modal&&!screen?`<div class="wpi">${R.icon}</div><h3>Auflage: ${R.name}</h3><p style="margin:0">${aufKatHtml(state.rule.id)}</p><p class="wpr">${R.text(state.rule)}</p><p class="wph">Sie gilt für den ganzen Zoo. Oben am Zoo-Knopf kannst du sie jederzeit nachlesen.</p><button class="btn main" data-bpok>Los geht's</button>`:'',()=>{state.ruleIntro=0;render()})}
+  if(state.wrDest&&wrOn()){bigPop('rulePop',state.ruleIntro&&state.phase==='play'&&!modal&&!screen?wrWelcomeHtml().replace(/(<button[^>]*data-bpok[^>]*>)/,lageIntroHtml()+'$1'):'',()=>{state.ruleIntro=0;render()})} // 0.85a: Willkommen statt Auflage
+  else{const R=state.rule&&RULES[state.rule.id];bigPop('rulePop',state.ruleIntro&&R&&state.phase==='play'&&!modal&&!screen?`<div class="wpi">${R.icon}</div><h3>Auflage: ${R.name}</h3><p style="margin:0">${aufKatHtml(state.rule.id)}</p><p class="wpr">${R.text(state.rule)}</p>${lageIntroHtml()}<p class="wph">Sie gilt für den ganzen Zoo. Oben am Zoo-Knopf kannst du sie jederzeit nachlesen.</p><button class="btn main" data-bpok>Los geht's</button>`:'',()=>{state.ruleIntro=0;render()})}
   {const h=state.umbConf?umbConfHtml():'';bigPop('umbConfPop',h,umbConfOk);const el=document.getElementById('umbConfPop');if(el&&!el._cx){el._cx=1;el.querySelector('[data-umbcx]').onclick=()=>{Sfx.select();state.umbConf=null;el.remove();render()}}} // 0.89a
   {const A=state.wrAusPop;bigPop('wrAusPop',A&&CARDS[A.key]&&state.phase==='play'&&!modal&&!screen&&!state.ruleIntro?wrAusHtml(A):'',()=>{state.wrAusPop=null;render()})} // 0.85a: Auswilderung
   // 0.75a: Überraschungsfutter groß einblenden (Karte schon mit der neuen Prägung)
@@ -149,7 +149,7 @@ const vTxt=(a,s)=>[a?`${a>0?'+':'−'}${Math.abs(a)} B`:'',s?`${s>0?'+':'−'}${
 const LOWH=()=>{try{return window.innerHeight<760}catch(e){return false}};let DET=false;try{DET=localStorage.getItem('zoodeck-det')==='1'}catch(e){}
 const TAGL=()=>new Set(Object.values((TXT.de||{}).tagfx||{})),fxOwn=c=>{const T=TAGL();return derive(c,{fx:(c.fx||[]).filter(l=>!T.has(l))})},fxTags=c=>{const T=TAGL();return{fx:(c.fx||[]).filter(l=>T.has(l))}};
 const detX=inner=>innerWidth>=900?inner:detH(inner);
-function setInfo(x){const el=$('info');el.innerHTML=x;const p=x.startsWith('<!--paper-->');el.classList.toggle('paper',p);if(p){const bi=state.selected==null&&state.info!=null?state.buildings.find(b=>b.id===state.info):null,c=state.selected!=null&&state.hand[state.selected]?CARDS[state.hand[state.selected]]:bi?K(bi):null;if(c)el.style.setProperty('--mkc',`color-mix(in srgb,${colOf(c)} 55%,#fff)`)}}
+function setInfo(x){const el=$('info');el.innerHTML=x;const p=x.startsWith('<!--paper-->');el.classList.toggle('paper',p);if(p){const bi=state.selected==null?(movingB()||(state.info!=null?state.buildings.find(b=>b.id===state.info):null)):null,c=state.selected!=null&&state.hand[state.selected]?CARDS[state.hand[state.selected]]:bi?K(bi):null;if(c)el.style.setProperty('--mkc',`color-mix(in srgb,${colOf(c)} 55%,#fff)`)}}
 const detH=inner=>`<button class="detb" data-det="1">Details ${DET?'▴':'▾'}</button>${DET?inner:''}`;
 // 0.87: in der kompakten Vorschau-Leiste klappt das Tiersymbol die Rechnung auf (kein Knopf)
 const detP=inner=>DET?`<div class="detin">${inner}</div>`:'';
@@ -254,6 +254,18 @@ window.addEventListener('pointerup',e=>{const d=TDRAG;if(!d)return;setTimeout(()
 function specYield(id){const S=SPEC[id];if(!state)return'';if(S.per)return`<p class="hint">Aktuell pro Tag: ${yieldTxt(yieldOf((b,c,nb)=>S.per(b,c,nb,state.buildings),id,'spec'))}</p>`;if(S.mult){return`<p class="hint">Aktuell: <b>${S.mult(state.buildings)?'aktiv':'noch nicht aktiv'}</b></p>`}return''}
 // 0.90a: Schalter „📊 Vorschau aus“ (META.pvOff): keine vorgerechneten Wirkungen (Auswahl-Hinweise, Vorschau-Zahlen, Winter-Wirkungen); im Tutorial immer an
 const pvHide=()=>!!META.pvOff&&!TUTNOW;
+// 0.9907a: Ausbau- und Umzugs-Vorschau im Look der Kurzübersicht (Papier, Kärtchen mit ▾/▴, Kopfzeile mit Stufe/Merkmalen/Futter, Zuwachs, Chips)
+function bmkHead(b,c,tag){return`<!--paper--><div class="pc-row bmk" style="--mkc:color-mix(in srgb,${colOf(c)} 55%,#fff)"><button class="pc-sm" data-det="1" title="Details ein/aus">${ic(c)}<i>${DET?'▴':'▾'}</i></button><div class="pc-col"><div class="pc-strip bmh"><b class="mkn">${bldName(b,c)}</b>${tag}${traitsOf(c).map(t=>`<span class="pc-tr" title="${TRAITNAME[t]}">${TRAITIC[t]}</span>`).join('')}${fdBoxHtml(b.key)}</div>`}
+function bmkGain(da,ds,dA,dS,dK){return`<div class="mkr"><span class="mkbig"><span class="a">${sgn(da)} B</span> <span class="s">${sgn(ds)} N</span></span><span class="mknb zgain ${dA+dS<0?'neg':''}">Zoo ${dA||!dS?sgn(dA)+' B':''}${dS?' '+sgn(dS)+' N':''}</span>${dK?`<span class="mknb ${dK<0?'neg':''}">${sgn(dK)} 🪙</span>`:''}</div>`}
+function upPrevHtml(h,cur,c,k){const ob=h.up,l0=ob.lvl||1,l1=h.ok?h.b.lvl:Math.min(MAXLVL,l0+1),tag=`<span class="tag lv">${ROMAN[l0]||'I'} → ${ROMAN[l1]}</span>`,foot=`<p class="hint">${costOf(k)} BP. Braucht keinen neuen Platz und zählt nicht als Wiederholung.</p>`;
+  if(!h.ok)return bmkHead(ob,c,tag)+`</div></div><div class="mk paper"><p class="resbad">${h.why||''}</p>${foot}</div>`;
+  const old=cur.steps.find(x=>x.id===ob.id)||{a:0,s:0},dA=h.r.A-cur.A,dS=h.r.S-cur.S,dK=dayIncome(h.r.A,h.r.S,state.money).base-dayIncome(cur.A,cur.S,state.money).base;
+  const king=state.zl&&state.zl.insp==='koenig'&&!inspHid()?(()=>{const bs1=state.buildings.map(x=>x.id===ob.id?h.b:x),k0=kingCmp(ob,state.buildings),k1=kingCmp(h.b,bs1);if(!k1)return'';return`<p class="${k1.king?'resgood':'hint'}">⛄ Schneekönig: ${k1.king?(k0&&k0.king?'bleibt König':'wird damit König')+' der Sorte '+k1.label:'bleibt hinter ⛄ '+CARDS[k1.best.key].name+', es fehlen noch '+fmt(k1.gap)}.</p>`})():'';
+  return bmkHead(h.b,c,tag)+bmkGain(Math.round(h.own.a-old.a),Math.round(h.own.s-old.s),dA,dS,dK)+`</div></div><div class="mk paper">${zlNote(h,c)||''}${chipRow(chipsOf(h.brk.parts),[],1)}${DET?detChips(c,h.brk)+calcHtml(h,cur):''}${king}${foot}</div>`}
+function mvPrevHtml(h,cur,mb){const c=CARDS[mb.key],tag=`<span class="tag lv">🚚 Umzug</span>${(mb.lvl||1)>1?`<span class="tag lv">${ROMAN[mb.lvl]}</span>`:''}`,foot='<p class="hint">Tippe auf den neuen Platz oder ziehe die Vorschau, mit ↻ drehst du. „Setzen“ kostet 1 BP. ↶ bricht ab.</p>';
+  if(!h||!h.ok)return bmkHead(mb,c,tag)+`</div></div><div class="mk paper">${h&&h.why?`<p class="resbad">${h.why}</p>`:''}${foot}</div>`;
+  const old=cur.steps.find(x=>x.id===mb.id)||{a:0,s:0},dA=h.r.A-cur.A,dS=h.r.S-cur.S,dK=dayIncome(h.r.A,h.r.S,state.money).base-dayIncome(cur.A,cur.S,state.money).base;
+  return bmkHead(h.b,c,tag)+bmkGain(Math.round(h.own.a-old.a),Math.round(h.own.s-old.s),dA,dS,dK)+`</div></div><div class="mk paper">${chipRow(chipsOf(h.brk.parts),[],1)}${DET?detChips(c,h.brk)+calcHtml(h,cur):''}${foot}</div>`}
 function infoHtml(h,cur){
   if(state.umbT)return umbHintHtml();
   if(state.msg)return`<h3>${state.msg.title}</h3><p class="hint">${state.msg.text}</p>`;
@@ -262,7 +274,7 @@ function infoHtml(h,cur){
   if(state.phase==='scoring')return`<h3>Der Zoo zahlt aus…</h3><p class="hint">Linien zeigen, welche Nachbarn den Bonus liefern. Tippen beschleunigt.</p>`;
   if(state.hoverTerr){const t=state.hoverTerr;return t==='block'?`<h3>🪨 Felsen</h3><p class="hint">Nicht bebaubar. Im Shop kannst du einen Felsen wegbaggern lassen.</p>`
     :`<h3>${HAB[t].icon} ${HAB[t].label}-Naturfläche</h3><p class="hint"> Gehege nur mit Lebensraum ${HAB[t].label}, die bekommen +1 Natur je Feld darauf. Attraktionen, Gastro & Shops und Naturschutz-Gebäude dürfen hier ohne Bonus stehen.</p>`}
-  {const mb=movingB();if(mb&&state.phase==='play'){const c=CARDS[mb.key];return`<h3>🚚 Umzug: ${ic(c)} ${c.name}${(mb.lvl||1)>1?` <span class="tag" style="background:var(--gold)">Stufe ${ROMAN[mb.lvl]}</span>`:''}</h3><p class="hint">Tippe auf den neuen Platz oder ziehe die Vorschau, mit ↻ drehst du. „Setzen“ kostet 1 BP. ↶ bricht ab.</p>${h&&h.ok?resHtml(h,cur)+detH(brkHtml(c,h.brk)+calcHtml(h,cur)):h&&h.why?`<p class="resbad">${h.why}</p>`:''}`}}
+  {const mb=movingB();if(mb&&state.phase==='play')return mvPrevHtml(h,cur,mb)}
   if(state.infoProg==='zf:gold')return`<h3><span style="color:var(--gold)">★ Goldenes Feld · ×2</span></h3><p class="hint">Das Gehege/Gebäude, das auf diesem Feld steht, zählt doppelt: Besucher und Natur. Bedeckt ein großes Gehege/Gebäude mehrere goldene Felder, zählt jedes extra.</p>`;
   if(state.infoProg==='zf:crown')return`<h3><span style="color:#d9b3ff">👑 Kronenfeld · ×${mxs(CROWNF)}</span></h3><p class="hint">×${mxs(CROWNF)} Besucher für den ganzen Zoo, sobald hier ein <b>Gehege mit 4 Feldern</b> steht. Alles andere verbaut das Feld, dann ist der Bonus für diesen Zoo weg.</p>`;
   if(state.infoProg==='rule'&&state.rule)return ruleInfoHtml();
@@ -281,7 +293,7 @@ function infoHtml(h,cur){
     const tg=fxTags(c),tgH=tg.fx.length?fxHtml(tg):'',ow=fxOwn(c),ownH=ow.fx.length?fxHtml(ow):'',habH=c.hab?fxHtml({fx:[],hab:c.hab},1):'';
     const twin=!c.ms&&state.buildings.find(b=>sameArt(b.key,k)&&(b.lvl||1)<MAXLVL),dn=cnt(state.buildings,b=>sameArt(b.key,k)),dupL=dn?`<p class="hint" style="color:#7fd8ff">🔁 Steht schon ${dn}× im Zoo (leuchtet blau). Neu gebaut bringt es ×${mxs(dupW(dn))} seines eigenen Werts.${twin?' Auf ein vorhandenes gezogen wird es stattdessen <b>ausgebaut</b>.':''}</p>`:'';
     if(h&&h.ok)place=zlNote(h,c)+(h.up?'':ownH)+(h.up?detH:detP)(brkHtml(c,h.brk)+calcHtml(h,cur)+(h.up?'':habH+tgH+dupL));
-    if(h&&h.up){const old=cur.steps.find(x=>x.id===h.up.id);return`<h3>⬆ Ausbau: ${ic(c)} ${c.name} → Stufe ${h.ok?ROMAN[h.b.lvl]:'III'}</h3>${h.ok?resHtml(h,cur,{a:h.own.a-old.a,s:h.own.s-old.s}):''}${h.ok&&state.zl&&state.zl.insp==='koenig'&&!inspHid()?(()=>{const bs1=state.buildings.map(x=>x.id===h.up.id?h.b:x),k0=kingCmp(h.up,state.buildings),k1=kingCmp(h.b,bs1);if(!k1)return'';return`<p class="${k1.king?'resgood':'hint'}">⛄ Schneekönig: ${k1.king?(k0&&k0.king?'bleibt König':'wird damit König')+' der Sorte '+k1.label:'bleibt hinter ⛄ '+CARDS[k1.best.key].name+', es fehlen noch '+fmt(k1.gap)}.</p>`})():''}${place}<p class="hint">${costOf(k)} BP. Braucht keinen neuen Platz und zählt nicht als Wiederholung.</p>`}
+    if(h&&h.up)return upPrevHtml(h,cur,c,k);
     const dupC=dn?`<span class="dupchip">🔁 schon ${dn}× im Zoo · bringt ×${mxs(dupW(dn))}</span>`:'',trH=traitsOf(c).map(t=>`<span class="tag tr">${TRAITIC[t]} ${TRAITNAME[t]}</span>`).join('');
     if(!h)return`<!--paper--><div class="pc-row" style="--mkc:color-mix(in srgb,${colOf(c)} 55%,#fff)"><button class="pc-sm" data-det="1" title="Mehr ein/aus">${ic(c)}<i>${DET?'▴':'▾'}</i></button><div class="pc-col"><div class="pc-strip"><b>${c.name}</b>${traitsOf(c).map(t=>`<span class="pc-tr" title="${TRAITNAME[t]}">${TRAITIC[t]}</span>`).join('')}<small><span style="color:#c46a00">${c.a} B</span> · <span style="color:#00857a">${c.s} N</span> · ${costTxt(k)}</small>${dupC}${fdSlotsHtml(k)}</div>${lockTxt(k)}${LOWH()?'':ownH}</div></div>${DET?`<div class="detin">${LOWH()?ownH:''}${tagHtml(c)}${habH}${tgH}</div>`:''}`;
     if(h&&h.ok&&!h.up)return prevHtml(h,cur,c,k);
@@ -651,6 +663,7 @@ function endDay(){try{eveMoment()}catch(e){console.warn(e)}const se=seOf(state.s
   if(reach){const left=DAYS-1-state.day;try{wishEval(true,left)}catch(e){}try{fsCheck('won',{left})}catch(e){console.warn(e)}if(state.zl&&left>=2&&(state.spec||[]).includes('z_rekord'))state.zl.grow.z_rekord=(state.zl.grow.z_rekord||0)+1;state.earlyR=null;state.earlyBonus=TUTNOW?0:left*EARLY_BONUS;state.money+=state.earlyBonus;state.earlyInfo=TUTNOW?'':earlyReward(left);state.stats.earned+=state.earlyBonus;(state.ledger=state.ledger||{entry:0,care:0,interest:0,early:0}).early+=state.earlyBonus;
     if(state.season<SEASONS.length-1){state.eventsNext=rollSeason(state.season+1);state.evRolled=true}
     logSeason(1);state.phase=state.season===SEASONS.length-1?'win':'seasonWon';Sfx.win();render()}
+  else if(state.day===DAYS-1&&state.season===0){/* 0.9907a: Frühling verfehlt → kein Aus, Fehlbetrag aufs Sommerziel, keine Frühlings-Belohnungen */const rest=Math.max(1,Math.round(se.target-state.seasonScore));state.fruehRest=rest;state.fruehMiss=1;logSeason(0,rest);state.eventsNext=rollSeason(1);state.evRolled=true;state.phase='seasonWon';Sfx.lose();render()}
   else if(state.day===DAYS-1){try{fsCheck('season')}catch(e){}logSeason(0);state.phase='lost';Sfx.lose();render()}
   else{bornBanner();nextDraft()}}
 // 0.96a: Nachwuchs mitten in der Jahreszeit als Banner (am Saisonende zeigt das Nachwuchs-Fenster)
@@ -685,11 +698,11 @@ const AUSBAU={hand:{icon:'🖐️',name:'Größere Hand',text:'+1 Handkarte, fü
 const EINM_TAG={zeitung:['news','show'],radio:['radio','scheu'],doku:['doku','beute'],foto:['foto','raubtier']},EINM_PL={show:'Showtiere',scheu:'Scheue Tiere',beute:'Beutetiere',raubtier:'Raubtiere'};
 function genEinmal(){const n=state.mode==='camp'?3+(runAus('shop')?1:0):0;return shuffle(Object.keys(EINMAL).filter(k=>!(k==='futter'&&foodOn())&&!(EINM_TAG[k]&&state.zl&&state.zl[EINM_TAG[k][0]])&&!(k==='glueckslos'&&state.luckNext))/* 0.92a: nicht doppelt */).slice(0,n).map(k=>({kind:'einmal',key:k,price:priced(EINMAL[k].price)}))}
 function ausbauItem(){if(state.mode!=='camp'||!state.zl)return null;const run=runOf();if(!run)return null;if(state.ausbauDone)return null;if(state.ausbauKey&&!AUSBAU[state.ausbauKey])state.ausbauKey=null;if(!state.ausbauKey){const av=Object.keys(AUSBAU).filter(k=>!(run.ausbau||[]).includes(k));if(!av.length)return null;state.ausbauKey=av[Math.floor(Math.random()*av.length)]}return{kind:'ausbau',key:state.ausbauKey,price:priced(40)}}
-const mappePrice=()=>Math.max(1,Math.round(((25+10*(state.mappeN||0))*stW('teurer',1)*(runDeck()==='geniesser'?.8:1)*(runDeck()==='freizeit'?1.25:1))*eroeffF()));
+const mappePrice=()=>Math.max(1,Math.round(((25+10*(state.mappeN||0))*stW('teurer',1))*eroeffF()));
 // 0.64a Profi-Mappe: 3 Bewerbungen, mind. 1 selten/legendär, Selten/Legendär 3× so oft; ab Sommer, nicht im Tutorial
-const PROFIW=SPEZ_DATEN.profi_gewicht.slice(),profiPrice=()=>Math.max(1,Math.round(((45+15*(state.profiN||0))*stW('teurer',1)*(runDeck()==='geniesser'?.8:1)*(runDeck()==='freizeit'?1.25:1))*eroeffF())),profiOn=()=>!!(state&&state.mode==='camp'&&runOf()&&!runOf().tut);
+const PROFIW=SPEZ_DATEN.profi_gewicht.slice(),profiPrice=()=>Math.max(1,Math.round(((45+15*(state.profiN||0))*stW('teurer',1))*eroeffF())),profiOn=()=>!!(state&&state.mode==='camp'&&runOf()&&!runOf().tut);
 function runOf(){const sl=activeSlot();return sl&&sl.run}
-const specPrice=id=>Math.round(priced(SPECPRICE[SPEC[id].tier])*(1+.25*((state.spec||[]).length))*(runDeck()==='freizeit'?1.25:1));
+const specPrice=id=>Math.round(priced(SPECPRICE[SPEC[id].tier])*(1+.25*((state.spec||[]).length)));
 function rollMarket(n,excl=[]){if(wrBon('forscher'))n++; // 0.85a: Gastforscher
   if((()=>{try{const r=runOf();return r&&r.seed}catch(e){return 0}})())return rollSpecs(n,excl);const out=rollSpecs(n,excl),isM=id=>!!SPEC[id].mult;let g=0;while(out.filter(isM).length>1&&g++<20){const i=out.findIndex((id,j)=>isM(id)&&out.slice(0,j).some(isM)),alt=rollSpecs(8,[...excl,...out]).find(id=>!isM(id));if(!alt)break;out[i]=alt}return out}
 const SPECHAB={...SPEZ_DATEN.lebensraum};
@@ -734,7 +747,7 @@ function genShopItems(){const pick=a=>a.length?a.splice(Math.floor(Math.random()
 const inflation=()=>1+.5*state.season; // Preise steigen jede Saison um 50 %
 // 0.98a: Eröffnungsangebot – erster Shop jedes Zoos (nach dem Frühling, nicht im Tutorial): alles ×0,75
 const EROEFF=.75,eroeffOn=()=>{try{const r=runOf();return!!state&&state.mode==='camp'&&state.season===0&&state.phase!=='play'&&!TUTNOW&&!(r&&r.tut)}catch(e){return false}},eroeffF=()=>eroeffOn()?EROEFF:1;
-const priced=p=>{const x=p*inflation()*stW('teurer',1)*(runDeck()==='geniesser'?.8:1)*eroeffF();const y=isD4(runOf())?Math.ceil(Math.round(x)*.8):Math.round(x);return p>0?Math.max(1,y):y}; // 0.80a: Testlauf „4 Tage“: Preise ×0,8 (aufgerundet)
+const priced=p=>{const x=p*inflation()*stW('teurer',1)*eroeffF();const y=isD4(runOf())?Math.ceil(Math.round(x)*.8):Math.round(x);return p>0?Math.max(1,y):y}; // 0.80a: Testlauf „4 Tage“: Preise ×0,8 (aufgerundet)
 const isMultItem=(kind,key)=>kind==='prog'?!!PROGS[key].mult:kind==='ad'?!!ADS[key].mult:false;
 function mkItem(kind,key){if(kind==='prog'||kind==='ad'){const D=kind==='prog'?PROGS[key]:ADS[key],n=D.mult?(state.multBought||0):0;return{kind,key,price:Math.round(priced(D.price)*(1+.5*n)),sur:n*50}}
   const c=CARDS[key];return{kind,key,price:priced(c.rar==='sehr selten'?20:c.rar==='winter'||c.rar==='saison'?16:15)}}

@@ -591,3 +591,15 @@ Referenzfall `51-gold-schimmernd`. 3. Show: Code bleibt (Trubel doppelt, höchst
 - **Kein Streik:** `strike`/`CTX.strike` gestrichen, Spezialisten (`per`, `mult`, `hasSpec`, Team-Anzeige, Auszählung) wirken immer. Im Minus bleiben Kaufsperre, Zinsen, Warnung `mwarn` und rote Kasse.
   `01:debtNote` (statt `strikeNote`): beim ersten Mal ins Minus Fenster `modal==='strike'` (Kaufsperre + Zinsen), später kurzer Hinweis „🪙 Kasse im Minus“.
 
+## 36. 0.9907a
+- **Ausbau-/Umzugs-Vorschau** (`07:upPrevHtml`/`mvPrevHtml`, Gerüst `bmkHead`/`bmkGain`): Papier wie die Kurzübersicht, Kopf mit „I → II“ bzw. „🚚 Umzug“, Zuwachs des Gebäudes und „Zoo …“, Chips ohne Details-Knopf.
+- **Drehung fest je Zoo** (`05:computeView(force)`, `state.vrot`, `state.vrotL` = Querformat ja/nein): `newGame` legt fest (`force`), sonst gilt `state.vrot`, neu entschieden nur bei Wechsel Hoch/Quer (`viewLand()`) oder alten Ständen ohne `vrot`.
+- **Frühling** (`07:endDay`): Frühling verfehlt → kein Aus: `state.fruehRest` = Ziel − erreicht (mind. 1), `state.fruehMiss`, Phase `seasonWon` mit eigenem Fenster, keine Frühlings-Belohnung (kein Früh-Bonus, `wishEval`/`fsCheck('won')` nicht). `05:seOf(1)` = Sommerziel + `fruehRest` (`rest` für die Anzeige „+X aus dem Frühling“). Log `fr`/`rest` (`06:logSeason`, `runText`). Sommer bis Winter wie bisher.
+- **Profile** (`daten/profile.json` `spezial`, `geb`, `regel`; Faktoren `04:profFx` als eigene Schritte in `evalB`):
+  Zirkusdirektor Showtier neben Attraktion ×1,2 B, scheu daneben ×0,8 N (Spezialisten ×1,25 weg); Sterneköchin Gastro mit ≥ 2 Tierarten daneben ×1,2 B, Gastro neben Gastro ×0,8 B, Futter +1 B/+1 N je Futter (Eintritt/Shop/Pflege weg);
+  Biologin Naturschutz neben bedrohtem Tier ×1,2 N, Gastro +1 BP (`costParts`; Meilenstein-Rabatt und Kartenwahl −1 weg); Kapitänin Wasser-Gehege ohne Wasser-Nachbar ×0,8 N (Wüste −1 N weg);
+  Dschungelforscher Freundschaft ×1,5 statt ×1,25 (`extra92`; `dsch` in `strOf` weg); Dschinn Wüsten-Gehege ×1,2 B, Naturschutz ×0,8 N (40 Taler, Pflege ×0,75, Eintritt ×0,9 weg).
+- **Startdecks** (`04:deckCards1`, `bldSet`, `bldCands`, `gehN`): Gebäude-Profile `gehege3` + 2/2/2 aus `geb` + Spezial; Lebensraum-Profile 4 aus `inn` + 1 eigenes + 3 + 2 aus den anderen gewählten Lebensräumen (Wahl-Reihenfolge) + 2 Gastro, 2 Naturschutz, 1 Attraktion + Spezial; Auffüllen zuerst `rq` = Lebensraum (gewöhnlich), dann Grundgebäude, nur Freigeschaltetes.
+  `04:friendSplit`: Freundschafts-Paar im Startdeck (außer Zebras + Giraffen) → später hinzugekommenes Tier ersetzt (gleicher Lebensraum/Größe → andere Größe → anderer Lebensraum). `FRIENDS` ohne Otter + Schwan (14).
+- **Lage am Rand** (Test, `META.lage`, `daten/lagen.json`, `04:LAGE`/`LAGE_WIRKUNG`/`lageFx`, `06:lageRoll`/`lageArea`/`lageOverlay`/`LAGE_GRAFIK`): je Zoo mit Chance `chance` eine Lage; Randabschnitt ≈ `anteil` der Randfelder (zusammenhängend, nach Winkel sortiert), betroffen Felder mit Abstand ≤ `abstand`; `state.lage={key,rand,area}`; Gebäude betroffen, wenn ein Feld im Bereich liegt.
+

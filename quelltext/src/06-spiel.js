@@ -1,7 +1,7 @@
 //@@ modul: 06-spiel
 let VIEWMAP=null;
-function newGame(key='wiese',m=genMap(key),opt={}){ZOOM=null;ZAUTO=false;SHIFT=0;SHX=0;screen=null;setBoard(m.cells);TERR=m.terr;VIEWMAP=key;computeView();
-  state=Object.assign(DEFAULTS(),{map:key,board:m.cells,season:0,day:0,seasonScore:0,totalScore:0,buildings:[],nextId:1,deck:shuffle(opt.deck||START_DECK),discard:[],hand:[],bp:BP,
+function newGame(key='wiese',m=genMap(key),opt={}){ZOOM=null;ZAUTO=false;SHIFT=0;SHX=0;screen=null;setBoard(m.cells);TERR=m.terr;VIEWMAP=key;computeView(true);
+  state=Object.assign(DEFAULTS(),{vrot:ROT,vrotL:viewLand(),map:key,board:m.cells,season:0,day:0,seasonScore:0,totalScore:0,buildings:[],nextId:1,deck:shuffle(opt.deck||START_DECK),discard:[],hand:[],bp:BP,
     selected:null,rot:0,preview:null,phase:'play',offer:[],pendingSeason:false,lastDay:0,info:null,terr:[...TERR]},opt.state||{});
   if(!state.north)state.north=northOf(BOARD,ROT); // 0.87a: Arktis-Zone nach der Lage beim Zoo-Start (bleibt beim Drehen gleich)
   if(state.rule&&!opt.plan){initRule();state.terr=[...TERR]}
@@ -27,8 +27,8 @@ function withSeed(key,f){if(!key)return f();const R0=Math.random;Math.random=see
 const seedNew=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let o='';for(let i=0;i<6;i++)o+=A[Math.floor(Math.random()*A.length)];return o};
 const seedClean=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,16);
 // Lauf-Protokoll für „📋 Lauf kopieren“
-function logSeason(ok){try{const r=runOf();if(!r||state.mode!=='camp'||r.tut)return;const T0=seOf(state.season).target;let cu=0;const tg=(state.dayPts||[]).slice(0,state.day+1).map(v=>{cu+=v||0;return T0?Math.round(100*cu/T0):0}); // 0.9902a: Verlauf in % des Saisonziels je Tag
-  (r.log=r.log||[]).push({z:state.zoo||0,s:state.season,p:Math.round(state.seasonScore),t:T0,d:state.day+1,tg,ok:ok?1:0,m:Math.round(state.money||0),sp:(state.spec||[]).slice(),pg:(state.progs||[]).slice(),w:state.wish&&WISH[state.wish.id]?{t:WISH[state.wish.id].t(state.wish),ok:state.wish.ok?1:0}:null});try{rpSnap(r,ok)}catch(e){console.warn(e)}}catch(e){}}
+function logSeason(ok,fr){try{const r=runOf();if(!r||state.mode!=='camp'||r.tut)return;const T0=seOf(state.season).target;let cu=0;const tg=(state.dayPts||[]).slice(0,state.day+1).map(v=>{cu+=v||0;return T0?Math.round(100*cu/T0):0}); // 0.9902a: Verlauf in % des Saisonziels je Tag
+  (r.log=r.log||[]).push({z:state.zoo||0,s:state.season,p:Math.round(state.seasonScore),t:T0,d:state.day+1,tg,ok:ok?1:0,fr:fr||undefined,rest:state.season===1&&state.fruehRest?state.fruehRest:undefined,m:Math.round(state.money||0),sp:(state.spec||[]).slice(),pg:(state.progs||[]).slice(),w:state.wish&&WISH[state.wish.id]?{t:WISH[state.wish.id].t(state.wish),ok:state.wish.ok?1:0}:null});try{rpSnap(r,ok)}catch(e){console.warn(e)}}catch(e){}}
 // 0.99a: 🔍 Lauf-Rückblick – Schnappschuss am Ende jeder Jahreszeit (auch gescheitert) in run.replay[zoo][season], mit gespeicherter Wertung (nicht später neu rechnen)
 function rpSnap(r,ok){const bs=state.buildings,sc=scoreZoo(bs),Z=state.zl||{},R2=x=>Math.round(x||0),wg=(()=>{try{return wrOn()?wrGoal():null}catch(e){return null}})(),D=state.wrDest;
   const S={o:ok?1:0,p:R2(state.seasonScore),t:R2(seOf(state.season).target),d:state.day+1,m:R2(state.money),dp:(state.dayPts||[]).map(R2),
@@ -58,7 +58,7 @@ function runText(run){const L=[],nm=k=>CARDS[k]?CARDS[k].name:k,sn=i=>SEASONS[i]
   L.push(foodOnRun(run)?`Futter: an · Stufen ${Object.keys(run.fdl||{}).filter(h=>run.fdl[h]>0).map(h=>(HAB[h]?HAB[h].label:h)+' '+run.fdl[h]).join(', ')||'-'}${(run.fdlog||[]).length?' · '+run.fdlog.join(' · '):''}`:`Futter: ${run.tut?'-':'aus (Test)'}`);
   L.push(`Zoos geschafft: ${run.zoo} · Punkte gesamt: ${fmt(run.total||0)}`);
   for(const z of run.zlog||[]){L.push('');L.push(`== Zoo ${z.z+1} ${z.won?'geschafft':'nicht geschafft'} · ${fmt(z.pts)} · ${MAPS[z.map]?MAPS[z.map].name:z.map} · Auflage ${z.rule&&RULES[z.rule]?RULES[z.rule].name||z.rule:'-'} · Winter ${z.insp&&INSP[z.insp]?INSP[z.insp].name:'-'}${z.ih?' ('+z.ih+')':''}`);
-    for(const s of (run.log||[]).filter(x=>x.z===z.z))L.push(`  ${sn(s.s)}: ${fmt(s.p)} / ${fmt(s.t)} (${Math.round(s.p/s.t*100)} %, ${s.d} Tage${(s.tg||[]).length>1?' · Verlauf '+s.tg.map(x=>x+' %').join(' → '):''})${s.ok?'':' GESCHEITERT'} · Kasse ${s.m} · Team ${s.sp.map(id=>SPEC[id]?SPEC[id].name:id).join(', ')||'-'} · Programme ${s.pg.map(id=>PROGS[id]?PROGS[id].name:id).join(', ')||'-'}${s.w?` · Wunsch: ${s.w.t} ${s.w.ok?'✓':'✗'}`:''}`);
+    for(const s of (run.log||[]).filter(x=>x.z===z.z))L.push(`  ${sn(s.s)}: ${fmt(s.p)} / ${fmt(s.t)} (${Math.round(s.p/s.t*100)} %, ${s.d} Tage${(s.tg||[]).length>1?' · Verlauf '+s.tg.map(x=>x+' %').join(' → '):''})${s.ok?'':s.fr?' · VERFEHLT, '+fmt(s.fr)+' aufs Sommerziel':' GESCHEITERT'}${s.rest?' · davon '+fmt(s.rest)+' aus dem Frühling':''} · Kasse ${s.m} · Team ${s.sp.map(id=>SPEC[id]?SPEC[id].name:id).join(', ')||'-'} · Programme ${s.pg.map(id=>PROGS[id]?PROGS[id].name:id).join(', ')||'-'}${s.w?` · Wunsch: ${s.w.t} ${s.w.ok?'✓':'✗'}`:''}`);
     L.push(`  Endstand: ${z.A} B × ${z.S} N · Multiplikatoren: ${z.mult.join(' · ')||'-'}`);
     L.push(`  Meilensteine: ${(z.ml||[]).map(m=>(MILE[m.t]?MILE[m.t].icon+' '+MILE[m.t].label:m.t)+' ('+sn(m.s)+', Tag '+(m.d+1)+')').join(', ')||'-'}`);
     L.push(`  Ensembles: ${(z.en||[]).map(m=>(ENS[m.k]?ENS[m.k].icon+' '+ENS[m.k].name:m.k)+' ('+sn(m.s)+', Tag '+(m.d+1)+')').join(' · ')||'-'}`);
@@ -449,6 +449,28 @@ function winterMarks(idx){if(!state||!state.zl||!winterSee()||inspHid())return''
 function ensMarks(idx){if(!state||!state.zl||!ensOn())return'';let o='';try{const R=ensFind(state.buildings,idx);for(const g of R.groups){const E=ENS[g.key],cs=g.m.flatMap(b=>b.cells),set=new Set(cs.map(([q,r])=>hk(q,r)));let d='';
     for(const[q,r]of cs){const[x,y]=px(q,r);for(const[dq,dr]of DIRS){if(set.has(hk(q+dq,r+dr)))continue;const[x2,y2]=px(q+dq,r+dr),mx=(x+x2)/2,my=(y+y2)/2,L=Math.hypot(x2-x,y2-y)||1,ux=-(y2-y)/L*SZ/2,uy=(x2-x)/L*SZ/2;d+=`M${(mx+ux).toFixed(2)} ${(my+uy).toFixed(2)}L${(mx-ux).toFixed(2)} ${(my-uy).toFixed(2)}`}}
     o+=`<path class="ensl glow" d="${d}"/><path class="ensl" d="${d}"/>`;const[cx,cy]=centroid(cs),t=`${E.icon} ${E.name}`,w=(t.length-1)*2.05+6;o+=`<g class="enstag"><rect x="${(cx-w/2).toFixed(2)}" y="${(cy+SZ*.55).toFixed(2)}" width="${w.toFixed(2)}" height="5.6" rx="2.8"/><text x="${cx.toFixed(2)}" y="${(cy+SZ*.55+2.8).toFixed(2)}">${t}</text></g>`}}catch(e){}return o}
+// ===== 0.9907a: Lage am Rand – Bereich (zusammenhängender Randabschnitt ≈ 1/3 der Randfelder, betroffen: Abstand ≤ 3), Anzeige, Grafik =====
+const hexDist=(a,b)=>(Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[0]+a[1]-b[0]-b[1]))/2;
+function lageArea(cells,rnd){const S=new Set(cells.map(c=>hk(...c))),edge=cells.filter(([q,r])=>DIRS.some(([dq,dr])=>!S.has(hk(q+dq,r+dr)))),n=edge.length;if(!n)return null;
+  const cx=cells.reduce((t,c)=>t+px(...c)[0],0)/cells.length,cy=cells.reduce((t,c)=>t+px(...c)[1],0)/cells.length,ang=c=>{const[x,y]=px(...c);return Math.atan2(y-cy,x-cx)},E=edge.slice().sort((a,b)=>ang(a)-ang(b)),m=Math.max(1,Math.round(n*LAGE_DATEN.anteil));
+  const conn=L=>{const K=new Set(L.map(c=>hk(...c))),st=[L[0]],seen=new Set([hk(...L[0])]);while(st.length){const[q,r]=st.pop();for(const[dq,dr]of DIRS){const k=hk(q+dq,r+dr);if(K.has(k)&&!seen.has(k)){seen.add(k);st.push([q+dq,r+dr])}}}return seen.size===L.length};
+  let seg=null;const s0=Math.floor(rnd()*n);for(let t=0;t<n&&!seg;t++){const L=[];for(let i=0;i<m;i++)L.push(E[(s0+t+i)%n]);if(conn(L))seg=L}if(!seg){seg=[];for(let i=0;i<m;i++)seg.push(E[(s0+i)%n])}
+  const area=cells.filter(c=>seg.some(s=>hexDist(c,s)<=LAGE_DATEN.abstand)).map(c=>hk(...c));return{rand:seg.map(c=>hk(...c)),area}}
+function lageRoll(run){try{if(!META.lage||!state||!state.zl||(run&&run.tut)||state.lage!==undefined)return;if(Math.random()>=LAGE_DATEN.chance){state.lage=null;return}const ks=Object.keys(LAGE),key=ks[Math.floor(Math.random()*ks.length)],A=lageArea(BOARD,Math.random);state.lage=A?{key,...A}:null;syncCtx();computeView()}catch(e){console.warn(e)}}
+const lageOn=()=>!!(state&&state.lage&&LAGE[state.lage.key]);
+function lageOverlay(){if(!lageOn())return'';const L=state.lage,D=LAGE[L.key],Rk=new Set(L.rand);let o='';for(const k of L.area){const[q,r]=k.split(',').map(Number),[x,y]=px(q,r);o+=`<polygon class="lagez${Rk.has(k)?' rand':''}" points="${hexPts(x,y,SZ*.95)}" pointer-events="none"/>`}return o+lageArt(L,D)}
+// einfache Rand-Grafik außerhalb des Geländes, mittig am Randabschnitt
+function lageArt(L,D){const C=BOARD.map(c=>px(...c)),cx=C.reduce((t,p)=>t+p[0],0)/C.length,cy=C.reduce((t,p)=>t+p[1],0)/C.length,R=L.rand.map(k=>px(...k.split(',').map(Number))),mx=R.reduce((t,p)=>t+p[0],0)/R.length,my=R.reduce((t,p)=>t+p[1],0)/R.length;
+  const dx=mx-cx,dy=my-cy,dl=Math.hypot(dx,dy)||1,ux=dx/dl,uy=dy/dl,gx=mx+ux*SZ*2.1,gy=my+uy*SZ*2.1,deg=Math.atan2(uy,ux)*180/Math.PI+90,g=LAGE_GRAFIK[D.grafik]||'';
+  return`<g class="lageart" transform="translate(${gx.toFixed(2)},${gy.toFixed(2)}) rotate(${deg.toFixed(1)})" pointer-events="none">${g}<text class="lagetx" y="${(SZ*1.05).toFixed(2)}">${D.icon} ${D.name}</text></g>`}
+const LAGE_GRAFIK={
+  strasse:`<rect x="-16" y="-3.2" width="32" height="6.4" rx="1" fill="#555"/><line x1="-15" y1="0" x2="15" y2="0" stroke="#fff" stroke-width=".5" stroke-dasharray="2 1.6"/><rect x="-9" y="-2.6" width="4" height="2" rx=".5" fill="#e74c3c"/><rect x="4" y=".6" width="4" height="2" rx=".5" fill="#3498db"/>`,
+  mall:`<rect x="-11" y="-5" width="22" height="9" rx="1" fill="#cfd8dc" stroke="#607d8b" stroke-width=".5"/>${[-8,-4,0,4].map(x=>`<rect x="${x}" y="-3" width="3" height="2.4" fill="#7fb2ff"/>`).join('')}<rect x="-2" y="1" width="4" height="3" fill="#455a64"/>`,
+  riesenrad:`<circle r="5.5" fill="none" stroke="#ff9f1c" stroke-width=".7"/>${[0,45,90,135].map(a=>`<line x1="${(5.5*Math.cos(a*Math.PI/180)).toFixed(2)}" y1="${(5.5*Math.sin(a*Math.PI/180)).toFixed(2)}" x2="${(-5.5*Math.cos(a*Math.PI/180)).toFixed(2)}" y2="${(-5.5*Math.sin(a*Math.PI/180)).toFixed(2)}" stroke="#ff9f1c" stroke-width=".4"/>`).join('')}<path d="M-3 5.5L0 0L3 5.5" fill="none" stroke="#8d6e63" stroke-width=".7"/><path d="M8 4Q11 -4 14 4" fill="none" stroke="#e91e63" stroke-width=".7"/>`,
+  baeume:[-10,-4,2,8].map((x,i)=>`<path d="M${x} ${3}l3.2 -7l3.2 7z" fill="${i%2?'#2e7d32':'#388e3c'}"/><rect x="${x+2.7}" y="3" width="1" height="1.6" fill="#6d4c41"/>`).join(''),
+  wasser:`<ellipse rx="15" ry="4.5" fill="#4fa3e0"/><path d="M-9 -1q2 -1.2 4 0t4 0M2 1q2 -1.2 4 0t4 0" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width=".5"/>`,
+  gleis:`<line x1="-16" y1="-1.8" x2="16" y2="-1.8" stroke="#555" stroke-width=".6"/><line x1="-16" y1="1.8" x2="16" y2="1.8" stroke="#555" stroke-width=".6"/>${Array.from({length:9},(_,i)=>`<line x1="${-14+i*3.5}" y1="-2.8" x2="${-14+i*3.5}" y2="2.8" stroke="#8d6e63" stroke-width=".7"/>`).join('')}<rect x="-6" y="-2.6" width="9" height="5.2" rx="1" fill="#c62828"/>`};
+function lageIntroHtml(){if(!lageOn())return'';const D=LAGE[state.lage.key];return`<p class="wpr" style="margin-top:6px">🧪 <b>Lage am Rand: ${D.icon} ${D.name}</b> · ${D.text} Der Bereich ist auf dem Gelände markiert.</p>`}
 // ===== 0.9903a: Merkmal-Bänder =====
 // Band über der gemeinsamen Kante zweier Nachbarn mit dem Faktor des Tieres (Show orange, Ruhe blau, Versteck grün, Stress rot), Revier gestrichelt von Mitte zu Mitte.
 // Sichtbar: beim Platzieren (alle Bänder der neuen Karte), beim Antippen eines Gebäudes (alle seine Bänder), Stress-Bänder immer. Nicht bei „Vorschau aus“, nicht im Tutorial-Zoo 1.
@@ -540,6 +562,7 @@ function zooStageHtml(){const r=runOf();if(!r||r.tut||!state.zl)return'';const n
 function zooBoxHtml(rail){const Z=state.zl,R=state.rule&&RULES[state.rule.id],run=wrRun(),D=run&&state.wrDest&&state.wrDest.z===state.zoo?state.wrDest:null,K=D?wrK(D.k):null,se=seOf(state.season);
   let h=`<h2>${Z?'🃏':'🗺️'} Zoo ${(state.zoo||0)+1}${D?' · '+esc(D.ort||K.name):''}</h2><p class="zwhen">${SEAS_ICON[state.season]} ${se.name}, Tag ${Math.min((state.day||0)+1,DAYS)} von ${DAYS}${K?' · '+K.icon+' '+K.name:''}</p><h3 class="zsec">Dieser Zoo</h3><div class="zbig">`;
   // 1) Weltreise-Ziel
+  if(lageOn()){const LD=LAGE[state.lage.key];h+=ZT('zlage',LD.icon,'🧪 Lage am Rand: '+LD.name,LD.text+' Der Bereich ist auf dem Gelände markiert.')}
   if(Z&&run){const nat=D&&D.nat||{},tot=Object.values(nat).reduce((a,b)=>a+b,0);h+=ZT('zwr',K?K.icon:'🌍',D&&D.foc&&HAB[D.foc]?`Schwerpunkt ${HAB[D.foc].icon} ${HAB[D.foc].label}`:D?'Ruhe-Zoo':'Weltreise',`🌍 Weltreise · Zoo ${(state.zoo||0)+1} von ${runGoal(run)}${D?' · '+(D.foc&&HAB[D.foc]?`${nat[D.foc]||0} von ${tot} Naturflächen sind ${HAB[D.foc].label}`:`${tot} Naturflächen, gleich verteilt`):''}`)}
   // 2) Auflage (Ziel-Auflagen mit Stand, rot solange offen)
   if(R){const G=wrOn()&&wrGoal();h+=ZT('zau',R.icon,`Auflage: ${R.name}${D&&D.lv&&D.rule===state.rule.id?` <span class="wrlv ${WRLVN[D.lv]}">${D.lv}</span>`:''}`,R.text(state.rule),G?(G.ok?'✓ ':'')+G.n+'/'+G.need:'',G?(G.ok?'ok':'open'):'',aufKatHtml(state.rule.id)?`<span>${aufKatHtml(state.rule.id)}</span>`:'')}

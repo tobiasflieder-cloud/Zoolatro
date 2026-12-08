@@ -1,0 +1,67 @@
+{
+ "hinweis": "0.9907a Testphase: Lage am Rand (Schalter im Menü „🧪 Lage am Rand (Test)“, META.lage). Wird von quelltext/mache.py ins Spiel eingebaut. Wirkung über die Kennung in LAGE_WIRKUNG (Modul 04), Grafik über LAGE_GRAFIK (Modul 06).",
+ "felder": {
+  "chance": "Chance je Zoo auf eine Lage",
+  "anteil": "Anteil der Randfelder im Abschnitt",
+  "abstand": "betroffen: Felder mit Abstand ≤ abstand zum Abschnitt",
+  "key": "Schlüssel (steht in Spielständen)",
+  "icon": "Symbol",
+  "name": "Name",
+  "text": "Wirkung als Text",
+  "wirkung": "Kennung in LAGE_WIRKUNG",
+  "grafik": "Kennung der Rand-Grafik"
+ },
+ "chance": 0.67,
+ "anteil": 0.334,
+ "abstand": 3,
+ "lagen": [
+  {
+   "key": "autobahn",
+   "icon": "🛣️",
+   "name": "Autobahn",
+   "text": "Gehege im Bereich ×0,8 N, scheue Tiere zusätzlich ×0,8 N.",
+   "wirkung": "autobahn",
+   "grafik": "strasse"
+  },
+  {
+   "key": "mall",
+   "icon": "🛍️",
+   "name": "Shopping-Mall",
+   "text": "Gastro im Bereich ×1,2 B.",
+   "wirkung": "mall",
+   "grafik": "mall"
+  },
+  {
+   "key": "freizeitpark",
+   "icon": "🎢",
+   "name": "Freizeitpark",
+   "text": "Attraktionen im Bereich ×1,2 B.",
+   "wirkung": "freizeitpark",
+   "grafik": "riesenrad"
+  },
+  {
+   "key": "wald",
+   "icon": "🌲",
+   "name": "Wald",
+   "text": "Scheue Tiere im Bereich ×1,2 N.",
+   "wirkung": "wald",
+   "grafik": "baeume"
+  },
+  {
+   "key": "see",
+   "icon": "🏞️",
+   "name": "See",
+   "text": "Wasser-Gehege im Bereich ×1,2 N.",
+   "wirkung": "see",
+   "grafik": "wasser"
+  },
+  {
+   "key": "bahnhof",
+   "icon": "🚉",
+   "name": "Bahnhof",
+   "text": "Alle Gebäude im Bereich ×1,2 B, scheue Tiere ×0,8 N.",
+   "wirkung": "bahnhof",
+   "grafik": "gleis"
+  }
+ ]
+}

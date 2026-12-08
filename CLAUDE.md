@@ -20,7 +20,7 @@ Es ist eine einzige HTML-Datei, die aus Modulen zusammengebaut und über GitHub 
 | Pfad | Inhalt |
 |---|---|
 | `quelltext/src/` | **Quelle der Wahrheit.** Module 00–11 + `00-seite-und-stil.html` (Kopf, CSS) + `99-ende.html` |
-| `daten/` | **Inhalte als Daten** (Godot-Vorbereitung 2a–2c): `karten.json`, `merkmale.json`, `spezialisten.json`, `futter.json`, `winter.json`, `gelaende.json`, `stufen.json`, `profile.json`, `texte_de.json` (alle Namen/Texte aus `TXT`), `tutorial.json`, `foerderprogramme.json`, `werbung.json`, `ereignisse.json`, `praegungen.json`, `herausforderungen.json`, `kontinente.json` (🌍 Weltreise), `ensembles.json`, `auflagen.json` (Kategorien, Kontinente, Vorlieben). Werden von `mache.py` ins Spiel eingebaut |
+| `daten/` | **Inhalte als Daten** (Godot-Vorbereitung 2a–2c): `karten.json`, `merkmale.json`, `spezialisten.json`, `futter.json`, `winter.json`, `gelaende.json`, `stufen.json`, `profile.json`, `texte_de.json` (alle Namen/Texte aus `TXT`), `tutorial.json`, `foerderprogramme.json`, `werbung.json`, `ereignisse.json`, `praegungen.json`, `herausforderungen.json`, `kontinente.json` (🌍 Weltreise), `ensembles.json`, `auflagen.json` (Kategorien, Kontinente, Vorlieben), `lagen.json` (🧪 Lage am Rand, 0.9907a). Werden von `mache.py` ins Spiel eingebaut |
 | `quelltext/mache.py` | baut `build/zoodeck.html` (Tests), `index.html` (GitHub Pages), setzt die Daten aus `daten/` ein und den Cache in `sw.js` |
 | `quelltext/huelle/` | Rahmen um das Spiel für Web (`web-*`, mit Service Worker) und App (`app-*`) |
 | `index.html`, `sw.js`, `manifest.webmanifest`, Icons | die veröffentlichte Seite. **`index.html` nie von Hand ändern.** |
@@ -92,55 +92,11 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
 - GitHub Pages: Die Veröffentlichung („pages build and deployment“) kann auf GitHubs Seite mit `startup_failure` scheitern oder in der Warteschlange hängen
   (so bei 0.78a). Dann Lauf abbrechen und mit dem nächsten echten Commit neu auslösen; Stand prüfen über die Actions-Liste.
 
-## 6. Liste fürs nächste Bauen (wird 0.9907a) – erst bauen, wenn Tobi „bauen“ sagt
+## 6. Liste fürs nächste Bauen (wird 0.9908a) – erst bauen, wenn Tobi „bauen“ sagt
 
-**Beauftragt (Tobi 08.12.): Punkte 1–7 → [Auftrag 0.9907a](docs/auftraege/0.9907a-profile-fruehling-drehung-lage-texte.md).** Nach dem Bauen hier leeren.
+**Rest aus 0.9907a (Punkt 7, nicht gebaut):** Englisch Schritt 1 – alle Spielertexte, die noch im Code stehen (v. a. Modul 07 `infoHtml`/`renderModal`-Fenster, 08 Shop/Menü/Hinweise `HINTS`, 10 Tutorial-Menü, 11 Bildschirme/Glossar `sec`/`r`), nach `daten/texte_de.json` (Abschnitte `ui`, `fenster`, `shop`, `menue`), Platzhalter `{name}`; `bash tests/textvergleich.sh` muss gleich bleiben.
 
-1. **Ausbau-Vorschau noch im alten Look** (Tobi 02.12., Screenshot Affeninsel → Stufe II) – **beauftragt (0.9907a).**
-   Ursache: Die neue Kurzübersicht (0.9904a, `.bmk`, Modul 07 Z. ~296) gilt nur fürs Antippen gebauter Gebäude. Beim Ausbauen (🔨/↑ auf ein Gebäude) läuft der eigene Zweig `if(h&&h.up)` (Modul 07 Z. 284): dunkler Kasten, „⬆ Ausbau: …“, `resHtml` mit Knopf „Details ▴“.
-   Vorschlag: gleiches Gerüst wie die Kurzübersicht (Papier, links Kärtchen mit ▾/▴ für Details, oben Name + „I → II“ + Merkmal-Symbole + Futter-Kästchen), darunter Zuwachs eigenes Gehege „+14 B +6 N“ und Zoo-Zuwachs „Zoo +18 B +9 N“, dann die Chips; Schneekönig-Zeile und „x BP, braucht keinen neuen Platz …“ bleiben unten. Kein „Details“-Knopf mehr.
-   Gleich mitprüfen: andere Vorschau-Zweige in `infoHtml` (Umziehen `mv`, Umbau-Vorschau `umbPrevHtml`), ob dort noch der alte Kasten erscheint – dann ebenso umstellen.
-
-2. **Zoo plötzlich gedreht („gespiegelt“)** (Tobi 02.12.: bei Fliv mitten im Lauf, Screenshot Winter Tag 1) – **beauftragt (0.9907a).**
-   Ursache (Code): Ob das Gelände hochkant gedreht wird, entscheidet `viewRotFor` (Modul 05 Z. 63) **bei jedem `computeView`** neu aus Bildschirmgröße und Höhe des Info-Kastens oben (`ov`). `computeView` läuft beim Zoo-Start, beim Laden des Spielstands (Modul 09 Z. 4, z. B. App wieder geöffnet), bei jedem `resize` (am Handy auch, wenn die Adressleiste/Tastatur ein- oder ausfährt; Modul 07 Z. 548) und bei Gelände-Erweiterung (Modul 08 Z. 99).
-   Ist der Info-Kasten in dem Moment höher oder niedriger (Winter-Chips, Hinweis), kippt die Entscheidung → das Brett steht auf einmal um 90° gedreht da. Die Arktis-Zone (`state.north`) bleibt dabei zum Glück fest.
-   Vorschlag: Drehung **einmal je Zoo** festlegen und in `state.vrot` speichern (beim Zoo-Start, wie `state.north`); Laden nimmt `state.vrot`; `resize` rechnet nur neu, wenn sich Hoch-/Querformat wirklich ändert (`body.land` wechselt), nicht bei kleinen Höhenänderungen. Alte Spielstände ohne `vrot`: einmal beim Laden berechnen und speichern.
-   Test: Zoo starten, Info-Kasten-Höhe ändern / `resize` mit leicht anderer Höhe / Speichern+Laden → `ROT` bleibt gleich; Wechsel hoch→quer→hoch darf neu entscheiden.
-
-3. **Frühling: Fehlbetrag wandert mit** (Tobi 03./07.12.: Stufe 5 mit Sterneköchin 3× im Frühling von Zoo 1 gescheitert) – **entschieden (Tobi 07.12.: Variante B), beauftragt (0.9907a).**
-   Regel neu, **nur für den Frühling** (alle Zoos, alle Stufen): Wird das Frühlingsziel verfehlt, endet der Lauf nicht. Der fehlende Rest wird aufs Sommerziel desselben Zoos aufgeschlagen (Sommerziel + Fehlbetrag). Frühlings-Belohnungen (Früh-geschafft-Bonus usw.) gibt es dann nicht. Sommer, Herbst, Winter bleiben wie bisher (verfehlt = Aus).
-   Anzeige: Hinweis-Fenster statt Niederlage („Frühlingsziel knapp verfehlt – es fehlen X. Der Rest kommt aufs Sommerziel.“), Sommer-Zielanzeige mit „+X aus dem Frühling“; Verlauf/Rückblick vermerkt es.
-   **Tutorial:** Wo Jasper die Jahreszeitziele erklärt, einen Satz ergänzen (z. B. „Im Frühling ist es nicht schlimm, wenn Sie das Ziel knapp verfehlen – der Rest kommt dann aufs Sommerziel. Ab dem Sommer müssen Sie das Ziel aber schaffen.“). Stelle in `daten/tutorial.json` beim Bauen suchen (Kapitel `z1fr`/Saisonende Frühling).
-   Hintergrund: Stufe 5 nimmt die Start-Hilfen weg (kein Gold/Krone, 9 Naturfelder, keine Wünsche, Tag 1 −1 BP); Sterneköchin hat 9 Gehege + 6 Gastro im Startdeck (siehe Punkt 4).
-
-4. **Profile neu ausrichten, Lebensräume mit Fokus** (Tobi 07.12.) – **beauftragt (0.9907a).**
-   Heute: Lebensraum-Profile (Kapitänin, Safari, Dschungel, Oase, Polar, Alpen) = 6 eigene Karten + Kern + Ersatz-Tiere; Gebäude-Profile (Zirkus, Sterneköchin, Biologin) = `gehege3` (9 Gehege) + 7 Gebäude, davon 6 aus der eigenen Gruppe.
-   Erste Ideen: alle Profile mind. ~10 Gehege, höchstens ~6 Gebäude; Gebäude-Profile nur 3–4 eigene Spezial-Gebäude. Lebensräume mit klarer Rolle (Wasser = Nachbarschaft/Schwarm, Savanne = Herde, Wald = Show & Freundschaften, Wüste = wenig Natur/viel B, Arktis = Winter, Gebirge = Felsen/Rand). Weitere Ideen hier sammeln.
-   **Gebäude-Profile (Tobi 07.12.):** Zirkus, Sterneköchin, Biologin brauchen mehr Vielfalt – die 7 Startgebäude immer **2 Attraktion + 2 Gastro + 2 Naturschutz + 1 Spezial-Gebäude** des Profils; Regeln der drei Profile evtl. stärker anpassen. (Zirkus ×1,25 = Bewerbermappe, Profi-Mappe und Spezialisten-Preise, `mappePrice`/`profiPrice`/`specPrice` Modul 07 Z. 688–692.)
-   **Stand 08.12. (Tobi, Details in der Tabelle):**
-   - Zirkus: Spezial Tiershow-Arena; ＋ Attraktionen −1 BP (mind. 1), +1 Team-Platz, Showtiere neben Attraktion ×1,2 B; － statt Spezialisten ×1,25: Attraktionen stressen Nachbarn stärker (scheue ×0,8).
-   - Sterneköchin: Spezial Food-Court; ＋ statt Eintritt ×1,2: Gastro neben ≥ 2 verschiedenen Tierarten ×1,2 B, jedes Futter +1 B +1 N extra; － statt Pflege ×1,25: Gastro direkt neben Gastro ×0,8 B (Ensemble 🍔 lohnt dann kaum, Tobi ok).
-   - Biologin: Spezial Forschungsstation; ＋ statt Meilenstein-Rabatt: Naturschutz neben bedrohten Tieren ×1,2 N; － Gastro +1 BP.
-   - Lebensraum-Profile Startdeck: 10 Gehege (5 eigene + 3 + 2 aus den beiden anderen Lebensräumen) + 6 Gebäude (2 Gastro, 2 Naturschutz, 1 Attraktion, 1 Spezial), Gebäude passend zum Lebensraum.
-   - Kapitänin: － statt Wüsten-Gehege −1 N: Wasser-Gehege ohne Wasser-Nachbarn ×0,8 N. Dschungel: ＋ statt Wald ohne Stress: Freundschaften ×1,2. Oase: ＋ Wüsten-Gehege ×1,2 B, － Naturschutz ×0,8 N, Taler/Pflege/Eintritt und 40 Taler weg. Safari, Polar, Alpen bleiben.
-   Ideensammlung als Tabelle (Claude Sheet „Zoolatro – Profile & Ideen“: https://claude.ai/artifact/1Nie6PBcBsxauDiPtQusLn), Spalte „Ideen / Änderungen“.
-
-5. **Freundschaften im Startdeck** (Tobi 07.12.) – **entschieden: alle Paare trennen außer Zebras+Giraffen (auch Dschungel, Oase, Polar), beauftragt (0.9907a).**
-   Nur das **Startdeck** ändert sich. Kein Tier verschwindet aus dem Spiel, nichts wird neu zum Freischalten: das herausgenommene Tier bleibt ganz normal im Kartenpool (Kartenwahl zwischen den Zoos, Shop, Mappe, Wünsche) – die Freundschaft kann man sich also später selbst holen, nur nicht ab Tag 1.
-   Regel beim Deckbau (`gehege3`/`deckCards`, nach dem Ersetzen): Gibt es unter den Gehegen ein Paar aus `FRIENDS` (außer erlaubte Paare: Zebras+Giraffen; ggf. Oase/Polar-Kern), wird das zuletzt hinzugekommene Tier ersetzt – Reihenfolge der Kandidaten wie `gehege3`: gleicher Lebensraum + gleiche Größe → gleicher Lebensraum andere Größe → anderer gewählter Lebensraum; nur freigeschaltet, nicht schon im Deck, ohne neues Paar zu bilden. Findet sich nichts, bleibt das Paar.
-   Beispiele (Stand 07.12.): Wald Affen + **Eulen** statt Papageien (Eulen-Freund Faultiere ist nicht im Grunddeck); Gebirge Steinböcke + **Pfeifhasen** statt Murmeltiere (wenn gesperrt: anderes Gebirgstier, Mufflons nicht, weil Yaks + Mufflons auch ein Paar sind); Wüste Reptilien + **Schlangen** statt Skorpione.
-   Entscheidung Tobi 07.12.: „Freundschaften im Starterdeck sind zu stark“ – auch Profil-Kernpaare trennen, wo es eine Alternative gibt (Dschungel z. B. Papageien → Wölfe, Oase Fennek → Schlangen, Polar Pinguine → Lemminge/Schneehasen o. Ä., je nachdem was frei ist und kein neues Paar bildet; `inn` in `profile.json` entsprechend anpassen).
-   Verteilung `FRIENDS` (15 Paare): Wasser 3 (Flamingo+Nilpferd, Otter+Schwan, Schildkröten+Korallenriff), Savanne 2, Wald 2, Wüste 2, Arktis 2, Gebirge 2, gemischt 2 (Pandas+Rote Pandas Wald/Gebirge, Seelöwen+Pinguine Wasser/Arktis).
-   **Freundschaft Otter + Schwan streichen** (Tobi 07.12.: „Bei Wasser dann Otter und Schwan streichen“) – aus `FRIENDS` (Modul 09 Z. 328) entfernen, dazu Zoo-Buch/Freundschafts-Texte, Fleiß-/Freischalt-Ziele und Tests prüfen, die das Paar nennen; Wasser hat dann wie alle anderen 2 Paare.
-
-6. **Effekte von außerhalb des Geländes („Lage“)** (Tobi 07.12.) – **beauftragt (0.9907a), Test mit Schalter.**
-   Eine Seite grenzt an etwas außerhalb des Geländes; man muss im Zoo umplanen. Tobi: **etwa 1/3 der Randfelder** sind betroffen (ein zusammenhängender Randabschnitt), **Reichweite 3 Felder** nach innen (Felder mit Abstand ≤ 3 zu diesem Randabschnitt); außerhalb des Bretts **passende Grafik** (z. B. Straße mit Autos, Mall-Gebäude, Riesenrad, Bäume, Wasser).
-   Werte (Tobi 07.12.): Bonus **×1,2**, Malus **×0,8** auf den Wert der betroffenen Gebäude im Bereich.
-   Lagen (Startvorschlag, mit diesen Werten): 🛣️ Autobahn – Tiere im Bereich gestresst (×0,95 N je Gehege, scheue ×0,5); 🛍️ Shopping-Mall – Gastro im Bereich Bonus; 🎢 Freizeitpark – Attraktionen im Bereich Bonus; 🌲 Wald / 🏞️ See – scheue Tiere im Bereich Ruhe-Bonus; 🚉 Bahnhof – mehr Besucher im Bereich. Genaue Faktoren vor dem Bauen mit Tobi festlegen.
-   Umsetzung: Daten `daten/lagen.json`; je Zoo zufällig 0–1 Lage (nur mit Schalter); Randabschnitt fest je Zoo (an `state.vrot`/`north` aus Punkt 2 koppeln, gespeichert); Bereich auf dem Brett zart eingefärbt/gestrichelt (unter `pvHide` nur die Wirkung-Schilder aus, Bereich bleibt sichtbar); Info in der Auflage-Einblendung.
-
-7. **Englische Übersetzung – Schritt 1: alle Texte in eine Textdatei** (Tobi 07.12.: „erstmal alles in eine Textdatei“) – **beauftragt (0.9907a).**
-   Alle Spielertexte, die noch direkt im Code stehen (v. a. Modul 07/08/10/11, Fenster, Hinweise, Knöpfe), nach `daten/texte_de.json` ziehen; Tutorial-Texte bleiben in `tutorial.json`. Prüfen mit `tests/textvergleich.sh` (angezeigte Texte unverändert). Englisch (`texte_en.json`, Sprachschalter) erst danach.
+**Nach 0.9907a beobachten:** neue Profil-Regeln (Stärke, Referenzfälle mit Profilen siehe Erledigt), Frühling ohne Aus (zu leicht?), Lage am Rand (Werte vorläufig, Sichtbarkeit am Handy), feste Drehung.
 
 **Nach 0.9906a beobachten:** ohne Streik – rutschen Genießer/teure Profile jetzt zu oft und zu tief ins Minus (Zinsen genug Bremse)?
 
@@ -176,6 +132,10 @@ Feedback per Online-Formular (vor Veröffentlichung, mit Datenschutz-Hinweis) ·
 am 1. Wintertag werden 2 zufällige Tiere ausgewildert (Gehege und Karte weg); Bauverbot für Gastro, Attraktionen oder Naturschutz.
 
 ## 7. Erledigt (zuletzt)
+
+- **0.9907a** ([Auftrag](docs/auftraege/0.9907a-profile-fruehling-drehung-lage-texte.md), Regeln `docs/regeln.md` 36): Ausbau-/Umzugs-Vorschau (`upPrevHtml`/`mvPrevHtml`), feste Drehung (`state.vrot`/`vrotL`, `computeView(force)`), Frühling verfehlt → `fruehRest` aufs Sommerziel,
+  Profile neu (`profFx`, `bldSet`/`gehN`, `profile.json` `spezial`/`geb`), Freundschaften im Startdeck getrennt (`friendSplit`), Otter + Schwan gestrichen, Lage am Rand (Test, `daten/lagen.json`, `META.lage`). Punkt 7 (Texte auslagern) nicht gebaut → Abschnitt 6. Referenzfälle mit `aktualisiere`: nur 50 (Kapitänin, Korallenriff ohne Wasser-Nachbar ×0,8 N statt Wüste −1 N; Gesamt 192 614 → 191 117, ×0,992); angepasst `jsd84a` (Biologin 3 Karten), `jsd99a` (Dschungel mit Stress).
+  Tests: neu `jsd9907a.js`, `quer.js` Schritt 21 (Ausbau-Vorschau + Lage, Bild `build/quer-ausbau-*.png`).
 
 - **0.9906a** ([Auftrag](docs/auftraege/0.9906a-kein-streik.md), Regeln `docs/regeln.md` 35): Streik gestrichen (`strike`, `CTX.strike`, alle Abfragen in `evalB`/`scoreZoo`/`hasSpec`/Team/Auszählung), `strikeNote` → `debtNote` (Fenster `strike` nur Kaufsperre + Zinsen, danach Hinweis „🪙 Kasse im Minus“), Texte ohne Streik. Test neu `jsd9906a.js`. Referenzfälle mit `aktualisiere`: nur 03 und 15 geändert (Kasse −2 bzw. −39 mit Team, früher Streik; Gesamt 227 900 → 368 804, 109 935 → 112 029).
 

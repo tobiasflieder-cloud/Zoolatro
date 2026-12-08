@@ -37,7 +37,7 @@ var lines=b=>breakdown(b,state.buildings).parts.map(p=>p.label).join(' | ');var 
  T(/🦷 Revier: ×1,4/.test(mk.rv)&&mk.bst2===0&&!/Revier/.test(mk.rv1)&&mk.bst1>=1,`Revier (0.9901a): Beute 2 Felder entfernt ×1,4 ohne Stress, daneben kein Revier und Beute gestresst (${mk.k[2]})`);
  // 3.5 Dschungelforscher
  const ds=J(`(()=>{const sc=one(c=>c.cat==='gehege'&&c.tags.includes('scheu')&&c.hab==='wald')[0],Tr=one(c=>(c.cat==='essen'||c.cat==='attr')&&c.tags.includes('trubel'))[0];if(!sc)return{skip:1};const r=runOf(),d0=r.deckId;put([[sc,A0],[Tr,NB[0]]]);const a=evalB(state.buildings[0],state.buildings,mkIndex(state.buildings)).st||0;r.deckId='dschungel';syncCtx();const b=evalB(state.buildings[0],state.buildings,mkIndex(state.buildings)).st||0;r.deckId=d0;syncCtx();return{a,b,dk:CTX.dk,sc}})()`);
- T(ds.skip||(ds.a>=1&&ds.b===0),`Dschungelforscher: Dschungel-Gehege ohne Stress (${JSON.stringify(ds)})`);
+ T(ds.skip||(ds.a>=1&&ds.b>=1),`Dschungelforscher: seit 0.9907a auch Dschungel-Gehege gestresst (${JSON.stringify(ds)})`);
  // 2. Lebensraum-Prüfung
  const hb=J(`(()=>{const g=one(c=>c.cat==='gehege')[0];put([[g,A0]]);const b=state.buildings[0],c=CARDS[g],Z={insp:'hab',inspHabs:[c.hab]};const a=WINTER_WIRKUNG.fx.hab(b,c,[],state.buildings,Z);Z.hard=1;const h=WINTER_WIRKUNG.fx.hab(b,c,[],state.buildings,Z);return[a&&a.f,h&&h.f,INSP.hab.ht||'']})()`);
  T(hb[0]===.75&&hb[1]===.5&&/×0,5/.test(hb[2]),`Lebensraum-Prüfung ×0,75, verschärft ×0,5 (${JSON.stringify(hb)})`);
