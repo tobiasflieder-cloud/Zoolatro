@@ -94,9 +94,11 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
 
 ## 6. Liste fürs nächste Bauen (wird 0.9908a) – erst bauen, wenn Tobi „bauen“ sagt
 
-**Rest aus 0.9907a (Punkt 7, nicht gebaut):** Englisch Schritt 1 – alle Spielertexte, die noch im Code stehen (v. a. Modul 07 `infoHtml`/`renderModal`-Fenster, 08 Shop/Menü/Hinweise `HINTS`, 10 Tutorial-Menü, 11 Bildschirme/Glossar `sec`/`r`), nach `daten/texte_de.json` (Abschnitte `ui`, `fenster`, `shop`, `menue`), Platzhalter `{name}`; `bash tests/textvergleich.sh` muss gleich bleiben.
+**Beauftragt (Tobi 13.12.): Platzier-Vorschau + Rest Punkt 7 → [Auftrag 0.9908a](docs/auftraege/0.9908a-platzier-vorschau-texte.md).** Nach dem Bauen hier leeren.
 
-**Platzier-Vorschau noch im alten Look** (Tobi 13.12., Screenshot Korallenriff aufs Feld gezogen) – **noch kein Bauauftrag.**
+**Rest aus 0.9907a (Punkt 7, nicht gebaut) – beauftragt (0.9908a):** Englisch Schritt 1 – alle Spielertexte, die noch im Code stehen (v. a. Modul 07 `infoHtml`/`renderModal`-Fenster, 08 Shop/Menü/Hinweise `HINTS`, 10 Tutorial-Menü, 11 Bildschirme/Glossar `sec`/`r`), nach `daten/texte_de.json` (Abschnitte `ui`, `fenster`, `shop`, `menue`), Platzhalter `{name}`; `bash tests/textvergleich.sh` muss gleich bleiben.
+
+**Platzier-Vorschau noch im alten Look** (Tobi 13.12., Screenshot Korallenriff aufs Feld gezogen) – **beauftragt (0.9908a).**
    Ursache: 0.9907a hat nur Ausbau (`upPrevHtml`) und Umzug (`mvPrevHtml`) aufs Papier umgestellt. Beim normalen Platzieren einer Handkarte läuft `prevHtml` (Modul 07 Z. 222): dunkler Kasten `.mk` mit „KARTE / ZOO“, Chips und Knopf „Details ▾“. Ohne Feld (`!h`) ist es schon Papier – deshalb springt der Look beim Ziehen aufs Feld um.
    Vorschlag: `prevHtml` auf dasselbe Gerüst wie `upPrevHtml` (Papier `pc-row`, Kärtchen mit ▾/▴ statt „Details“-Knopf, oben Name + Merkmale + Futter, darunter „Karte +2 B +2 N · Zoo +2 B +2 N“, dann Chips/Warnungen und Nachbarn). Test in `quer.js` mit Bild.
 
