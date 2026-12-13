@@ -96,7 +96,7 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
 
 **Rest Englisch Schritt 1 (aus 0.9908a, noch nicht ausgelagert):** Spielertexte, die noch im Code stehen: Modul 07 `infoHtml`/`renderModal`-Fenster und Vorschau-Texte, Modul 08 Shop/Menü (außer `HINTS`), Modul 11 Bildschirme und die 13 Glossar-Zeilen mit eingesetzten Werten (`r(…,\`…\`)`), Modul 10 nur Tutorial-Menü erledigt. Weg: nach `daten/texte_de.json` (Abschnitte `ui`, `fenster`, `shop`, `menue`), im Code `tx(…)`; `bash tests/textvergleich.sh` muss gleich bleiben.
 
-**Schalter „Lage am Rand“ an den Laufstart** (Tobi 13.12.: „macht in den Einstellungen keinen Sinn, weil dann das Spiel schon läuft“) – **noch kein Bauauftrag.**
+**Schalter „Lage am Rand“ an den Laufstart** (Tobi 13.12.: „macht in den Einstellungen keinen Sinn, weil dann das Spiel schon läuft“) – **beauftragt (0.9909a): [Auftrag](docs/auftraege/0.9909a-lage-schalter-laufstart.md).**
    Heute: Schalter im ☰-Menü (Modul 08 Z. 291, `data-lagem` → `META.lage`), wirkt erst ab dem nächsten neuen Zoo (`lageRoll`, Modul 06 Z. 459) – mitten im Lauf verwirrend.
    Vorschlag: Schalter aus dem Menü entfernen und in die Leiste beim Laufstart („Neuer Lauf · 1 von 2“, `zlSetupHtml`, Modul 09 Z. 55) neben „🐢 5 Tage“ als „🧪 Lage am Rand: an/aus“ setzen. Beim Start in den Lauf übernehmen (`run.lage`), `lageRoll` fragt `run.lage` statt `META.lage`; `META.lage` bleibt nur als gemerkte Voreinstellung für den nächsten Start. Laufende Läufe aus alter Version: `run.lage` = alter `META.lage`. In Profil-Fenster/Zoo-Übersicht anzeigen, ob der Lauf mit Lage läuft. Texte in Regeln/Glossar („Nur mit dem Schalter im Menü“) anpassen; Test.
 
