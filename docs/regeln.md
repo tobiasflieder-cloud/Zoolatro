@@ -601,9 +601,13 @@ Referenzfall `51-gold-schimmernd`. 3. Show: Code bleibt (Trubel doppelt, höchst
   Dschungelforscher Freundschaft ×1,5 statt ×1,25 (`extra92`; `dsch` in `strOf` weg); Dschinn Wüsten-Gehege ×1,2 B, Naturschutz ×0,8 N (40 Taler, Pflege ×0,75, Eintritt ×0,9 weg).
 - **Startdecks** (`04:deckCards1`, `bldSet`, `bldCands`, `gehN`): Gebäude-Profile `gehege3` + 2/2/2 aus `geb` + Spezial; Lebensraum-Profile 4 aus `inn` + 1 eigenes + 3 + 2 aus den anderen gewählten Lebensräumen (Wahl-Reihenfolge) + 2 Gastro, 2 Naturschutz, 1 Attraktion + Spezial; Auffüllen zuerst `rq` = Lebensraum (gewöhnlich), dann Grundgebäude, nur Freigeschaltetes.
   `04:friendSplit`: Freundschafts-Paar im Startdeck (außer Zebras + Giraffen) → später hinzugekommenes Tier ersetzt (gleicher Lebensraum/Größe → andere Größe → anderer Lebensraum). `FRIENDS` ohne Otter + Schwan (14).
-- **Lage am Rand** (Test, `META.lage`, `daten/lagen.json`, `04:LAGE`/`LAGE_WIRKUNG`/`lageFx`, `06:lageRoll`/`lageArea`/`lageOverlay`/`LAGE_GRAFIK`): je Zoo mit Chance `chance` eine Lage; Randabschnitt ≈ `anteil` der Randfelder (zusammenhängend, nach Winkel sortiert), betroffen Felder mit Abstand ≤ `abstand`; `state.lage={key,rand,area}`; Gebäude betroffen, wenn ein Feld im Bereich liegt.
+- **Lage am Rand** (Test, Schalter beim Laufstart `META.lage` → `run.lage` (seit 0.9909a, nur wenn beim Laufstart eingeschaltet), `daten/lagen.json`, `04:LAGE`/`LAGE_WIRKUNG`/`lageFx`, `06:lageRoll`/`lageArea`/`lageOverlay`/`LAGE_GRAFIK`): je Zoo mit Chance `chance` eine Lage; Randabschnitt ≈ `anteil` der Randfelder (zusammenhängend, nach Winkel sortiert), betroffen Felder mit Abstand ≤ `abstand`; `state.lage={key,rand,area}`; Gebäude betroffen, wenn ein Feld im Bereich liegt.
 
 ## 37. 0.9908a
 - **Platzier-Vorschau** (`07:prevHtml`): Papier (`<!--paper-->`, `.pc-row.bmk`), Kärtchen `.pc-sm` mit `data-det`, Kopf `.bmh` (Name, Merkmale, `fdBoxHtml`, `.bmw` = Lebensraum · Felder · BP), Zeile `.mkr2` (Karte/Zoo), darunter Chips ohne Details-Knopf (`chipRow(…,1)`), Nachbarn, `zlNote`, `lockTxt`; aufgeklappt `detChips`/`fxOwn`/`calcHtml` wie bisher. Tutorial-Leuchten `#info .mkr2` (vorher `#info .resbig`, das es dort nicht mehr gab).
 - **Texte** (`03:tx(pfad,{platzhalter})`): `texte_de.json` Abschnitte `hinweise` (Erstmal-Hinweise `08:HINTS`), `glossar` (`sec`/`rows` in `11`), `tutmenue` (`10:tutMenuHtml`); Platzhalter `{name}`.
 
+
+## 38. 0.9909a
+- **Lage am Rand je Lauf:** Schalter `data-zslage` in `09:zlSetupHtml` neben „🐢 5 Tage“ schaltet `META.lage` (Voreinstellung). Beim Laufstart `run.lage = META.lage ? 1 : 0` (Tutorial 0); `06:lageRoll` fragt nur `run.lage` ab. Alte Läufe ohne `run.lage` bekommen es einmal in `08:loadMeta` aus `META.lage`. Kein Schalter mehr im ☰-Menü.
+- Anzeige: Profil-Fenster (`profsub`) und Zoo-Übersicht (`zlage`, auch wenn in diesem Zoo keine Lage liegt) „🧪 Lage am Rand: an (Test)“; Lauftext `runText`, Highscore-Schild `sumTags` und Feedback `fbText` mit „🧪 Lage am Rand“.

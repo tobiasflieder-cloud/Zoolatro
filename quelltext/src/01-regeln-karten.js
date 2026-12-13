@@ -1,12 +1,12 @@
 //@@ modul: 01-regeln-karten
 //ENGINE-START
 let VERTAP={n:0,t:0};
-const VERSION='0.9908a';
+const VERSION='0.9909a';
 // 0.66a Neuigkeiten: gleiche Texte wie CHANGELOG.md (nur die letzten Versionen). Bei jedem Bauen oben ergänzen.
 const CHANGES=[
+ {v:'0.9909a',d:'13.12.2026',t:'Lage am Rand beim Laufstart',i:['🧪 Der Schalter „Lage am Rand“ sitzt jetzt beim Laufstart neben „5 Tage“ und gilt für den ganzen Lauf.']},
  {v:'0.9908a',d:'13.12.2026',t:'Platzier-Vorschau im neuen Look',i:['📋 Die Vorschau beim Platzieren einer Karte hat jetzt denselben Look wie die Ausbau-Vorschau: Kärtchen antippen für Details.','🌐 Vorbereitung für eine englische Version: Weitere Texte liegen jetzt in der Textdatei. Für dich ändert sich nichts.']},
- {v:'0.9907a',d:'08.12.2026',t:'Profile neu, Frühling, feste Drehung',i:['🌱 Frühlingsziel verfehlt? Kein Aus mehr – der Rest kommt aufs Sommerziel.','🎴 Profile überarbeitet: Zirkusdirektor, Sterneköchin und Biologin mit gemischtem Startdeck und neuen Regeln, Lebensraum-Profile mit 10 Tieren, neue Regeln für Kapitänin, Dschungelforscher und Oasen-Dschinn. Keine Freundschaften mehr im Startdeck (außer Zebras + Giraffen), Otter + Schwan sind keine Freunde mehr.','🧭 Das Gelände dreht sich nicht mehr mitten im Zoo. Ausbau-Vorschau im neuen Look. 🧪 Test: Lage am Rand (im Menü einschalten).']},
- {v:'0.9906a',d:'01.12.2026',t:'Kein Streik mehr',i:['🎖️ Deine Spezialisten arbeiten jetzt auch, wenn die Kasse im Minus ist. Im Minus kannst du weiter nichts kaufen und zahlst Zinsen.']}];
+ {v:'0.9907a',d:'08.12.2026',t:'Profile neu, Frühling, feste Drehung',i:['🌱 Frühlingsziel verfehlt? Kein Aus mehr – der Rest kommt aufs Sommerziel.','🎴 Profile überarbeitet: Zirkusdirektor, Sterneköchin und Biologin mit gemischtem Startdeck und neuen Regeln, Lebensraum-Profile mit 10 Tieren, neue Regeln für Kapitänin, Dschungelforscher und Oasen-Dschinn. Keine Freundschaften mehr im Startdeck (außer Zebras + Giraffen), Otter + Schwan sind keine Freunde mehr.','🧭 Das Gelände dreht sich nicht mehr mitten im Zoo. Ausbau-Vorschau im neuen Look. 🧪 Test: Lage am Rand (im Menü einschalten).']}];
 let NEWSPEND=0;
 function showNews(){let o=document.getElementById('newsOv');if(o)o.remove();o=document.createElement('div');o.id='newsOv';o.className='newsov';
   o.innerHTML=`<div class="newsbox"><h2>📜 Neu in Zoolatro ${VERSION}</h2>${CHANGES.map((c,j)=>`<div class="newsv${j?' old':''}"><h3>${c.v} · ${c.t}<small>${c.d}</small></h3><ul>${c.i.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}<button class="btn main big" id="newsOk">Los geht’s</button></div>`;

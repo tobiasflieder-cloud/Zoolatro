@@ -1,5 +1,5 @@
 {
- "hinweis": "0.9907a Testphase: Lage am Rand (Schalter im Menü „🧪 Lage am Rand (Test)“, META.lage). Wird von quelltext/mache.py ins Spiel eingebaut. Wirkung über die Kennung in LAGE_WIRKUNG (Modul 04), Grafik über LAGE_GRAFIK (Modul 06).",
+ "hinweis": "0.9907a Testphase: Lage am Rand (Schalter beim Laufstart „🧪 Lage am Rand“, META.lage → run.lage, seit 0.9909a). Wird von quelltext/mache.py ins Spiel eingebaut. Wirkung über die Kennung in LAGE_WIRKUNG (Modul 04), Grafik über LAGE_GRAFIK (Modul 06).",
  "felder": {
   "chance": "Chance je Zoo auf eine Lage",
   "anteil": "Anteil der Randfelder im Abschnitt",

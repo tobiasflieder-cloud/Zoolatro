@@ -20,7 +20,7 @@ Es ist eine einzige HTML-Datei, die aus Modulen zusammengebaut und über GitHub 
 | Pfad | Inhalt |
 |---|---|
 | `quelltext/src/` | **Quelle der Wahrheit.** Module 00–11 + `00-seite-und-stil.html` (Kopf, CSS) + `99-ende.html` |
-| `daten/` | **Inhalte als Daten** (Godot-Vorbereitung 2a–2c): `karten.json`, `merkmale.json`, `spezialisten.json`, `futter.json`, `winter.json`, `gelaende.json`, `stufen.json`, `profile.json`, `texte_de.json` (alle Namen/Texte aus `TXT`), `tutorial.json`, `foerderprogramme.json`, `werbung.json`, `ereignisse.json`, `praegungen.json`, `herausforderungen.json`, `kontinente.json` (🌍 Weltreise), `ensembles.json`, `auflagen.json` (Kategorien, Kontinente, Vorlieben), `lagen.json` (🧪 Lage am Rand, 0.9907a). Werden von `mache.py` ins Spiel eingebaut |
+| `daten/` | **Inhalte als Daten** (Godot-Vorbereitung 2a–2c): `karten.json`, `merkmale.json`, `spezialisten.json`, `futter.json`, `winter.json`, `gelaende.json`, `stufen.json`, `profile.json`, `texte_de.json` (alle Namen/Texte aus `TXT`), `tutorial.json`, `foerderprogramme.json`, `werbung.json`, `ereignisse.json`, `praegungen.json`, `herausforderungen.json`, `kontinente.json` (🌍 Weltreise), `ensembles.json`, `auflagen.json` (Kategorien, Kontinente, Vorlieben), `lagen.json` (🧪 Lage am Rand, 0.9907a; Schalter beim Laufstart → `run.lage` seit 0.9909a). Werden von `mache.py` ins Spiel eingebaut |
 | `quelltext/mache.py` | baut `build/zoodeck.html` (Tests), `index.html` (GitHub Pages), setzt die Daten aus `daten/` ein und den Cache in `sw.js` |
 | `quelltext/huelle/` | Rahmen um das Spiel für Web (`web-*`, mit Service Worker) und App (`app-*`) |
 | `index.html`, `sw.js`, `manifest.webmanifest`, Icons | die veröffentlichte Seite. **`index.html` nie von Hand ändern.** |
@@ -92,13 +92,15 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
 - GitHub Pages: Die Veröffentlichung („pages build and deployment“) kann auf GitHubs Seite mit `startup_failure` scheitern oder in der Warteschlange hängen
   (so bei 0.78a). Dann Lauf abbrechen und mit dem nächsten echten Commit neu auslösen; Stand prüfen über die Actions-Liste.
 
-## 6. Liste fürs nächste Bauen (wird 0.9909a) – erst bauen, wenn Tobi „bauen“ sagt
+## 6. Liste fürs nächste Bauen (wird 0.9910a) – erst bauen, wenn Tobi „bauen“ sagt
 
 **Rest Englisch Schritt 1 (aus 0.9908a, noch nicht ausgelagert):** Spielertexte, die noch im Code stehen: Modul 07 `infoHtml`/`renderModal`-Fenster und Vorschau-Texte, Modul 08 Shop/Menü (außer `HINTS`), Modul 11 Bildschirme und die 13 Glossar-Zeilen mit eingesetzten Werten (`r(…,\`…\`)`), Modul 10 nur Tutorial-Menü erledigt. Weg: nach `daten/texte_de.json` (Abschnitte `ui`, `fenster`, `shop`, `menue`), im Code `tx(…)`; `bash tests/textvergleich.sh` muss gleich bleiben.
 
 **Schalter „Lage am Rand“ an den Laufstart** (Tobi 13.12.: „macht in den Einstellungen keinen Sinn, weil dann das Spiel schon läuft“) – **beauftragt (0.9909a): [Auftrag](docs/auftraege/0.9909a-lage-schalter-laufstart.md).**
    Heute: Schalter im ☰-Menü (Modul 08 Z. 291, `data-lagem` → `META.lage`), wirkt erst ab dem nächsten neuen Zoo (`lageRoll`, Modul 06 Z. 459) – mitten im Lauf verwirrend.
    Vorschlag: Schalter aus dem Menü entfernen und in die Leiste beim Laufstart („Neuer Lauf · 1 von 2“, `zlSetupHtml`, Modul 09 Z. 55) neben „🐢 5 Tage“ als „🧪 Lage am Rand: an/aus“ setzen. Beim Start in den Lauf übernehmen (`run.lage`), `lageRoll` fragt `run.lage` statt `META.lage`; `META.lage` bleibt nur als gemerkte Voreinstellung für den nächsten Start. Laufende Läufe aus alter Version: `run.lage` = alter `META.lage`. In Profil-Fenster/Zoo-Übersicht anzeigen, ob der Lauf mit Lage läuft. Texte in Regeln/Glossar („Nur mit dem Schalter im Menü“) anpassen; Test.
+
+**Nach 0.9909a beobachten:** Lage am Rand je Lauf (Schalter beim Laufstart).
 
 **Nach 0.9908a beobachten:** Platzier-Vorschau am Handy (Kärtchen antippen öffnet das Detail-Blatt, nochmal tippen schließt es).
 
@@ -138,6 +140,9 @@ Feedback per Online-Formular (vor Veröffentlichung, mit Datenschutz-Hinweis) ·
 am 1. Wintertag werden 2 zufällige Tiere ausgewildert (Gehege und Karte weg); Bauverbot für Gastro, Attraktionen oder Naturschutz.
 
 ## 7. Erledigt (zuletzt)
+
+- **0.9909a** ([Auftrag](docs/auftraege/0.9909a-lage-schalter-laufstart.md), Regeln `docs/regeln.md` 38): Lage-Schalter aus dem ☰-Menü (`data-lagem`) an den Laufstart (`data-zslage` in `zlSetupHtml`, neben 🐢 5 Tage), `run.lage` beim Laufstart (Tutorial 0), `lageRoll` nur `run.lage`, alte Läufe in `loadMeta`;
+  Zeile in Profil-Fenster/Zoo-Übersicht, `runText`/`sumTags`/`fbText`. Test neu `jsd9909a.js`.
 
 - **0.9908a** ([Auftrag](docs/auftraege/0.9908a-platzier-vorschau-texte.md), Regeln `docs/regeln.md` 37): `prevHtml` im Papier-Look (`pc-row`, Kärtchen `.pc-sm[data-det]`, Kopf `.bmh` mit `mkWhere`/`costTxt`, Zahlen `.mkr2`, kein „Details“-Knopf), zweiter Tipp aufs Kärtchen schließt `#detSheet`; Tutorial-Leuchten `#info .resbig` → `#info .mkr2`;
   `tx()` (Modul 03), `HINTS`, statische Glossar-Zeilen/-Abschnitte, Tutorial-Menü aus `texte_de.json` (Rest → Abschnitt 6). Tests: neu `jsd9908a.js`, `quer.js` Schritt 22 (Bild `build/quer-platz-*.png`).

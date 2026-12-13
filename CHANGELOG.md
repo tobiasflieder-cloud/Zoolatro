@@ -5,6 +5,11 @@ Neueste Version oben. Nach 0.96 hat die Zählung neu begonnen: Auf 0.96 folgt 0.
 
 ---
 
+## 0.9909a · 13.12.2026 · Lage am Rand beim Laufstart
+
+- 🧪 Der Schalter „Lage am Rand“ sitzt jetzt beim Laufstart neben „5 Tage“ und gilt für den ganzen Lauf. Im Menü gibt es ihn nicht mehr.
+- Im Profil-Fenster und in der Zoo-Übersicht steht, wenn der Lauf mit Lage läuft.
+
 ## 0.9908a · 13.12.2026 · Platzier-Vorschau im neuen Look
 - 📋 **Platzier-Vorschau im neuen Look:** Liegt eine Karte auf einem Feld, sieht die Vorschau jetzt aus wie die Kurzübersicht und die Ausbau-Vorschau: heller Papier-Hintergrund, oben Name, Merkmale, Futterplätze und Lebensraum · Felder · BP, darunter groß „Karte“ und „Zoo“. Das Kärtchen links klappt die Details auf (statt des Knopfs „Details“).
 - 🌐 **Vorbereitung für eine englische Version:** Die Erstmal-Hinweise, die Regeln im Glossar und das Tutorial-Menü stehen jetzt in der Textdatei. Für dich ändert sich nichts.
