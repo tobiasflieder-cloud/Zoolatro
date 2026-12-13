@@ -96,6 +96,10 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
 
 **Rest aus 0.9907a (Punkt 7, nicht gebaut):** Englisch Schritt 1 – alle Spielertexte, die noch im Code stehen (v. a. Modul 07 `infoHtml`/`renderModal`-Fenster, 08 Shop/Menü/Hinweise `HINTS`, 10 Tutorial-Menü, 11 Bildschirme/Glossar `sec`/`r`), nach `daten/texte_de.json` (Abschnitte `ui`, `fenster`, `shop`, `menue`), Platzhalter `{name}`; `bash tests/textvergleich.sh` muss gleich bleiben.
 
+**Platzier-Vorschau noch im alten Look** (Tobi 13.12., Screenshot Korallenriff aufs Feld gezogen) – **noch kein Bauauftrag.**
+   Ursache: 0.9907a hat nur Ausbau (`upPrevHtml`) und Umzug (`mvPrevHtml`) aufs Papier umgestellt. Beim normalen Platzieren einer Handkarte läuft `prevHtml` (Modul 07 Z. 222): dunkler Kasten `.mk` mit „KARTE / ZOO“, Chips und Knopf „Details ▾“. Ohne Feld (`!h`) ist es schon Papier – deshalb springt der Look beim Ziehen aufs Feld um.
+   Vorschlag: `prevHtml` auf dasselbe Gerüst wie `upPrevHtml` (Papier `pc-row`, Kärtchen mit ▾/▴ statt „Details“-Knopf, oben Name + Merkmale + Futter, darunter „Karte +2 B +2 N · Zoo +2 B +2 N“, dann Chips/Warnungen und Nachbarn). Test in `quer.js` mit Bild.
+
 **Nach 0.9907a beobachten:** neue Profil-Regeln (Stärke, Referenzfälle mit Profilen siehe Erledigt), Frühling ohne Aus (zu leicht?), Lage am Rand (Werte vorläufig, Sichtbarkeit am Handy), feste Drehung.
 
 **Nach 0.9906a beobachten:** ohne Streik – rutschen Genießer/teure Profile jetzt zu oft und zu tief ins Minus (Zinsen genug Bremse)?
