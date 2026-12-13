@@ -5,6 +5,10 @@ Neueste Version oben. Nach 0.96 hat die Zählung neu begonnen: Auf 0.96 folgt 0.
 
 ---
 
+## 0.9908a · 13.12.2026 · Platzier-Vorschau im neuen Look
+- 📋 **Platzier-Vorschau im neuen Look:** Liegt eine Karte auf einem Feld, sieht die Vorschau jetzt aus wie die Kurzübersicht und die Ausbau-Vorschau: heller Papier-Hintergrund, oben Name, Merkmale, Futterplätze und Lebensraum · Felder · BP, darunter groß „Karte“ und „Zoo“. Das Kärtchen links klappt die Details auf (statt des Knopfs „Details“).
+- 🌐 **Vorbereitung für eine englische Version:** Die Erstmal-Hinweise, die Regeln im Glossar und das Tutorial-Menü stehen jetzt in der Textdatei. Für dich ändert sich nichts.
+
 ## 0.9907a · 08.12.2026 · Profile neu, Frühling, feste Drehung, Lage am Rand
 - 🌱 **Frühlingsziel verfehlt? Kein Aus mehr.** Der Fehlbetrag kommt aufs Sommerziel (die Zielanzeige zeigt „+X aus dem Frühling“). Für einen verfehlten Frühling gibt es keine Belohnungen. Ab dem Sommer muss jedes Ziel geschafft werden.
 - 🎴 **Profile überarbeitet:**

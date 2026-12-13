@@ -600,7 +600,7 @@
         "-4,3"
        ],
        "glow": [
-        "#info .resbig"
+        "#info .mkr2"
        ]
       },
       "Jetzt bauen Sie mit 🔨."
@@ -670,7 +670,7 @@
       {
        "t": "Sehen Sie, der Wert des Gebäudes ist größer als sein Grundwert: Die Bratwurstbude profitiert von den Zebras daneben.",
        "glow": [
-        "#info .resbig"
+        "#info .mkr2"
        ],
        "mark": [
         "-4,2",
@@ -714,7 +714,7 @@
       {
        "t": "Schauen Sie mal! Der Zoo-Wert ist viel größer als der Wert der Karte, unser Zoo bekommt einen massiven Zuwachs!",
        "glow": [
-        "#info .resbig"
+        "#info .mkr2"
        ]
       },
       {

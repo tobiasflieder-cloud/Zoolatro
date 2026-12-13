@@ -563,22 +563,22 @@ const wishInfoHtml=()=>{const W=state.wish;if(!W||!WISH[W.id])return`<h3>🌟 Be
   return`<h3>🌟 Besucherwunsch im ${seOf(state.season).name}</h3><p style="font-size:14px;margin:0"><b>${D.ic(W)} ${D.t(W)}</b></p><p class="hint">Belohnung: <b style="color:var(--gold)">${wRwTxt(wRw(W))}</b>${D.end?' · wird am Ende der Jahreszeit geprüft':' · wird am Ende des Tages geprüft'}</p>${W.ok?`<p class="resgood">✓ Erfüllt! ${W.got||''}</p>`:D.end?'':`<p class="hint">Stand: <b>${n} von ${D.need}</b>. Kein Muss: Wer ihn nicht erfüllt, verliert nichts.</p>`}`};
 // Erstmal-Hinweise: je Spielstand einmal, wenn etwas zum ersten Mal passiert (nicht im Tutorial)
 const HINTS=[
- ['wish','🌟','Besucherwünsche','In Frühling, Sommer und Herbst wünschen sich die Besucher etwas. Erfüllst du den Wunsch, gibt es eine Belohnung, sonst passiert nichts. Tippe oben auf das Wunsch-Symbol für Details.',()=>!!state.wish&&state.phase==='play'],
- ['rule','📜','Auflage',()=>{const R=RULES[state.rule.id];return`Jeder Zoo hat eine <b>Bau-Auflage</b>, sie gilt für den ganzen Zoo. Diesmal: ${R.icon} <b>${R.name}</b>. Was sie genau verlangt, steht oben links unter „Zoo ${(state.zoo||0)+1} ▾“.`},()=>state.phase==='play'&&!!state.rule&&!!RULES[state.rule.id]&&!!RULES[state.rule.id].name],
- ['habr','🌍','Lebensraum-Regeln',X=>`Jeder Lebensraum hat eine eigene Regel. Für dieses Gehege gilt: ${HABRULE[X.sel.hab]} Alle Regeln findest du oben links unter „Zoo ${(state.zoo||0)+1} ▾“.`,X=>X.sel&&X.sel.cat==='gehege'&&!!HABRULE[X.sel.hab]&&habRulesOn()],
- ['jagd','🦷','Raubtier und Beute','Raubtiere stressen Beutetiere direkt daneben. Jedes gestresste Tier kostet den ganzen Zoo Natur (×0,95 je Tier). Zwei Felder entfernt mögen Raubtiere Beute dagegen: 🦷 Revier ×1,25. Die markierten Felder zeigen, wo Stress droht.',X=>X.sel&&(X.t(X.sel,'raubtier')||X.t(X.sel,'beute'))],
- ['scheu','🙈','Scheue Tiere','🎉 Trubelige Gastro-Gebäude und Attraktionen direkt daneben stressen sie. 🤫 Ruhige tun ihnen gut: ×1,4 je ruhiges daneben.',X=>X.sel&&(X.t(X.sel,'scheu')||(X.food(X.sel)&&state.buildings.some(b=>X.t(CARDS[b.key],'scheu'))))],
- ['stress','😣','Gestresste Tiere','In der Abrechnung siehst du, wie viel Natur dich der Stress gerade kostet. Ein Tierarzt direkt daneben beruhigt ein Tier.',X=>!!X.cur&&(X.cur.mults||[]).some(m=>m.icon==='😣')],
- ['show','🎭','Showtiere','Showtiere lieben Publikum: Ein Gastro-Gebäude oder eine Attraktion daneben bringt ×1,35, zwei bringen ×1,7. 🎉 Trubel zählt doppelt, 🤫 Ruhig gar nicht. Ganz ohne langweilen sie sich (😴 ×0,8 B).',X=>X.sel&&(X.t(X.sel,'show')||(X.food(X.sel)&&state.buildings.some(b=>X.t(CARDS[b.key],'show'))))],
- ['dead','⚠️','Achtung','Ein Gebäude zählt gerade nicht voll. Tippe es an, um zu sehen, warum.',()=>!!state.zl&&state.buildings.some(b=>['insp','half','prof'].includes(zlDead(b,state.buildings)))],
- ['winter','❄️','Der Winter','Der Winter ist die härteste Jahreszeit. Eine Bedingung gilt die ganze Jahreszeit, schau dir deinen Zoo vor der Wahl genau an.',()=>modal==='inspPick'],
- ['mile','🏅','Meilenstein','Sammelst du verschiedene Arten einer Gruppe, bekommst du besondere Karten. Im Deck-Fenster siehst du, was noch fehlt.',()=>(state.mileNew||[]).length>0],
- ['spec','👥','Spezialisten','Spezialisten bleiben für den ganzen Lauf in deinem Team. Manche wachsen mit der Zeit.',()=>(state.spec||[]).length>0],
- ['ed','✨','Veredelungen','Veredelungen machen ein einzelnes Gebäude dauerhaft stärker, auch über mehrere Zoos.',()=>state.hand.some(k=>CARDS[k]&&CARDS[k].ed)||state.buildings.some(b=>b.ed)],
- ['verst','🔆','Verstärker','Verstärker zählen selbst nicht, sie machen ihre Nachbarn stärker.',()=>state.hand.some(k=>CARDS[k]&&CARDS[k].cat==='verst')],
- ['zucht','💞','Zuchtpaar','Zwei gleiche Gehege nebeneinander, eines davon Stufe II, bekommen am Ende des Tages Nachwuchs.',()=>z2Marks()!==''],
- ['foerd','📣','Förderung','Mit Förderung bekommst du mehr B oder N. Schau mal rein! (Reiter 🎟️ Extras)',()=>foerdOk()],
- ['debt','🪙','Schulden','Im Minus kosten dich Zinsen Taler (1 je 10 Schulden) und du kannst nichts kaufen. Plane die nächsten Tage etwas sparsamer.',()=>state.money<0]
+ ['wish','🌟',tx('hinweise.wish.t'),tx('hinweise.wish.x'),()=>!!state.wish&&state.phase==='play'],
+ ['rule','📜',tx('hinweise.rule.t'),()=>{const R=RULES[state.rule.id];return tx('hinweise.rule.x',{icon:R.icon,name:R.name,zoo:(state.zoo||0)+1})},()=>state.phase==='play'&&!!state.rule&&!!RULES[state.rule.id]&&!!RULES[state.rule.id].name],
+ ['habr','🌍',tx('hinweise.habr.t'),X=>tx('hinweise.habr.x',{regel:HABRULE[X.sel.hab],zoo:(state.zoo||0)+1}),X=>X.sel&&X.sel.cat==='gehege'&&!!HABRULE[X.sel.hab]&&habRulesOn()],
+ ['jagd','🦷',tx('hinweise.jagd.t'),tx('hinweise.jagd.x'),X=>X.sel&&(X.t(X.sel,'raubtier')||X.t(X.sel,'beute'))],
+ ['scheu','🙈',tx('hinweise.scheu.t'),tx('hinweise.scheu.x'),X=>X.sel&&(X.t(X.sel,'scheu')||(X.food(X.sel)&&state.buildings.some(b=>X.t(CARDS[b.key],'scheu'))))],
+ ['stress','😣',tx('hinweise.stress.t'),tx('hinweise.stress.x'),X=>!!X.cur&&(X.cur.mults||[]).some(m=>m.icon==='😣')],
+ ['show','🎭',tx('hinweise.show.t'),tx('hinweise.show.x'),X=>X.sel&&(X.t(X.sel,'show')||(X.food(X.sel)&&state.buildings.some(b=>X.t(CARDS[b.key],'show'))))],
+ ['dead','⚠️',tx('hinweise.dead.t'),tx('hinweise.dead.x'),()=>!!state.zl&&state.buildings.some(b=>['insp','half','prof'].includes(zlDead(b,state.buildings)))],
+ ['winter','❄️',tx('hinweise.winter.t'),tx('hinweise.winter.x'),()=>modal==='inspPick'],
+ ['mile','🏅',tx('hinweise.mile.t'),tx('hinweise.mile.x'),()=>(state.mileNew||[]).length>0],
+ ['spec','👥',tx('hinweise.spec.t'),tx('hinweise.spec.x'),()=>(state.spec||[]).length>0],
+ ['ed','✨',tx('hinweise.ed.t'),tx('hinweise.ed.x'),()=>state.hand.some(k=>CARDS[k]&&CARDS[k].ed)||state.buildings.some(b=>b.ed)],
+ ['verst','🔆',tx('hinweise.verst.t'),tx('hinweise.verst.x'),()=>state.hand.some(k=>CARDS[k]&&CARDS[k].cat==='verst')],
+ ['zucht','💞',tx('hinweise.zucht.t'),tx('hinweise.zucht.x'),()=>z2Marks()!==''],
+ ['foerd','📣',tx('hinweise.foerd.t'),tx('hinweise.foerd.x'),()=>foerdOk()],
+ ['debt','🪙',tx('hinweise.debt.t'),tx('hinweise.debt.x'),()=>state.money<0]
 ].map(([id,ic,t,x,w])=>({id,ic,t,x,w}));
 const TUTH=['jagd','scheu','show','zucht'],hintOk=(sl,id)=>!sl.run.tut||(!(state&&state.tut)&&!(TUTNOW&&TUTH.includes(id))); // 0.67a: im Tutorial erklärt Jasper alles selbst; 0.9903a: außerhalb der geführten Kapitel die normalen Erstmal-Hinweise
 function hintSlot(){try{const sl=activeSlot();return sl&&sl.run?sl:null}catch(e){return null}}

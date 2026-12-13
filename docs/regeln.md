@@ -603,3 +603,7 @@ Referenzfall `51-gold-schimmernd`. 3. Show: Code bleibt (Trubel doppelt, höchst
   `04:friendSplit`: Freundschafts-Paar im Startdeck (außer Zebras + Giraffen) → später hinzugekommenes Tier ersetzt (gleicher Lebensraum/Größe → andere Größe → anderer Lebensraum). `FRIENDS` ohne Otter + Schwan (14).
 - **Lage am Rand** (Test, `META.lage`, `daten/lagen.json`, `04:LAGE`/`LAGE_WIRKUNG`/`lageFx`, `06:lageRoll`/`lageArea`/`lageOverlay`/`LAGE_GRAFIK`): je Zoo mit Chance `chance` eine Lage; Randabschnitt ≈ `anteil` der Randfelder (zusammenhängend, nach Winkel sortiert), betroffen Felder mit Abstand ≤ `abstand`; `state.lage={key,rand,area}`; Gebäude betroffen, wenn ein Feld im Bereich liegt.
 
+## 37. 0.9908a
+- **Platzier-Vorschau** (`07:prevHtml`): Papier (`<!--paper-->`, `.pc-row.bmk`), Kärtchen `.pc-sm` mit `data-det`, Kopf `.bmh` (Name, Merkmale, `fdBoxHtml`, `.bmw` = Lebensraum · Felder · BP), Zeile `.mkr2` (Karte/Zoo), darunter Chips ohne Details-Knopf (`chipRow(…,1)`), Nachbarn, `zlNote`, `lockTxt`; aufgeklappt `detChips`/`fxOwn`/`calcHtml` wie bisher. Tutorial-Leuchten `#info .mkr2` (vorher `#info .resbig`, das es dort nicht mehr gab).
+- **Texte** (`03:tx(pfad,{platzhalter})`): `texte_de.json` Abschnitte `hinweise` (Erstmal-Hinweise `08:HINTS`), `glossar` (`sec`/`rows` in `11`), `tutmenue` (`10:tutMenuHtml`); Platzhalter `{name}`.
+

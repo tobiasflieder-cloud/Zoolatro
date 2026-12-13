@@ -63,7 +63,7 @@ const weiter=w=>JSON.parse(w.eval(`(()=>{const out=[];let g=0;while(out.length<3
   for(const k in dt)T(dt[k],'Daten '+k+' vollständig eingebaut');
   // 2c: Texte, Tutorial, Förderprogramme, Werbung, Ereignisse, Prägungen, Herausforderungen
   if(w.eval("typeof TUT_DATEN==='undefined'"))L('ok 2c-Prüfungen übersprungen (Stand ohne daten/tutorial.json)');
-  else{const c=JSON.parse(w.eval(`JSON.stringify({texte:Object.keys(TXT.de).join()==='card,ensemble,spec,insp,tagfx,event,rule,prog,ad',
+  else{const c=JSON.parse(w.eval(`JSON.stringify({texte:Object.keys(TXT.de).join()==='card,ensemble,spec,insp,tagfx,event,rule,prog,ad,hinweise,glossar,tutmenue' /* 0.9908a: neue Abschnitte */,
     tutorial:Object.keys(TUT).join()===Object.keys(TUT_DATEN.kapitel).join()&&Object.values(TUT).every(K=>K.steps.every(st=>st.t&&(!st.done||typeof st.done==='function')&&(!st.setup||typeof st.setup==='function'))),
     tutorial_texte:!JSON.stringify(Object.values(TUT).map(K=>K.steps.map(st=>[st.t,st.h]))).includes('{'+'N}'),
     programme:Object.keys(PROGS).filter(k=>!PROGS[k].plus).join()===PROG_DATEN.programme.map(d=>d.key).join()&&Object.values(PROGS).every(P=>typeof(P.per||P.mult)==='function'&&P.name),

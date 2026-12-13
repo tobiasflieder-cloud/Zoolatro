@@ -295,4 +295,14 @@ async function bisUebersicht(p,wo,seen){for(const re of[/^Spielen/,/Neuer Zoo/,/
   T(!!r&&r.lage>0&&r.art,`${wo}: Lage am Rand: Bereich (${r?r.lage:0} Felder) und Rand-Grafik sichtbar`);
   await p.screenshot({path:require('path').join(__dirname,'..','build','quer-ausbau-'+wo.replace(/[^A-Za-z0-9]+/g,'_')+'.png')});
   if(p._errs.length)T(false,`${wo}: Seitenfehler (0.9907a): ${p._errs.slice(0,3).join(' | ')}`);await p.close()}
+ // 22) 0.9908a: Platzier-Vorschau (Handkarte aufs Feld) im Papier-Look, Handy und Querformat, Bild nach build/
+ for(const vp of[{width:360,height:740},{dev:'Pixel 7'},{width:900,height:420}]){const wo=vp.dev?'Handy '+vp.dev:vp.width+'×'+vp.height,p=await seite(b,vp);
+  await p.evaluate(()=>{META.noHints=1;META.klassik=1;META.wr=0;META.lage=0;META.slots[0]={name:'T',created:1,last:1,game:null,perks:{},games:0,ctype:{},v91:1};META.lastSlot=0;META.active=0;screen=null;
+    enterCamp(0,true,'grund','z2',['wasser','savanne','wueste'],NOPROF,1);modal=null;state.ruleIntro=0;state.wishIntro=0;state.surprise=null;state.rule=null;state.infoProg=null;state.phase='play';state.bp=9;
+    const A0=BOARD.find(([q,r])=>DIRS.every(([a,c])=>ONBOARD.has(hk(q+a,r+c))&&!TERR.get(hk(q+a,r+c))));state.buildings=[{id:1,key:'flamingos',cells:[[A0[0]+DIRS[0][0],A0[1]+DIRS[0][1]]],lvl:1}];syncCtx();
+    state.hand=['korallenriff','popcorn'];selectCard(0);state.preview=previewAt({q:A0[0],r:A0[1]});render()});await p.waitForTimeout(300);
+  const r=await p.evaluate(()=>{const I=document.getElementById('info'),h=I.querySelector('.bmh'),g=I.querySelector('.mkr2');if(!h)return null;const a=I.getBoundingClientRect(),gb=g?g.getBoundingClientRect():null;return{paper:I.classList.contains('paper'),head:h.textContent,gain:g?g.textContent:'',sm:!!I.querySelector('.pc-sm[data-det]'),detb:!!I.querySelector('.detb,.mkdet'),inr:a.right<=innerWidth+1&&a.left>=-1,gin:!!gb&&gb.right<=innerWidth+1&&gb.bottom<=innerHeight+1,qx:document.documentElement.scrollWidth-innerWidth}});
+  T(!!r&&r.paper&&r.sm&&!r.detb&&/Korallenriff/.test(r.head)&&/Karte/.test(r.gain)&&/Zoo/.test(r.gain)&&r.inr&&r.gin&&r.qx<=2,`${wo}: Platzier-Vorschau im Papier-Look, Kärtchen statt „Details“, ganz im Bildschirm (${r?r.head+' · '+r.gain:'-'})`);
+  await p.screenshot({path:require('path').join(__dirname,'..','build','quer-platz-'+wo.replace(/[^A-Za-z0-9]+/g,'_')+'.png')});
+  if(p._errs.length)T(false,`${wo}: Seitenfehler (0.9908a): ${p._errs.slice(0,3).join(' | ')}`);await p.close()}
 }catch(e){L('EXC',e.stack)}await b.close();process.exit(0)})();

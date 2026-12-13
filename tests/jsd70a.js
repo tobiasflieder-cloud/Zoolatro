@@ -27,7 +27,7 @@ const L=(...a)=>console.log(...a);const w=dom.window,d=w.document;setTimeout(()=
  T(/Sehen Sie/.test(d.getElementById('coach').textContent),'Jasper sagt „Sehen Sie“ in der Vorschau');
  T(ev('tutPvLock()')&&d.getElementById('btnBuild').disabled,'Hammer gesperrt');
  const n0=ev(`state.buildings.length`);ev('build();render()');T(ev('state.buildings.length')===n0,'Bauen gesperrt, solange Häppchen offen');
- T(ev(`(()=>{const c=d=>document.querySelectorAll('#info .resbig.tutglow').length;return c()>0})()`)||ev(`tutGlowAll(tutStep()).includes('#info .resbig')`),'Vorschau-Werte leuchten');
+ T(ev(`(()=>{const c=d=>document.querySelectorAll('#info .mkr2.tutglow').length;return c()>0})()`)||ev(`tutGlowAll(tutStep()).includes('#info .mkr2')`),'Vorschau-Werte leuchten');
  ev(`state.rot=(state.rot+1)%6;render()`);T(ev('!tutStep()._pv')&&!ev('tutPvLock()'),'Weggedreht: Pausen-Text wartet');
  ev(`state.rot=${rot};render()`);T(ev('!!tutStep()._pv'),'Zurückgedreht: Pausen-Text wieder da');
  ck('#tutMore');ev('render()');

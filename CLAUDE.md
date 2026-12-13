@@ -62,7 +62,7 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
 - **Weitere Daten (2b):** Spezialisten `daten/spezialisten.json` → `SPEC` (Wirkungen `SPEZ_WIRKUNG`, Modul 01), Futter → `FOOD`/`HFOOD` (`FUTTER_WIRKUNG`, Modul 04),
   Winter-Bedingungen → `INSP` (`WINTER_WIRKUNG`, Modul 02), Gelände → `MAPS`/`CAMP`/`NATFOCUS`, Profile → `DECKS`/`DECKRULE`/`UNLOCK_DECK`,
   Stufen → `STAGES`, Wirkung über Kennungen `stAb(k)`/`stW(k,d)` (Modul 08). Namen/Texte, die in `TXT` stehen, fehlen in den JSON-Dateien.
-- **Daten (2c):** Texte `daten/texte_de.json` → `TXT.de` (Modul 03; Text ändern = nur dort), Förderprogramme/Werbung/Ereignisse → `PROGS`/`ADS`/`EVENTS`
+- **Daten (2c):** Texte `daten/texte_de.json` → `TXT.de` (Modul 03; Text ändern = nur dort; seit 0.9908a holt `tx('abschnitt.schluessel',{name:…})` Texte mit Platzhaltern `{name}`, Abschnitte `hinweise` (Erstmal-Hinweise `HINTS`), `glossar` (`sec`/`rows` im Glossar), `tutmenue`), Förderprogramme/Werbung/Ereignisse → `PROGS`/`ADS`/`EVENTS`
   (`PROG_WIRKUNG`, `WERBUNG_WIRKUNG`, `EREIGNIS_WIRKUNG` in Modul 01; Ereignis-Texte mit `{k}` = Stärke), Prägungen → `PRAEG`, Herausforderungen → `CHAL` (`CHAL_WIRKUNG`, Modul 08).
 - **Wertung:** `evalB(b,bs,idx,parts)` je Gebäude, `scoreZoo` mit Multiplikatoren (Kronenfeld, Reinheit, Vielfalt, Stress …).
   Lebensraum-Regeln `habRule`/`habRulesOn`, Zusatz-Faktoren `extra92` (Formen seit 0.77a gestrichen).
@@ -92,15 +92,11 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
 - GitHub Pages: Die Veröffentlichung („pages build and deployment“) kann auf GitHubs Seite mit `startup_failure` scheitern oder in der Warteschlange hängen
   (so bei 0.78a). Dann Lauf abbrechen und mit dem nächsten echten Commit neu auslösen; Stand prüfen über die Actions-Liste.
 
-## 6. Liste fürs nächste Bauen (wird 0.9908a) – erst bauen, wenn Tobi „bauen“ sagt
+## 6. Liste fürs nächste Bauen (wird 0.9909a) – erst bauen, wenn Tobi „bauen“ sagt
 
-**Beauftragt (Tobi 13.12.): Platzier-Vorschau + Rest Punkt 7 → [Auftrag 0.9908a](docs/auftraege/0.9908a-platzier-vorschau-texte.md).** Nach dem Bauen hier leeren.
+**Rest Englisch Schritt 1 (aus 0.9908a, noch nicht ausgelagert):** Spielertexte, die noch im Code stehen: Modul 07 `infoHtml`/`renderModal`-Fenster und Vorschau-Texte, Modul 08 Shop/Menü (außer `HINTS`), Modul 11 Bildschirme und die 13 Glossar-Zeilen mit eingesetzten Werten (`r(…,\`…\`)`), Modul 10 nur Tutorial-Menü erledigt. Weg: nach `daten/texte_de.json` (Abschnitte `ui`, `fenster`, `shop`, `menue`), im Code `tx(…)`; `bash tests/textvergleich.sh` muss gleich bleiben.
 
-**Rest aus 0.9907a (Punkt 7, nicht gebaut) – beauftragt (0.9908a):** Englisch Schritt 1 – alle Spielertexte, die noch im Code stehen (v. a. Modul 07 `infoHtml`/`renderModal`-Fenster, 08 Shop/Menü/Hinweise `HINTS`, 10 Tutorial-Menü, 11 Bildschirme/Glossar `sec`/`r`), nach `daten/texte_de.json` (Abschnitte `ui`, `fenster`, `shop`, `menue`), Platzhalter `{name}`; `bash tests/textvergleich.sh` muss gleich bleiben.
-
-**Platzier-Vorschau noch im alten Look** (Tobi 13.12., Screenshot Korallenriff aufs Feld gezogen) – **beauftragt (0.9908a).**
-   Ursache: 0.9907a hat nur Ausbau (`upPrevHtml`) und Umzug (`mvPrevHtml`) aufs Papier umgestellt. Beim normalen Platzieren einer Handkarte läuft `prevHtml` (Modul 07 Z. 222): dunkler Kasten `.mk` mit „KARTE / ZOO“, Chips und Knopf „Details ▾“. Ohne Feld (`!h`) ist es schon Papier – deshalb springt der Look beim Ziehen aufs Feld um.
-   Vorschlag: `prevHtml` auf dasselbe Gerüst wie `upPrevHtml` (Papier `pc-row`, Kärtchen mit ▾/▴ statt „Details“-Knopf, oben Name + Merkmale + Futter, darunter „Karte +2 B +2 N · Zoo +2 B +2 N“, dann Chips/Warnungen und Nachbarn). Test in `quer.js` mit Bild.
+**Nach 0.9908a beobachten:** Platzier-Vorschau am Handy (Kärtchen antippen öffnet das Detail-Blatt, nochmal tippen schließt es).
 
 **Nach 0.9907a beobachten:** neue Profil-Regeln (Stärke, Referenzfälle mit Profilen siehe Erledigt), Frühling ohne Aus (zu leicht?), Lage am Rand (Werte vorläufig, Sichtbarkeit am Handy), feste Drehung.
 
@@ -138,6 +134,9 @@ Feedback per Online-Formular (vor Veröffentlichung, mit Datenschutz-Hinweis) ·
 am 1. Wintertag werden 2 zufällige Tiere ausgewildert (Gehege und Karte weg); Bauverbot für Gastro, Attraktionen oder Naturschutz.
 
 ## 7. Erledigt (zuletzt)
+
+- **0.9908a** ([Auftrag](docs/auftraege/0.9908a-platzier-vorschau-texte.md), Regeln `docs/regeln.md` 37): `prevHtml` im Papier-Look (`pc-row`, Kärtchen `.pc-sm[data-det]`, Kopf `.bmh` mit `mkWhere`/`costTxt`, Zahlen `.mkr2`, kein „Details“-Knopf), zweiter Tipp aufs Kärtchen schließt `#detSheet`; Tutorial-Leuchten `#info .resbig` → `#info .mkr2`;
+  `tx()` (Modul 03), `HINTS`, statische Glossar-Zeilen/-Abschnitte, Tutorial-Menü aus `texte_de.json` (Rest → Abschnitt 6). Tests: neu `jsd9908a.js`, `quer.js` Schritt 22 (Bild `build/quer-platz-*.png`).
 
 - **0.9907a** ([Auftrag](docs/auftraege/0.9907a-profile-fruehling-drehung-lage-texte.md), Regeln `docs/regeln.md` 36): Ausbau-/Umzugs-Vorschau (`upPrevHtml`/`mvPrevHtml`), feste Drehung (`state.vrot`/`vrotL`, `computeView(force)`), Frühling verfehlt → `fruehRest` aufs Sommerziel,
   Profile neu (`profFx`, `bldSet`/`gehN`, `profile.json` `spezial`/`geb`), Freundschaften im Startdeck getrennt (`friendSplit`), Otter + Schwan gestrichen, Lage am Rand (Test, `daten/lagen.json`, `META.lage`). Punkt 7 (Texte auslagern) nicht gebaut → Abschnitt 6. Referenzfälle mit `aktualisiere`: nur 50 (Kapitänin, Korallenriff ohne Wasser-Nachbar ×0,8 N statt Wüste −1 N; Gesamt 192 614 → 191 117, ×0,992); angepasst `jsd84a` (Biologin 3 Karten), `jsd99a` (Dschungel mit Stress).
