@@ -102,6 +102,14 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
 
 **Nach 0.9909a beobachten:** Lage am Rand je Lauf (Schalter beim Laufstart).
 
+**Tutorial-Feedback Fliv (14.12., 6 Screenshots, Zoo 1 Frühling/Sommer)** – **noch kein Bauauftrag.**
+   1. *„Auf der Karte sehen Sie … B und N“* (Häppchen beim Bau-Schritt `warzenschweine`, `glow:#hand .card`): Karte soll sich dabei groß öffnen → Häppchen auf `{t,karte:'warzenschweine',leuchten:[B,N]}` umstellen (`#tutCard`). B/N im Jasper-Text farbig: in der Text-Ausgabe des Tutorials „Besucher (B)“, „B“-Werte orange, „Natur (N)“, „N“-Werte türkis (z. B. Markup `{B}`/`{N}` oder Muster `(B)`/`(N)`/„+2 N“).
+   2. *Stilwechsel Jasper-Kasten → eingeklappte Leiste „Schritt 3/17 · …“* und *leuchtendes Feld unter dem Kartentext verschwunden*, *„nicht gesagt, dass ich auf die Karte tippen soll“*: Aufgaben-Hinweis (`h`) im gleichen Jasper-Look zeigen (Kasten mit „👉 Ihre Aufgabe“), nicht automatisch zur Leiste einklappen; Text „Tippen Sie unten die Warzenschweine-Karte an und ziehen Sie sie auf das leuchtende Feld, dann 🔨 Bauen.“; im Tutorial bei Bau-Schritten Info-Feld kompakt (Details zu) und Brett so verschieben, dass `at`-Felder sichtbar sind (`fitUnderInfo`).
+   3. *Zebras „Werte gestiegen“*: Text genauer: „Die Zebras stehen auf einem Savannen-Naturfeld – dadurch steigt ihr Natur-Wert von 3 N auf 5 N (+2 N). Das sehen Sie oben in der Zeile ‚Savanne-Naturfläche +2 N‘.“ (Zahlen am besten über `tutX` aus dem Spiel).
+   4. *Bratwurst „Symbol oben links“*: Das 🌾-Abzeichen ist nur auf der Handkarte (`.mk-hb`), nicht im Info-Feld; „KARTE / ZOO“ im Info-Feld verwirrt („Karte“ = Handkarte?). Vorschlag: Abzeichen auch im Info-Kopf zeigen und in der Bonus-Zeile „🌾“ vor „Savannen-Gehege“; Beschriftung „KARTE“ → „DIESES GEBÄUDE“ (bzw. „GEHEGE“), „ZOO“ → „GANZER ZOO“ (überall in `prevHtml`/`upPrevHtml`/`mvPrevHtml`); Jasper: „Achten Sie auf das kleine 🌾 oben links auf der Handkarte: Die Bratwurstbude mag Savannen-Gehege als Nachbarn.“
+   5. *„Welche Taste?“* (Giraffen drehen, `glow:btnRot`): Knopf leuchtet kaum (wirkt ausgegraut). Text: „… mit der Dreh-Taste ↻ (unten, zweite von links)“; leuchtender Knopf immer volle Deckkraft (`.tutglow` hebt Ausgrauen auf), evtl. Zeige-Hand auf den Knopf.
+   6. *Elefant „sehr schwer zu platzieren“* (Sommer, Raute 4 Felder): Info-Feld war voll aufgeklappt (`DET` bleibt über `localStorage zoodeck-det` an) und verdeckt fast das ganze Brett. Vorschlag: im Tutorial `DET` bei jedem Bau-Schritt zu; allgemein Info-Feld am Handy in der Höhe begrenzen (max. ~40 % Bildschirm, innen scrollen); Brett so verschieben, dass Zielfelder frei sind.
+
 **Nach 0.9908a beobachten:** Platzier-Vorschau am Handy (Kärtchen antippen öffnet das Detail-Blatt, nochmal tippen schließt es).
 
 **Nach 0.9907a beobachten:** neue Profil-Regeln (Stärke, Referenzfälle mit Profilen siehe Erledigt), Frühling ohne Aus (zu leicht?), Lage am Rand (Werte vorläufig, Sichtbarkeit am Handy), feste Drehung.
