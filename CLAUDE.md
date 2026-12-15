@@ -92,29 +92,13 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
 - GitHub Pages: Die Veröffentlichung („pages build and deployment“) kann auf GitHubs Seite mit `startup_failure` scheitern oder in der Warteschlange hängen
   (so bei 0.78a). Dann Lauf abbrechen und mit dem nächsten echten Commit neu auslösen; Stand prüfen über die Actions-Liste.
 
-## 6. Liste fürs nächste Bauen (wird 0.9910a) – erst bauen, wenn Tobi „bauen“ sagt
-
-**Beauftragt (Tobi 15.12.): Tutorial-Feedback Fliv 1–7 + Text „Ruhe“ → [Auftrag 0.9910a](docs/auftraege/0.9910a-tutorial-feedback-spotlight.md).** Nach dem Bauen hier leeren.
+## 6. Liste fürs nächste Bauen (wird 0.9911a) – erst bauen, wenn Tobi „bauen“ sagt
 
 **Rest Englisch Schritt 1 (aus 0.9908a, noch nicht ausgelagert):** Spielertexte, die noch im Code stehen: Modul 07 `infoHtml`/`renderModal`-Fenster und Vorschau-Texte, Modul 08 Shop/Menü (außer `HINTS`), Modul 11 Bildschirme und die 13 Glossar-Zeilen mit eingesetzten Werten (`r(…,\`…\`)`), Modul 10 nur Tutorial-Menü erledigt. Weg: nach `daten/texte_de.json` (Abschnitte `ui`, `fenster`, `shop`, `menue`), im Code `tx(…)`; `bash tests/textvergleich.sh` muss gleich bleiben.
 
-**Schalter „Lage am Rand“ an den Laufstart** (Tobi 13.12.: „macht in den Einstellungen keinen Sinn, weil dann das Spiel schon läuft“) – **beauftragt (0.9909a): [Auftrag](docs/auftraege/0.9909a-lage-schalter-laufstart.md).**
-   Heute: Schalter im ☰-Menü (Modul 08 Z. 291, `data-lagem` → `META.lage`), wirkt erst ab dem nächsten neuen Zoo (`lageRoll`, Modul 06 Z. 459) – mitten im Lauf verwirrend.
-   Vorschlag: Schalter aus dem Menü entfernen und in die Leiste beim Laufstart („Neuer Lauf · 1 von 2“, `zlSetupHtml`, Modul 09 Z. 55) neben „🐢 5 Tage“ als „🧪 Lage am Rand: an/aus“ setzen. Beim Start in den Lauf übernehmen (`run.lage`), `lageRoll` fragt `run.lage` statt `META.lage`; `META.lage` bleibt nur als gemerkte Voreinstellung für den nächsten Start. Laufende Läufe aus alter Version: `run.lage` = alter `META.lage`. In Profil-Fenster/Zoo-Übersicht anzeigen, ob der Lauf mit Lage läuft. Texte in Regeln/Glossar („Nur mit dem Schalter im Menü“) anpassen; Test.
+**Nach 0.9910a beobachten:** Tutorial-Spotlight am Handy (Stärke 55 %/25 %, wird etwas verdeckt?), Aufgaben-Kasten (verdeckt er Zielfelder bei großen Gehegen?), Querformat-Tutorial mit Spotlight (nur kurz angesehen).
 
 **Nach 0.9909a beobachten:** Lage am Rand je Lauf (Schalter beim Laufstart).
-
-**Tutorial-Feedback Fliv (14.12., 6 Screenshots, Zoo 1 Frühling/Sommer)** – **beauftragt (0.9910a).**
-   1. *„Auf der Karte sehen Sie … B und N“* (Häppchen beim Bau-Schritt `warzenschweine`, `glow:#hand .card`): Karte soll sich dabei groß öffnen → Häppchen auf `{t,karte:'warzenschweine',leuchten:[B,N]}` umstellen (`#tutCard`). B/N im Jasper-Text farbig: in der Text-Ausgabe des Tutorials „Besucher (B)“, „B“-Werte orange, „Natur (N)“, „N“-Werte türkis (z. B. Markup `{B}`/`{N}` oder Muster `(B)`/`(N)`/„+2 N“).
-   2. *Stilwechsel Jasper-Kasten → eingeklappte Leiste „Schritt 3/17 · …“* und *leuchtendes Feld unter dem Kartentext verschwunden*, *„nicht gesagt, dass ich auf die Karte tippen soll“*: Aufgaben-Hinweis (`h`) im gleichen Jasper-Look zeigen (Kasten mit „👉 Ihre Aufgabe“), nicht automatisch zur Leiste einklappen; Text „Tippen Sie unten die Warzenschweine-Karte an und ziehen Sie sie auf das leuchtende Feld, dann 🔨 Bauen.“; im Tutorial bei Bau-Schritten Info-Feld kompakt (Details zu) und Brett so verschieben, dass `at`-Felder sichtbar sind (`fitUnderInfo`).
-   3. *Zebras „Werte gestiegen“*: Text genauer: „Die Zebras stehen auf einem Savannen-Naturfeld – dadurch steigt ihr Natur-Wert von 3 N auf 5 N (+2 N). Das sehen Sie oben in der Zeile ‚Savanne-Naturfläche +2 N‘.“ (Zahlen am besten über `tutX` aus dem Spiel).
-   4. *Bratwurst „Symbol oben links“*: Das 🌾-Abzeichen ist nur auf der Handkarte (`.mk-hb`), nicht im Info-Feld; „KARTE / ZOO“ im Info-Feld verwirrt („Karte“ = Handkarte?). Vorschlag: Abzeichen auch im Info-Kopf zeigen und in der Bonus-Zeile „🌾“ vor „Savannen-Gehege“; Beschriftung „KARTE“ → „DIESES GEBÄUDE“ (bzw. „GEHEGE“), „ZOO“ → „GANZER ZOO“ (überall in `prevHtml`/`upPrevHtml`/`mvPrevHtml`); Jasper: „Achten Sie auf das kleine 🌾 oben links auf der Handkarte: Die Bratwurstbude mag Savannen-Gehege als Nachbarn.“
-   5. *„Welche Taste?“* (Giraffen drehen, `glow:btnRot`): Knopf leuchtet kaum (wirkt ausgegraut). Text: „… mit der Dreh-Taste ↻ (unten, zweite von links)“; leuchtender Knopf immer volle Deckkraft (`.tutglow` hebt Ausgrauen auf), evtl. Zeige-Hand auf den Knopf.
-   6. *Elefant „sehr schwer zu platzieren“* (Sommer, Raute 4 Felder): Info-Feld war voll aufgeklappt (`DET` bleibt über `localStorage zoodeck-det` an) und verdeckt fast das ganze Brett. Vorschlag: im Tutorial `DET` bei jedem Bau-Schritt zu; allgemein Info-Feld am Handy in der Höhe begrenzen (max. ~40 % Bildschirm, innen scrollen); Brett so verschieben, dass Zielfelder frei sind.
-   7. *Mehr mit Verdunkeln arbeiten* (Tobi 14.12.): „Spotlight“ im Tutorial – bei Häppchen mit `glow`/`mark`/`karte` wird alles andere abgedunkelt (ca. 55 % Schwarz), nur Ziel + Jasper-Kasten bleiben hell. Umsetzung z. B. Klasse `.tutspot` auf dem Ziel mit `box-shadow:0 0 0 200vmax #0009` bzw. eine Ebene `#tutDim` unter den Zielen (z-index); Brett-Felder über eine SVG-Maske mit Ausschnitt um die `mark`-Felder. Nur bei Erklär-Häppchen (mit „Weiter ▸“), **nicht** wenn der Spieler handeln soll (Bau-Aufgabe: dann nur Zielfelder/Karte/Knopf hell, Rest leicht gedimmt ~25 %, damit man noch alles bedienen kann). Antippen der dunklen Fläche tut nichts. Löst auch Punkt 5 (Dreh-Taste) und Punkt 1 (Karte) mit.
-
-**Text „Ruhe“ bei scheuen Tieren unvollständig** (Tobi 14.12., Screenshot Faultierhaus im Tutorial Zoo 2) – **beauftragt (0.9910a).**
-   Merkmal-Text in `daten/texte_de.json` Z. 215 (`scheu`): „… Ruhe: ×1,4 B und N je ruhiges daneben (bis ×2,25)“ → „… je 🤫 ruhiges Gebäude daneben (bis ×2,25)“. Ebenso Z. 271 (Glossar `scheu.x`): „×1,4 je ruhiges daneben“ → „×1,4 B und N je ruhiges Gebäude daneben“. Andere Merkmal-Texte (`show`, `ruhig`, `trubel`, Bänder in Modul 06, Tutorial-Texte) auf dasselbe fehlende Nomen prüfen.
 
 **Nach 0.9908a beobachten:** Platzier-Vorschau am Handy (Kärtchen antippen öffnet das Detail-Blatt, nochmal tippen schließt es).
 
@@ -154,6 +138,9 @@ Feedback per Online-Formular (vor Veröffentlichung, mit Datenschutz-Hinweis) ·
 am 1. Wintertag werden 2 zufällige Tiere ausgewildert (Gehege und Karte weg); Bauverbot für Gastro, Attraktionen oder Naturschutz.
 
 ## 7. Erledigt (zuletzt)
+
+- **0.9910a** ([Auftrag](docs/auftraege/0.9910a-tutorial-feedback-spotlight.md), Regeln `docs/regeln.md` 39): Spotlight `#tutDim` (`tutDimTargets`/`tutDimRender`, Klick-Abfänger), Aufgabe im Jasper-Kasten (`#coach.task`), `bau_hinweis` mit `{F}`, `DET` zu bei Bau-Schritten, `fitUnderInfo` mit `at`-Feldern; `tutBN`, `tutX` `{w:…}`, Glow `~Text`;
+  Warzenschweine-Karte groß, Zebras/Bratwurst/Giraffen-Texte; `ownLbl`/`hbBadge`/`natIc`, `bmkGain(…,lbl)`, `.info.paper` 40vh; Texte `scheu`, Bratwurst „🌾 Savannen-Gehege“. Tests: neu `jsd9910a.js`, `quer.js` Schritt 23 (Bilder `build/quer-spot-*.png`).
 
 - **0.9909a** ([Auftrag](docs/auftraege/0.9909a-lage-schalter-laufstart.md), Regeln `docs/regeln.md` 38): Lage-Schalter aus dem ☰-Menü (`data-lagem`) an den Laufstart (`data-zslage` in `zlSetupHtml`, neben 🐢 5 Tage), `run.lage` beim Laufstart (Tutorial 0), `lageRoll` nur `run.lage`, alte Läufe in `loadMeta`;
   Zeile in Profil-Fenster/Zoo-Übersicht, `runText`/`sumTags`/`fbText`. Test neu `jsd9909a.js`.

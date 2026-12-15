@@ -5,6 +5,15 @@ Neueste Version oben. Nach 0.96 hat die Zählung neu begonnen: Auf 0.96 folgt 0.
 
 ---
 
+## 0.9910a · 15.12.2026 · Tutorial deutlicher
+
+- 🎓 Tutorial: Jasper hebt Dinge deutlicher hervor – der Rest wird abgedunkelt (beim Erklären stark, beim Bauen nur leicht).
+- 🎓 Aufgaben stehen im gleichen Jasper-Kasten („👉 Ihre Aufgabe“) und sagen, welche Karte man antippen soll. Die Warzenschweine-Karte öffnet sich groß, B und N sind im Text farbig.
+- 🎓 Genauere Texte bei Zebras (Naturfeld +2 N), Bratwurstbude (🌾 auf der Karte und im Info-Feld) und Giraffen (Dreh-Taste ↻).
+- Das Info-Feld oben deckt das Gelände nicht mehr zu: am Handy höchstens etwa 40 % hoch, darin scrollen. Im Tutorial sind beim Bauen die Details zu.
+- Vorschau: „Dieses Gehege“ bzw. „Dieses Gebäude“ und „Ganzer Zoo“ statt „Karte“ und „Zoo“. Naturflächen erscheinen als Schild (z. B. 🌾 +2 N).
+- Text bei scheuen Tieren korrigiert („je ruhiges Gebäude daneben“).
+
 ## 0.9909a · 13.12.2026 · Lage am Rand beim Laufstart
 
 - 🧪 Der Schalter „Lage am Rand“ sitzt jetzt beim Laufstart neben „5 Tage“ und gilt für den ganzen Lauf. Im Menü gibt es ihn nicht mehr.

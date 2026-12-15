@@ -44,7 +44,7 @@
 "glashaus":{"name":"Beheiztes Glashaus","fx":["+1 B|je benachbartes Savannen- oder Wüsten-Gehege","+3 B|stattdessen im Winter"]},
 "popcorn":{"name":"Popcornstand","fx":["+5 B|neben Delfinshow oder Streichelzoo","+2 B|je andere benachbarte Attraktion"]},
 "eiswagen":{"name":"Eiswagen","fx":["+1 B und 1 🪙|je benachbartes Gehege (im Sommer je +3 B und 3 🪙)"]},
-"bratwurst":{"name":"Bratwurstbude","fx":["+1 B und 1 🪙|je benachbartes Savannen-Gehege"]},
+"bratwurst":{"name":"Bratwurstbude","fx":["+1 B und 1 🪙|je benachbartes 🌾 Savannen-Gehege"]},
 "cafe":{"name":"Zoo-Café","fx":["+1 B und 1 🪙|je benachbartes Naturschutz-Gebäude"]},
 "getraenke":{"name":"Getränkestand","fx":["+1 B|je benachbartes Gehege/Gebäude jeder Art"]},
 "crepes":{"name":"Crêpes-Wagen","fx":["+2 B|je benachbarte Attraktion"]},
@@ -212,7 +212,7 @@
 "tagfx":{
 "beute":"🐇 Beute|gestresst, wenn ein Raubtier daneben steht: Zoo ×0,95 Natur. 🌿 Versteck: ×1,4 B und N je Naturschutz-Gebäude daneben (bis ×2,25)",
 "raubtier":"🦷 Raubtier|stresst Beutetiere daneben. 🦷 Revier: ×1,4 B und N je Beutetier in genau 2 Feldern Abstand (bis ×2,25)",
-"scheu":"🙈 Scheu|gestresst, wenn ein 🎉 trubeliges Gastro-Gebäude oder eine trubelige Attraktion daneben steht: Zoo ×0,95 Natur. 🤫 Ruhe: ×1,4 B und N je ruhiges daneben (bis ×2,25)",
+"scheu":"🙈 Scheu|gestresst, wenn ein 🎉 trubeliges Gastro-Gebäude oder eine trubelige Attraktion daneben steht: Zoo ×0,95 Natur. 🤫 Ruhe: ×1,4 B und N je 🤫 ruhiges Gebäude daneben (bis ×2,25)",
 "show":"🎭 Showtier|×1,4 B und N je 🎉 trubeliges Gastro-Gebäude oder trubelige Attraktion daneben (Tribüne auch 2 Felder entfernt), bis ×2,25. Ohne Trubel langweilt es sich: ×0,8 B",
 "ruhig":"🤫 Ruhig|scheue Tiere daneben ×1,4, stört sie nicht",
 "trubel":"🎉 Trubel|Showtiere daneben ×1,4, stresst scheue Tiere daneben"
@@ -268,7 +268,7 @@
 "rule":{"t":"Auflage","x":"Jeder Zoo hat eine <b>Bau-Auflage</b>, sie gilt für den ganzen Zoo. Diesmal: {icon} <b>{name}</b>. Was sie genau verlangt, steht oben links unter „Zoo {zoo} ▾“."},
 "habr":{"t":"Lebensraum-Regeln","x":"Jeder Lebensraum hat eine eigene Regel. Für dieses Gehege gilt: {regel} Alle Regeln findest du oben links unter „Zoo {zoo} ▾“."},
 "jagd":{"t":"Raubtier und Beute","x":"Raubtiere stressen Beutetiere direkt daneben. Jedes gestresste Tier kostet den ganzen Zoo Natur (×0,95 je Tier). Zwei Felder entfernt mögen Raubtiere Beute dagegen: 🦷 Revier ×1,25. Die markierten Felder zeigen, wo Stress droht."},
-"scheu":{"t":"Scheue Tiere","x":"🎉 Trubelige Gastro-Gebäude und Attraktionen direkt daneben stressen sie. 🤫 Ruhige tun ihnen gut: ×1,4 je ruhiges daneben."},
+"scheu":{"t":"Scheue Tiere","x":"🎉 Trubelige Gastro-Gebäude und Attraktionen direkt daneben stressen sie. 🤫 Ruhige tun ihnen gut: ×1,4 B und N je ruhiges Gebäude daneben."},
 "stress":{"t":"Gestresste Tiere","x":"In der Abrechnung siehst du, wie viel Natur dich der Stress gerade kostet. Ein Tierarzt direkt daneben beruhigt ein Tier."},
 "show":{"t":"Showtiere","x":"Showtiere lieben Publikum: Ein Gastro-Gebäude oder eine Attraktion daneben bringt ×1,35, zwei bringen ×1,7. 🎉 Trubel zählt doppelt, 🤫 Ruhig gar nicht. Ganz ohne langweilen sie sich (😴 ×0,8 B)."},
 "dead":{"t":"Achtung","x":"Ein Gebäude zählt gerade nicht voll. Tippe es an, um zu sehen, warum."},

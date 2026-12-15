@@ -5,7 +5,7 @@
   "ziele": "Saisonziele je Zoo (Frühling, Sommer, Herbst, Winter); Anzahl = Zoos der Tutorial-Weltreise",
   "kartenwahl": "Kartenwahl je geführtem Zoo der Reihe nach (eine Wahl je gebautem Gebäude, die erste Karte leuchtet)",
   "phasen_texte": "Text, wenn die Spielphase nicht zum Schritt passt",
-  "texte": "feste Texte: tag_ende = Standard-Text zum Tag beenden, bau_hinweis = Standard-Hinweis beim Bauen ({N} Kartenname, {D} = bau_drehen, wenn gedreht werden darf); {x:show} usw. = Faktor aus dem Spiel (show, ruhe, versteck, revier, max, bored, krone)",
+  "texte": "feste Texte: tag_ende = Standard-Text zum Tag beenden, bau_hinweis = Standard-Hinweis beim Bauen ({N} Kartenname, {F} = „das leuchtende Feld“/„die leuchtenden Felder“, {D} = bau_drehen, wenn gedreht werden darf); {x:show} usw. = Faktor aus dem Spiel (show, ruhe, versteck, revier, max, bored, krone)",
   "weltkarte": "Jasper auf der Weltkarte vor Zoo n",
   "abschluss": "Jasper-Fenster am Ende von Zoo n (Titel, Text, Knopf); ende = Tutorial abschließen",
   "kapitel": "z1fr Zoo 1 Frühling, z1frsh Frühlings-Shop, z1so Sommer, z1sosh Sommer-Shop, z1he Herbst Tag 1, z2fr Zoo 2 Frühling, z2sh Frühlings-Shop Zoo 2, z2he Herbst-Meldung Zoo 2",
@@ -463,7 +463,7 @@
  },
  "texte": {
   "tag_ende": "Tippen Sie auf 💤, um den Tag zu beenden, und danach auf ▶ für den nächsten Tag.",
-  "bau_hinweis": "{N} auf die leuchtenden Felder{D}, dann 🔨",
+  "bau_hinweis": "Tippen Sie unten die {N}-Karte an und ziehen Sie sie auf {F}{D}. Dann 🔨 Bauen.",
   "bau_drehen": " (mit ↻ drehen)"
  },
  "weltkarte": [
@@ -551,8 +551,9 @@
       "Wie wäre es, wenn wir als Erstes Warzenschweine bauen? Die kommen immer gut an.",
       {
        "t": "Auf der Karte sehen Sie, wie sich das Gehege auf unsere Besucher (B) und die Natur (N) auswirkt.",
-       "glow": [
-        "#hand .card"
+       "karte": "warzenschweine",
+       "leuchten": [
+        "werte"
        ]
       },
       "Nur mit einer guten Balance aus Besuchern und Natur wird man langfristig erfolgreich sein.",
@@ -569,7 +570,7 @@
        ]
       }
      ],
-     "h": "Warzenschweine auf das leuchtende Feld, dann 🔨 Bauen"
+     "h": "Tippen Sie unten die Warzenschweine-Karte an und ziehen Sie sie auf das leuchtende Feld. Dann 🔨 Bauen."
     },
     {
      "bau": "korallenriff",
@@ -589,18 +590,18 @@
      "t": [
       "Klasse! Und jetzt vielleicht noch die Zebras?"
      ],
-     "h": "Zebras auf die leuchtenden Felder, dann 🔨",
      "drehen": false,
      "arot": true,
      "pv": [
       {
-       "t": "Sehen Sie, die Werte der Zebras sind gestiegen, weil sie auf dem passenden Naturfeld gebaut wurden.",
+       "t": "Sehen Sie: Die Zebras stehen auf Savannen-Naturfeldern – dadurch steigt ihr Natur-Wert von {w:zebras.s} N auf {w:zebras.s+2} N (+2 N). Das zeigt oben das Schild „🌾 +2 N“ (Savanne-Naturfläche).",
        "mark": [
         "-4,2",
         "-4,3"
        ],
        "glow": [
-        "#info .mkr2"
+        "#info .mkr2",
+        "~Naturfläche"
        ]
       },
       "Jetzt bauen Sie mit 🔨."
@@ -678,9 +679,10 @@
        ]
       },
       {
-       "t": "Achten Sie auf das Symbol oben links auf der Karte.",
+       "t": "Achten Sie auf das kleine 🌾 oben links auf der Handkarte: Die Bratwurstbude mag Savannen-Gehege als Nachbarn.",
        "glow": [
-        "#hand .card .mk-hb"
+        "#hand .card .mk-hb",
+        "#info .bmhb"
        ]
       },
       "Solche Wechselwirkungen sind der Schlüssel zu einem erfolgreichen Zoo.",
@@ -704,7 +706,7 @@
      "t": [
       "Lassen Sie uns jetzt noch die Giraffenweide bauen, sie würde alle unsere Savannen-Gehege miteinander verbinden.",
       {
-       "t": "Aber Sie müssen sie erst drehen, damit sie an diesen Ort passt – das machen Sie mit dieser Taste.",
+       "t": "Aber Sie müssen sie erst drehen, damit sie an diesen Ort passt – das machen Sie mit der Dreh-Taste ↻ (unten, zweite von links).",
        "glow": [
         "btnRot"
        ]
@@ -712,7 +714,7 @@
      ],
      "pv": [
       {
-       "t": "Schauen Sie mal! Der Zoo-Wert ist viel größer als der Wert der Karte, unser Zoo bekommt einen massiven Zuwachs!",
+       "t": "Schauen Sie mal! Der Wert für den ganzen Zoo ist viel größer als der Wert dieses Geheges – unser Zoo bekommt einen massiven Zuwachs!",
        "glow": [
         "#info .mkr2"
        ]

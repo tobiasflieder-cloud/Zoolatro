@@ -302,7 +302,28 @@ async function bisUebersicht(p,wo,seen){for(const re of[/^Spielen/,/Neuer Zoo/,/
     const A0=BOARD.find(([q,r])=>DIRS.every(([a,c])=>ONBOARD.has(hk(q+a,r+c))&&!TERR.get(hk(q+a,r+c))));state.buildings=[{id:1,key:'flamingos',cells:[[A0[0]+DIRS[0][0],A0[1]+DIRS[0][1]]],lvl:1}];syncCtx();
     state.hand=['korallenriff','popcorn'];selectCard(0);state.preview=previewAt({q:A0[0],r:A0[1]});render()});await p.waitForTimeout(300);
   const r=await p.evaluate(()=>{const I=document.getElementById('info'),h=I.querySelector('.bmh'),g=I.querySelector('.mkr2');if(!h)return null;const a=I.getBoundingClientRect(),gb=g?g.getBoundingClientRect():null;return{paper:I.classList.contains('paper'),head:h.textContent,gain:g?g.textContent:'',sm:!!I.querySelector('.pc-sm[data-det]'),detb:!!I.querySelector('.detb,.mkdet'),inr:a.right<=innerWidth+1&&a.left>=-1,gin:!!gb&&gb.right<=innerWidth+1&&gb.bottom<=innerHeight+1,qx:document.documentElement.scrollWidth-innerWidth}});
-  T(!!r&&r.paper&&r.sm&&!r.detb&&/Korallenriff/.test(r.head)&&/Karte/.test(r.gain)&&/Zoo/.test(r.gain)&&r.inr&&r.gin&&r.qx<=2,`${wo}: Platzier-Vorschau im Papier-Look, Kärtchen statt „Details“, ganz im Bildschirm (${r?r.head+' · '+r.gain:'-'})`);
+  T(!!r&&r.paper&&r.sm&&!r.detb&&/Korallenriff/.test(r.head)&&/Dieses Gehege|Dieses Gebäude/.test(r.gain)&&/Ganzer Zoo/.test(r.gain) /* 0.9910a: neue Beschriftung */&&r.inr&&r.gin&&r.qx<=2,`${wo}: Platzier-Vorschau im Papier-Look, Kärtchen statt „Details“, ganz im Bildschirm (${r?r.head+' · '+r.gain:'-'})`);
   await p.screenshot({path:require('path').join(__dirname,'..','build','quer-platz-'+wo.replace(/[^A-Za-z0-9]+/g,'_')+'.png')});
   if(p._errs.length)T(false,`${wo}: Seitenfehler (0.9908a): ${p._errs.slice(0,3).join(' | ')}`);await p.close()}
+ // 23) 0.9910a: Tutorial-Spotlight am Handy (Erklär-Häppchen mit Karte, Bau-Schritt mit Aufgabe, Dreh-Taste) und Info-Feld höchstens 40 % (Elefant mit Details), Bilder nach build/
+ {const vp={width:360,height:740},wo='360×740',p=await seite(b,vp),img=n=>require('path').join(__dirname,'..','build','quer-spot-'+n+'.png');
+  await p.evaluate(()=>{META.noHints=1;screen='tut';screenArg={};renderAll()});await klick(p,'[data-tutch]');await p.waitForTimeout(300);await p.evaluate(()=>document.querySelector('[data-wrgo]').dispatchEvent(new MouseEvent('click',{bubbles:true})));await p.waitForTimeout(600);
+  for(let i=0;i<10&&!await p.$('#tutCard');i++){if(!await klick(p,'#tutMore')&&!await klick(p,'#tutBtn'))break;await p.waitForTimeout(200)}await p.waitForTimeout(400);
+  const a=await p.evaluate(()=>{const D=document.getElementById('tutDim'),C=document.querySelector('#tutCard .ocard');if(!D||!C)return null;const r=C.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,m=D.querySelector('mask rect+g');return{lvl:D.dataset.lvl,hole:!!m&&[...m.children].some(h=>{const b=h.getBBox();return x>=b.x&&x<=b.x+b.width&&y>=b.y&&y<=b.y+b.height})}});
+  T(!!a&&a.lvl==='stark'&&a.hole,`${wo}: Erklär-Häppchen: Karte groß, Rest stark abgedunkelt, Karte im hellen Bereich (${JSON.stringify(a)})`);await p.screenshot({path:img('erklaer')});
+  for(let i=0;i<6&&await klick(p,'#tutMore');i++)await p.waitForTimeout(150);
+  await p.evaluate(()=>{selectCard(state.hand.indexOf('warzenschweine'));render()});await p.waitForTimeout(500);
+  const t=await p.evaluate(()=>{const c=document.getElementById('coach'),I=document.getElementById('info').getBoundingClientRect(),q=c.getBoundingClientRect(),P=[...document.querySelectorAll('#board polygon.tgo')].map(e=>e.getBoundingClientRect());return{task:c.classList.contains('task'),lvl:(document.getElementById('tutDim')||{dataset:{}}).dataset.lvl,n:P.length,free:P.length>0&&P.every(r=>r.top>=I.bottom-2&&r.bottom<=q.top+2)}});
+  T(t.task&&t.lvl==='leicht'&&t.free,`${wo}: Bau-Schritt: Aufgabe im Jasper-Kasten, leicht abgedunkelt, Zielfeld frei zwischen Info-Feld und Jasper (${JSON.stringify(t)})`);await p.screenshot({path:img('bau')});
+  await p.evaluate(()=>{state.tut.i=9;state.tut.k=1;state.tut.pk=0;const s=tutStep0();if(s.setup)s.setup(state);state.bp=6;state.selected=null;state.preview=null;render()});await p.waitForTimeout(400);
+  const r=await p.evaluate(()=>{const B=document.getElementById('btnRot'),q=B.getBoundingClientRect(),cs=getComputedStyle(B);return{glow:B.classList.contains('tutglow'),op:+cs.opacity,vis:q.bottom<=innerHeight&&q.width>0}});
+  T(r.glow&&r.op===1&&r.vis,`${wo}: Dreh-Taste hervorgehoben und voll sichtbar (${JSON.stringify(r)})`);await p.screenshot({path:img('drehen')});
+  if(p._errs.length)T(false,`${wo}: Seitenfehler (0.9910a Tutorial): ${p._errs.slice(0,3).join(' | ')}`);await p.close();
+  const p2=await seite(b,vp);
+  await p2.evaluate(()=>{META.noHints=1;META.klassik=1;META.wr=0;META.lage=0;META.slots[0]={name:'T',created:1,last:1,game:null,perks:{},games:0,ctype:{},v91:1};META.lastSlot=0;META.active=0;screen=null;
+    enterCamp(0,true,'grund','z2',['wasser','savanne','wueste'],NOPROF,1);modal=null;state.ruleIntro=0;state.wishIntro=0;state.surprise=null;state.rule=null;state.infoProg=null;state.phase='play';state.bp=9;DET=true;
+    state.hand=['elefanten','popcorn'];selectCard(0);let pv=null;for(const[q,r]of BOARD){const x=previewAt({q,r});if(x&&x.ok!==false){pv=x;break}}state.preview=pv;render()});await p2.waitForTimeout(400);
+  const e=await p2.evaluate(()=>{const I=document.getElementById('info').getBoundingClientRect();return{h:Math.round(I.height),max:Math.round(innerHeight*.4)+2,det:DET}});
+  T(e.det&&e.h<=e.max,`${wo}: Info-Feld mit Details (Elefant) höchstens 40 % hoch (${e.h} von ${e.max} px)`);await p2.screenshot({path:img('elefant')});
+  if(p2._errs.length)T(false,`${wo}: Seitenfehler (0.9910a Elefant): ${p2._errs.slice(0,3).join(' | ')}`);await p2.close()}
 }catch(e){L('EXC',e.stack)}await b.close();process.exit(0)})();

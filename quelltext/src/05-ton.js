@@ -91,9 +91,9 @@ function viewNow(){if(!ZOOM){const my=Math.max(OVPX*VB[3]/BHPX,VB[3]*.3),ny=Math
 let fitting=false,tutFit=false,SHX=0;
 function fitUnderInfo(){const info=$('info'),br=$('bwrap').getBoundingClientRect();BHPX=br.height||1;{const co=$('coach');COV=state&&typeof gRun==='function'&&gRun()&&co&&co.offsetHeight?Math.min(br.height*.6,co.offsetHeight+12):0}
   const abs=getComputedStyle(info).position==='absolute';OVPX=abs?Math.max(0,Math.min(br.height*.7,info.getBoundingClientRect().bottom-br.top+6)):0;
-  if(tutFit&&!fitting&&state&&COV>0){tutFit=false;const st=tutStep();let ks=[];try{ks=st?tutMarkAll(st):[]}catch(e){}
+  if(tutFit&&!fitting&&state&&COV>0){tutFit=false;const st=tutStep();let ks=[];try{ks=st?[...tutMarkAll(st),...((tutStep0()||st).at||[])]:[]}catch(e){}
     if(ks.length){const v=viewNow(),ys=ks.map(k=>px(...k.split(',').map(Number))[1]),lo=Math.max(...ys)+SZ*1.3,bot=v[1]+v[3]-COV*v[3]/BHPX,need=lo-bot;
-      if(need>.5){if(ZOOM)ZOOM.cy+=need;else SHIFT-=need;fitting=true;render();fitting=false}}}
+      const top=Math.min(...ys)-SZ*1.3,lim=v[1]+OVPX*v[3]/BHPX;if(need>.5){if(ZOOM)ZOOM.cy+=need;else SHIFT-=need;fitting=true;render();fitting=false}else if(top<lim){const d=Math.min(lim-top,-need);if(d>.5){if(ZOOM)ZOOM.cy-=d;else SHIFT+=d;fitting=true;render();fitting=false}}}}
   if(fitting||!state||state.phase!=='play')return;const cells=selKey()&&state.preview?ghostCells():null;const v=viewNow();
   if(cells&&cells.length&&OVPX>0){const top=Math.min(...cells.map(([q,r])=>px(q,r)[1]))-SZ*1.6,need=v[1]+OVPX*v[3]/BHPX-top;
     if(need>.5){if(ZOOM)ZOOM.cy-=need;else SHIFT+=need;fitting=true;render();fitting=false}}

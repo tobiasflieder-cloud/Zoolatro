@@ -11,7 +11,7 @@ const TUT_DATEN=/*@@DATEN:tutorial@@*/null;
 // 0.9903a: Tutorial = Weltreise mit 4 Zoos; Zoo 1 (Pantanal) und Zoo 2 (Europa, Bucht) haben feste Pläne (TUT_DATEN.zoos), Ziele je Zoo, Kartenwahl je geführtem Zoo
 const TUTOFF=TUT_DATEN.kartenwahl.map(z=>z.map(x=>x.slice())); // Karten der nächsten Tage zuerst
 // Faktoren in Texten aus dem Spiel: {x:show} = ×1,4 usw.
-const tutX=s=>typeof s!=='string'?s:s.replace(/\{x:(\w+)\}/g,(m,k)=>{const v={show:1+MERK.show,ruhe:1+MERK.ruhe,versteck:1+MERK.versteck,revier:1+MERK.revier,max:MERK.max,bored:SHOWBORED,krone:1.3}[k];return v==null?m:'×'+String(Math.round(v*100)/100).replace('.',',')});
+const tutX=s=>typeof s!=='string'?s:s.replace(/\{w:(\w+)\.([as])(?:\+(\d+))?\}/g,(m,k,f,p)=>CARDS[k]?String(CARDS[k][f]+(+p||0)):m)/* 0.9910a: Kartenwerte aus dem Spiel */.replace(/\{x:(\w+)\}/g,(m,k)=>{const v={show:1+MERK.show,ruhe:1+MERK.ruhe,versteck:1+MERK.versteck,revier:1+MERK.revier,max:MERK.max,bored:SHOWBORED,krone:1.3}[k];return v==null?m:'×'+String(Math.round(v*100)/100).replace('.',',')});
 const tFree=k=>!mkIndex(state.buildings).has(k)&&ONBOARD.has(k)&&TERR.get(k)!=='block',tNb=(b)=>{const o=new Set();for(const[q,r]of b.cells)for(const[dq,dr]of DIRS){const k=hk(q+dq,r+dr);if(tFree(k))o.add(k)}return[...o]};
 const tAt=(k,cell)=>tB(k).some(b=>b.cells.some(([q,r])=>hk(q,r)===cell)),tNear=(k)=>tB(k).flatMap(tNb);
 const tDay=(...ks)=>s=>{tHand(...ks)(s)},tBp=s=>{s.bp=Math.max(s.bp,s.bpMax)};
@@ -21,7 +21,7 @@ const tUp=(key,t,h,lvl,o={})=>{const st={t,h,only:key,up:true,mark:()=>tB(key).f
 // Texte als Häppchen: t = Liste; Eintrag = Text oder {t,glow,mark}. Handy: eins nach dem anderen (Weiter ▸), Querformat: alle zusammen.
 const tNat=()=>[...TERR.entries()].filter(([k,v])=>v&&v!=='block'&&ONBOARD.has(k)).map(([k])=>k),tRock=()=>[...TERR.entries()].filter(([k,v])=>v==='block').map(([k])=>k);
 const tEndS=(day,extra)=>({t:extra||[TUT_DATEN.texte.tag_ende],only:'-',end:true,done:()=>state.phase==='play'&&state.day>=day});
-const tPut=(key,at,t,o={})=>Object.assign({t,only:key,at,rot:o.rot!==false&&SHAPES[CARDS[key].shape].cells.length>1,h:o.h||TUT_DATEN.texte.bau_hinweis.replace('{N}',CARDS[key].name).replace('{D}',SHAPES[CARDS[key].shape].cells.length>1&&o.rot!==false?TUT_DATEN.texte.bau_drehen:''),done:()=>tAt(key,at[0])},o.x||{});
+const tPut=(key,at,t,o={})=>Object.assign({t,only:key,at,rot:o.rot!==false&&SHAPES[CARDS[key].shape].cells.length>1,h:o.h||TUT_DATEN.texte.bau_hinweis.replace('{N}',CARDS[key].name).replace('{D}',SHAPES[CARDS[key].shape].cells.length>1&&o.rot!==false?TUT_DATEN.texte.bau_drehen:'').replace('{F}',at.length>1?'die leuchtenden Felder':'das leuchtende Feld'),done:()=>tAt(key,at[0])},o.x||{});
 const tSetHand=(...ks)=>s=>{s.discard.push(...s.hand.filter(k=>!ks.includes(k)));s.hand=ks.slice();s.selected=null;s.preview=null};
 // Kennungen aus daten/tutorial.json: done = erledigt-Bedingung, setup = Vorbereitung, mark = Markierung
 const TUT_WIRKUNG={
@@ -73,7 +73,7 @@ const TUTGUIDED=['z1fr','z1so','z1he','z2fr'],tutGuided=()=>!!(state&&state.tut&
 function tutChapter(){const run=gRun();if(!run||state.tut||modal)return;const G=run.guide=run.guide||{seen:{}};G.ch=G.ch||{};for(const[ch,f]of TUTCH){if(G.ch[ch])continue;let ok=false;try{ok=f()}catch(e){}if(!ok)continue;G.ch[ch]=1;state.tut={ch,i:0};tMark();const st=tutStep();if(st&&st.setup)st.setup(state);setTimeout(()=>{if(state)render()},0);return}}
 const guideHint=()=>null; // 0.73a: alte Tutorial-Hinweise (GUIDE) und Kapitel zls/zlh/zlw entfernt
 // Tutorial: Schritt-Wechsel merken; passt die Spielphase nicht zum Schritt, gibt es einen neutralen Text (gilt für den Kasten unten und für die Kästen in Fenstern)
-function tutKey(st){const key=state.tut.ch+':'+state.tut.i;if(key!==coachKey){coachKey=key;coachPh=st.ph||state.phase;coachMin=false;tutFit=!!(st.tap&&st.mark)}}
+function tutKey(st){const key=state.tut.ch+':'+state.tut.i;if(key!==coachKey){coachKey=key;coachPh=st.ph||state.phase;coachMin=false;const s0=tutStep0()||st;tutFit=!!(st.tap&&st.mark)||!!s0.at;/* 0.9910a: bei Bau-Schritten Details zu, Brett so schieben, dass die Zielfelder frei liegen */if(s0.at||s0.up){DET=false;try{detClose()}catch(e){}}}}
 const TUTGEN={...TUT_DATEN.phasen_texte};
 function tutGen(st){tutKey(st);const phG=p=>['play','scoring','review'].includes(p)?'play':p;if(phG(state.phase)===phG(coachPh)||(st.ph&&st.ph===state.phase))return null;return TUTGEN[state.phase]||''}
 const guideHtml=()=>{const h=guideHint(),st=!h&&gRun()&&state&&!screen&&state.tut?tutStep():null;if(st){const g=tutGen(st);if(g!==null)return g?`<div class="ghint"><div class="gh1">🎓 Tutorial</div><p>${g}</p></div>`:''}if(st)return`<div class="ghint"><div class="gh1">🧑‍💼 Jasper</div>${tutText(st)}${tutNav(st,'data-gback="1"','data-gmore="1"',st.btn?`<button class="btn main" data-gstep="1">${st.btn}</button>`:'')}</div>`;return h?`<div class="ghint"><div class="gh1">🎓 Tutorial</div><p>${h.t}</p>${h.go?'':`<button class="btn main" data-gok="${h.id}">Verstanden</button>`}</div>`:''};
@@ -93,7 +93,9 @@ const tutPvLock=()=>{try{const st=state&&state.tut?tutStep():null;return!!(st&&s
 const tutKAdd=d=>{const st=tutStep();if(st&&st._pv)state.tut.pk=Math.max(0,tutK(st)+d);else state.tut.k=Math.max(0,tutK(tutStep0())+d)};
 // Handy: solange noch Häppchen kommen, ist der Schritt im „Lese“-Zustand (nichts bauen, nichts leuchtet außer dem Häppchen)
 const tutStep=()=>{const st=tutStep0();if(!st)return st;if(tutPvOn(st)){const o=Object.create(st);Object.assign(o,{t:st.pv,_pv:true,rot:false,arot:false,h:'Jasper lesen, dann 🔨'});return o}const C=tutChunks(st);if(C.length>1&&!tutWide()&&tutK(st)<C.length-1){const c=C[tutK(st)],o=Object.create(st);Object.assign(o,{only:'-',at:null,mv:null,up:false,end:false,rot:false,undo:false,redraw:false,ev:false,btn:null,leave:false,arot:false,lock:st.lock?{tab:st.lock.tab,kind:'-'}:null,glow:c.glow||[],mark:c.mark||null,done:()=>false,_read:true});return o}return st};
-const tutText=st=>{const C=tutChunks(st);if(!C.length)return'';if(tutWide())return C.map(c=>'<p>'+c.t+'</p>').join('');const k=tutK(st);return'<p>'+C[k].t+'</p>'+(C.length>1?`<div class="tdots">${C.map((_,i)=>`<i class="${i<=k?'on':''}"></i>`).join('')}</div>`:'')};
+// 0.9910a: Besucher (B) orange, Natur (N) türkis wie die Zähler oben – nur „(B)“, „(N)“ und Zahl + B/N, nie Wörter wie „Bauen“ oder „BP“
+const tutBN=t=>typeof t!=='string'?t:t.replace(/\((B|N)\)/g,(m,l)=>`(<b class="tb${l==='B'?'a':'s'}">${l}</b>)`).replace(/((?:[+−-]|×)?\d[\d.,]*) (B und N|B|N)(?![\wäöüÄÖÜß])/g,(m,n,l)=>l==='B und N'?`${n} <b class="tba">B</b> und <b class="tbs">N</b>`:`<b class="tb${l==='B'?'a':'s'}">${n} ${l}</b>`);
+const tutText=st=>{const C=tutChunks(st);if(!C.length)return'';if(tutWide())return C.map(c=>'<p>'+tutBN(c.t)+'</p>').join('');const k=tutK(st);return'<p>'+tutBN(C[k].t)+'</p>'+(C.length>1?`<div class="tdots">${C.map((_,i)=>`<i class="${i<=k?'on':''}"></i>`).join('')}</div>`:'')};
 const tutBack=st=>!tutWide()&&tutChunks(st).length>1&&tutK(st)>0; // 0.70a: ◂ Zurück in Häppchen-Texten
 const tutNav=(st,back,more,btn)=>{const b=tutBack(st)?`<button class="btn sub" ${back}>◂ Zurück</button>`:'',m=tutMore(st)?`<button class="btn main" ${more}>Weiter ▸</button>`:btn||'';return(b||m)?`<div class="tnav">${b}${m}</div>`:''}; // 0.71a: Knöpfe immer rechts
 const tutMore=st=>{const C=tutChunks(st);return!tutWide()&&C.length>1&&tutK(st)<C.length-1};
@@ -115,6 +117,25 @@ function tutCardRender(){const co=$('coach');let el=$('tutCard');let K=null;try{
 function tutCardFit(el,co){try{const oc=el.querySelector('.ocard');if(!oc)return;if(tutWide()){el.style.bottom='';el.style.setProperty('--tcs',1);return}
   const P=el.parentNode.getBoundingClientRect(),c=co.getBoundingClientRect(),bot=c.height>0&&c.top>P.top?Math.max(0,P.bottom-c.top+6):0;el.style.bottom=bot+'px';
   const av=P.height-bot-12,h=oc.offsetHeight;el.style.setProperty('--tcs',h>0&&av>0&&h>av?(av/h).toFixed(3):1)}catch(e){}}
+// 0.9910a: Spotlight – alles abdunkeln außer Jaspers Kasten und den Zielen (Erklär-Häppchen 55 %, Handlungs-Schritte 25 %, dann bleibt alles bedienbar)
+let TDIM=null,tdimT=0;
+function tutDimTargets(){if(!state||!state.tut||!gRun()||modal||screen)return null;const st=tutStep();if(!st)return null;
+  const act=!st._read&&!(st._pv&&tutMore(st))&&state.phase==='play'&&!!(st.at||st.up||st.end||st.undo||st.redraw||st.mv||st.ev||st._pv);
+  const els=[...document.querySelectorAll('.tutglow,.tutgo,#board polygon.tgo,#tutCard .ocard')].filter(e=>!e.closest('#coach'));
+  if(act){const sel=state.selected!=null?document.querySelectorAll('#hand .card')[state.selected]:null;if(sel)els.push(sel);if(state.selected!=null&&$('info'))els.push($('info'))}
+  if(!els.length)return null;return{strong:!act,els}}
+function tutDimRender(){let el=$('tutDim');const T=tutDimTargets();if(!T){if(el)el.remove();TDIM=null;return}
+  const W=innerWidth,H=innerHeight,pad=6,hs=[];const co=$('coach');const all=co&&co.offsetHeight?[co,...T.els]:T.els;
+  for(const e of all){try{if(e instanceof SVGPolygonElement&&e.getScreenCTM()){const M=e.getScreenCTM(),pts=[...e.points].map(p=>{const q=p.matrixTransform?p.matrixTransform(M):new DOMPoint(p.x,p.y).matrixTransform(M);return q.x.toFixed(1)+','+q.y.toFixed(1)});hs.push(`<polygon points="${pts.join(' ')}" stroke="#000" stroke-width="8" stroke-linejoin="round"/>`);continue}
+    const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;hs.push(`<rect x="${(r.left-pad).toFixed(1)}" y="${(r.top-pad).toFixed(1)}" width="${(r.width+2*pad).toFixed(1)}" height="${(r.height+2*pad).toFixed(1)}" rx="12"/>`)}catch(x){}}
+  if(!el){el=document.createElementNS('http://www.w3.org/2000/svg','svg');el.id='tutDim';document.body.appendChild(el)}
+  const sig=(T.strong?'s':'l')+W+'x'+H+hs.join('');TDIM={strong:T.strong,n:T.els.length};el.setAttribute('data-lvl',T.strong?'stark':'leicht');el.setAttribute('data-n',T.els.length);
+  if(el.dataset.sig===sig)return;el.dataset.sig=sig;el.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  el.innerHTML=`<defs><mask id="tdMask" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect x="0" y="0" width="${W}" height="${H}" fill="#fff"/><g fill="#000">${hs.join('')}</g></mask></defs><rect x="0" y="0" width="${W}" height="${H}" fill="#000" fill-opacity="${T.strong?.55:.25}" mask="url(#tdMask)"/>`}
+// Erklär-Häppchen: Antippen der dunklen Fläche bewirkt nichts (Jasper, große Karte und die hellen Ziele bleiben bedienbar)
+['pointerdown','click'].forEach(ev=>document.addEventListener(ev,e=>{try{if(!TDIM||!TDIM.strong||!$('tutDim'))return;const t=e.target;if(!t||!t.closest||t.closest('#coach,#tutCard,.modal,.overlay,#hintBox,.bigpop'))return;
+  const x=e.clientX,y=e.clientY;for(const el of document.querySelectorAll('.tutglow,.tutgo')){const r=el.getBoundingClientRect();if(x>=r.left-6&&x<=r.right+6&&y>=r.top-6&&y<=r.bottom+6)return}e.stopPropagation();e.preventDefault()}catch(x){}},true));
+try{addEventListener('resize',()=>{try{tutDimRender()}catch(e){}});setInterval(()=>{try{if(state&&state.tut||$('tutDim'))tutDimRender()}catch(e){}},300)}catch(e){}
 // ===== 0.9903a: Tutorial-Weltreise =====
 // fester Plan eines geführten Zoos (wie rollPlan1 ihn liefert)
 function tutPlan(z){const P=TUT_DATEN.zoos[z],cells=P.felder==='sechseck5'?hexDisc(5):P.felder.map(k=>k.split(',').map(Number));
@@ -151,12 +172,13 @@ function renderCoach(){const gr0=state&&gRun();if(gr0)tutChapter();
   // Phase gewechselt, der Schritt gehört aber zu einer anderen: neutraler Text statt des alten
   const gen=tutGen(st)!==null;if(gen){const gt=tutGen(st);
     c.classList.toggle('small',!gt);c.innerHTML=gt?`<div class="ch"><span>${gRun()?'🎓 '+T.name:T.name}</span></div><p>${gt}</p>`:`<div class="ch"><span>Einen Moment…</span></div>`}
-  else{const small=!st._pv&&!w&&((!st.btn&&(state.selected!=null||state.moving!=null||state.phase==='scoring'))||(coachMin&&!st.btn));c.classList.toggle('small',small);
-  c.innerHTML=small?`<div class="ch" data-cmin="1"><span>Schritt ${state.tut.i+1}/${T.steps.length}${st.h?' · <b>'+st.h+'</b>':''}</span><span class="cmx">▴ aufklappen</span></div>`
+  else{const small=!st._pv&&!w&&((!st.btn&&(state.selected!=null||state.moving!=null||state.phase==='scoring'))||(coachMin&&!st.btn)),task=small&&!coachMin&&!!st.h;c.classList.toggle('small',small&&!task);c.classList.toggle('task',task);
+  /* 0.9910a: die Aufgabe steht im gleichen Jasper-Kasten (einklappen nur auf Wunsch) */
+  c.innerHTML=task?`<div class="ch"><span>👉 Ihre Aufgabe</span><span><button data-cmin="1" class="cmb">▾ einklappen</button></span></div><p>${tutBN(st.h)}</p>`:small?`<div class="ch" data-cmin="1"><span>Schritt ${state.tut.i+1}/${T.steps.length}${st.h?' · <b>'+tutBN(st.h)+'</b>':''}</span><span class="cmx">▴ aufklappen</span></div>`
     :`<div class="ch"><span>${gRun()?'🧑‍💼 Jasper · '+T.name:'Kapitel '+state.tut.ch+' · '+T.name}</span><span><button data-cmin="1" class="cmb">▾ einklappen</button></span></div>${tutText(st)}${w?`<p class="bad">${w}</p>`:''}${tutNav(st,'id="tutBack"','id="tutMore"',st.btn?`<button class="btn main" id="tutBtn">${st.btn}</button>`:'')}`;
   if(st.arot&&!st._read&&state.phase==='play'&&state.selected!=null&&state.hand[state.selected]===st.only&&state.tut.ar!==state.tut.i){const r0=tutRotFor(st.only,st.at);if(r0!=null){state.tut.ar=state.tut.i;if(state.rot!==r0){state.rot=r0;setTimeout(()=>{try{render()}catch(e){}},0)}}}}
   document.querySelectorAll('#hand .card').forEach((el,i)=>{const k=state.hand[i];el.classList.toggle('tutgo',!!st.only&&k===st.only&&state.selected!==i);el.classList.toggle('tutno',!!st.only&&k!==st.only)});
-  $('btnEnd').classList.toggle('tutgo',!!st.end&&(state.phase==='play'||state.phase==='review'));$('btnRot').classList.toggle('tutgo',!!st.rot&&state.selected!=null);$('btnUndo').classList.toggle('tutgo',!!st.undo);document.querySelectorAll('.tutglow').forEach(e=>e.classList.remove('tutglow'));tutGlowAll(st).forEach(id=>{const L=/^[#.\[]/.test(id)?document.querySelectorAll(id):[$(id)];L.forEach(e=>{if(e)e.classList.add('tutglow')})});$('btnRedraw').classList.toggle('tutgo',!!st.redraw);
+  $('btnEnd').classList.toggle('tutgo',!!st.end&&(state.phase==='play'||state.phase==='review'));$('btnRot').classList.toggle('tutgo',!!st.rot&&state.selected!=null);$('btnUndo').classList.toggle('tutgo',!!st.undo);document.querySelectorAll('.tutglow').forEach(e=>e.classList.remove('tutglow'));tutGlowAll(st).forEach(id=>{const L=id[0]==='~'?[...document.querySelectorAll('#info .mkc,#info li')].filter(e=>(e.title+' '+e.textContent).includes(id.slice(1))):/^[#.\[]/.test(id)?document.querySelectorAll(id):[$(id)];L.forEach(e=>{if(e)e.classList.add('tutglow')})});$('btnRedraw').classList.toggle('tutgo',!!st.redraw);
   document.querySelectorAll('#evs .evb').forEach(e=>e.classList.toggle('tutgo',!!st.ev))}
 $('coach').addEventListener('click',e=>{if(e.target.closest('#tutMore')){tutKAdd(1);Sfx.select();render();return}if(e.target.closest('#tutBack')){tutKAdd(-1);Sfx.select();render();return}if(e.target.closest('[data-cmin]')&&!e.target.closest('#tutSkip,#tutQuit,#tutBtn')){coachMin=!coachMin;Sfx.select();render();return}if(e.target.closest('#tutSkip')){if(gRun()&&state.tut){state.tut=null;state.bp=Math.max(state.bp,1);Sfx.select();render()}return}if(e.target.closest('#tutQuit')){if(gRun())guideEnd(false);else exitTut(false);return}if(!e.target.closest('#tutBtn'))return;const st=tutStep();if(!st)return;
   if(st.fin){Sfx.win();exitTut(true);return}if(st.act){const a=st.act;state.tut.i++;const n=tutStep();if(n&&n.setup)n.setup(state);a(state);return}tutNext()});
