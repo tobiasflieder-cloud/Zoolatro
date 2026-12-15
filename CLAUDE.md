@@ -94,6 +94,8 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
 
 ## 6. Liste fürs nächste Bauen (wird 0.9910a) – erst bauen, wenn Tobi „bauen“ sagt
 
+**Beauftragt (Tobi 15.12.): Tutorial-Feedback Fliv 1–7 + Text „Ruhe“ → [Auftrag 0.9910a](docs/auftraege/0.9910a-tutorial-feedback-spotlight.md).** Nach dem Bauen hier leeren.
+
 **Rest Englisch Schritt 1 (aus 0.9908a, noch nicht ausgelagert):** Spielertexte, die noch im Code stehen: Modul 07 `infoHtml`/`renderModal`-Fenster und Vorschau-Texte, Modul 08 Shop/Menü (außer `HINTS`), Modul 11 Bildschirme und die 13 Glossar-Zeilen mit eingesetzten Werten (`r(…,\`…\`)`), Modul 10 nur Tutorial-Menü erledigt. Weg: nach `daten/texte_de.json` (Abschnitte `ui`, `fenster`, `shop`, `menue`), im Code `tx(…)`; `bash tests/textvergleich.sh` muss gleich bleiben.
 
 **Schalter „Lage am Rand“ an den Laufstart** (Tobi 13.12.: „macht in den Einstellungen keinen Sinn, weil dann das Spiel schon läuft“) – **beauftragt (0.9909a): [Auftrag](docs/auftraege/0.9909a-lage-schalter-laufstart.md).**
@@ -102,7 +104,7 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
 
 **Nach 0.9909a beobachten:** Lage am Rand je Lauf (Schalter beim Laufstart).
 
-**Tutorial-Feedback Fliv (14.12., 6 Screenshots, Zoo 1 Frühling/Sommer)** – **noch kein Bauauftrag.**
+**Tutorial-Feedback Fliv (14.12., 6 Screenshots, Zoo 1 Frühling/Sommer)** – **beauftragt (0.9910a).**
    1. *„Auf der Karte sehen Sie … B und N“* (Häppchen beim Bau-Schritt `warzenschweine`, `glow:#hand .card`): Karte soll sich dabei groß öffnen → Häppchen auf `{t,karte:'warzenschweine',leuchten:[B,N]}` umstellen (`#tutCard`). B/N im Jasper-Text farbig: in der Text-Ausgabe des Tutorials „Besucher (B)“, „B“-Werte orange, „Natur (N)“, „N“-Werte türkis (z. B. Markup `{B}`/`{N}` oder Muster `(B)`/`(N)`/„+2 N“).
    2. *Stilwechsel Jasper-Kasten → eingeklappte Leiste „Schritt 3/17 · …“* und *leuchtendes Feld unter dem Kartentext verschwunden*, *„nicht gesagt, dass ich auf die Karte tippen soll“*: Aufgaben-Hinweis (`h`) im gleichen Jasper-Look zeigen (Kasten mit „👉 Ihre Aufgabe“), nicht automatisch zur Leiste einklappen; Text „Tippen Sie unten die Warzenschweine-Karte an und ziehen Sie sie auf das leuchtende Feld, dann 🔨 Bauen.“; im Tutorial bei Bau-Schritten Info-Feld kompakt (Details zu) und Brett so verschieben, dass `at`-Felder sichtbar sind (`fitUnderInfo`).
    3. *Zebras „Werte gestiegen“*: Text genauer: „Die Zebras stehen auf einem Savannen-Naturfeld – dadurch steigt ihr Natur-Wert von 3 N auf 5 N (+2 N). Das sehen Sie oben in der Zeile ‚Savanne-Naturfläche +2 N‘.“ (Zahlen am besten über `tutX` aus dem Spiel).
@@ -111,7 +113,7 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
    6. *Elefant „sehr schwer zu platzieren“* (Sommer, Raute 4 Felder): Info-Feld war voll aufgeklappt (`DET` bleibt über `localStorage zoodeck-det` an) und verdeckt fast das ganze Brett. Vorschlag: im Tutorial `DET` bei jedem Bau-Schritt zu; allgemein Info-Feld am Handy in der Höhe begrenzen (max. ~40 % Bildschirm, innen scrollen); Brett so verschieben, dass Zielfelder frei sind.
    7. *Mehr mit Verdunkeln arbeiten* (Tobi 14.12.): „Spotlight“ im Tutorial – bei Häppchen mit `glow`/`mark`/`karte` wird alles andere abgedunkelt (ca. 55 % Schwarz), nur Ziel + Jasper-Kasten bleiben hell. Umsetzung z. B. Klasse `.tutspot` auf dem Ziel mit `box-shadow:0 0 0 200vmax #0009` bzw. eine Ebene `#tutDim` unter den Zielen (z-index); Brett-Felder über eine SVG-Maske mit Ausschnitt um die `mark`-Felder. Nur bei Erklär-Häppchen (mit „Weiter ▸“), **nicht** wenn der Spieler handeln soll (Bau-Aufgabe: dann nur Zielfelder/Karte/Knopf hell, Rest leicht gedimmt ~25 %, damit man noch alles bedienen kann). Antippen der dunklen Fläche tut nichts. Löst auch Punkt 5 (Dreh-Taste) und Punkt 1 (Karte) mit.
 
-**Text „Ruhe“ bei scheuen Tieren unvollständig** (Tobi 14.12., Screenshot Faultierhaus im Tutorial Zoo 2) – **noch kein Bauauftrag.**
+**Text „Ruhe“ bei scheuen Tieren unvollständig** (Tobi 14.12., Screenshot Faultierhaus im Tutorial Zoo 2) – **beauftragt (0.9910a).**
    Merkmal-Text in `daten/texte_de.json` Z. 215 (`scheu`): „… Ruhe: ×1,4 B und N je ruhiges daneben (bis ×2,25)“ → „… je 🤫 ruhiges Gebäude daneben (bis ×2,25)“. Ebenso Z. 271 (Glossar `scheu.x`): „×1,4 je ruhiges daneben“ → „×1,4 B und N je ruhiges Gebäude daneben“. Andere Merkmal-Texte (`show`, `ruhig`, `trubel`, Bänder in Modul 06, Tutorial-Texte) auf dasselbe fehlende Nomen prüfen.
 
 **Nach 0.9908a beobachten:** Platzier-Vorschau am Handy (Kärtchen antippen öffnet das Detail-Blatt, nochmal tippen schließt es).
