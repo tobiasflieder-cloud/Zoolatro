@@ -100,6 +100,10 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
 
 **Nach 0.9909a beobachten:** Lage am Rand je Lauf (Schalter beim Laufstart).
 
+**Lauf-Protokoll Tobi 17.12. (0.9910a, Stufe 4 per Stufen-Test, Sterneköchin, Wasser/Savanne/Dschungel, Weltreise 6/6 geschafft, 18,6 Mio.)** – Auswertung, **noch kein Bauauftrag.**
+   - **Lage im Verlauf fehlt:** Lauf hatte „🧪 Lage am Rand“ an, aber die Zoo-Zeilen in `runText` (Modul 06 Z. 55: „· Auflage … · Winter …“) nennen keine Lage → nicht prüfbar, ob/welche Lage kam. Vorschlag: `state.lage.key` beim Saisonende in `zlog` mitschreiben (`logSeason`, Modul 06 Z. 30) und in der Zoo-Zeile „· Lage 🛣️ Autobahn“ bzw. „· Lage –“ ausgeben (auch Rückblick).
+   - **Beobachtung Schwierigkeit:** Stufe 4 mit neuer Sterneköchin durchgehend deutlich über Ziel (Frühling 126–249 %, Winter 111–195 %, Mittel ≈ ×1,45). Wünsche 0 von 6 erfüllt, Meilensteine 1 in 6 Zoos, Förderprogramme fast nie (1×). Team ab Zoo 3 unverändert (Tagesfeld, Doppelgänger, Artenpatin, Sammlerstück, Sprengmeisterin); Futter fast nur Dschungel-Stufen (Tropenfrüchte bis Stufe 5) → Gorillawald/Papageien-Voliere tragen. Mit Tobi besprechen (Wünsche zu schwer/unattraktiv? Doppelgänger/Tagesfeld zu stark?), nichts ändern ohne Entscheidung.
+
 **Nach 0.9908a beobachten:** Platzier-Vorschau am Handy (Kärtchen antippen öffnet das Detail-Blatt, nochmal tippen schließt es).
 
 **Nach 0.9907a beobachten:** neue Profil-Regeln (Stärke, Referenzfälle mit Profilen siehe Erledigt), Frühling ohne Aus (zu leicht?), Lage am Rand (Werte vorläufig, Sichtbarkeit am Handy), feste Drehung.
