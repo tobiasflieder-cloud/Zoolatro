@@ -203,3 +203,5 @@ Drei Arten:
 - 💡 Entdeckt: erstes Showtier auf der Hand (Trubel/Ruhig), Merkmal-Bänder auf dem Brett, erstes gelangweiltes oder gestresstes Tier → „Sie können umziehen oder abreißen“ (dort 👉 ein geführter Umzug nur beim ersten Mal, falls gewünscht).
 - 💡 Entdeckt: Nasenbär-Persönlichkeit kippt Richtung Show oder scheu.
 - 🎬 Zoo-Ende: Konstantin von Prunk kauft das Nachbargelände; Ausblick Akt II; Expedition kehrt ggf. zurück.
+
+**Tobi 20.12.: Shop in Zoo 1 gesperrt** (bestätigt).
