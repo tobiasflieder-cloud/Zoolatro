@@ -112,3 +112,32 @@ Vorschlag Leittiere (Schwerpunkt passend zum Akt):
 | II | Schneeleopardin (bedroht) | **Familie und Prägung:** bekommt Jungtiere (Zucht, Zoo 5/6), Futter prägt sie |
 | III | Elefantenfamilie | **Gehege wächst** mit dem großen Zoo, jedes Jahr ein Feld größer/Ausbaustufe |
 | IV | Pinguin-Kolonie | **Geht viral:** wird zum Verstärker wie ein Promi und hilft gegen den Rivalen |
+
+
+### Entscheidungen Tobi 20.12. (2)
+- **Leittiere: neue Tiere, die es in keinem Deck gibt. Nasenbär unbedingt dabei.** (Erdmännchen, Schneeleoparden, Elefanten, Pinguine gibt es schon → raus.)
+- **Rivale: Konstantin von Prunk** (Prunkzoo, liebt Glitzer und Rekorde). **Erster Auftritt Ende Akt I** (kauft das Nachbargelände).
+
+Vorschlag Leittiere (neu, keins davon in `karten.json`):
+| Akt | Leittier | Wächst durch |
+|---|---|---|
+| I | **Nasenbär** (Wald/Dschungel, neugierig) | Persönlichkeit: wird Show- oder scheues Tier, je nach Nachbarn |
+| II | **Walross** (Wasser/Arktis) oder **Takin** (Gebirge, bedroht) | Familie und Prägung (Jungtier, Futter) |
+| III | **Capybara-Herde** (Wasser/Savanne) | Herde und Gehege wachsen jedes Jahr |
+| IV | **Quokka** („glücklichstes Tier der Welt“) | geht viral, wirkt wie ein Promi-Verstärker |
+
+### Sterne – Konzept (Vorschlag)
+- Jeder Zoo hat **3 Sterne, jeder einzeln erreichbar**:
+  - ★ **Pflicht:** Zoo geschafft (alle vier Jahreszeiten). Nur dieser Stern öffnet den nächsten Zoo.
+  - ★★ **Lern-Stern:** die neue Mechanik des Zoos gut nutzen.
+  - ★★★ **Meister-Stern:** ein kniffliges Ziel, oft mit dem Leittier.
+- Die Sterne stehen **von Anfang an sichtbar** im Zoo (kleine Leiste wie die Ziel-Auflage) mit Fortschritt; erfüllt = sofort ✓ (außer Ziele „am Saisonende“).
+- **Wiederholen** über die Kapitelwahl: Es zählt der beste Stand je Stern, einmal verdient bleibt verdient.
+- **Belohnung über Stern-Schwellen** (12 Zoos × 3 = 36 Sterne): z. B. 6/12/18/24/30 Sterne schalten je etwas im echten Spiel frei (Karte, Spezialist, Profil), 33+ den Bonus-Zoo. Dazu je Akt mit allen 9 Sternen das Leittier als Karte im echten Spiel.
+
+### Sterne Akt I (Vorschlag)
+| Zoo | ★ | ★★ (Lern-Stern) | ★★★ (Meister-Stern) |
+|---|---|---|---|
+| 1 Flussufer | geschafft | **Gute Nachbarschaft:** ein Gehege mit 4 bebauten Nachbarfeldern | **Schnellstarter:** zwei Jahreszeiten schon an Tag 3 geschafft |
+| 2 Oase | geschafft | **Reine Wüste:** 4 Wüsten-Gehege als eine zusammenhängende Gruppe | **Goldgräber:** Kronenfeld und alle Goldfelder bebaut, dazu 3 Spezialisten im Team |
+| 3 Regenwald | geschafft | **Publikumsliebling:** 3 Showtiere gleichzeitig mit 🎉 Trubel daneben | **Nasenbär-Charakter:** Nasenbär bis zum Winter voll entwickelt (Show oder scheu) und kein Tier gelangweilt oder gestresst |
