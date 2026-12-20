@@ -171,3 +171,35 @@ Neuer Vorschlag:
 **Entscheidungen Tobi 20.12. (4):**
 - **Kartenwahl nur gering gewichtet** zum Thema (keine Garantie „1 von 3 thematisch“; Vorschlag: Themenkarten etwa ×1,3 statt ×2; gilt auch für Mappe/Startdeck).
 - **Verbund-Zentrale: erst mal nur 🧭 Expedition.** Forschung und Kooperationen vorerst nicht. Bei der Expedition **wählt man den Lebensraum** selbst (z. B. Gebirge), die Forscher kommen nach 1–2 Zoos mit einem Tier aus diesem Lebensraum zurück. Offen: Kosten (Ansehen oder Taler?), was genau zurückkommt (Kampagnen-Karte, seltenes Tier, Fundstück), wie viele Expeditionen gleichzeitig.
+
+**Entscheidungen Tobi 20.12. (5):** Expedition **ohne Kosten**, bringt **besondere Kampagnen-Karten**, **immer nur eine Expedition** unterwegs.
+**Führung in Akt I: nicht jeden Klick begleiten.** Manches nur erklären, manches erst erläutern, nachdem der Spieler es selbst entdeckt hat.
+
+### Vorschlag Führung Akt I
+Drei Arten:
+- **🎬 Szene:** kurzer Jasper-Text am Zoo-Start/-Ende (Story, Ziel, Sterne), 2–3 Häppchen.
+- **👉 Geführt:** nur wenige Schritte mit Markierung/Spotlight, nur wenn die Bedienung neu ist.
+- **💡 Entdeckt:** Jasper meldet sich *nachdem* der Spieler etwas zum ersten Mal tut oder sieht (wie die Erstmal-Hinweise, aber als Jasper, höchstens einer pro Tag, Schalter „Jasper-Tipps aus“).
+
+**Zoo 1 Flussufer (Savanne + Wasser)**
+- 🎬 Ankunft: verwaister Zoo, Saisonziel, Sterne-Leiste kurz zeigen. Nasenbär-Jungtier kommt als Fundtier dazu (Leittier, ohne Lebensraum-Bindung).
+- 👉 Erste Karte bauen: Karte antippen → leuchtendes Feld → drehen → 🔨 (einziger vollständig geführter Bau).
+- 👉 Zweite Karte: nur „Bauen Sie, wo Sie mögen – die Vorschau zeigt, was es bringt.“
+- 🎬 Erstes Tagesende: Besucher × Natur, Ziel-Balken.
+- 🎬 Erste Kartenwahl: ein Satz.
+- 💡 Entdeckt: erster Nachbarbonus, erstes Gastro-Gebäude, erstes Gehege auf passendem Naturfeld („Lebensräume erkläre ich im nächsten Zoo“), BP leer, Saisonziel früh geschafft, Ziel knapp verfehlt.
+- Shop in Zoo 1 gesperrt (Kasse läuft still mit).
+- 🎬 Zoo-Ende: Sterne-Bilanz, erste **Expedition** (Lebensraum wählen, „kommt in ein, zwei Zoos zurück“).
+
+**Zoo 2 Oase (Wüste + Savanne)**
+- 🎬 Ankunft: Partnerzoo braucht Hilfe; Lebensraum-Regeln in 3 Häppchen (Savanne Herde, Wüste Einzelgänger, Wasser Fluss).
+- 👉 Ein geführter Bau: Wüsten-Gehege allein setzen (Vorschau zeigt ×2).
+- 💡 Entdeckt: erste Savannen-Herde ab 3, erstes Wüsten-Gehege neben Wüste (×0,5), Karte über Gold-/Kronenfeld gezogen, Reinheit.
+- 👉 Erster Shop: Bewerbermappe öffnen, einen der 2 Bewerber einstellen. Danach Shop frei; Umbau/Futter nur „gibt es, kommt später“.
+- 💡 Entdeckt: erster Spezialist wirkt sichtbar (Gruppen-Bonus o. ä.).
+
+**Zoo 3 Regenwaldstation (Wald, Dschungel-Deck)**
+- 🎬 Ankunft: Forschungsstation, Auflage-Einblendung mit einem Satz Jasper; Nasenbär-Persönlichkeit wird erklärt.
+- 💡 Entdeckt: erstes Showtier auf der Hand (Trubel/Ruhig), Merkmal-Bänder auf dem Brett, erstes gelangweiltes oder gestresstes Tier → „Sie können umziehen oder abreißen“ (dort 👉 ein geführter Umzug nur beim ersten Mal, falls gewünscht).
+- 💡 Entdeckt: Nasenbär-Persönlichkeit kippt Richtung Show oder scheu.
+- 🎬 Zoo-Ende: Konstantin von Prunk kauft das Nachbargelände; Ausblick Akt II; Expedition kehrt ggf. zurück.
