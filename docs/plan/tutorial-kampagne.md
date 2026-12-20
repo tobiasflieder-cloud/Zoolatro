@@ -231,3 +231,5 @@ Drei Arten:
 - Zoo 1: nur die Bratwurstbude (mag Savannen-Gehege daneben) – 💡 ein Satz beim ersten Mal: „Das Symbol oben zeigt, welche Nachbarn sie mag.“
 - Zoo 2: richtig erklärt zusammen mit den Lebensräumen (Startszene + 💡): solche Gebäude gibt es nur, wenn ihr Lebensraum im Zoo vorkommt, und sie wirken mit Gehegen dieses Lebensraums (Beduinenzelt, Oase, Wasserloch im Startdeck).
 - Zoo 3: Baumschule (Wald) als Wiederholung ohne Erklärung.
+
+**Nasenbär bauen (Frage Tobi 20.12.):** ja, schon ab Zoo 1, als normale Karte im Startdeck. Vorschlag Werte: Zoo 1 Jungtier 1 Feld, ohne Lebensraum, 2 B / 2 N; Zoo 2 Jungtier 1 Feld, 3 B / 3 N; Zoo 3 Waldgehege 2 Felder, 5 B / 4 N + Persönlichkeit (Show ×1,4 B und N mit Trubel bzw. scheu ×1,4 N mit Ruhe, je nach Entwicklung). Einmalig (nur 1× im Deck), 💡 Jasper beim ersten Bau.
