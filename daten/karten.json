@@ -1,5 +1,5 @@
 {"hinweis":"Kartendaten von Zoolatro. Wird von quelltext/mache.py ins Spiel eingebaut. Werte wie im Spiel; Name und Kartentext stehen in quelltext/src/03-sprache.js (TXT). bonus/km/mult/tal = Kennung einer Wirkung in KARTEN_WIRKUNG (quelltext/src/01-regeln-karten.js), km null = keine Kombo. Reihenfolge der Karten nicht ändern (Zufall im Spiel hängt daran).",
-"felder":{"key": "Kartenschlüssel (nie ändern, steht in Spielständen)", "icon": "Emoji", "cat": "gehege | attr | essen | schutz | verst", "hab": "Lebensraum (nur Gehege)", "shape": "Form (SHAPES)", "a": "Grundwert Besucher", "s": "Grundwert Natur", "rar": "Seltenheit", "tags": "Merkmale und Eigenschaften (bedroht, gross, einmalig, raubtier …)", "rq": "braucht diesen Lebensraum im Lauf", "bonus_": "Freischalt-Karte (0 = über Ziel freischalten)", "sig": "Signatur-Karte eines Profils/Spezialisten", "gone": "nicht mehr im Spiel (bleibt für alte Spielstände)", "only": "nur in dieser Jahreszeit (0–3)", "ms": "Meilenstein-Karte", "text": "alter Kurztext (wird von TXT überschrieben)", "kamp": "nur Kampagne: erbe = Kampagnen-Erbe (Nasenbär), exot = Expeditions-Exot (im echten Spiel erst über Kampagnen-Sterne frei)"},
+"felder":{"key": "Kartenschlüssel (nie ändern, steht in Spielständen)", "icon": "Emoji", "cat": "gehege | attr | essen | schutz | verst", "hab": "Lebensraum (nur Gehege)", "shape": "Form (SHAPES)", "a": "Grundwert Besucher", "s": "Grundwert Natur", "rar": "Seltenheit", "tags": "Merkmale und Eigenschaften (bedroht, gross, einmalig, raubtier …)", "rq": "braucht diesen Lebensraum im Lauf", "bonus_": "Freischalt-Karte (0 = über Ziel freischalten)", "sig": "Signatur-Karte eines Profils/Spezialisten", "gone": "nicht mehr im Spiel (bleibt für alte Spielstände)", "only": "nur in dieser Jahreszeit (0–3)", "ms": "Meilenstein-Karte", "text": "alter Kurztext (wird von TXT überschrieben)", "kamp": "nur Kampagne: erbe = Kampagnen-Erbe (Nasenbär-Stufen), exot = Expeditions-Exot (im echten Spiel erst über Kampagnen-Sterne frei), leit = Leittier (im echten Spiel mit allen 9 Sternen des Akts frei)", "hab2": "zweiter Lebensraum (zählt für Gruppen, Reinheit, Lebensraum-Regeln der Nachbarn und Lebensraum-Gebäude)"},
 "karten":[
 {"key":"pinguine","icon":"🐧","cat":"gehege","hab":"arktis","shape":"s1","a":3,"s":2,"rar":"gewöhnlich","tags":["bedroht","show"]},
 {"key":"flamingos","icon":"🦩","cat":"gehege","hab":"wasser","shape":"s2","a":2,"s":3,"rar":"gewöhnlich","tags":["beute"]},
@@ -138,10 +138,10 @@
 {"key":"artengala","tags":["einmalig"],"icon":"🩺","cat":"verst","shape":"s1","a":0,"s":0,"rar":"sehr selten","preis":1},
 {"key":"nasenbaer","icon":"🦝","cat":"gehege","hab":"frei","shape":"s1","a":2,"s":2,"rar":"gewöhnlich","tags":["einmalig"],"kamp":"erbe"},
 {"key":"seekuh","icon":"🦭","cat":"gehege","hab":"wasser","shape":"s2","a":4,"s":5,"rar":"selten","tags":["scheu","bedroht"],"kamp":"exot","bonus":"seekuh"},
-{"key":"schnabeltier","icon":"🦆","cat":"gehege","hab":"wasser","shape":"s1","a":4,"s":3,"rar":"selten","tags":["scheu"],"kamp":"exot"},
+{"key":"schnabeltier","icon":"🦆","cat":"gehege","hab":"wasser","hab2":"wald","shape":"s1","a":4,"s":3,"rar":"selten","tags":["scheu"],"kamp":"exot"},
 {"key":"erdferkel","icon":"🐜","cat":"gehege","hab":"savanne","shape":"s1","a":3,"s":4,"rar":"selten","tags":["scheu","beute"],"kamp":"exot","bonus_":0,"km":"erdferkel"},
 {"key":"sekretaer","icon":"🦅","cat":"gehege","hab":"savanne","shape":"s2","a":5,"s":3,"rar":"selten","tags":["raubtier","show"],"kamp":"exot","bonus":"sekretaer"},
-{"key":"okapi","icon":"🦓","cat":"gehege","hab":"savanne","shape":"s2","a":5,"s":4,"rar":"selten","tags":["scheu","bedroht"],"kamp":"exot"},
+{"key":"okapi","icon":"🦓","cat":"gehege","hab":"savanne","hab2":"wald","shape":"s2","a":5,"s":4,"rar":"selten","tags":["scheu","bedroht"],"kamp":"exot"},
 {"key":"karakal","icon":"🐈","cat":"gehege","hab":"wueste","shape":"s1","a":5,"s":2,"rar":"selten","tags":["raubtier","show"],"kamp":"exot"},
 {"key":"dornteufel","icon":"🦎","cat":"gehege","hab":"wueste","shape":"s1","a":2,"s":4,"rar":"selten","tags":["beute"],"kamp":"exot","bonus_":0,"km":"dornteufel"},
 {"key":"saiga","icon":"🐐","cat":"gehege","hab":"wueste","shape":"s2","a":4,"s":4,"rar":"selten","tags":["bedroht","beute"],"kamp":"exot","bonus":"saiga"},
@@ -150,5 +150,9 @@
 {"key":"andenkondor","icon":"🦅","cat":"gehege","hab":"gebirge","shape":"s2","a":5,"s":4,"rar":"selten","tags":["show"],"kamp":"exot"},
 {"key":"goldstumpfnase","icon":"🐒","cat":"gehege","hab":"gebirge","shape":"s2","a":5,"s":3,"rar":"selten","tags":["bedroht","show"],"kamp":"exot","bonus":"goldstumpfnase"},
 {"key":"walross","icon":"🦭","cat":"gehege","hab":"arktis","shape":"b3","a":6,"s":4,"rar":"selten","tags":["gross"],"kamp":"exot","bonus":"walross"},
-{"key":"narwal","icon":"🐋","cat":"gehege","hab":"arktis","shape":"s2","a":5,"s":5,"rar":"selten","tags":["bedroht","scheu"],"kamp":"exot"}
+{"key":"narwal","icon":"🐋","cat":"gehege","hab":"arktis","hab2":"wasser","shape":"s2","a":5,"s":5,"rar":"selten","tags":["bedroht","scheu"],"kamp":"exot"},
+{"key":"nasenbaer2","icon":"🦝","cat":"gehege","hab":"frei","shape":"s1","a":3,"s":3,"rar":"gewöhnlich","tags":["einmalig"],"kamp":"erbe"},
+{"key":"nasenbaer3","icon":"🦝","cat":"gehege","hab":"wald","shape":"s2","a":5,"s":4,"rar":"selten","tags":["einmalig"],"kamp":"leit"},
+{"key":"nasenbaer3s","icon":"🦝","cat":"gehege","hab":"wald","shape":"s2","a":5,"s":4,"rar":"selten","tags":["einmalig","show"],"kamp":"erbe","km":"nasenbaer3s"},
+{"key":"nasenbaer3q","icon":"🦝","cat":"gehege","hab":"wald","shape":"s2","a":5,"s":4,"rar":"selten","tags":["einmalig","scheu"],"kamp":"erbe","km":"nasenbaer3q"}
 ]}

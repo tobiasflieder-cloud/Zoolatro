@@ -5,6 +5,15 @@ Neueste Version oben. Nach 0.96 hat die Zählung neu begonnen: Auf 0.96 folgt 0.
 
 ---
 
+## 0.9913a · 20.12.2026 · Kampagne: Oase und Regenwald, lebendige Gehege
+- Kampagne Zoo 2 „Oase“ (Wüste): Jetzt gelten Lebensraum-Regeln, dazu Gold- und Kronenfelder. Jasper führt beim ersten Wüsten-Gehege und bei der ersten Bewerbermappe. Der Shop öffnet mit dem Reiter Team, Umbau/Futter und Extras kommen in Akt II.
+- Kampagne Zoo 3 „Regenwaldstation“: Merkmale (Show, scheu, ruhig, Trubel) kommen dazu, Auflage „höchstens drei Showtiere“. Am Ende meldet sich Konstantin von Prunk – Akt II kommt bald.
+- Neue Sterne: Oasen-Mosaik, Goldgräber (Zoo 2), Publikumsliebling, Nasenbär-Charakter (Zoo 3). Neue Tipps von Jasper.
+- In Akt I gibt es keine Ereignisse, Winter-Bedingungen, Wünsche, Rote Liste, Freundschaften, Ensembles und keinen Früh-geschafft-Bonus.
+- Der Nasenbär wächst von Zoo zu Zoo mit. In Zoo 3 bekommt er eine Persönlichkeit: Steht er oft neben Trubel, wird er zum Showtier, neben Ruhe wird er scheu.
+- Die Expedition aus Zoo 1 ist in jeder Kampagne gleich und kehrt in der Regenwaldstation zurück. Die Exoten Okapi, Schnabeltier und Narwal zählen für zwei Lebensräume.
+- Lebendige Gehege: Die Tiere wackeln, hüpfen oder drehen sich ab und zu, auf den Gehegen liegt etwas Deko. Im ☰-Menü abschaltbar („🐾 Lebendige Gehege“), aus bei „Bewegung reduzieren“.
+
 ## 0.9912a · 20.12.2026 · Neu: Kampagne (Akt I, Zoo 1)
 - Neuer Menüpunkt „🗺️ Kampagne“: Jasper führt durch den Zooverbund Wildwelt. Akt I hat drei Zoos, der erste („Flussufer“, Savanne + Wasser) ist spielbar, Oase und Regenwaldstation kommen bald.
 - Ein Kampagnen-Zoo dauert ein Jahr (4 Jahreszeiten à 4 Tage), mit festem Gelände und festem Startdeck. Zoo 1 hat vereinfachte Regeln und noch keinen Shop.

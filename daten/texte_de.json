@@ -137,10 +137,10 @@
 "flossteil":{"name":"Floß-Teil","fx":["Flussteil|für die Flößerin: je Teil der längsten zusammenhängenden Strecke ×1,1 B für den Zoo"]},
 "nasenbaer":{"name":"Nasenbär-Jungtier","fx":["Fundtier|kein Lebensraum nötig, steht auf jedem freien Feld"]},
 "seekuh":{"name":"Seekuh-Lagune","fx":["+1 N|je benachbartes Naturschutz-Gebäude"]},
-"schnabeltier":{"name":"Schnabeltier-Bach","fx":["Expedition|seltenes Wassertier"]},
+"schnabeltier":{"name":"Schnabeltier-Bach","fx":["Expedition|seltenes Wassertier","Doppelt|zählt als Wasser- und Wald-Gehege"]},
 "erdferkel":{"name":"Erdferkel-Bau","fx":["🔗 ×1,3 N|wenn kein 🎉 Trubel-Gebäude daneben steht"]},
 "sekretaer":{"name":"Sekretär-Steppe","fx":["+1 B|je benachbartes Savannen-Gehege (höchstens +3)"]},
-"okapi":{"name":"Okapi-Lichtung","fx":["Expedition|die Waldgiraffe, selten und bedroht"]},
+"okapi":{"name":"Okapi-Lichtung","fx":["Expedition|die Waldgiraffe, selten und bedroht","Doppelt|zählt als Savannen- und Wald-Gehege"]},
 "karakal":{"name":"Karakal-Felsen","fx":["🏜️ ×2,5|Einzelgänger-Bonus statt ×2"]},
 "dornteufel":{"name":"Dornteufel-Düne","fx":["🔗 ×2 N|im Sommer"]},
 "saiga":{"name":"Saiga-Steppe","fx":["+1 B +1 N|je anderes Wüsten-Gehege im Zoo (höchstens +3)"]},
@@ -149,7 +149,11 @@
 "andenkondor":{"name":"Andenkondor-Horst","fx":["⛰️ doppelt|Rand und Felsen zählen doppelt"]},
 "goldstumpfnase":{"name":"Goldstumpfnasen-Hang","fx":["+1 B|je benachbartes 🎉 Trubel-Gebäude"]},
 "walross":{"name":"Walross-Strand","fx":["+2 N|neben einem Wasser-Gehege"]},
-"narwal":{"name":"Narwal-Fjord","fx":["Expedition|das Einhorn des Meeres, selten und bedroht"]}
+"narwal":{"name":"Narwal-Fjord","fx":["Expedition|das Einhorn des Meeres, selten und bedroht","Doppelt|zählt als Arktis- und Wasser-Gehege"]},
+"nasenbaer2":{"name":"Nasenbär-Halbstarker","fx":["Fundtier|kein Lebensraum nötig, steht auf jedem freien Feld"]},
+"nasenbaer3":{"name":"Nasenbär-Wald","fx":["Leittier|in der Kampagne mit Persönlichkeit: wird Showtier oder scheu, je nach Nachbarn"]},
+"nasenbaer3s":{"name":"Nasenbär-Wald (Showtier)","fx":["Persönlichkeit|×1,4 B und N mit 🎉 Trubel daneben"]},
+"nasenbaer3q":{"name":"Nasenbär-Wald (scheu)","fx":["Persönlichkeit|×1,4 N mit 🤫 Ruhe daneben"]}
 },
 "ensemble":{
 "food":{"name":"Food Corner","how":"3 verschiedene Gastro-Gebäude, die zusammenhängen","text":"Drei verschiedene Gastro-Gebäude nebeneinander. Die Gäste bleiben länger."},

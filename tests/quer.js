@@ -356,4 +356,30 @@ async function bisUebersicht(p,wo,seen){for(const re of[/^Spielen/,/Neuer Zoo/,/
   const a=await p.evaluate(()=>{const m=document.querySelector('#modalRoot .modal'),r=m&&m.getBoundingClientRect();return{n:m?m.querySelectorAll('.kstr').length:0,in:!!r&&r.top>=-1&&r.bottom<=innerHeight+1}});
   T(a.n===3&&a.in,`${wo}: Antippen der Sterne zeigt die 3 Aufgaben (${JSON.stringify(a)})`);await p.screenshot({path:img('sterne')});
   if(p._errs.length)T(false,`${wo}: Seitenfehler (0.9912a Kampagne): ${p._errs.slice(0,3).join(' | ')}`);await p.close()}
+ // 26) 0.9913a: Kampagne Zoo 2/3 – Oase (geführter Wüsten-Bau), Regenwald mit Prunk-Kasten hoch/quer; Bilder build/quer-kamp2-*.png
+ for(const[vp,wo]of[[{width:360,height:740},'360×740'],[{width:900,height:420},'900×420']]){const p=await seite(b,vp),img=n=>require('path').join(__dirname,'..','build','quer-kamp2-'+n+'-'+vp.width+'.png');
+  await p.evaluate(()=>{META.noHints=1;kampMeta();META.kamp.best={flussufer:[1,0,0],oase:[1,0,0]};state=null;screen='kamp';screenArg={};renderAll()});await p.waitForTimeout(200);
+  await klick(p,'[data-kstart="oase"]');await p.waitForTimeout(500);
+  for(let i=0;i<8&&await p.evaluate(()=>state.kamp.q.length);i++){await klick(p,'[data-kq="1"]');await p.waitForTimeout(120)}await p.waitForTimeout(300);
+  const o=await p.evaluate(()=>{const c=document.getElementById('coach'),cr=c.getBoundingClientRect();return{coach:c.classList.contains('gshow')&&cr.top>=0&&cr.bottom<=innerHeight+1,txt:c.textContent.slice(0,40),gold:state.zl.gold.length,crown:!!state.zl.crown,hand:!!document.querySelector('#hand .card.tutgo')}});
+  T(o.coach&&o.hand&&o.gold===3&&o.crown,`${wo}: Oase – Jasper führt den Wüsten-Bau, Gold/Krone da (${JSON.stringify(o)})`);await p.screenshot({path:img('oase')});
+  await p.evaluate(()=>{kampFin(false);META.kamp.best.oase=[1,0,0]});await p.waitForTimeout(200);await klick(p,'[data-kstart="regenwald"]');await p.waitForTimeout(500);
+  for(let i=0;i<8&&await p.evaluate(()=>state.kamp.q.length);i++){await klick(p,'[data-kq="1"]');await p.waitForTimeout(120)}
+  await p.evaluate(()=>{state.ruleIntro=0;state.kamp.q=[{a:'ende'}];state.kamp.qk=2;state.kamp.endQ=1;state.phase='win';render()});await p.waitForTimeout(300);
+  const k=await p.evaluate(()=>{const g=document.querySelector('#modalRoot .kgh.prunk'),r=g&&g.getBoundingClientRect(),cs=g&&getComputedStyle(g);return{g:!!g,in:!!r&&r.top>=-1&&r.bottom<=innerHeight+1,bord:cs?cs.borderTopColor:'',name:g?g.querySelector('.gh1').textContent:''}});
+  T(k.g&&k.in&&/🎩/.test(k.name)&&/212, 160, 23/.test(k.bord),`${wo}: Prunk-Kasten mit 🎩 und goldenem Rand (${JSON.stringify(k)})`);await p.screenshot({path:img('prunk')});
+  if(p._errs.length)T(false,`${wo}: Seitenfehler (0.9913a Kampagne): ${p._errs.slice(0,3).join(' | ')}`);await p.close()}
+ // 27) 0.9913a: lebendige Gehege mit vollem Zoo (≈ 28 Gebäude) – Bewegung/Deko da, Bänder und Schilder darüber; Bilder build/quer-live-*.png
+ for(const[vp,wo]of[[{width:360,height:740},'360×740'],[{width:900,height:420},'900×420']]){const p=await seite(b,vp),img=n=>require('path').join(__dirname,'..','build','quer-live-'+n+'-'+vp.width+'.png');
+  await p.evaluate(()=>{META.noHints=1;META.liveOff=0;META.fxOff=0;kampMeta();META.kamp.best={flussufer:[1,0,0],oase:[1,0,0]};state=null;screen='kamp';screenArg={};renderAll()});await p.waitForTimeout(200);
+  await klick(p,'[data-kstart="regenwald"]');await p.waitForTimeout(400);
+  const n=await p.evaluate(()=>{state.kamp.q=[];state.kamp.g=2;state.ruleIntro=0;state.buildings=[];let id=700;const L=['gorillas','papageien','affen','popcorn','faultiere','koalas','cafe','gruen','spielplatz','eiswagen','baumschule','nasenbaer3','zebras','giraffen'];
+   for(let i=0;i<120&&state.buildings.length<28;i++){const key=L[i%L.length];let done=false;for(const[q,r]of BOARD){for(let rot=0;rot<6&&!done;rot++){const cs=placeCells(key,rot,q,r);if(cs&&fits(state.buildings,cs,key)){state.buildings.push({id:++id,key,cells:cs,lvl:1});done=true}}if(done)break}}
+   state.selected=null;state.preview=null;render();return state.buildings.length});await p.waitForTimeout(400);
+  const t0=Date.now();for(let i=0;i<10;i++)await p.evaluate(()=>render());const dt=(Date.now()-t0)/10;
+  const v=await p.evaluate(()=>{const g=[...document.querySelectorAll('#board > g')],di=g.findIndex(x=>x.classList.contains('dekol')),bi=g.findIndex(x=>x.querySelector('.mband,.trl')),liv=document.querySelector('#board .liv');
+   return{liv:document.querySelectorAll('#board .liv').length,deko:document.querySelectorAll('#board .deko').length,anim:liv?getComputedStyle(liv).animationName:'',band:document.querySelectorAll('#board .mband,#board .trl').length,order:di>=0&&(bi<0||di<bi),pe:[...document.querySelectorAll('#board .deko')].every(e=>getComputedStyle(e).pointerEvents==='none')}});
+  T(n>=24&&v.liv>=10&&v.deko>0&&/lv(Wack|Hupf|Dreh)/.test(v.anim)&&v.order&&v.pe&&v.band>0,`${wo}: voller Zoo (${n}) – Tiere bewegen sich, Deko unter Bändern/Schildern (${JSON.stringify(v)})`);
+  T(dt<400,`${wo}: Neuzeichnen mit vollem Zoo ${dt.toFixed(0)} ms`);await p.screenshot({path:img('zoo')});
+  if(p._errs.length)T(false,`${wo}: Seitenfehler (0.9913a lebendige Gehege): ${p._errs.slice(0,3).join(' | ')}`);await p.close()}
 }catch(e){L('EXC',e.stack)}await b.close();process.exit(0)})();

@@ -476,7 +476,7 @@ function lageIntroHtml(){if(!lageOn())return'';const D=LAGE[state.lage.key];retu
 // ===== 0.9903a: Merkmal-Bänder =====
 // Band über der gemeinsamen Kante zweier Nachbarn mit dem Faktor des Tieres (Show orange, Ruhe blau, Versteck grün, Stress rot), Revier gestrichelt von Mitte zu Mitte.
 // Sichtbar: beim Platzieren (alle Bänder der neuen Karte), beim Antippen eines Gebäudes (alle seine Bänder), Stress-Bänder immer. Nicht bei „Vorschau aus“, nicht im Tutorial-Zoo 1.
-const bandsOn=()=>!!state&&!!state.zl&&state.mode==='camp'&&!(TUTNOW&&!TUTTR)&&!pvHide();
+const bandsOn=()=>!!state&&!!state.zl&&state.mode==='camp'&&!(MERKAUS)&&!pvHide();
 // Bänder eines Tieres A (Faktoren wie in evalB)
 function bandsAnimal(A,bs,idx,onlyStress){const c=K(A);if(!c||c.cat!=='gehege')return[];const T=t=>(c.tags||[]).includes(t),nb=nbrs(A,idx),L=[],isF=n=>isCat(n,'essen')||isCat(n,'attr');
   if(!T('beute')&&!T('scheu')&&(onlyStress||(!T('show')&&!T('raubtier'))))return L;
@@ -511,10 +511,10 @@ function bandMarks(idx){const L=bandList(idx);if(!L.length)return'';let o='',tag
 function vorlMarks(){if(!state||!state.zl||!vorlRule())return'';let o='';for(const b of state.buildings){if(b.id===state.moving)continue;const L=vorlOf(b,K(b));if(!L.length)continue;const f=+L.reduce((t,e)=>t*e[1],1).toFixed(2);if(f===1)continue;const[cx,cy]=centroid(b.cells),t='×'+mxs(f),w=t.length*1.9+3,x=cx+(b.cells.length>1?6:4.6),y=cy+(b.cells.length>1?6:4.8);
   o+=`<g class="pref ${f>1?'up':'dn'}"><rect x="${(x-w/2).toFixed(2)}" y="${(y-2.3).toFixed(2)}" width="${w.toFixed(2)}" height="4.6" rx="2.3"/><text x="${x.toFixed(2)}" y="${y.toFixed(2)}">${t}</text></g>`}return o}
 // 0.93a: gelangweilte Showtiere (kein Auslöser) mit Schild „😴 ×0,8“; nur mit Vorschau, nicht im Tutorial
-function boredMarks(idx){if(!state||!state.zl||(TUTNOW&&!TUTTR)||pvHide())return'';let o='';for(const b of state.buildings){if(b.id===state.moving)continue;const c=K(b);if(c.cat!=='gehege'||!(c.tags||[]).includes('show'))continue;const nb=nbrs(b,idx),vs=new Set(nb.filter(n=>K(n).cat==='verst').map(n=>n.key));if(showN(b,c,nb,idx,vs))continue;
+function boredMarks(idx){if(!state||!state.zl||(MERKAUS)||pvHide())return'';let o='';for(const b of state.buildings){if(b.id===state.moving)continue;const c=K(b);if(c.cat!=='gehege'||!(c.tags||[]).includes('show'))continue;const nb=nbrs(b,idx),vs=new Set(nb.filter(n=>K(n).cat==='verst').map(n=>n.key));if(showN(b,c,nb,idx,vs))continue;
   const[cx,cy]=centroid(b.cells),t='😴 ×'+mxs(SHOWBORED),w=(t.length-1)*2.5+5,y=cy-(b.cells.length>1?5:4.2);o+=`<g class="trl neg bored"><rect x="${(cx-w/2).toFixed(2)}" y="${(y-3.1).toFixed(2)}" width="${w.toFixed(2)}" height="6.2" rx="3.1"/><text x="${cx.toFixed(2)}" y="${y.toFixed(2)}">${t}</text></g>`}return o}
 // 0.99a: 🦷 Revier andeuten – Felder in genau 2 Feldern Abstand um ein gewähltes (Vorschau) oder angetipptes Raubtier, ohne Bewertung (knobeln)
-function revierMarks(idx){if(!state||(TUTNOW&&!TUTTR)||state.phase!=='play'||pvHide())return'';const groups=[];
+function revierMarks(idx){if(!state||(MERKAUS)||state.phase!=='play'||pvHide())return'';const groups=[];
   const mb=movingB(),sk=mb?mb.key:state.selected!=null?state.hand[state.selected]:null,sc=sk&&CARDS[sk],T=t=>!!sc&&(sc.tags||[]).includes(t);
   if(T('raubtier')&&(state.preview||mb)){const g=state.preview?ghostCells():mb.cells;if(g&&g.length)groups.push(g)}
   else if(state.info!=null&&!sk){const b=state.buildings.find(x=>x.id===state.info);if(b&&has(b,'raubtier'))groups.push(b.cells)}
@@ -556,7 +556,7 @@ const ZTXT={zucht:'Stehen zwei gleiche Gehege nebeneinander und ist eines davon 
   bviel:()=>`Ab ${BVIEL.ab} <b>verschiedenen</b> Gastro-Arten 🍔 oder ab ${BVIEL.ab} verschiedenen Attraktions-Arten 🎡 im Zoo: <b>×${String(BVIEL.f0).replace('.',',')} Besucher</b> für den ganzen Zoo, je weitere Art +${String(BVIEL.schritt).replace('.',',')} (höchstens ×${String(BVIEL.max).replace('.',',')}). Es zählt nur die bessere der beiden Gruppen. Gilt zusätzlich zu Reinheit oder Vielfalt.`,
   viel:'Stehen von <b>allen Lebensräumen</b> mindestens 2 verschiedene Gehege-Arten im Zoo: je 2 Arten ×1,1 Natur, je 3 ×1,15, je 4 ×1,2, je 5 ×1,25. Der Lebensraum mit den wenigsten Arten zählt. Es gilt Vielfalt oder Reinheit, das Bessere.'};
 // Zuchtpaare, die am Ende des Tages Nachwuchs bekämen (wie z2Breed, ohne Wirkung; 0.96a: Partner nach Art, Futter egal)
-function zuchtNow(){try{const run=runOf();if(!run||!run.z2||(run.tut&&!(run.zoo>0))||state.mode!=='camp')return[];const idx=mkIndex(state.buildings),L=[],jt=state.z2jt||[];let room=3-cnt(run.deck,k=>CARDS[k]&&CARDS[k].jt);
+function zuchtNow(){try{const run=runOf();if(!run||!run.z2||tut0Aus(run,'zucht')||state.mode!=='camp')return[];const idx=mkIndex(state.buildings),L=[],jt=state.z2jt||[];let room=3-cnt(run.deck,k=>CARDS[k]&&CARDS[k].jt);
   for(const b of state.buildings){const c=CARDS[b.key];if(room<=0)break;const bk=baseK(b.key);if(c.cat!=='gehege'||c.jt||c.ms||jt.includes(bk)||L.includes(bk))continue;const m=nbrs(b,idx).find(n=>sameArt(n.key,b.key));if(!m||Math.max(b.lvl||1,m.lvl||1)<2||!CARDS[bk+'~j'])continue;L.push(bk);room--}return L}catch(e){return[]}}
 // 0.92a: Stufe des Laufs in der Zoo-Übersicht, antippen zeigt die Wirkungen (nur ansehen; <details> ohne ids, auch in der Seitenleiste)
 function zooStageHtml(){const r=runOf();if(!r||r.tut||!state.zl)return'';const n=r.stage||1,id=r.deckId||'grund';let box='';try{box=stageBox(id,n,n,0,false,true)}catch(e){return''}
@@ -594,7 +594,7 @@ function zooBoxHtml(rail){const Z=state.zl,R=state.rule&&RULES[state.rule.id],ru
 let ZOOAUTO=0;
 // ===== 0.93a: 👤 Profil-Fenster (Knopf #btnProf in der Kopfleiste): alles, was den ganzen Lauf gilt. Reiter PROFT: lauf · deck · regeln =====
 let PROFT='lauf';
-const profOn=()=>{try{const r=runOf();return!!(state&&state.mode==='camp'&&state.zl&&r&&!TUTNOW)}catch(e){return false}};
+const profOn=()=>{try{const r=runOf();return!!(state&&state.mode==='camp'&&state.zl&&r&&!TUTNOW&&!r.kamp)}catch(e){return false}};
 function profBtnHtml(){const r=runOf(),dk=r.deckId||'grund',D=DECKS[dk]||DECKS.grund;return`${D.icon}<b class="stp">${r.stage||1}</b>`}
 function profHtml(){const r=runOf(),dk=r.deckId||'grund',D=DECKS[dk]||DECKS.grund,run=wrRun(),n=r.stage||1,tst=r.stTest;
   let h=`<div class="profhd"><span class="profic">${D.icon}</span><div><h2>${D.name}${tst?' <span title="Testlauf">🧪</span>':''}</h2><p class="profsub">🏔️ Stufe ${n}${run?' · 🌍 Weltreise':''} · Zoo ${(state.zoo||0)+1} von ${runGoal(r)}</p>${r.lage&&!r.tut?'<p class="profsub">🧪 Lage am Rand: an (Test)</p>':''}${D.person?`<p class="dkperson">${D.person}</p>`:''}</div></div>

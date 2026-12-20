@@ -1,5 +1,5 @@
 //@@ modul: 10k-kampagne
-/* ===== 0.9912a: Kampagne (Akt I, Gerüst + Zoo 1 „Flussufer“) =====
+/* ===== 0.9912a: Kampagne (Akt I, Gerüst + Zoo 1 „Flussufer“); 0.9913a: Zoo 2 „Oase“, Zoo 3 „Regenwaldstation“, Nasenbär-Stufen, Expedition, Leittier =====
    Daten: daten/kampagne.json → KAMP_DATEN (Zoos, Ziele, Startdecks, Sterne, Szenen, Tipps, Belohnungen, Expedition, Texte).
    Speicher: META.kamp (wird gespeichert) = {slot, best:{zoo:[★,★,★]}, tips, tipsOff, erbe, exp, expVon, gDone, rwN};
    META.slots.kamp zeigt auf META.kamp.slot (Array-Eigenschaften speichert JSON nicht).
@@ -8,11 +8,20 @@ const KAMP_DATEN=/*@@DATEN:kampagne@@*/null;
 const KZ=id=>KAMP_DATEN.zoos[id]||null;
 const ktx=(k,o)=>{let s=KAMP_DATEN.texte[k];if(s==null)s=k;if(o)for(const p in o)s=s.split('{'+p+'}').join(o[p]);return s};
 const kampRun=()=>{try{const sl=activeSlot();return sl&&sl.run&&sl.run.kamp?sl.run:null}catch(e){return null}};
-const kampEinfach=r=>{const Z=r&&KZ(r.kamp);return!!(Z&&Z.regeln&&Z.regeln.einfach)};
+/* 0.9913a: Regel-Schalter je Kampagnen-Zoo (regeln_standard + zoos.*.regeln), in syncCtx → KREG */
+const KREGC={};
+function kampRegeln(r){const id=r&&r.kamp;if(!id)return{};if(!KREGC[id])KREGC[id]=Object.assign({},KAMP_DATEN.regeln_standard||{},(KZ(id)||{}).regeln||{});return KREGC[id]}
+const kampEinfach=r=>!!kampRegeln(r).einfach;
+const kampBusy=()=>{try{return!!(state&&state.kamp&&state.kamp.q&&state.kamp.q.length&&kampRun())}catch(e){return false}};
+/* Shop je Zoo: false = kein Shop, Liste = offene Reiter */
+const kampShopT=()=>{const r=kampRun(),Z=r&&KZ(r.kamp);return Z&&Array.isArray(Z.shop)?Z.shop:null};
+const kampShopOk=t=>{const T=kampShopT();return!T||T.includes(t)};
+const kampShopHint=()=>kampShopT()?`<p class="shopd kshl">${ktx('shop_akt2')}</p>`:'';
+const kampShopLk=()=>{try{const K0=state&&state.kamp;if(!K0||state.phase!=='shop'||!kampRun())return null;if(K0.gs===0)return{tab:'run',kind:'mappe'};if(K0.gs===1)return{tab:'run',kind:'-'};return null}catch(e){return null}};
 const kampShopAus=()=>{const r=kampRun(),Z=r&&KZ(r.kamp);return!!(Z&&Z.shop===false)};
 const kampHabs=()=>{const r=kampRun();return r&&r.habs?r.habs.slice():null};
-const kampThemaF=c=>{const r=kampRun(),Z=r&&KZ(r.kamp);return Z&&Z.thema&&c&&(Z.thema.includes(c.hab)||Z.thema.includes(c.rq))?(KAMP_DATEN.thema_f||1.3):1};
-function kampMeta(){if(typeof META==='undefined'||!META)return null;const d={slot:null,best:{},tips:{},tipsOff:0,erbe:{nasen:1,karten:[]},exp:null,expVon:{},gDone:0,rwN:0};if(!META.kamp)META.kamp=d;for(const k in d)if(META.kamp[k]===undefined)META.kamp[k]=d[k];return META.kamp}
+const kampThemaF=c=>{const r=kampRun(),Z=r&&KZ(r.kamp);return Z&&Z.thema&&c&&(Z.thema.includes(c.hab)||(c.hab2&&Z.thema.includes(c.hab2))||Z.thema.includes(c.rq))?(KAMP_DATEN.thema_f||1.3):1};
+function kampMeta(){if(typeof META==='undefined'||!META)return null;const d={slot:null,best:{},tips:{},tipsOff:0,erbe:{nasen:1,karten:[]},exp:null,expVon:{},gDone:0,gDoneZ:{},gsDone:0,rwN:0,seed:null};if(!META.kamp)META.kamp=d;for(const k in d)if(META.kamp[k]===undefined)META.kamp[k]=d[k];if(!META.kamp.seed)META.kamp.seed=Date.now().toString(36);/* ohne Math.random: der Zufall des normalen Spiels bleibt unberührt */return META.kamp}
 function kampLoad(){const KM=kampMeta();if(!KM)return;if(KM.slot&&!(KM.slot.run&&KM.slot.run.kamp&&KZ(KM.slot.run.kamp)))KM.slot=null;if(KM.slot)META.slots.kamp=KM.slot;else delete META.slots.kamp;KM.rwN=kampRwList().length;kampSync()}
 const KAMPZOOS=()=>KAMP_DATEN.akte.flatMap(a=>a.zoos);
 const kampBest=id=>{const KM=kampMeta();return(KM&&KM.best[id])||[0,0,0]};
@@ -20,38 +29,54 @@ const kampSum=()=>KAMPZOOS().reduce((t,id)=>t+kampBest(id).filter(Boolean).lengt
 const kampMax=()=>KAMP_DATEN.sterne_max||KAMPZOOS().length*3;
 const kampOpen=id=>{const L=KAMPZOOS(),i=L.indexOf(id);return i===0||(i>0&&!!kampBest(L[i-1])[0])};
 /* Stern-Schwellen: erreichte Belohnungen (Kennungen c:Karte, p:Profil, s:Spezialist) */
-const kampRwList=()=>{const n=(()=>{try{return kampSum()}catch(e){return 0}})();return(KAMP_DATEN.belohnungen||[]).filter(B=>!B.bald&&B.sterne<=n)};
+const kampAktSum=key=>{const A=KAMP_DATEN.akte.find(a=>a.key===key);return A?A.zoos.reduce((t,id)=>t+kampBest(id).filter(Boolean).length,0):0};
+const kampLeit=()=>{const L=KAMP_DATEN.leittier,A=L&&KAMP_DATEN.akte.find(a=>a.key===L.akt);if(!L||L.bald||!A)return null;return kampAktSum(L.akt)>=A.zoos.length*3?{icon:L.icon,text:L.text,karten:[L.karte],leit:1}:null};
+const kampRwList=()=>{const n=(()=>{try{return kampSum()}catch(e){return 0}})();const L=(KAMP_DATEN.belohnungen||[]).filter(B=>!B.bald&&B.sterne<=n);try{const T=kampLeit();if(T)L.push(T)}catch(e){}return L};
 const kampRw=key=>{try{if(typeof META==='undefined'||!META||!META.kamp)return false;for(const B of kampRwList()){if((B.karten||[]).some(k=>'c:'+k===key))return true;if(B.profil&&'p:'+B.profil===key)return true;if(B.spez&&'s:'+B.spez===key)return true}return false}catch(e){return false}};
-function kampSync(){for(const k in CARDS){const c=CARDS[k];if(c&&c.kamp==='exot')c.gone=kampRw('c:'+k)?0:1}}
+function kampSync(){for(const k in CARDS){const c=CARDS[k];if(c&&(c.kamp==='exot'||c.kamp==='leit'))c.gone=kampRw('c:'+k)?0:1;else if(c&&c.kamp==='erbe'&&c.hab!=='frei')c.gone=1}}/* 0.9913a: Erbe-Varianten mit Lebensraum (Nasenbär 3s/3q) nie im normalen Spiel */
 const kampNext=()=>(KAMP_DATEN.belohnungen||[]).find(B=>B.sterne>kampSum());
 const kampStarsTxt=a=>a.map(x=>x?'★':'☆').join('');
 
 /* ---------- Kampagnen-Bildschirm ---------- */
 function kampTitleSub(){try{const KM=kampMeta(),r=KM&&KM.slot&&KM.slot.run;return`<small>${r&&r.game&&KZ(r.kamp)?esc(KZ(r.kamp).name)+' · '+kampLaeuft(r.game):ktx('sterne_ges',{n:kampSum(),max:kampMax()})}</small>`}catch(e){return''}}
+const kampGDone=id=>{const KM=kampMeta();return id==='flussufer'?!!KM.gDone:!!(KM.gDoneZ||{})[id]};
+const kampG=()=>{const Z=state&&state.kamp&&KZ(state.kamp.id),g=Z&&Z.gefuehrt;return Object.assign({frei:true},KAMP_DATEN.gefuehrt,g&&typeof g==='object'?g:{})};
 const kampLaeuft=g=>ktx('laeuft',{saison:(SEASONS[g.season]||SEASONS[0]).name,tag:(g.day||0)+1});
 function kampNextHtml(){const B=kampNext();return`<p class="knext">${B?ktx('naechste',{n:B.sterne,icon:B.icon,text:B.text+(B.bald?' ('+ktx('bald')+')':'')}):ktx('alle_bel')}</p>`}
-function kampExpTxt(){const KM=kampMeta(),E=KM&&KM.exp;if(!E)return'';const Z=KZ(E.zurueck);return`<p class="kexpl">${KAMP_DATEN.expedition.unterwegs.replace('{hab}',HAB[E.hab].icon+' '+HAB[E.hab].label).replace('{zoo}',esc(Z?Z.name:E.zurueck))}</p>`}
+function kampExpTxt(){const KM=kampMeta(),E=KM&&KM.exp;if(!E)return'';const Z=KZ(E.zurueck),hb=HAB[E.hab].icon+' '+HAB[E.hab].label;return`<p class="kexpl">${Z?KAMP_DATEN.expedition.unterwegs.replace('{hab}',hb).replace('{zoo}',esc(Z.name)):(KAMP_DATEN.expedition.unterwegs_akt2||'').replace('{hab}',hb)}</p>`}
 function kampHtml(){const KM=kampMeta(),r=KM.slot&&KM.slot.run,run0=r&&r.game&&KZ(r.kamp)?r:null;
   const akte=KAMP_DATEN.akte.map(A=>`<h3 class="kakt">${A.name} · ${A.titel}</h3>`+A.zoos.map(id=>{const Z=KZ(id),b=kampBest(id),op=kampOpen(id),L=KAMPZOOS(),prev=KZ(L[L.indexOf(id)-1]);
     const act=Z.bald?`<p class="kbald">${ktx('bald')}</p>`:!op?`<p class="kbald">${ktx('gesperrt',{zoo:prev?prev.name:''})}</p>`:`<div class="acts"><button class="btn ${b[0]?'sub':'main'}" data-kstart="${id}">${b.some(Boolean)?ktx('nochmal'):ktx('start')}</button></div>`;
-    return`<div class="slot kzoo${Z.bald||!op?' kzl':''}"><h3>${Z.icon} ${esc(Z.name)} <span class="kst">${kampStarsTxt(b)}</span></h3><p>${esc(Z.region)}${run0&&run0.kamp===id?' · <b>'+kampLaeuft(run0.game)+'</b>':''}</p>${act}</div>`}).join('')).join('');
+    return`<div class="slot kzoo${Z.bald||!op?' kzl':''}"><h3>${Z.icon} ${esc(Z.name)} <span class="kst">${kampStarsTxt(b)}</span></h3><p>${esc(Z.region)}${run0&&run0.kamp===id?' · <b>'+kampLaeuft(run0.game)+'</b>':''}</p>${act}</div>`+(Z.akt2_hinweis&&b[0]?`<p class="kakt2">${ktx('akt2_bald')}</p>`:'')}).join('')).join('');
   return`<div class="bar2"><h2>${ktx('titel')}</h2><button class="btn sub" data-go="title">${ktx('zurueck')}</button></div><p class="hint" style="margin:0">${ktx('intro')}</p>
     <div class="ktot"><b>⭐ ${ktx('sterne_ges',{n:kampSum(),max:kampMax()})}</b>${kampNextHtml()}${kampExpTxt()}</div>
     ${run0?`<button class="btn main big" data-kweiter="1">${ktx('weiter')}<small>${KZ(run0.kamp).icon} ${esc(KZ(run0.kamp).name)} · ${kampLaeuft(run0.game)}</small></button>`:''}${akte}`}
 
 /* ---------- Start / Weiterspielen ---------- */
-function kampPlan(id){const Z=KZ(id),G=Z.gelaende;return withSeed('kamp|'+id+'|'+G.seed,()=>{GENHABS=Z.habs.slice();let m;try{m=genMap(G.karte,Math.random,0)}finally{GENHABS=null}
-  return{zoo:0,cells:m.cells.map(c=>c.slice()),terr:[...m.terr].map(x=>x.slice()),ev:[],rule:Z.auflage?{id:Z.auflage}:null,gold:[],crown:null,opts:null,insp:'frei',prof:NOPROF,ban:null,map:G.karte}})}
+function kampPlan(id){const Z=KZ(id),G=Z.gelaende,R=Z.regeln||{};return withSeed('kamp|'+id+'|'+G.seed,()=>{GENHABS=Z.habs.slice();let m;try{m=genMap(G.karte,Math.random,0)}finally{GENHABS=null}
+  const gk=kampGoldKrone(m,R.gold?(G.gold!=null?G.gold:3):0,!!R.krone);
+  return{zoo:0,cells:m.cells.map(c=>c.slice()),terr:[...m.terr].map(x=>x.slice()),ev:[],rule:Z.auflage?{id:Z.auflage}:null,gold:gk.gold,crown:gk.crown,opts:null,insp:'frei',prof:NOPROF,ban:null,map:G.karte}})}
+/* 0.9913a: Gold-/Kronenfelder wie initZl (Kronenfeld mit Platz für 4-Felder-Gehege, Goldfelder mit Abstand), aber ohne Stufen/Lauf-Einflüsse */
+function kampGoldKrone(m,ng,krone){if(!ng&&!krone)return{gold:[],crown:null};const kb=BOARD.map(c=>c.slice()),kt=TERR;try{setBoard(m.cells);TERR=m.terr;
+  const all=BOARD.map(([q,r])=>hk(q,r)).filter(k=>TERR.get(k)!=='block'),plain=shuffle(all.filter(k=>!TERR.get(k))),rest=shuffle(all),no=()=>false,hd=(a,b)=>{const[q1,r1]=a.split(',').map(Number),[q2,r2]=b.split(',').map(Number),dq=q1-q2,dr=r1-r2;return(Math.abs(dq)+Math.abs(dr)+Math.abs(dq+dr))/2};
+  const crown=krone?crownPick(plain,null,no):null,g=[];for(const minD of[2,1])for(const k of rest){if(g.length>=ng)break;if(k===crown||g.includes(k))continue;if([...g,crown].filter(Boolean).every(x=>hd(x,k)>=minD))g.push(k)}return{gold:g,crown}}
+  finally{setBoard(kb);TERR=kt}}
 function kampEnter(){const lm=META.lastMode,ls=META.lastSlot,KM=kampMeta();if(META.active!=='kamp')KM.prev=META.active;META.slots.kamp=KM.slot;enterCamp('kamp',false,'grund','z2');META.lastMode=lm;META.lastSlot=ls;saveMeta()}
+/* Erbe-Exoten: {k, ab} (ab = Rückkehr-Zoo; alte Einträge ohne ab gelten ab der Regenwaldstation) */
+const kampIdx=id=>KAMPZOOS().indexOf(id);
+const kampErbeK=id=>(kampMeta().erbe.karten||[]).map(e=>typeof e==='string'?{k:e,ab:KAMP_DATEN.expedition.zurueck}:e).filter(e=>CARDS[e.k]&&kampIdx(e.ab)>=0&&kampIdx(e.ab)<=kampIdx(id)).map(e=>e.k);
+const kampExpZiel=Z=>Z&&Z.expedition?(Z.expedition.zurueck||KAMP_DATEN.expedition.zurueck):null;
+function kampExpTier(KM,hab){const L=KAMP_DATEN.expedition.exoten[hab]||[];return L.length?withSeed('kexp|'+KM.seed+'|'+hab,()=>L[Math.floor(Math.random()*L.length)]):null}
 function kampStart(id){const KM=kampMeta(),Z=KZ(id);if(!Z||Z.bald||!kampOpen(id))return;
-  const deck=Z.startdeck.slice().concat(Z.erbe||[],KM.erbe.karten||[]),ret=KM.exp&&KM.exp.zurueck===id?KM.exp:null;if(ret){const L=(KAMP_DATEN.expedition.exoten[ret.hab]||[]);ret.tier=ret.tier||L[Math.floor(Math.random()*L.length)];if(ret.tier){deck.push(ret.tier);KM.erbe.karten.push(ret.tier)}KM.exp=null}
+  const ret=KM.exp&&KM.exp.zurueck===id?KM.exp:null;if(ret){ret.tier=ret.tier||kampExpTier(KM,ret.hab);if(ret.tier)KM.erbe.karten.push({k:ret.tier,ab:id});KM.exp=null}
+  const deck=Z.startdeck.slice().concat(Z.erbe||[],kampErbeK(id));
   const run={v:2,t0:Date.now(),days:4,lage:0,tut:true,kamp:id,zoo:0,perks:{},cards:[],spec:[],deckId:'grund',deck,habs:Z.habs.slice(),z2:1,stage:1,added:[],stats:newStats(),total:0,game:null,reward:null,zl:true,grow:{},maps:{0:Z.gelaende.karte},kRueck:ret&&ret.tier||undefined};
   run.plan=kampPlan(id);KM.slot={name:'Kampagne',created:Date.now(),last:Date.now(),game:null,perks:{},games:0,ctype:{},run};kampEnter()}
 function kampWeiter(){const KM=kampMeta();if(!KM.slot||!KM.slot.run)return;kampEnter()}
 function kampZooStart(run){const Z=KZ(run.kamp),KM=kampMeta();state.tT=Z.ziele.slice();state.events=[];
-  state.kamp={id:run.kamp,st:[0,0,0],d3:{},tp:0,q:[{a:'start'}],qk:0,g:Z.gefuehrt&&!KM.gDone?0:2,ev:{},tip:null,tipTag:null};
+  state.kamp={id:run.kamp,st:[0,0,0],d3:{},tp:0,q:[{a:'start'}],qk:0,g:Z.gefuehrt&&!kampGDone(run.kamp)?0:2,ev:{},tip:null,tipTag:null,pers:Z.nasen?{s:0,q:0,fix:null,fixS:null}:null};
   if(run.kRueck)state.kamp.q.push({a:'rueck',t:run.kRueck});
-  if(state.kamp.g===0){const gk=KAMP_DATEN.gefuehrt.karte;if(!state.hand.includes(gk)){const i=state.deck.indexOf(gk);if(i>=0){const t=state.hand[0];state.hand[0]=gk;state.deck[i]=t}else state.kamp.g=2}}
+  if(state.kamp.g===0){const gk=kampG().karte;if(!state.hand.includes(gk)){const i=state.deck.indexOf(gk);if(i>=0){const t=state.hand[0];state.hand[0]=gk;state.deck[i]=t}else state.kamp.g=2}}
   syncCtx()}
 
 /* ---------- Sterne ---------- */
@@ -59,7 +84,24 @@ function kampZooStart(run){const Z=KZ(run.kamp),KM=kampMeta();state.tT=Z.ziele.s
 const STERN_WIRKUNG={
   geschafft:(S,D)=>({ok:S.phase==='win',p:`${Math.min(4,S.season+(S.phase==='win'?1:0))}/4`}),
   treffpunkt:(S,D)=>({ok:(S.kamp.tp||0)>=(D.n||4),p:`${Math.min(D.n||4,S.kamp.tp||0)}/${D.n||4}`}),
-  schnellstart:(S,D)=>{const n=Object.keys(S.kamp.d3||{}).length;return{ok:n>=(D.n||2),p:`${Math.min(D.n||2,n)}/${D.n||2}`}}};
+  schnellstart:(S,D)=>{const n=Object.keys(S.kamp.d3||{}).length;return{ok:n>=(D.n||2),p:`${Math.min(D.n||2,n)}/${D.n||2}`}},
+  /* 0.9913a */
+  mosaik:(S,D)=>{const bs=S.buildings,idx=mkIndex(bs),W=cnt(bs,b=>isCat(b,'gehege')&&K(b).hab==='wueste'&&!nbrs(b,idx).some(n=>isCat(n,'gehege')&&isHab(n,'wueste'))),H=Math.max(0,...bs.filter(b=>isCat(b,'gehege')&&isHab(b,'savanne')).map(b=>grpN(b,idx,'savanne'))),n=D.n||3,h=D.herde||4;return{ok:W>=n&&H>=h,p:`🏜️ ${Math.min(n,W)}/${n} · 🌾 ${Math.min(h,H)}/${h}`}},
+  goldgraeber:(S,D)=>{const Z=S.zl||{},G=(Z.gold||[]).concat(Z.crown?[Z.crown]:[]),occ=new Set(S.buildings.flatMap(b=>b.cells.map(c=>hk(...c)))),o=cnt(G,k=>occ.has(k)),sp=(S.spec||[]).length,n=D.n||3;return{ok:G.length>0&&o>=G.length&&sp>=n,p:`⭐ ${o}/${G.length} · 👥 ${Math.min(n,sp)}/${n}`}},
+  publikum:(S,D)=>{const n=kampPublikum(S.buildings),m=D.n||3;return{ok:n>=m,p:`${Math.min(m,n)}/${m}`}},
+  charakter:(S,D)=>{const P=S.kamp.pers;if(!P)return{ok:false,p:''};const f=P.fix&&P.fixS!=null&&P.fixS<3;return{ok:f&&S.phase==='win'&&!kampUnhappy(S.buildings),p:P.fix?(f?ktx(P.fix==='show'?'nasen_fest_show':'nasen_fest_scheu'):'✗'):`🎭 ${P.s}/${KAMP_DATEN.nasen.n} · 🙈 ${P.q}/${KAMP_DATEN.nasen.n}`}}};
+const kampPublikum=bs=>{const idx=mkIndex(bs);return cnt(bs,b=>isCat(b,'gehege')&&(K(b).tags||[]).includes('show')&&nbrs(b,idx).some(n=>trubelC(n)))};
+/* gelangweilte (Showtier ohne Auslöser) oder gestresste Tiere */
+function kampUnhappy(bs){const idx=mkIndex(bs);let n=0;for(const b of bs){const c=K(b);if(!c||c.cat!=='gehege')continue;const nb=nbrs(b,idx),vs=new Set(nb.filter(x=>K(x).cat==='verst').map(x=>x.key));try{if((c.tags||[]).includes('show')&&!showN(b,c,nb,idx,vs))n++;else if(strOf(b,c,nb,idx,vs).st>0)n++}catch(e){}}return n}
+
+/* ---------- 0.9913a: Nasenbär-Persönlichkeit (Zoo 3) ---------- */
+const NASEN0='nasenbaer3',nasenRe=/^nasenbaer3(?![sq])/;
+function kampDayEnd(){const K0=state&&state.kamp,P=K0&&K0.pers;if(!P||P.fix||!kampRun())return;const b=state.buildings.find(x=>baseK(x.key)===NASEN0);if(!b)return;const nb=nbrs(b,mkIndex(state.buildings));
+  P.s+=cnt(nb,n=>trubelC(n));P.q+=cnt(nb,n=>ruhigC(n)||isCat(n,'schutz'));const N=KAMP_DATEN.nasen.n||3;if(P.s<N&&P.q<N)return;
+  P.fix=P.s>=P.q?'show':'scheu';P.fixS=state.season;const nk=NASEN0+(P.fix==='show'?'s':'q'),sw=k=>typeof k==='string'&&nasenRe.test(k)?k.replace(nasenRe,nk):k;
+  for(const x of state.buildings)x.key=sw(x.key);for(const L of[state.hand,state.deck,state.discard])if(L)for(let i=0;i<L.length;i++)L[i]=sw(L[i]);const r=kampRun();if(r&&r.deck)r.deck=r.deck.map(sw);K0.ev.pers=P.fix;try{syncCtx()}catch(e){}}
+function kampPersHtml(b){try{const K0=state&&state.kamp,P=K0&&K0.pers;if(!P||!kampRun()||!/^nasenbaer3/.test(baseK(b.key)))return'';const N=KAMP_DATEN.nasen.n||3;
+  return`<div class="dtsec">${ktx('nasen_info')}</div><div class="dtrows"><p class="kpers">${P.fix?ktx(P.fix==='show'?'nasen_fest_show':'nasen_fest_scheu'):`🎭 Show ${Math.min(N,P.s)}/${N} · 🙈 Scheu ${Math.min(N,P.q)}/${N}<br><small>Am Tagesende: je 🎉 Trubel daneben +1 Show, je 🤫 Ruhe/🌳 Naturschutz daneben +1 Scheu.</small>`}</p></div>`}catch(e){return''}}
 // höchste Zahl verschiedener Tierarten neben einem Gastro-Gebäude (für Treffpunkt)
 const kampTreff=bs=>{const idx=mkIndex(bs);let m=0;for(const b of bs){if(!isCat(b,'essen'))continue;m=Math.max(m,new Set(nbrs(b,idx).filter(n=>isCat(n,'gehege')).map(n=>spK(n.key))).size)}return m};
 const kampStarsNow=()=>{const K0=state.kamp,Z=KZ(K0.id);return Z.sterne.map((D,i)=>{let r={ok:false,p:''};try{r=(STERN_WIRKUNG[D.id]||(()=>r))(state,D)}catch(e){}return Object.assign({D,i,have:!!K0.st[i]},r)})};
@@ -77,10 +119,21 @@ const TIPP_WIRKUNG={
   bp_leer:S=>S.phase==='play'&&S.buildings.length>0&&S.bp<=0,
   frueh:S=>!!S.kamp.ev.frueh,
   knapp:S=>S.phase==='seasonWon'&&S.season===0&&!!S.fruehMiss&&S.seasonScore>=.7*seOf(0).target,
-  nasenbaer:S=>S.buildings.some(b=>baseK(b.key)==='nasenbaer')};
+  nasenbaer:S=>S.buildings.some(b=>baseK(b.key)==='nasenbaer'),
+  /* 0.9913a */
+  herde:S=>S.phase==='play'&&habRulesOn()&&(()=>{const idx=mkIndex(S.buildings);return S.buildings.some(b=>isCat(b,'gehege')&&isHab(b,'savanne')&&grpN(b,idx,'savanne')>=3)})(),
+  wueste_nb:S=>S.phase==='play'&&habRulesOn()&&(()=>{const idx=mkIndex(S.buildings);return S.buildings.some(b=>isCat(b,'gehege')&&K(b).hab==='wueste'&&nbrs(b,idx).some(n=>isCat(n,'gehege')&&isHab(n,'wueste')))})(),
+  goldkrone:S=>{if(S.phase!=='play'||!S.zl)return false;const G=new Set((S.zl.gold||[]).concat(S.zl.crown?[S.zl.crown]:[]));if(!G.size)return false;const pv=kampPvCells()||[];return pv.some(c=>G.has(hk(...c)))||S.buildings.some(b=>b.cells.some(c=>G.has(hk(...c))))},
+  reinheit:S=>S.phase==='play'&&habRulesOn()&&S.buildings.length>0&&zlPurity(S.buildings,mkIndex(S.buildings)).n>=PURN,
+  lr_geb:S=>S.phase==='play'&&habRulesOn()&&kampHand(c=>c.cat!=='gehege'&&!!c.rq),
+  spez:S=>S.phase==='play'&&(S.spec||[]).length>0,
+  showhand:S=>S.phase==='play'&&!MERKAUS&&kampHand(c=>c.cat==='gehege'&&(c.tags||[]).includes('show')),
+  baender:S=>S.phase==='play'&&bandsOn()&&S.buildings.length>=2&&S.buildings.some(b=>['show','scheu','raubtier','beute','ruhig','trubel'].some(t=>(K(b).tags||[]).includes(t))),
+  stress:S=>S.phase==='play'&&!MERKAUS&&S.buildings.length>0&&kampUnhappy(S.buildings)>0,
+  nasen_pers:S=>!!(S.kamp.pers&&S.kamp.pers.fix)};
 function kampTipCheck(){const K0=state.kamp,KM=kampMeta();if(KM.tipsOff||K0.tip||K0.q.length||K0.g===0||state.phase==='scoring')return;const tag=state.season*10+state.day;if(K0.tipTag===tag)return;
   for(const T of KAMP_DATEN.tipps){if(KM.tips[T.id])continue;let ok=false;try{ok=!!(TIPP_WIRKUNG[T.id]&&TIPP_WIRKUNG[T.id](state))}catch(e){}if(ok){K0.tip=T.id;K0.tipTag=tag;KM.tips[T.id]=1;saveMeta();return}}}
-const kampTipTxt=id=>{const T=KAMP_DATEN.tipps.find(x=>x.id===id);return T?T.t:''};
+const kampTipTxt=id=>{const T=KAMP_DATEN.tipps.find(x=>x.id===id),P=state&&state.kamp&&state.kamp.pers;return T?T.t.replace('{nasen}',P&&P.fix?KAMP_DATEN.nasen[P.fix]:''):''};
 
 /* ---------- Prüfung bei jedem Zeichnen (vor dem Fenster) ---------- */
 function kampCheck(){const K0=state.kamp;if(!K0)return;const Z=KZ(K0.id);if(!Z)return;
@@ -88,18 +141,25 @@ function kampCheck(){const K0=state.kamp;if(!K0)return;const Z=KZ(K0.id);if(!Z)r
   if((state.phase==='seasonWon'||state.phase==='win')&&!state.fruehMiss&&state.day<=2)K0.d3[state.season]=1;
   if((state.phase==='seasonWon'||state.phase==='win')&&!state.fruehMiss&&state.day<DAYS-1)K0.ev.frueh=1;
   if(state.phase==='review')K0.ev.tagende=1;
-  if(K0.g===0&&state.buildings.length){K0.g=1;kampMeta().gDone=1}
+  if(K0.g===0&&state.buildings.length){const KM=kampMeta();K0.g=kampG().frei?1:2;if(K0.id==='flussufer')KM.gDone=1;else(KM.gDoneZ=KM.gDoneZ||{})[K0.id]=1}
   if(K0.g===1&&state.buildings.length>=2)K0.g=2;
+  /* 0.9913a: erster Shop geführt (Bewerbermappe → einen Bewerber einstellen) */
+  if(state.phase==='shop'&&Z.shop_gefuehrt&&!kampMeta().gsDone&&K0.gs==null){K0.gs=0;K0.gs0=(state.spec||[]).length;try{const pr=mappePrice();if(state.money<pr)state.money=pr}catch(e){}}
+  if(K0.gs===0||K0.gs===1){if((state.spec||[]).length>K0.gs0||state.phase!=='shop'){K0.gs=2;K0.gsMsg=state.phase==='shop'?1:0;kampMeta().gsDone=1;saveMeta()}else K0.gs=state.shopSub==='mappe'&&state.mappe?1:0}
+  if(K0.gsMsg&&state.phase!=='shop')K0.gsMsg=0;
   kampStarsNow().forEach(s=>{if(s.ok&&!s.have)kampStarEarn(s.i)});
   if((state.phase==='win'||state.phase==='lost')&&!K0.endQ&&!K0.q.length){K0.endQ=1;K0.q.push({a:state.phase==='win'?'ende':'verloren'})}
   kampTipCheck()}
 
 /* ---------- Fenster (Szenen, Sterne, Expedition, Ende) ---------- */
-const kampJ=(t,extra='')=>`<div class="ghint kgh"><div class="gh1">${ktx('jasper')}</div><p>${t}</p>${extra}</div>`;
+const kampJ=(t,extra='')=>{let w=null;if(t&&typeof t==='object'){w=(KAMP_DATEN.sprecher||{})[t.wer]||null;t=t.t}return`<div class="ghint kgh${w?' '+w.klasse:''}"><div class="gh1">${w?w.name:ktx('jasper')}</div><p>${t}</p>${extra}</div>`};
 function kampChunks(sc){const Z=KZ(state.kamp.id),S=Z.szenen||{};
   if(sc.a==='start')return S.start||[];if(sc.a==='ende')return S.ende||[];if(sc.a==='verloren')return(S.verloren||[]).map(t=>t.replace('{saison}',seOf(state.season).name));
   if(sc.a==='stern'){const D=Z.sterne[sc.i];return[(KAMP_DATEN.sterne_szenen[sc.i]||'').replace('{stern}',D?D.name:'')]}
   if(sc.a==='rueck'){const c=CARDS[sc.t];return[KAMP_DATEN.expedition.rueckkehr.replace('{tier}',c?`<b>${c.icon} ${c.name}</b>`:'')]}return['']}
+/* Text eines Häppchens (Prunk-Häppchen sind Objekte {wer,t}) */
+const kampChT=c=>c&&typeof c==='object'?c.t:c;
+const kampAufJ=()=>{try{const r=kampRun(),Z=r&&KZ(r.kamp);return Z&&Z.auflage_jasper?`<div class="ghint kgh" style="margin:8px 0;text-align:left"><div class="gh1">${ktx('jasper')}</div><p>${Z.auflage_jasper}</p></div>`:''}catch(e){return''}};
 function kampStarList(){return`<div class="kstl">${kampStarsNow().map(s=>`<div class="kstr${s.have?' on':''}"><span class="kstar">${s.have?'★':'☆'}</span><div><b>${esc(s.D.name)}</b> <small>${s.have?ktx('stern_ok'):s.p?s.p:ktx('stern_offen')}</small><br><span>${esc(s.D.text)}</span></div></div>`).join('')}</div>`}
 function kampModalHtml(){const run=kampRun();if(!run||!state||!state.kamp)return null;kampCheck();const K0=state.kamp,Z=KZ(K0.id);
   if(K0.q.length){const sc=K0.q[0],C=kampChunks(sc),k=Math.min(K0.qk||0,C.length-1),last=k>=C.length-1;
@@ -107,13 +167,13 @@ function kampModalHtml(){const run=kampRun();if(!run||!state||!state.kamp)return
     return`<h2>${ti}</h2>${kampJ(C[k]||'',sc.a==='start'&&last?kampStarList():'')}<div class="tnav">${k>0?`<button class="btn sub" data-kq="-1">${ktx('zurueck_btn')}</button>`:''}<button class="btn main" data-kq="1">${last?(sc.a==='start'?'Los geht\'s':'OK'):ktx('weiter_btn')}</button></div>`}
   if(modal==='kstern')return`<h2>${ktx('stern_titel',{zoo:esc(Z.name)})}</h2>${kampStarList()}<p class="hint" style="margin:0">${ktx('beste',{sterne:kampStarsTxt(kampBest(K0.id))})}</p><button class="btn main" data-kszu="1">OK</button>`;
   if(state.phase==='win'||state.phase==='lost'){const E=KAMP_DATEN.expedition,KM=kampMeta();
-    if(state.phase==='win'&&Z.expedition&&!KM.exp&&!KM.expVon[K0.id]&&!K0.expSkip)return`<h2>${ktx('exp_titel')}</h2>${kampJ(E.abschied)}<p class="hint" style="margin:0">${ktx('exp_frei')}</p><div class="kexpg">${E.habs.map(h=>`<button class="btn sub" data-kexp="${h}">${HAB[h].icon} ${HAB[h].label}</button>`).join('')}</div>`;
+    if(state.phase==='win'&&kampExpZiel(Z)&&!KM.exp&&!KM.expVon[K0.id]&&!K0.expSkip)return`<h2>${ktx('exp_titel')}</h2>${kampJ(E.abschied)}<p class="hint" style="margin:0">${ktx('exp_frei')}</p><div class="kexpg">${E.habs.map(h=>`<button class="btn sub" data-kexp="${h}">${HAB[h].icon} ${HAB[h].label}</button>`).join('')}</div>`;
     const nb=kampRwList().length>KM.rwN?kampRwList().slice(KM.rwN):[];
     return`<h2>${state.phase==='win'?ktx('geschafft_t',{icon:Z.icon,zoo:esc(Z.name)}):ktx('verloren_t')}</h2><div class="bigscore">${fmt(state.totalScore)}</div>${kampStarList()}<p class="hint" style="margin:0">${ktx('beste',{sterne:kampStarsTxt(kampBest(K0.id))})}</p>${nb.map(B=>`<p class="knew">${ktx('neue_bel',{icon:B.icon,text:B.text})}</p>`).join('')}${kampNextHtml()}${KM.exp?kampExpTxt():''}
       ${state.phase==='lost'?`<button class="btn main" data-kretry="1">${ktx('nochmal_zoo')}</button><button class="btn sub" data-kfin="1">${ktx('zur_kampagne')}</button>`:`<button class="btn main" data-kfin="1">${ktx('zur_kampagne')}</button>`}`}
   return null}
 // 💡-Tipp in einem Fenster (Kartenwahl, Saison geschafft …) als Jasper-Kasten
-function kampGhint(){const K0=state&&state.kamp;if(!K0||!K0.tip||K0.q.length)return'';if(state.phase==='play'||state.phase==='review'||state.phase==='scoring')return'';return kampJ('💡 '+kampTipTxt(K0.tip),`<button class="btn sub" data-ktok="1">${ktx('ok')}</button>`)}
+function kampGhint(){const K0=state&&state.kamp;if(!K0||K0.q.length)return'';if(state.phase==='shop'&&!modal){if(K0.gs===0)return kampJ(ktx('shop_mappe'));if(K0.gs===1)return kampJ(ktx('shop_einstellen'));if(K0.gsMsg)return kampJ(ktx('shop_frei'),`<button class="btn sub" data-kgsok="1">${ktx('ok')}</button>`)}if(!K0.tip)return'';if(state.phase==='play'||state.phase==='review'||state.phase==='scoring')return'';return kampJ('💡 '+kampTipTxt(K0.tip),`<button class="btn sub" data-ktok="1">${ktx('ok')}</button>`)}
 function kampFin(retry){const KM=kampMeta(),id=state&&state.kamp&&state.kamp.id;KM.rwN=kampRwList().length;KM.slot=null;delete META.slots.kamp;state=null;modal=null;META.active=KM.prev!=null&&META.slots[KM.prev]?KM.prev:null;KM.prev=null;
   try{$('coach').classList.remove('gshow');$('coach').innerHTML=''}catch(e){}
   if(retry&&id){kampStart(id);return}
@@ -121,10 +181,11 @@ function kampFin(retry){const KM=kampMeta(),id=state&&state.kamp&&state.kamp.id;
 function kampBind(root){
   root.querySelectorAll('[data-kq]').forEach(b=>b.onclick=()=>{const K0=state.kamp;if(!K0||!K0.q.length)return;const d=+b.dataset.kq,C=kampChunks(K0.q[0]);Sfx.select();if(d<0){K0.qk=Math.max(0,(K0.qk||0)-1)}else if((K0.qk||0)<C.length-1)K0.qk=(K0.qk||0)+1;else{K0.q.shift();K0.qk=0}saveMeta();render()});
   root.querySelectorAll('[data-kszu]').forEach(b=>b.onclick=()=>{modal=null;Sfx.select();render()});
-  root.querySelectorAll('[data-kexp]').forEach(b=>b.onclick=()=>{const KM=kampMeta(),h=b.dataset.kexp;if(KM.exp||!HAB[h])return;KM.exp={hab:h,von:state.kamp.id,zurueck:KAMP_DATEN.expedition.zurueck};KM.expVon[state.kamp.id]=1;Sfx.sparkle();saveMeta();render()});
+  root.querySelectorAll('[data-kexp]').forEach(b=>b.onclick=()=>{const KM=kampMeta(),h=b.dataset.kexp;if(KM.exp||!HAB[h])return;KM.exp={hab:h,von:state.kamp.id,zurueck:kampExpZiel(KZ(state.kamp.id))};KM.expVon[state.kamp.id]=1;Sfx.sparkle();saveMeta();render()});
   root.querySelectorAll('[data-kfin]').forEach(b=>b.onclick=()=>{Sfx.select();kampFin(false)});
   root.querySelectorAll('[data-kretry]').forEach(b=>b.onclick=()=>{Sfx.select();kampFin(true)});
   root.querySelectorAll('[data-ktok]').forEach(b=>b.onclick=()=>{if(state&&state.kamp)state.kamp.tip=null;Sfx.select();render()});
+  root.querySelectorAll('[data-kgsok]').forEach(b=>b.onclick=()=>{if(state&&state.kamp)state.kamp.gsMsg=0;Sfx.select();render()});
   root.querySelectorAll('[data-ktips]').forEach(b=>b.onclick=()=>{const KM=kampMeta();KM.tipsOff=+b.dataset.ktips?1:0;if(KM.tipsOff&&state&&state.kamp)state.kamp.tip=null;saveMeta();Sfx.select();renderModal()})}
 function kampMenuHtml(){if(!kampRun())return'';const KM=kampMeta();return`<div class="setrow"><span>💡 Jasper-Tipps:</span>${[[0,'An'],[1,'Aus']].map(([v,l])=>`<button class="chip2 ${(KM.tipsOff?1:0)===v?'on':''}" data-ktips="${v}">${l}</button>`).join('')}</div>`}
 
@@ -132,14 +193,14 @@ function kampMenuHtml(){if(!kampRun())return'';const KM=kampMeta();return`<div c
 function kampBadge(){if(!state||!state.kamp||!kampRun())return'';const S=kampStarsNow(),nx=S.find(s=>!s.have);return`<button class="evb wbb wrb kstb${S.every(s=>s.have)?' ok':''}" data-ev="kstern" title="Sterne in diesem Zoo" aria-label="Sterne: Aufgaben anzeigen">⭐ <span class="kstar">${kampStarsTxt(state.kamp.st)}</span>${nx&&nx.i>0&&nx.p?` <small>${esc(nx.D.name)} ${nx.p}</small>`:''}</button>`}
 
 /* ---------- Jasper-Kasten im Spiel (geführter erster Bau, Tipps) ---------- */
-function kampAt(){const K0=state.kamp;if(K0.at!==undefined)return K0.at;const key=KAMP_DATEN.gefuehrt.karte;let best=null,bd=1e9;const ctr=centroid(BOARD.map(c=>c.slice()));
-  for(const[q,r]of BOARD)for(let rot=0;rot<6;rot++){const cs=placeCells(key,rot,q,r);if(!cs||!fits(state.buildings,cs,key))continue;const[x,y]=centroid(cs),d=(x-ctr[0])**2+(y-ctr[1])**2;if(d<bd-1e-9){bd=d;best=cs.map(c=>hk(...c))}}
+function kampAt(){const K0=state.kamp;if(K0.at!==undefined)return K0.at;const G=kampG(),key=G.karte,h=CARDS[key]&&CARDS[key].hab,idx=mkIndex(state.buildings);let best=null,bd=1e9;const ctr=centroid(BOARD.map(c=>c.slice()));
+  for(const[q,r]of BOARD)for(let rot=0;rot<6;rot++){const cs=placeCells(key,rot,q,r);if(!cs||!fits(state.buildings,cs,key))continue;if(G.allein&&cs.some(([a,b0])=>DIRS.some(([dq,dr])=>{const n=idx.get(hk(a+dq,b0+dr));return n&&isCat(n,'gehege')&&isHab(n,h)})))continue;const[x,y]=centroid(cs);let d=(x-ctr[0])**2+(y-ctr[1])**2;if(G.allein)d-=1e4*cnt(cs,c=>TERR.get(hk(...c))===h);if(d<bd-1e-9){bd=d;best=cs.map(c=>hk(...c))}}
   K0.at=best;return best}
 const kampPvCells=()=>{const k=selKey();if(!k||!state.preview)return null;try{return placeCells(k,state.rot,state.preview.q,state.preview.r)}catch(e){return null}};
-function kampMarks(){try{if(!state||!state.kamp||!kampRun()||state.kamp.g!==0||state.phase!=='play'||selKey()!==KAMP_DATEN.gefuehrt.karte)return'';const at=kampAt();if(!at)return'';const P=at.map(k=>k.split(',').map(Number)),[cx,cy]=centroid(P);
+function kampMarks(){try{if(!state||!state.kamp||!kampRun()||state.kamp.g!==0||state.phase!=='play'||selKey()!==kampG().karte)return'';const at=kampAt();if(!at)return'';const P=at.map(k=>k.split(',').map(Number)),[cx,cy]=centroid(P);
   return P.map(([q,r])=>{const[x,y]=px(q,r);return`<polygon class="tgo" points="${hexPts(x,y,SZ*.86)}" pointer-events="none"/>`}).join('')+`<text class="tgar" x="${cx.toFixed(2)}" y="${(cy-SZ*1.25).toFixed(2)}" pointer-events="none">👇</text>`}catch(e){return''}}
 function kampCoach(){const c=$('coach'),K0=state.kamp;document.body.classList.remove('tutmode');document.querySelectorAll('#hand .card.tutgo').forEach(e=>e.classList.remove('tutgo'));['btnRot','btnBuild'].forEach(i=>{const e=$(i);if(e)e.classList.remove('tutgo')});
-  let t='',btn='';const G=KAMP_DATEN.gefuehrt,gk=G.karte;
+  let t='',btn='';const G=kampG(),gk=G.karte;
   if(K0&&!K0.q.length&&state.phase==='play'&&K0.g===0){const at=kampAt();if(!at)K0.g=1;else if(selKey()!==gk){t=G.antippen.replace('{karte}',CARDS[gk].icon+' '+CARDS[gk].name);const i=state.hand.indexOf(gk),el=document.querySelectorAll('#hand .card')[i];if(el)el.classList.add('tutgo')}
     else{const pv=kampPvCells(),ok=pv&&pv.map(x=>hk(...x)).sort().join('|')===at.slice().sort().join('|');if(!pv)t=G.feld;else{t=G.drehen;const e=$(ok?'btnBuild':'btnRot');if(e)e.classList.add('tutgo')}}}
   else if(K0&&!K0.q.length&&state.phase==='play'&&K0.g===1){t=G.frei;btn=`<button class="btn sub" data-kgok="1">${ktx('ok')}</button>`}

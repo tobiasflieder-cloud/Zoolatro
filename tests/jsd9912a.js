@@ -13,7 +13,7 @@ const clk=s=>`(()=>{const e=document.querySelector(${JSON.stringify(s)});if(!e)r
  ev(clk('[data-go="kamp"]'));await wait(20);
  T(ev(`screen`)==='kamp','Kampagnen-Bildschirm öffnet');
  const scr=d.querySelector('#screen,.scr')?d.body.textContent:'';
- T(/Flussufer/.test(scr)&&/Oase/.test(scr)&&/Regenwaldstation/.test(scr)&&/kommt bald/.test(scr),'Akt I mit 3 Zoos, Zoo 2/3 kommt bald');
+ T(/Flussufer/.test(scr)&&/Oase/.test(scr)&&/Regenwaldstation/.test(scr)&&/erst Flussufer mit ★ schaffen/.test(scr),'Akt I mit 3 Zoos, Zoo 2/3 gesperrt (seit 0.9913a statt „kommt bald“)');
  T(/0 \/ 36 ★/.test(scr)&&/Nächste Belohnung bei 6 ★/.test(scr),'Sternsumme 0/36 und nächste Belohnung');
  T(ev(`document.querySelectorAll('[data-kstart]').length`)===1,'nur Flussufer startbar');
  // Start 1
@@ -79,7 +79,7 @@ const clk=s=>`(()=>{const e=document.querySelector(${JSON.stringify(s)});if(!e)r
  T(!!d.querySelector('[data-kfin]'),'Ende-Fenster mit „Zur Kampagne“');
  ev(clk('[data-kfin]'));await wait(10);
  T(ev(`screen`)==='kamp'&&/unterwegs: 🌾 Savanne, zurück in Regenwaldstation/.test(d.body.textContent)&&/3 \/ 36/.test(d.body.textContent),'Kampagnen-Bildschirm: 3/36, Expedition unterwegs');
- T(!ev(`!!d.querySelector('[data-kstart="oase"]')`.replace('d.','document.')),'Zoo 2 bleibt „kommt bald“');
+ T(ev(`!!document.querySelector('[data-kstart="oase"]')`),'Zoo 2 nach ★ Flussufer startbar (seit 0.9913a)');
  // Wiederholen: schlechter → beste Sterne bleiben
  ev(clk('[data-kstart="flussufer"]'));await wait(30);
  T(ev(`state.kamp.g`)===2,'Führung nur beim ersten Mal');

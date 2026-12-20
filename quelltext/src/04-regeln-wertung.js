@@ -87,7 +87,9 @@ const bvF=n=>n<BVIEL.ab?1:Math.min(BVIEL.max,+(BVIEL.f0+BVIEL.schritt*(n-BVIEL.a
 function besVielfalt(bs){const n=cat=>new Set(bs.filter(b=>isCat(b,cat)).map(b=>spK(b.key))).size,e=n('essen'),a=n('attr'),cat=a>e?'attr':'essen',k=Math.max(a,e);return{cat,n:k,e,a,f:bvF(k)}}
 const purF=n=>n>=PURN?Math.min(1.6,+(1+.15*(n-PURN+1)).toFixed(2)):1;
 function zlPurity(bs,idx){let best=0,bh=null,zu=0;const seen=new Set();for(const b of bs){if(seen.has(b)||!isCat(b,'gehege'))continue;const h=K(b).hab,st=[b],ks=new Set();seen.add(b);let z=0;
-    while(st.length){const x=st.pop();ks.add(spK(x.key));z+=x.ate||0;if(x.pr==='zucht'&&!zu){zu=1;z+=1}for(const y of nbrs(x,idx))if(!seen.has(y)&&isCat(y,'gehege')&&K(y).hab===h){seen.add(y);st.push(y)}}const n=ks.size+z;if(n>best){best=n;bh=h}}{const WB=bs.filter(b=>isCat(b,'gehege')&&K(b).hab==='wueste'),W=new Set(WB.map(b=>spK(b.key))),wn=W.size+WB.reduce((t,b)=>t+(b.ate||0),0);if(wn>best){best=wn;bh='wueste'}}return{n:best,hab:bh}}
+    while(st.length){const x=st.pop();ks.add(spK(x.key));z+=x.ate||0;if(x.pr==='zucht'&&!zu){zu=1;z+=1}for(const y of nbrs(x,idx))if(!seen.has(y)&&isCat(y,'gehege')&&K(y).hab===h){seen.add(y);st.push(y)}}const n=ks.size+z;if(n>best){best=n;bh=h}}{const WB=bs.filter(b=>isCat(b,'gehege')&&K(b).hab==='wueste'),W=new Set(WB.map(b=>spK(b.key))),wn=W.size+WB.reduce((t,b)=>t+(b.ate||0),0);if(wn>best){best=wn;bh='wueste'}}
+  /* 0.9913a: Gehege mit zweitem Lebensraum zählen auch zur Gruppe dieses Lebensraums */for(const b of bs){const h2=isCat(b,'gehege')&&K(b).hab2;if(!h2)continue;const sn=new Set([b]),st=[b],ks=new Set();let z=0;while(st.length){const x=st.pop();ks.add(spK(x.key));z+=x.ate||0;for(const y of nbrs(x,idx))if(!sn.has(y)&&isCat(y,'gehege')&&isHab(y,h2)){sn.add(y);st.push(y)}}if(ks.size+z>best){best=ks.size+z;bh=h2}}
+  return{n:best,hab:bh}}
 // Profile der Kampagne: 16 Karten, zwei davon gegen den Schwerpunkt getauscht
 // Godot-Vorbereitung 2b: Profile und Startdeck-Bausteine stehen in daten/profile.json, die Regeln wirken über den Profil-Schlüssel
 const PROFIL_DATEN=/*@@DATEN:profile@@*/null;
@@ -317,13 +319,13 @@ function evalB(b,bs,idx,parts){const c=K(b),nb=nbrs(b,idx);let a=c.a,s=c.s,stN=0
   {const F=fdOf(b.key);if(F.length){let m=1;const l=[];for(const f of['fr','wm','kb','wv'])if(F.includes(f)&&CTX.season===FOOD[f].se){m*=1.5;l.push(FOOD[f].icon+' '+FOOD[f].name)}if(F.includes('gh')){m*=1.5;l.push('✨ Goldhafer')}if(m>1)add(`${l.join(' + ')}: ×${mxs(m)}`,a>0?Math.round(a*(m-1)):0,s>0?Math.round(s*(m-1)):0,{fa:m,fs:m})}}
   if(vs.has('scheinwerfer')&&c.cat==='gehege')add('🎬 Stella Starr: ×2,5',a>0?Math.round(a*1.5):0,s>0?Math.round(s*1.5):0,{fa:2.5,fs:2.5});
   // Stress und Show (ganz am Ende): Stress (Beute neben Raubtier, scheu neben Essen/Attraktion außer Picknick/Restaurant) zählt Störer (max. 2) für den Zoo-Multiplikator −0,05 N je Störer (höchstens ×0,6, in scoreZoo0); Showtier neben Essen/Attraktion: 0.76a als Faktor pctF(0,3·Auslöser): ×1,25 / ×1,5, Trubel-Nachbarn und Tribünen zählen doppelt (bis ×1,95, Bühne/Manege verdoppeln); Tierarzt daneben hebt den Stress auf
-  if(!(TUTNOW&&!TUTTR)){const{pr1,sc1,st,pp,jg}=strOf(b,c,nb,idx,vs),sh=c.tags.includes('show')?showN(b,c,nb,idx,vs):0;
+  if(!(MERKAUS)){const{pr1,sc1,st,pp,jg}=strOf(b,c,nb,idx,vs),sh=c.tags.includes('show')?showN(b,c,nb,idx,vs):0;
    const ba=Math.max(0,a),bs0=Math.max(0,s);
    if(sh){const f=showF(sh,fdHas(b,'le')?'le':c.key==='belugas'?'belugas':'',vs.has('buehne'));add(`🎭 Showtier${vs.has('buehne')?' mit 🎤 Nova':''}: ×${mxs(f)}`,Math.round(ba*(f-1)),Math.round(bs0*(f-1)),{fa:f,fs:f})}else if(c.tags.includes('show'))add('😴 Showtier gelangweilt: ×0,8 B',Math.round(ba*(SHOWBORED-1)),0,{fa:SHOWBORED,fs:1}); // 0.93a: kein Auslöser
    {const rn=ruheN(c,nb,vs),vn=versteckN(c,nb,vs),wn=revierN(b,c,nb,idx,vs);for(const[n,st,l,pk,pl]of[[rn,MERK.ruhe,'🤫 Ruhe','ruhezone','🧘 Luna Lotus'],[vn,MERK.versteck,'🌿 Versteck','tarnzelt','🏕️ Wanda Wildnis'],[wn,MERK.revier,'🦷 Revier','faehrte','🥾 Rocco Revier']])if(n){const pr=vs.has(pk),f=merkF(n,pr?2*st:st);add(`${l}${pr?' mit '+pl:''}: ×${mxs(f)}`,Math.round(ba*(f-1)),Math.round(bs0*(f-1)),{fa:f,fs:f})}} // 0.99a; 0.9901a: Promi +1 Auslöser, doppelter Schritt
    if(pp){const f=pctF(STRESS*pp);add(`${jg&&c.tags.includes('beute')?'🦁 Jagdrevier':'🎉 Partyzoo'}: ×${mxs(f)}`,Math.round(ba*(f-1)),Math.round(bs0*(f-1)),{fa:f,fs:f})}
    if(st&&parts)parts.push({label:`😣 Gestresst (${pr1&&sc1?'Raubtier und Trubel':pr1?'Raubtier daneben':'Trubel daneben'}): Zoo ×${mxs(1-STRZ)} Natur`,a:0,s:0});stN=st}
-  if(c.km&&!(TUTNOW&&!TUTTR&&/Beute|Raubtier|scheu|Show/i.test((c.fx||[]).join(' ')))){const m=c.km(nb,bs,b,{st:stN,idx});if(m){const fa=m.fa!=null?m.fa:m.f,fs=m.fs!=null?m.fs:m.f,aa=Math.max(0,a),ss=Math.max(0,s);add(`🔗 Kombo ×${String(Math.max(fa||1,fs||1)).replace('.',',')}: ${m.l}`,fa!=null?Math.round(aa*(fa-1)):0,fs!=null?Math.round(ss*(fs-1)):0,{fa:fa==null?1:fa,fs:fs==null?1:fs})}}
+  if(c.km&&!(MERKAUS&&/Beute|Raubtier|scheu|Show/i.test((c.fx||[]).join(' ')))){const m=c.km(nb,bs,b,{st:stN,idx});if(m){const fa=m.fa!=null?m.fa:m.f,fs=m.fs!=null?m.fs:m.f,aa=Math.max(0,a),ss=Math.max(0,s);add(`🔗 Kombo ×${String(Math.max(fa||1,fs||1)).replace('.',',')}: ${m.l}`,fa!=null?Math.round(aa*(fa-1)):0,fs!=null?Math.round(ss*(fs-1)):0,{fa:fa==null?1:fa,fs:fs==null?1:fs})}}
   // 0.9907a: Profil-Regeln als eigene Faktor-Schritte (Detail-Fenster/Aufstellung)
   {const pf=[...profFx(b,c,nb),...lageFx(b,c)];for(const[l,fa,fs]of pf){const aa=Math.max(0,a),ss=Math.max(0,s);add(l,Math.round(aa*(fa-1)),Math.round(ss*(fs-1)),{fa,fs})}}
   {const ex=extra92(b,c,nb,bs,idx);for(const e of ex){if(Array.isArray(e)){const[l,fa,fs]=e,aa=Math.max(0,a),ss=Math.max(0,s);add(l+(fa===fs&&!/×/.test(l)?' ×'+mxs(fa):''),Math.round(aa*(fa-1)),Math.round(ss*(fs-1)),{fa,fs})}else add(e.l,e.a,e.s)}}
@@ -337,7 +339,7 @@ function strOf(b,c,nb,idx,vs){const vet=fdHas(b,'kr')||nb.some(n=>n.key==='tiera
 // „ruhig“: nur Mitglieder, die nicht gestresst sind (strOf wie in der Wertung). Aus im Tutorial; Ensemble-Regisseur hebt die Faktoren (regisseur).
 const ENS_DATEN=/*@@DATEN:ensembles@@*/null,ENS={},ENSORD=ENS_DATEN.ensembles.map(e=>e.key);for(const e of ENS_DATEN.ensembles)ENS[e.key]={...e,...((TXT.de.ensemble||{})[e.key]||{})};
 const ENS_WIRKUNG={gastro:c=>c.cat==='essen',attr:c=>c.cat==='attr',natur:c=>c.cat==='schutz',scheu:c=>c.cat==='gehege'&&c.tags.includes('scheu'),beute:c=>c.cat==='gehege'&&c.tags.includes('beute'),bedroht:c=>c.cat==='gehege'&&c.tags.includes('bedroht')};
-const ensOn=()=>!!CTX.zl&&!TUTNOW;
+const ensOn=()=>!!CTX.zl&&!TUTNOW&&!kampAus('ensembles');
 const ensF=f=>hasSpec('regie')&&ENS_DATEN.regisseur[String(f)]?ENS_DATEN.regisseur[String(f)]:f;
 const ENSC=new WeakMap();
 function ensFind(bs,idx){if(!ensOn()||!bs.length)return{groups:[],by:new Map()};idx=idx||mkIndex(bs);

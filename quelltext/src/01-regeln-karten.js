@@ -1,17 +1,17 @@
 //@@ modul: 01-regeln-karten
 //ENGINE-START
 let VERTAP={n:0,t:0};
-const VERSION='0.9912a';
+const VERSION='0.9913a';
 // 0.66a Neuigkeiten: gleiche Texte wie CHANGELOG.md (nur die letzten Versionen). Bei jedem Bauen oben ergänzen.
 const CHANGES=[
+ {v:'0.9913a',d:'20.12.2026',t:'Kampagne: Oase und Regenwald, lebendige Gehege',i:['🌴 Kampagne Zoo 2 „Oase“: Lebensraum-Regeln, Gold- und Kronenfelder, der Shop öffnet (Team).','🌿 Kampagne Zoo 3 „Regenwaldstation“: Show- und scheue Tiere, Auflage „höchstens drei Showtiere“ – und ein Rivale taucht auf.','🦝 Der Nasenbär wächst mit und bekommt in Zoo 3 eine Persönlichkeit. Die Forscher der Expedition kehren zurück.','🐾 Lebendige Gehege: Die Tiere bewegen sich ab und zu, Deko auf den Gehegen (☰-Menü: abschaltbar).']},
  {v:'0.9912a',d:'20.12.2026',t:'Neu: Kampagne (Akt I, Zoo 1)',i:['🗺️ Neuer Menüpunkt „Kampagne“: Jasper führt Sie durch den Zooverbund Wildwelt. Der erste Zoo „Flussufer“ ist spielbar, Oase und Regenwald kommen bald.','⭐ Jeder Zoo hat 3 Sterne – geschafft, Treffpunkt, Schnellstarter. Sterne schalten später Belohnungen fürs echte Spiel frei.','🦝 Ein Nasenbär-Fundtier begleitet Sie, und nach Zoo 1 schicken Sie Forscher auf Expedition.','💡 Jasper gibt kurze Tipps, wenn etwas zum ersten Mal passiert (im ☰-Menü abschaltbar). Fortschritt wird gespeichert.']},
- {v:'0.9911a',d:'20.12.2026',t:'Tutorial-Schliff, Mappen mit 2 Bewerbern',i:['🎓 Jasper zeigt die Aufgabe schon vor dem Antippen, sagt am letzten Tag 🏁 statt 💤 und hat den Look der Hinweise (Papier, goldener Rand).','🎓 Im Tutorial keine Erstmal-Hinweise mehr, dafür kurze Tipps von Jasper nach Zoo 1. Shop und Kartenwahl werden richtig abgedunkelt.','📁 Bewerbermappen zeigen 2 Bewerber (mit Personalbüro 3).','🧪 Die Lage am Rand steht im Verlauf und im Rückblick. „Zurück zum Zoo“ statt „Los geht’s“, wenn die Zoo-Übersicht später geöffnet wird.']},
- {v:'0.9910a',d:'15.12.2026',t:'Tutorial deutlicher',i:['🎓 Jasper hebt Dinge deutlicher hervor – der Rest wird abgedunkelt.','🎓 Aufgaben stehen im gleichen Jasper-Kasten, Karten öffnen sich groß, B und N sind farbig.','📋 Das Info-Feld oben deckt das Gelände nicht mehr zu. Vorschau: „Dieses Gehege/Gebäude“ und „Ganzer Zoo“.']}];
+ {v:'0.9911a',d:'20.12.2026',t:'Tutorial-Schliff, Mappen mit 2 Bewerbern',i:['🎓 Jasper zeigt die Aufgabe schon vor dem Antippen, sagt am letzten Tag 🏁 statt 💤 und hat den Look der Hinweise (Papier, goldener Rand).','🎓 Im Tutorial keine Erstmal-Hinweise mehr, dafür kurze Tipps von Jasper nach Zoo 1. Shop und Kartenwahl werden richtig abgedunkelt.','📁 Bewerbermappen zeigen 2 Bewerber (mit Personalbüro 3).','🧪 Die Lage am Rand steht im Verlauf und im Rückblick. „Zurück zum Zoo“ statt „Los geht’s“, wenn die Zoo-Übersicht später geöffnet wird.']}];
 let NEWSPEND=0;
 function showNews(){let o=document.getElementById('newsOv');if(o)o.remove();o=document.createElement('div');o.id='newsOv';o.className='newsov';
   o.innerHTML=`<div class="newsbox"><h2>📜 Neu in Zoolatro ${VERSION}</h2>${CHANGES.map((c,j)=>`<div class="newsv${j?' old':''}"><h3>${c.v} · ${c.t}<small>${c.d}</small></h3><ul>${c.i.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}<button class="btn main big" id="newsOk">Los geht’s</button></div>`;
   document.body.appendChild(o);o.querySelector('#newsOk').onclick=()=>o.remove();o.onclick=e=>{if(e.target===o)o.remove()}}
-const DAYS0=5;let DAYS=DAYS0,TUTNOW=false;const isD4=r=>!!r&&(r.days?r.days===4:!r.tut&&!!r.d4); // 0.94a: 4 Tage sind Standard (run.days 4/5); alte Spielstände ohne days: run.d4 → 4 Tage, sonst 5. 4 Tage: Feld/Naturfelder ×0,8, Ziele ×0,6, Preise ×0,8
+const DAYS0=5;let DAYS=DAYS0,TUTNOW=false,MERKAUS=false,KREG=null;const kampAus=k=>!!KREG&&!KREG[k],tut0Aus=(r,k)=>!!r&&!!r.tut&&(r.kamp?!kampRegeln(r)[k]:!(r.zoo>0));/* 0.9913a: Abfragen „Tutorial und Zoo 0“ je Kampagnen-Zoo über regeln */const isD4=r=>!!r&&(r.days?r.days===4:!r.tut&&!!r.d4); // 0.94a: 4 Tage sind Standard (run.days 4/5); alte Spielstände ohne days: run.d4 → 4 Tage, sonst 5. 4 Tage: Feld/Naturfelder ×0,8, Ziele ×0,6, Preise ×0,8
 const runDays=r=>isD4(r)?4:5;
 const HAND=5,BP=4,MAXPROGS=4,MAXLVL=3,OFFER=2,MINDECK=14,MINSKIP=5;
 const ROMAN=['','I','II','III'];
@@ -75,7 +75,7 @@ const sea=i=>CTX.season===i;
 const HABC=new Map(),K=n=>{const c=CARDS[n.key];if(!n.hab||!c||c.hab===n.hab)return c;const k=n.key+'@'+n.hab;let x=HABC.get(k);if(!x){x={...c,hab:n.hab};HABC.set(k,x)}return x};
 const has=(n,t)=>(K(n).tags||[]).includes(t);
 const isCat=(n,c)=>K(n).cat===c;
-const isHab=(n,h)=>K(n).hab===h;
+const isHab=(n,h)=>{const c=K(n);return c.hab===h||(!!c.hab2&&c.hab2===h)}; /* 0.9913a: hab2 = zweiter Lebensraum (Okapi, Schnabeltier, Narwal) */
 const cnt=(arr,f)=>arr.filter(f).length;
 const essenMalus=nb=>0; // Gastro-Gebäude stören nur scheue Tiere
 const cold=h=>h==='savanne'||h==='wueste',hot=h=>h==='arktis'||h==='gebirge';
@@ -187,6 +187,9 @@ const KARTEN_WIRKUNG=(()=>{const W=(nb,h)=>cnt(nb,n=>isCat(n,'gehege')&&isHab(n,
   km.erdferkel=nb=>!nb.some(n=>has(n,'trubel'))?{fs:1.3,l:'kein Trubel daneben'}:null;
   km.dornteufel=()=>sea(1)?{fs:2,l:'Sommer'}:null;
   km.fossa=nb=>!E(nb)?{fa:1.3,l:'kein Gastro-Gebäude daneben'}:null;
+  /* 0.9913a: Nasenbär-Persönlichkeit (Kampagne Zoo 3) */
+  km.nasenbaer3s=nb=>nb.some(n=>(K(n).tags||[]).includes('trubel'))?{f:1.4,l:'🎉 Trubel daneben'}:null;
+  km.nasenbaer3q=nb=>nb.some(n=>(K(n).tags||[]).includes('ruhig'))?{fs:1.4,l:'🤫 Ruhe daneben'}:null;
   return{bonus,km,mult,tal}})();
 const CARDS={};for(const d of KARTEN_DATEN.karten){const c={};for(const p in d){if(p==='key')continue;const v=d[p];c[p]=Array.isArray(v)?v.slice():v;if((p==='bonus'||p==='km'||p==='mult'||p==='tal')&&typeof v==='string'){c[p]=KARTEN_WIRKUNG[p][v];if(!c[p])throw new Error('Wirkung fehlt: '+p+' '+v)}}CARDS[d.key]=c}
 /* 0.9912a: Kampagnen-Karten (kamp) gelten außerhalb der Kampagne als „gone“ (nicht in Kartenwahl, Shop, Startdecks, Zoo-Buch); kampSync() schaltet Exoten über Kampagnen-Sterne frei */
@@ -220,7 +223,7 @@ const TRAITNAME=Object.fromEntries(Object.entries(MERKMALE_DATEN.merkmale).map((
 const ruhigC=c=>!!c&&((CARDS[baseK(c.key)]||c).tags||[]).includes('ruhig'),trubelC=c=>!!c&&((CARDS[baseK(c.key)]||c).tags||[]).includes('trubel');
 const rarLabel=c=>c.rar==='winter'?'nur im Winter':c.rar==='saison'?'nur im '+SEANAME[c.only]:c.rar==='meilenstein'?'Meilenstein':c.rar==='sehr selten'?'Legendär':c.rar; // 0.75a: „sehr selten“ heißt für Spieler „Legendär“ (intern bleibt rar:'sehr selten')
 const traitOf=c=>['raubtier','scheu','show','beute'].find(t=>c.tags.includes(t));
-const TRAITIC=Object.fromEntries(Object.entries(MERKMALE_DATEN.merkmale).map(([t,m])=>[t,m.icon])),traitsOf=c=>(typeof TUTNOW!=='undefined'&&TUTNOW&&!TUTTR)?[]:['raubtier','beute','scheu','show','ruhig','trubel'].filter(t=>(c.tags||[]).includes(t));
+const TRAITIC=Object.fromEntries(Object.entries(MERKMALE_DATEN.merkmale).map(([t,m])=>[t,m.icon])),traitsOf=c=>(typeof TUTNOW!=='undefined'&&MERKAUS)?[]:['raubtier','beute','scheu','show','ruhig','trubel'].filter(t=>(c.tags||[]).includes(t));
 let TUTTR=false; // 0.67a: Merkmale im Tutorial (Zoo 1) aus
 // Kurzzeile auf Karten: Lebensraum nur als farbiges Sechseck, dahinter alle Eigenschaften (ab 3 als Symbole)
 // 0.63a: Lebensräume, mit denen ein Gebäude (kein Gehege) laut Kartentext zusammenwirkt
@@ -341,9 +344,9 @@ const SPEZ_WIRKUNG=(()=>{const per={},mult={};
   bauleiterin:spGrpPer('bauleiterin'),
   sammler:spGrpPer('sammler'),
   // 0.94a: legendär, Merkmal zählt ×1,75 (nicht im Tutorial, dort sind Merkmale aus)
-  rudel:(b,c)=>c.cat==='gehege'&&c.tags.includes('raubtier')&&!(TUTNOW&&!TUTTR)?{fa:1.75,fs:1.75,ic:1}:null,
-  fluester:(b,c)=>c.cat==='gehege'&&c.tags.includes('scheu')&&!(TUTNOW&&!TUTTR)?{fa:1.75,fs:1.75,ic:1}:null,
-  patin:(b,c)=>c.cat==='gehege'&&c.tags.includes('bedroht')&&!(TUTNOW&&!TUTTR)?{fa:1.75,fs:1.75,ic:1}:null,
+  rudel:(b,c)=>c.cat==='gehege'&&c.tags.includes('raubtier')&&!(MERKAUS)?{fa:1.75,fs:1.75,ic:1}:null,
+  fluester:(b,c)=>c.cat==='gehege'&&c.tags.includes('scheu')&&!(MERKAUS)?{fa:1.75,fs:1.75,ic:1}:null,
+  patin:(b,c)=>c.cat==='gehege'&&c.tags.includes('bedroht')&&!(MERKAUS)?{fa:1.75,fs:1.75,ic:1}:null,
   // 0.90a: neue Spezialisten
   zweiraum:spGrpPer('zweiraum'),
   hirtin:(b,c,nb)=>c.cat==='gehege'&&c.tags.includes('beute')?{a:2*cnt(nb,n=>isCat(n,'gehege')&&has(n,'beute'))}:null,

@@ -15,7 +15,7 @@ const L=(...a)=>console.log(...a);const w=dom.window,d=w.document;setTimeout(()=
  T(ev(`!/Raubtier|Beute/.test(fxHtml(CARDS.dingos)+fxHtml(CARDS.fennek)+fxHtml(CARDS.zebras))`),'Keine Merkmal-Texte (Dingo, Fennek, Zebra)');
  T(ev(`(()=>{for(let i=0;i<40;i++){const o=makeOffer(2);if(o.some(k=>/[~^#]/.test(k)||(CARDS[k].hab&&!['wasser','savanne','wueste'].includes(CARDS[k].hab))))return false}return true})()`),'Kartenwahl: nur Wasser/Savanne/Wüste, ohne Prägung');
  T(ev(`JSON.stringify(TUT.z1he.steps.filter(s=>s.only==='wasserfall'||s.only==='bienen').map(s=>s.at))`)==='[["2,-1"],["2,-2"]]','Wasserfall 2,-1 · Bienen 2,-2');
- T(ev(`(()=>{const r=runOf();const b=r.bpCarry||0;const t=earlyReward(2);return true})()`)&&/TUTNOW\?0:left/.test(html),'Kein Früh-geschafft im Tutorial');
+ T(ev(`(()=>{const r=runOf();const b=r.bpCarry||0;const t=earlyReward(2);return true})()`)&&/TUTNOW(\|\|kampAus\('frueh_bonus'\))?\?0:left/.test(html),'Kein Früh-geschafft im Tutorial');
  T(ev(`TUT.z1sosh.steps.some(s=>s.food==='h:savanne'&&s.lock&&s.lock.kind==='sack')`),'Sommer-Shop: Futtersack mit Steppenheu');
  T(ev(`(()=>{const b={key:'otter',cells:[[0,0],[1,0],[2,0]]};return habViol(b,mkIndex([b]))===false})()`),'Keine Fluss-Warnung im Tutorial');
  T(ev(`(()=>{const sc=CARDS.zebras;state.buildings.push({id:999,key:'dingos',cells:[[1,3],[2,3]],lvl:1});const o=strzMarks(sc,mkIndex(state.buildings));state.buildings.pop();return o===''})()`),'Keine Stress-Felder im Tutorial');

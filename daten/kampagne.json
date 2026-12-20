@@ -1,20 +1,25 @@
 {
- "hinweis": "Kampagne (0.9912a). Wird von quelltext/mache.py ins Spiel eingebaut (KAMP_DATEN, Modul 12). Alle Spielertexte der Kampagne stehen hier. Bedingungen von Sternen und Tipps sind Kennungen in STERN_WIRKUNG bzw. TIPP_WIRKUNG (quelltext/src/12-kampagne.js).",
+ "hinweis": "Kampagne (0.9912a, Zoo 2/3 seit 0.9913a). Wird von quelltext/mache.py ins Spiel eingebaut (KAMP_DATEN, Modul 10k). Alle Spielertexte der Kampagne stehen hier. Bedingungen von Sternen und Tipps sind Kennungen in STERN_WIRKUNG bzw. TIPP_WIRKUNG (quelltext/src/10k-kampagne.js).",
  "felder": {
   "akte": "Akte mit ihren Zoos (Reihenfolge = Freischalt-Reihenfolge)",
   "zoos.*.bald": "true = Platzhalter „kommt bald“",
   "zoos.*.gelaende": "karte = Geländeform (gelaende.json), seed = fester Startwert (für alle gleich), gold/krone = Gold-/Kronenfelder (Zoo 1: keine)",
-  "zoos.*.ziele": "Saisonziele Frühling/Sommer/Herbst/Winter (Flussufer 0.9912a: etwa 55 % des Bot-Medians aus tests/kamp9912a.js MEAS=1 SEEDS=6: 5 203 / 43 770 / 134 970 / 284 675)",
+  "zoos.*.ziele": "Saisonziele Frühling/Sommer/Herbst/Winter (Flussufer 0.9912a: etwa 55 % des Bot-Medians aus tests/kamp9912a.js MEAS=1 SEEDS=6: 5 203 / 43 770 / 134 970 / 284 675; Oase/Regenwald 0.9913a aus tests/kamp9913a.js MEAS=1 SEEDS=6, Median Oase 12 644 / 97 145 / 285 200 / 388 811, Regenwald 54 715 / 505 448 / 1 623 426 / 3 696 821)",
   "zoos.*.startdeck": "feste Karten (Erbe wie der Nasenbär und Expeditions-Exoten kommen dazu)",
   "zoos.*.regeln": "einfach = vereinfachte Regeln wie Tutorial Zoo 1 (keine Merkmale/Stress/Bänder/Freundschaften, Lebensraum-Regel nur Savanne, keine Rote Liste, kein Früh-geschafft-Bonus)",
-  "zoos.*.shop": "false = Shop gesperrt (Kasse läuft weiter)",
+  "zoos.*.shop": "false = kein Shop; Liste = offene Shop-Reiter (run Team, umb Umbau & Futter, more Extras), die anderen sind gesperrt (Hinweis texte.shop_akt2)",
   "zoos.*.auflage": "Kennung einer Auflage (rules) oder null",
   "zoos.*.thema": "Lebensräume, deren Karten in der Kartenwahl ×thema_f öfter kommen (null = keine)",
   "zoos.*.sterne": "3 Sterne: id = Kennung in STERN_WIRKUNG, n = Zielzahl",
   "zoos.*.szenen": "Jasper-Häppchen (start, ende)",
-  "zoos.*.gefuehrt": "true = geführter erster und zweiter Bau",
+  "zoos.*.gefuehrt": "true = geführter erster Bau aus gefuehrt; Objekt = eigene Karte/Texte (allein: Feld ohne gleichen Lebensraum daneben, frei: Satz „Bauen Sie, wo Sie mögen“ danach)",
   "belohnungen": "Stern-Schwellen über alle Zoos: karten = Exoten fürs echte Spiel, profil = Profil, spez = Spezialist, bald = noch nicht gebaut",
-  "tipps": "💡 Jasper meldet sich nach dem ersten Mal: id = Kennung in TIPP_WIRKUNG, höchstens einer pro Tag, je Kampagne einmal"
+  "tipps": "💡 Jasper meldet sich nach dem ersten Mal: id = Kennung in TIPP_WIRKUNG, höchstens einer pro Tag, je Kampagne einmal",
+  "regeln_standard": "Regel-Schalter für alle Kampagnen-Zoos (Akt I: alles aus); zoos.*.regeln überschreibt einzelne Schalter. einfach = vereinfachte Regeln wie Tutorial-Zoo 1; merkmale (Show/Ruhe/Trubel, scheu, Stress, Langeweile, Bänder), lebensraum (Lebensraum-Regeln), gold/krone (Gold-/Kronenfelder), ensembles, wuensche, glueck (Glück, Momente, Entdeckungen), zucht, freundschaften, rote_liste, frueh_bonus, ereignisse, winter (Winter-Bedingung)",
+  "zoos.*.shop_gefuehrt": "erster Shop geführt: Bewerbermappe öffnen und einen Bewerber einstellen (einmal je Kampagne)",
+  "zoos.*.expedition": "true/Objekt: nach dem Zoo kann eine Expedition starten (zurueck = Zoo, zu dessen Start sie zurückkehrt, oder akt2)",
+  "zoos.*.erbe": "Kampagnen-Erbe im Startdeck (Nasenbär-Stufe dieses Zoos); Expeditions-Exoten kommen ab dem Rückkehr-Zoo dazu",
+  "nasen": "Nasenbär-Persönlichkeit (Zoo 3): Punkte am Tagesende je Trubel-Nachbar (Show) bzw. Ruhe-/Naturschutz-Nachbar (Scheu); bei n Punkten fest, Karte wird zu show/scheu"
  },
  "thema_f": 1.3,
  "sterne_max": 36,
@@ -114,7 +119,9 @@
      "Versuchen wir es noch einmal? Die Karten kennen Sie ja jetzt."
     ]
    },
-   "expedition": true
+   "expedition": {
+    "zurueck": "regenwald"
+   }
   },
   "oase": {
    "name": "Oase",
@@ -124,7 +131,97 @@
     "wueste",
     "savanne"
    ],
-   "bald": true
+   "gelaende": {
+    "karte": "huegel",
+    "seed": "oase-1",
+    "gold": 3,
+    "krone": true
+   },
+   "ziele": [
+    7000,
+    53400,
+    156900,
+    213800
+   ],
+   "startdeck": [
+    "fennek",
+    "fennek",
+    "kamele",
+    "wuestenigel",
+    "wuestenigel",
+    "skorpione",
+    "erdmaennchen",
+    "zebras",
+    "warzenschweine",
+    "warzenschweine",
+    "beduinen",
+    "bratwurst",
+    "oase",
+    "wasserloch",
+    "eiswagen"
+   ],
+   "erbe": [
+    "nasenbaer2"
+   ],
+   "regeln": {
+    "lebensraum": true,
+    "gold": true,
+    "krone": true
+   },
+   "shop": [
+    "run"
+   ],
+   "shop_gefuehrt": true,
+   "auflage": null,
+   "thema": [
+    "wueste"
+   ],
+   "gefuehrt": {
+    "karte": "wuestenigel",
+    "allein": true,
+    "frei": false,
+    "antippen": "Ein Wüstentier! Tippen Sie auf <b>{karte}</b>.",
+    "feld": "Setzen Sie ihn auf das leuchtende Feld – ganz allein, ohne Wüsten-Nachbarn.",
+    "drehen": "Sehen Sie das <b>×2</b> in der Vorschau? Einzelgänger lieben das. Tippen Sie auf 🔨 <b>Bauen</b>."
+   },
+   "sterne": [
+    {
+     "id": "geschafft",
+     "name": "Zoo geschafft",
+     "text": "Alle vier Jahreszeiten schaffen."
+    },
+    {
+     "id": "mosaik",
+     "name": "Oasen-Mosaik",
+     "text": "Gleichzeitig 3 Wüsten-Gehege als Einzelgänger (×2) und eine Savannen-Herde aus 4 Gehegen.",
+     "n": 3,
+     "herde": 4
+    },
+    {
+     "id": "goldgraeber",
+     "name": "Goldgräber",
+     "text": "Kronenfeld und alle Goldfelder bebaut, dazu 3 Spezialisten im Team.",
+     "n": 3
+    }
+   ],
+   "szenen": {
+    "start": [
+     "Die Oase! Sand, Sonne und ein Brunnen, der seit Jahren nur noch hustet. Hier hat jemand den Zoo sich selbst überlassen.",
+     "In der Wüste gelten andere Regeln: <b>Wüstentiere sind Einzelgänger</b>, die wollen ihre Ruhe. <b>Savannentiere</b> dagegen fühlen sich erst in der <b>Herde</b> richtig wohl. Und <b>Wassergehege</b> mögen es, wenn sie einen <b>Fluss</b> bilden.",
+     "Achten Sie auch auf die <b>goldenen Felder</b> und die <b>Krone</b> im Gelände – da steckt mehr drin, als man denkt.",
+     "Und ab jetzt dürfen wir einkaufen! Nach jeder Jahreszeit öffnet der <b>Zoo-Shop</b>. Ich hätte da ein paar Bewerbungen auf dem Tisch …"
+    ],
+    "ende": [
+     "Die Oase sprudelt wieder! Na gut, der Brunnen tröpfelt. Aber er tröpfelt mit Stolz.",
+     "Ihr Nasenbär ist gewachsen. Er hat heute versucht, einem Kamel die Mütze zu klauen. Das Kamel hatte gar keine Mütze. Ich bin verwirrt.",
+     "Nächster Halt: eine Forschungsstation im Regenwald. Dort braucht man jemanden, der Tiere und Besucher unter einen Hut bekommt."
+    ],
+    "verloren": [
+     "Hm. Der {saison} war zu ruhig, die Oase bleibt vorerst trocken. Sand im Getriebe, wie man hier sagt.",
+     "Versuchen wir es noch einmal? Die Wüste läuft uns nicht weg."
+    ]
+   },
+   "expedition": false
   },
   "regenwald": {
    "name": "Regenwaldstation",
@@ -133,7 +230,101 @@
    "habs": [
     "wald"
    ],
-   "bald": true
+   "gelaende": {
+    "karte": "wiese",
+    "seed": "regenwald-1",
+    "gold": 3,
+    "krone": true
+   },
+   "ziele": [
+    30100,
+    278000,
+    892900,
+    2033300
+   ],
+   "startdeck": [
+    "faultiere",
+    "faultiere",
+    "affen",
+    "affen",
+    "papageien",
+    "papageien",
+    "gorillas",
+    "koalas",
+    "popcorn",
+    "popcorn",
+    "spielplatz",
+    "eiswagen",
+    "cafe",
+    "gruen",
+    "baumschule"
+   ],
+   "erbe": [
+    "nasenbaer3"
+   ],
+   "regeln": {
+    "lebensraum": true,
+    "gold": true,
+    "krone": true,
+    "merkmale": true
+   },
+   "shop": [
+    "run"
+   ],
+   "auflage": "show3",
+   "auflage_jasper": "Höchstens drei Showtiere, sagt die Station – sonst hört hier niemand mehr die Frösche. Mit Trubel daneben werden diese drei aber zu echten Stars.",
+   "thema": [
+    "wald"
+   ],
+   "gefuehrt": false,
+   "nasen": true,
+   "sterne": [
+    {
+     "id": "geschafft",
+     "name": "Zoo geschafft",
+     "text": "Alle vier Jahreszeiten schaffen."
+    },
+    {
+     "id": "publikum",
+     "name": "Publikumsliebling",
+     "text": "3 Showtiere gleichzeitig mit 🎉 Trubel daneben.",
+     "n": 3
+    },
+    {
+     "id": "charakter",
+     "name": "Nasenbär-Charakter",
+     "text": "Die Persönlichkeit des Nasenbären steht vor dem Winter fest (Show oder scheu), und am Ende des Winters ist kein Tier gelangweilt oder gestresst."
+    }
+   ],
+   "szenen": {
+    "start": [
+     "Der Regenwald! Feucht, grün und voller Geräusche, von denen ich hoffe, dass sie von Vögeln stammen.",
+     "Hier werden Sie merken: <b>Tiere haben Persönlichkeit</b>. Manche lieben Publikum und Trubel – <b>Showtiere</b>. Andere sind <b>scheu</b> und wollen Ruhe. Steht das Falsche daneben, sind sie gestresst oder gelangweilt. Neu sind auch die 🎡 <b>Attraktionen</b> wie der Spielplatz – sie wirken vor allem über Trubel.",
+     "Die Station hat eine Auflage: <b>Höchstens drei Showtiere</b> – sonst wird es den Forschern zu laut. Wissenschaft braucht eben auch mal Ruhe.",
+     "Und Ihr Nasenbär ist jetzt alt genug für ein richtiges <b>Waldgehege</b>. Was aus ihm wird – Rampensau oder Mauerblümchen –, hängt davon ab, was Sie neben ihn bauen: 🎉 Trubel macht ihn zum Showtier, 🤫 Ruhe und Naturschutz machen ihn scheu."
+    ],
+    "ende": [
+     "Geschafft! Die Station ist gerettet, die Forscher sind glücklich, und die Besucher …",
+     "… Moment. Was ist das für ein Lärm? Ist das … ein goldenes Golfmobil?",
+     {
+      "wer": "prunk",
+      "t": "„Konstantin von Prunk, sehr erfreut. Direktor des Prunkzoos – Sie haben sicher von mir gehört. Alle haben von mir gehört.“"
+     },
+     {
+      "wer": "prunk",
+      "t": "„Nettes Zoochen haben Sie da. Ich habe übrigens gerade das Grundstück nebenan gekauft. Und das daneben. Und vermutlich auch das, auf dem Sie stehen. Man sieht sich!“"
+     },
+     "Tja. Ich glaube, unser Verbund hat gerade einen Rivalen bekommen. Ziehen Sie sich warm an – im nächsten Akt wird es ernst."
+    ],
+    "verloren": [
+     "Hm. Der {saison} war zu ruhig. Die Faultiere sagen, sie hätten es sowieso nicht eilig gehabt.",
+     "Versuchen wir es noch einmal? Der Regenwald wartet – sehr geduldig."
+    ]
+   },
+   "expedition": {
+    "zurueck": "akt2"
+   },
+   "akt2_hinweis": true
   }
  },
  "sterne_szenen": [
@@ -188,6 +379,46 @@
   {
    "id": "nasenbaer",
    "t": "Ihr Nasenbär hat ein Zuhause! Er braucht keinen Lebensraum und fühlt sich auf jedem freien Feld wohl."
+  },
+  {
+   "id": "herde",
+   "t": "Eine Herde! Ab <b>3 Savannen-Gehegen</b>, die zusammenhängen, gibt es einen Bonus für alle – je größer die Herde, desto besser."
+  },
+  {
+   "id": "wueste_nb",
+   "t": "Oh, zwei Wüsten-Gehege nebeneinander. Die beiden mögen sich nicht: <b>Wüsten-Nachbar ×0,5</b>. Einzelgänger brauchen Abstand."
+  },
+  {
+   "id": "goldkrone",
+   "t": "Ein goldenes Feld! Gebäude auf <b>Gold</b> oder der <b>Krone</b> bringen deutlich mehr. Gut aufheben für ein starkes Gehege."
+  },
+  {
+   "id": "reinheit",
+   "t": "Reinheit! Mehrere <b>verschiedene Arten</b> eines Lebensraums, die zusammenhängen, bringen <b>mehr Natur für den ganzen Zoo</b>."
+  },
+  {
+   "id": "lr_geb",
+   "t": "Diese Karte hat ein Lebensraum-Symbol. Solche Gebäude gibt es nur, wenn ihr <b>Lebensraum im Zoo vorkommt</b>, und sie wirken mit den <b>Gehegen dieses Lebensraums</b> daneben."
+  },
+  {
+   "id": "spez",
+   "t": "Ihr Spezialist arbeitet schon! Spezialisten wirken <b>den ganzen Zoo lang</b> – achten Sie auf ihre Wirkung im Info-Feld."
+  },
+  {
+   "id": "showhand",
+   "t": "Ein <b>Showtier</b>! Es mag 🎉 <b>Trubel</b> daneben – Popcorn, Spielplatz und Co. Ohne Trubel langweilt es sich."
+  },
+  {
+   "id": "baender",
+   "t": "Sehen Sie die farbigen <b>Bänder</b> auf dem Brett? Sie zeigen, wo Trubel, Ruhe oder Raubtiere wirken. So sehen Sie schnell, wer sich wohlfühlt."
+  },
+  {
+   "id": "stress",
+   "t": "Da ist ein Tier <b>gelangweilt oder gestresst</b>. Kein Drama: Sie können <b>umziehen oder abreißen</b> – über das Gebäude im Zoo."
+  },
+  {
+   "id": "nasen_pers",
+   "t": "{nasen}"
   }
  ],
  "expedition": {
@@ -228,7 +459,8 @@
   },
   "abschied": "Unsere Forscher sind bereit! Wohin soll die Reise gehen? Sie kommen in ein, zwei Zoos zurück – hoffentlich mit etwas Seltenem und nicht nur mit Sonnenbrand.",
   "rueckkehr": "Die Forscher sind zurück! Sonnenbrand: ja. Aber sie haben auch etwas mitgebracht: {tier}. Es liegt ab jetzt in Ihrem Startdeck.",
-  "unterwegs": "🧭 unterwegs: {hab}, zurück in {zoo}"
+  "unterwegs": "🧭 unterwegs: {hab}, zurück in {zoo}",
+  "unterwegs_akt2": "🧭 Forscher unterwegs: {hab} · zurück in Akt II"
  },
  "belohnungen": [
   {
@@ -285,8 +517,10 @@
   }
  ],
  "leittier": {
-  "text": "Alle 9 Sterne eines Akts: das Leittier des Akts als Karte im echten Spiel",
-  "bald": true
+  "text": "Alle 9 Sterne in Akt I: Nasenbär (Waldgehege) fürs echte Spiel",
+  "icon": "🦝",
+  "akt": "akt1",
+  "karte": "nasenbaer3"
  },
  "texte": {
   "titel": "🗺️ Kampagne",
@@ -321,6 +555,44 @@
   "jasper": "🧑‍💼 Jasper",
   "neue_bel": "🎁 Neu freigeschaltet: {icon} {text}",
   "beste": "Bestes Ergebnis: {sterne}",
-  "ziel": "Ziel {n}"
+  "ziel": "Ziel {n}",
+  "shop_akt2": "🔒 Umbau, Futter und Extras kommen in Akt II.",
+  "shop_mappe": "Ihr erster Einkauf! Tippen Sie auf 📁 <b>Bewerbermappe</b>.",
+  "shop_einstellen": "Zwei Bewerbungen. Stellen Sie einen von beiden ein – er arbeitet ab jetzt für Sie.",
+  "shop_frei": "Sehr gut! Der Shop gehört jetzt Ihnen.",
+  "akt2_bald": "🎭 Akt II kommt bald – Konstantin von Prunk wartet schon.",
+  "exp_akt2": "zurück in Akt II",
+  "auflage_t": "📜 Auflage der Station",
+  "nasen_info": "🦝 Persönlichkeit",
+  "nasen_fest_show": "🎭 Showtier (fest)",
+  "nasen_fest_scheu": "🙈 scheu (fest)",
+  "leittier_neu": "🦝 Leittier Nasenbär fürs echte Spiel"
+ },
+ "regeln_standard": {
+  "einfach": false,
+  "merkmale": false,
+  "lebensraum": false,
+  "gold": false,
+  "krone": false,
+  "ensembles": false,
+  "wuensche": false,
+  "glueck": false,
+  "zucht": false,
+  "freundschaften": false,
+  "rote_liste": false,
+  "frueh_bonus": false,
+  "ereignisse": false,
+  "winter": false
+ },
+ "sprecher": {
+  "prunk": {
+   "name": "🎩 Konstantin von Prunk",
+   "klasse": "prunk"
+  }
+ },
+ "nasen": {
+  "n": 3,
+  "show": "Ihr Nasenbär hat das Publikum entdeckt. Er posiert jetzt für Fotos. Ich fürchte, er hat ein Lieblingsprofil.",
+  "scheu": "Ihr Nasenbär hat sich für die Ruhe entschieden. Er liest jetzt vermutlich Gedichte. Im Gebüsch. Allein."
  }
 }
