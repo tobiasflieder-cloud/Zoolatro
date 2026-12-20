@@ -80,3 +80,21 @@ Die Freischaltungen sind nur Beispiele. Tobi wählt aus `daten/freischaltungen.j
 **Weitere Ideen (zur Auswahl):** Zoo-Typen mit Sonderregeln (Auffangstation, Safaripark, Nachtzoo, Stadtzoo, Aquarium) · Rätsel-Zoos (feste Hand, festes Gelände, genaues Ziel) · Konkurrent als Punktekurve je Jahreszeit · Tier-Gast (Rettungstier kommt angekündigt) · Leittier, das die Kampagne begleitet · Verzweigung auf der Weltkarte innerhalb eines Akts · Bonus-Zoos über Sterne · Schulklassen-/Besuchertage.
 
 **Bau in Etappen (Vorschlag):** zuerst Grundgerüst (Kampagnen-Menü, Speichern, Kapitelwahl, Sterne, feste Pläne je Zoo, Akt I), dann Aufträge + Krisen (Akt II), dann mehrere Jahre + Erbe (Akt III), dann Konkurrent/Finale (Akt IV).
+
+
+### Entscheidungen Tobi 20.12. (Klick-Fragen)
+- Zusätzlich in den Plan: **Zoo-Typen mit Sonderregeln**, **Konkurrent als Punktekurve**, **Leittier**, **Bonus-Zoos über Sterne**. Nicht übernommen: Rätsel-Zoos, Rettungstier, Wege auf der Weltkarte, Besuchertage.
+- **Lebensraum-Reihenfolge wie vorgeschlagen** (Gebirge Zoo 4, Arktis Zoo 6, großer Zoo je Jahr einer mehr).
+- Nächster Schritt: **Akt I Zoo für Zoo** (Story, Auftrag, Sterne).
+
+### Entwurf Akt I (zum Abstimmen)
+Rahmen: Der Spieler übernimmt mit Jasper den kleinen Verbund „Wildwelt“. Am Ende von Akt I taucht der Konkurrent (Freizeitpark-Konzern) auf.
+
+| Zoo | Ort / Deck | Neu | Story | ★ Pflicht | ★★ | ★★★ |
+|---|---|---|---|---|---|---|
+| 1 | Flussufer, Savanne + Wasser | Bauen, BP, B × N, Nachbarn, Ziel, Kartenwahl; Leittier wählen | Verwaister Zoo wird neu eröffnet | Winter geschafft | Ein Gehege mit 3 Gehege-Nachbarn | Winter mit 150 % des Ziels |
+| 2 | Oase, Wüste + Savanne | Lebensräume (Reinheit, Herde), Gold/Krone, Shop + Spezialisten | Partnerzoo in der Wüste braucht Hilfe | Winter geschafft | 4 Wüsten-Gehege zusammen | Kronenfeld und beide Goldfelder genutzt |
+| 3 | Regenwaldstation, Wald/Dschungel-Deck | Merkmale (Show/Ruhig/Trubel, scheu), Auflage, Umziehen/Abreißen | Forschungsstation; am Ende kauft der Konzern das Nachbargelände | Winter geschafft | 3 Showtiere mit Trubel | Kein gelangweiltes Showtier am Saisonende |
+
+Leittier (Vorschlag): In Zoo 1 eins von drei Jungtieren wählen; es kommt in jedes Startdeck und wird nach jedem Zoo stärker (z. B. +1 B/N oder ein neues Merkmal).
+Jahreszeiten-Aufträge und Krisen erst ab Akt II; in Akt I höchstens ein einzelner Auftrag in Zoo 3 als Vorgeschmack.
