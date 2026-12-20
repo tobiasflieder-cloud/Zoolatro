@@ -1357,6 +1357,16 @@ button.tutglow,.btn.tutglow,button.tutgo,button:disabled.tutglow{opacity:1!impor
 .tutwr{display:flex;gap:10px;align-items:flex-start;background:#fffaf0;color:#1d2a21;border-radius:14px;padding:10px 12px;box-shadow:0 4px 14px #0005}.tutwr .twj{font-size:28px;line-height:1}.tutwr b{display:block;color:#8a5a00}.tutwr p{margin:3px 0 0;font-size:14px;line-height:1.4}
 .wpin.off{opacity:.75;cursor:not-allowed}
 .frostic{pointer-events:none}.frostic circle{fill:#dff4ff;stroke:#5bb8e6;stroke-width:.6}.frostic.pre circle{fill:#12301f;stroke:#9fe0ff}.frostic text{font-size:3.3px;text-anchor:middle;dominant-baseline:central}
+/* 0.9911a: Jasper-Kasten im Stil der Erstmal-Hinweise (Papier, dunkle Schrift, goldener Rand, großes Jasper-Symbol links) */
+.coach,.ghint{background:var(--paper);color:var(--ink);border:0;box-shadow:0 0 0 3px var(--gold),0 8px 24px #0009;padding-left:52px;min-height:52px}.ghint{position:relative}
+.coach::before,.ghint::before{content:'🧑‍💼';position:absolute;left:9px;top:9px;font-size:32px;line-height:1}
+.coach.small::before{font-size:20px;top:5px;left:8px}.coach.small{padding-left:36px;min-height:0;box-shadow:0 0 0 2px var(--gold),0 6px 18px #0008}
+.coach .ch,.ghint .gh1,.coach.task .ch{color:#8a6510}.coach.small .ch{color:var(--ink)}.coach.small .ch b{color:#8a6510}
+.coach .ch button,.coach .cmx{color:#5d6b60}.ghint p,.coach p{color:var(--ink)}.coach .bad{color:#b3261e}
+.coach .tba,.ghint .tba{color:#b85400}.coach .tbs,.ghint .tbs{color:#0b7a70}
+.coach .ctask,.ghint .ctask{background:#e9dfc4;border-radius:8px;padding:5px 8px}
+.modal .ghint{flex-shrink:0}
+body.land .coach{max-height:calc(100% - 66px);overflow-y:auto;overscroll-behavior:contain} /* Querformat: alle Häppchen + Aufgabe passen nicht immer, dann scrollt der Kasten */
 </style>
 
 <div class="app" id="app">

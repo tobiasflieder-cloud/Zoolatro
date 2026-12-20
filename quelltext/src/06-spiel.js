@@ -27,8 +27,10 @@ function withSeed(key,f){if(!key)return f();const R0=Math.random;Math.random=see
 const seedNew=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let o='';for(let i=0;i<6;i++)o+=A[Math.floor(Math.random()*A.length)];return o};
 const seedClean=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,16);
 // Lauf-Protokoll für „📋 Lauf kopieren“
+/* 0.9911a: Lage am Rand im Verlauf – Schlüssel, null = keine Lage; nur bei Läufen mit dem Schalter */
+const lageLog=r=>r&&r.lage?(state.lage&&LAGE[state.lage.key]?state.lage.key:null):undefined,lageTxt=k=>k&&LAGE[k]?LAGE[k].icon+' '+LAGE[k].name:'–';
 function logSeason(ok,fr){try{const r=runOf();if(!r||state.mode!=='camp'||r.tut)return;const T0=seOf(state.season).target;let cu=0;const tg=(state.dayPts||[]).slice(0,state.day+1).map(v=>{cu+=v||0;return T0?Math.round(100*cu/T0):0}); // 0.9902a: Verlauf in % des Saisonziels je Tag
-  (r.log=r.log||[]).push({z:state.zoo||0,s:state.season,p:Math.round(state.seasonScore),t:T0,d:state.day+1,tg,ok:ok?1:0,fr:fr||undefined,rest:state.season===1&&state.fruehRest?state.fruehRest:undefined,m:Math.round(state.money||0),sp:(state.spec||[]).slice(),pg:(state.progs||[]).slice(),w:state.wish&&WISH[state.wish.id]?{t:WISH[state.wish.id].t(state.wish),ok:state.wish.ok?1:0}:null});try{rpSnap(r,ok)}catch(e){console.warn(e)}}catch(e){}}
+  (r.log=r.log||[]).push({z:state.zoo||0,s:state.season,p:Math.round(state.seasonScore),t:T0,d:state.day+1,tg,ok:ok?1:0,fr:fr||undefined,rest:state.season===1&&state.fruehRest?state.fruehRest:undefined,m:Math.round(state.money||0),sp:(state.spec||[]).slice(),pg:(state.progs||[]).slice(),w:state.wish&&WISH[state.wish.id]?{t:WISH[state.wish.id].t(state.wish),ok:state.wish.ok?1:0}:null,lg:lageLog(r)});try{rpSnap(r,ok)}catch(e){console.warn(e)}}catch(e){}}
 // 0.99a: 🔍 Lauf-Rückblick – Schnappschuss am Ende jeder Jahreszeit (auch gescheitert) in run.replay[zoo][season], mit gespeicherter Wertung (nicht später neu rechnen)
 function rpSnap(r,ok){const bs=state.buildings,sc=scoreZoo(bs),Z=state.zl||{},R2=x=>Math.round(x||0),wg=(()=>{try{return wrOn()?wrGoal():null}catch(e){return null}})(),D=state.wrDest;
   const S={o:ok?1:0,p:R2(state.seasonScore),t:R2(seOf(state.season).target),d:state.day+1,m:R2(state.money),dp:(state.dayPts||[]).map(R2),
@@ -36,14 +38,14 @@ function rpSnap(r,ok){const bs=state.buildings,sc=scoreZoo(bs),Z=state.zl||{},R2
     b:bs.map(b=>{const st=sc.steps.find(x=>x.id===b.id),bk=breakdown(b,bs);return[b.key,b.cells.map(c=>c.join(',')).join(' '),b.lvl||1,b.ed||'',b.pr||'',R2(st?st.a:bk.a),R2(st?st.s:bk.s),bk.parts.filter(p=>p.label).map(p=>[p.label,R2(p.a),R2(p.s)])]}),
     x:sc.mults.map(m=>[m.icon||'',m.label,m.ma||0,m.ms||0]),A:sc.A,S:sc.S,
     au:state.rule&&RULES[state.rule.id]?(RULES[state.rule.id].icon||'')+' '+(RULES[state.rule.id].name||state.rule.id):'',
-    wg:wg?[wg.Z.icon+' '+wg.Z.name,wg.n,wg.need,wg.ok?1:0]:null,ws:Z.insp&&INSP[Z.insp]?(INSP[Z.insp].icon||'❄️')+' '+INSP[Z.insp].name:'',
+    wg:wg?[wg.Z.icon+' '+wg.Z.name,wg.n,wg.need,wg.ok?1:0]:null,ws:Z.insp&&INSP[Z.insp]?(INSP[Z.insp].icon||'❄️')+' '+INSP[Z.insp].name:'',lg:r.lage?lageTxt(lageLog(r)):undefined,
     wi:state.wish&&WISH[state.wish.id]?[WISH[state.wish.id].t(state.wish),state.wish.ok?1:0]:null,ev:(state.events||[]).map(e=>evIcon(e)+' '+evName(e)),
     sp:(state.spec||[]).filter(id=>SPEC[id]).map(id=>SPEC[id].icon+' '+SPEC[id].name),pg:[...(state.progs||[]),...(state.ads||[])].map(id=>{const P=PROGS[id]||ADS[id];return P?(P.icon||'')+' '+(P.name||id):String(id)}),
     rg:D?[D.ort||'',D.k&&typeof wrK==='function'&&wrK(D.k)?wrK(D.k).name:'']:null};
   const z=state.zoo||0;r.replay=r.replay||[];(r.replay[z]=r.replay[z]||[])[state.season]=S}
 function logZoo(won){try{const r=runOf();if(!r||state.mode!=='camp'||r.tut)return;const bs=state.buildings,sc=scoreZoo(bs),byId=Object.fromEntries(bs.map(b=>[b.id,b])),cnt0={};for(const b of bs){const k=baseK(b.key);cnt0[k]=(cnt0[k]||0)+1}
   const top=sc.steps.slice().sort((x,y)=>(y.a+y.s)-(x.a+x.s)).slice(0,5).map(x=>{const b=byId[x.id];return b?`${CARDS[b.key].name}${b.lvl>1?' '+ROMAN[b.lvl]:''} ${x.a}B/${x.s}N`:''}).filter(Boolean);
-  (r.zlog=r.zlog||[]).push({z:state.zoo||0,won:won?1:0,pts:Math.round(state.totalScore||0),map:state.map,rule:state.rule&&state.rule.id,insp:state.zl&&state.zl.insp,ih:state.zl&&state.zl.insp==='hab'&&state.zl.inspHabs?state.zl.inspHabs.map(h=>HAB[h]?HAB[h].label:h).join('/'):null, /* 0.88a: wirklich gewerteter Lebensraum */prof:state.zl&&state.zl.prof,A:sc.A,S:sc.S,mult:sc.mults.map(m=>`${m.label} ${m.ma?'×'+mxs(m.ma)+' B':''}${m.ms?'×'+mxs(m.ms)+' N':''}`),built:cnt0,top,deck:deckTotal?deckTotal():null,ml:(state.mileLog||[]).slice(),en:(state.ensLog||[]).slice()})}catch(e){}}
+  (r.zlog=r.zlog||[]).push({lg:lageLog(r),z:state.zoo||0,won:won?1:0,pts:Math.round(state.totalScore||0),map:state.map,rule:state.rule&&state.rule.id,insp:state.zl&&state.zl.insp,ih:state.zl&&state.zl.insp==='hab'&&state.zl.inspHabs?state.zl.inspHabs.map(h=>HAB[h]?HAB[h].label:h).join('/'):null, /* 0.88a: wirklich gewerteter Lebensraum */prof:state.zl&&state.zl.prof,A:sc.A,S:sc.S,mult:sc.mults.map(m=>`${m.label} ${m.ma?'×'+mxs(m.ma)+' B':''}${m.ms?'×'+mxs(m.ms)+' N':''}`),built:cnt0,top,deck:deckTotal?deckTotal():null,ml:(state.mileLog||[]).slice(),en:(state.ensLog||[]).slice()})}catch(e){}}
 // 0.92a: Ensembles fürs Lauf-Protokoll: erstes Auftreten je Zoo (Jahreszeit, Tag) am Tagesende
 function ensLog(){if(!state||!ensOn())return;const r=runOf();if(!r||r.tut)return;const L=state.ensLog=state.ensLog||[];for(const g of ensFind(state.buildings).groups)if(!L.some(x=>x.k===g.key))L.push({k:g.key,s:state.season,d:state.day||0})}
 // 0.51a: Fehlerprotokoll – letzter Fehler in META.lastErr (auch in „Lauf kopieren“), kurze Meldung oben
@@ -57,7 +59,7 @@ function runText(run){const L=[],nm=k=>CARDS[k]?CARDS[k].name:k,sn=i=>SEASONS[i]
   L.push(`Lebensräume: ${(run.habs||[]).map(h=>HAB[h]?HAB[h].label:h).join(', ')} · Deck: ${(DECKS[run.deckId]||{}).name||run.deckId}`);
   L.push(foodOnRun(run)?`Futter: an · Stufen ${Object.keys(run.fdl||{}).filter(h=>run.fdl[h]>0).map(h=>(HAB[h]?HAB[h].label:h)+' '+run.fdl[h]).join(', ')||'-'}${(run.fdlog||[]).length?' · '+run.fdlog.join(' · '):''}`:`Futter: ${run.tut?'-':'aus (Test)'}`);
   L.push(`Zoos geschafft: ${run.zoo} · Punkte gesamt: ${fmt(run.total||0)}`);
-  for(const z of run.zlog||[]){L.push('');L.push(`== Zoo ${z.z+1} ${z.won?'geschafft':'nicht geschafft'} · ${fmt(z.pts)} · ${MAPS[z.map]?MAPS[z.map].name:z.map} · Auflage ${z.rule&&RULES[z.rule]?RULES[z.rule].name||z.rule:'-'} · Winter ${z.insp&&INSP[z.insp]?INSP[z.insp].name:'-'}${z.ih?' ('+z.ih+')':''}`);
+  for(const z of run.zlog||[]){L.push('');L.push(`== Zoo ${z.z+1} ${z.won?'geschafft':'nicht geschafft'} · ${fmt(z.pts)} · ${MAPS[z.map]?MAPS[z.map].name:z.map} · Auflage ${z.rule&&RULES[z.rule]?RULES[z.rule].name||z.rule:'-'} · Winter ${z.insp&&INSP[z.insp]?INSP[z.insp].name:'-'}${z.ih?' ('+z.ih+')':''}${(()=>{if(!run.lage)return'';const k=z.lg!==undefined?z.lg:((run.log||[]).find(x=>x.z===z.z&&x.lg!==undefined)||{}).lg;return k===undefined?'':' · Lage '+lageTxt(k)})()}`);
     for(const s of (run.log||[]).filter(x=>x.z===z.z))L.push(`  ${sn(s.s)}: ${fmt(s.p)} / ${fmt(s.t)} (${Math.round(s.p/s.t*100)} %, ${s.d} Tage${(s.tg||[]).length>1?' · Verlauf '+s.tg.map(x=>x+' %').join(' → '):''})${s.ok?'':s.fr?' · VERFEHLT, '+fmt(s.fr)+' aufs Sommerziel':' GESCHEITERT'}${s.rest?' · davon '+fmt(s.rest)+' aus dem Frühling':''} · Kasse ${s.m} · Team ${s.sp.map(id=>SPEC[id]?SPEC[id].name:id).join(', ')||'-'} · Programme ${s.pg.map(id=>PROGS[id]?PROGS[id].name:id).join(', ')||'-'}${s.w?` · Wunsch: ${s.w.t} ${s.w.ok?'✓':'✗'}`:''}`);
     L.push(`  Endstand: ${z.A} B × ${z.S} N · Multiplikatoren: ${z.mult.join(' · ')||'-'}`);
     L.push(`  Meilensteine: ${(z.ml||[]).map(m=>(MILE[m.t]?MILE[m.t].icon+' '+MILE[m.t].label:m.t)+' ('+sn(m.s)+', Tag '+(m.d+1)+')').join(', ')||'-'}`);
@@ -587,7 +589,9 @@ function zooBoxHtml(rail){const Z=state.zl,R=state.rule&&RULES[state.rule.id],ru
     {const bv=besVielfalt(state.buildings),nm=bv.cat==='attr'?'Attraktions-Vielfalt':'Gastro-Vielfalt',ic=bv.cat==='attr'?'🎡':'🍔';h+=ZD(ic,nm,`🍔 ${bv.e} · 🎡 ${bv.a} Arten`,bv.f>1?fx(bv.f)+' B':'–',bv.f>1?'b':'o',ZTXT.bviel()+`<br>Bei dir: ${bv.e} Gastro-Arten, ${bv.a} Attraktions-Arten${bv.f>1?' · '+fx(bv.f)+' Besucher':` · noch ${BVIEL.ab-bv.n} bis ×${String(BVIEL.f0).replace('.',',')} Besucher`}.`)}
     if(isZ2()){const zu=zuchtNow();h+=ZD('🍼','Zucht',zu.length?zu.map(k=>CARDS[k].name).join(', '):'kein Paar',zu.length?zu.length+' möglich':'–',zu.length?'n':'o',ZTXT.zucht)}
     h+='</div>'}
-  return h+(zlBackOk()?`<div class="tnav" style="justify-content:space-between"><button class="btn sub" id="zlBack">◂ Zurück</button><button class="btn main" id="mClose">Los geht's</button></div>`:`<button class="btn main" id="mClose">Los geht's</button>`)}
+  const go=ZOOAUTO?"Los geht's":'Zurück zum Zoo';return h+(zlBackOk()?`<div class="tnav" style="justify-content:space-between"><button class="btn sub" id="zlBack">◂ Zurück</button><button class="btn main" id="mClose">${go}</button></div>`:`<button class="btn main" id="mClose">${go}</button>`)}
+/* 0.9911a: „Los geht's“ nur, wenn die Zoo-Übersicht beim Zoo-Start von selbst aufging, sonst „Zurück zum Zoo“ */
+let ZOOAUTO=0;
 // ===== 0.93a: 👤 Profil-Fenster (Knopf #btnProf in der Kopfleiste): alles, was den ganzen Lauf gilt. Reiter PROFT: lauf · deck · regeln =====
 let PROFT='lauf';
 const profOn=()=>{try{const r=runOf();return!!(state&&state.mode==='camp'&&state.zl&&r&&!TUTNOW)}catch(e){return false}};

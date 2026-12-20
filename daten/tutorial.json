@@ -462,9 +462,12 @@
   "lost": "Das Saisonziel wurde leider nicht erreicht."
  },
  "texte": {
-  "tag_ende": "Tippen Sie auf 💤, um den Tag zu beenden, und danach auf ▶ für den nächsten Tag.",
+  "tag_ende": "Tippen Sie auf {x:ende}, um den Tag zu beenden, und danach auf ▶ für den nächsten Tag.",
+  "tag_ende_rv": "Tippen Sie auf {x:ende} für den nächsten Tag.",
   "bau_hinweis": "Tippen Sie unten die {N}-Karte an und ziehen Sie sie auf {F}{D}. Dann 🔨 Bauen.",
-  "bau_drehen": " (mit ↻ drehen)"
+  "bau_drehen": " (mit ↻ drehen)",
+  "zwischen_karten": "Wählen Sie neue Karten für Ihr Deck – sie begleiten Sie in den nächsten Zoo. Die erste ist gratis, weitere kosten Taler aus der Zoo-Kasse.",
+  "zwischen_team": "Nach jedem Zoo gibt es eine Bewerbermappe gratis: Stellen Sie einen der Bewerber ein. Spezialisten bleiben den ganzen Lauf in Ihrem Team."
  },
  "weltkarte": [
   [
@@ -623,7 +626,7 @@
         "cT"
        ]
       },
-      "Drücken Sie auf 💤, um den Tag zu beenden."
+      "Tippen Sie auf {x:ende}, um den Tag zu beenden."
      ],
      "only": "-",
      "end": true,
@@ -811,7 +814,7 @@
         "money"
        ]
       },
-      "Tippen Sie auf 💤, um den Tag zu beenden."
+      "Tippen Sie auf {x:ende}, um den Tag zu beenden."
      ],
      "only": "-",
      "end": true,
@@ -1069,7 +1072,7 @@
     },
     {
      "t": [
-      "Tippen Sie auf 💤, um den Sommer abzuschließen."
+      "Tippen Sie auf {x:ende}, um den Sommer abzuschließen."
      ],
      "only": "-",
      "end": true,
@@ -1344,7 +1347,7 @@
      "tag_ende": 1,
      "t": [
       "Neben trubeligen Gastro- und Attraktionsgebäuden gibt es übrigens auch ruhige, und die geben den scheuen Tieren ihren Bonus.",
-      "Tippen Sie auf 💤, um den Tag zu beenden, und danach auf ▶ für den nächsten Tag."
+      "Tippen Sie auf {x:ende}, um den Tag zu beenden, und danach auf ▶ für den nächsten Tag."
      ]
     },
     {
@@ -1380,7 +1383,7 @@
       "Ein Raubtier bekommt {x:revier}, wenn ein Beutetier mit genau einem Feld dazwischen steht, also nah, aber nicht direkt daneben.",
       "Beutetiere wiederum bekommen {x:versteck}, wenn ein Naturschutzgebäude direkt daneben steht, dort können sie sich verstecken.",
       "Sie sehen also, jede Art von Tier hat Möglichkeiten, Boni zu bekommen. Es wirkt jetzt vielleicht etwas erschlagend, aber das lernen Sie schnell.",
-      "Tippen Sie auf 💤, um den Tag zu beenden, und danach auf ▶ für den nächsten Tag."
+      "Tippen Sie auf {x:ende}, um den Tag zu beenden, und danach auf ▶ für den nächsten Tag."
      ]
     },
     {
@@ -1444,7 +1447,7 @@
     },
     {
      "t": [
-      "Tippen Sie auf 💤, um den Frühling abzuschließen."
+      "Tippen Sie auf {x:ende}, um den Frühling abzuschließen."
      ],
      "only": "-",
      "end": true,

@@ -76,7 +76,7 @@ const guideHint=()=>null; // 0.73a: alte Tutorial-Hinweise (GUIDE) und Kapitel z
 function tutKey(st){const key=state.tut.ch+':'+state.tut.i;if(key!==coachKey){coachKey=key;coachPh=st.ph||state.phase;coachMin=false;const s0=tutStep0()||st;tutFit=!!(st.tap&&st.mark)||!!s0.at;/* 0.9910a: bei Bau-Schritten Details zu, Brett so schieben, dass die Zielfelder frei liegen */if(s0.at||s0.up){DET=false;try{detClose()}catch(e){}}}}
 const TUTGEN={...TUT_DATEN.phasen_texte};
 function tutGen(st){tutKey(st);const phG=p=>['play','scoring','review'].includes(p)?'play':p;if(phG(state.phase)===phG(coachPh)||(st.ph&&st.ph===state.phase))return null;return TUTGEN[state.phase]||''}
-const guideHtml=()=>{const h=guideHint(),st=!h&&gRun()&&state&&!screen&&state.tut?tutStep():null;if(st){const g=tutGen(st);if(g!==null)return g?`<div class="ghint"><div class="gh1">🎓 Tutorial</div><p>${g}</p></div>`:''}if(st)return`<div class="ghint"><div class="gh1">🧑‍💼 Jasper</div>${tutText(st)}${tutNav(st,'data-gback="1"','data-gmore="1"',st.btn?`<button class="btn main" data-gstep="1">${st.btn}</button>`:'')}</div>`;return h?`<div class="ghint"><div class="gh1">🎓 Tutorial</div><p>${h.t}</p>${h.go?'':`<button class="btn main" data-gok="${h.id}">Verstanden</button>`}</div>`:''};
+const guideHtml=()=>{const h=guideHint(),st=!h&&gRun()&&state&&!screen&&state.tut?tutStep():null;if(st){const g=tutGen(st);if(g!==null)return g?`<div class="ghint"><div class="gh1">🎓 Tutorial</div><p>${g}</p></div>`:''}if(st)return`<div class="ghint"><div class="gh1">🧑‍💼 Jasper</div>${tutText(st)}${tutTaskP(st)}${tutNav(st,'data-gback="1"','data-gmore="1"',st.btn?`<button class="btn main" data-gstep="1">${st.btn}</button>`:'')}</div>`;return h?`<div class="ghint"><div class="gh1">🎓 Tutorial</div><p>${h.t}</p>${h.go?'':`<button class="btn main" data-gok="${h.id}">Verstanden</button>`}</div>`:''};
 document.addEventListener('click',e=>{const t=e.target&&e.target.closest?e.target:null;if(!t)return;const b=t.closest('[data-gok]'),q=t.closest('[data-gend]'),g=t.closest('[data-gstep]'),gm=t.closest('[data-gmore]'),gb=t.closest('[data-gback]');if(!b&&!q&&!g&&!gm&&!gb)return;const run=gRun();if(!run)return;e.stopPropagation();e.preventDefault();if(gm){tutKAdd(1);Sfx.select();renderAll();return}if(gb){tutKAdd(-1);Sfx.select();renderAll();return}if(g){tutNext();return}
   if(q){Sfx.win();guideEnd(true);return}(run.guide=run.guide||{seen:{}}).seen[b.dataset.gok]=1;Sfx.select();saveMeta();renderAll()},true);
 function startGuide(){META.tutNeu=0;const lm=META.lastMode,ls=META.lastSlot;META.tutPrev=META.active==='tut'?null:META.active;META.slots.tut={name:'Tutorial',created:1,last:1,game:null,perks:{},games:0,ctype:{}};enterCamp('tut',true,'grund','z2',(TUT_DATEN.zoos[0].habs||DEFHABS).slice(),undefined,1);META.lastMode=lm;META.lastSlot=ls;saveMeta()}
@@ -85,7 +85,10 @@ function guideEnd(done){if(done){META.tutDone=META.tutDone||{};META.tutDone.zl=1
 const tutFix=()=>{const st=tutStep();return st&&tutGuided()&&state.phase==='play'?st:null},tutCellsEq=(cells,at)=>cells.map(c=>hk(...c)).sort().join('|')===at.slice().sort().join('|');
 const tutStep0=()=>state&&state.tut&&TUT[state.tut.ch]&&(state.mode==='tut'||gRun())?TUT[state.tut.ch].steps[state.tut.i]:null;
 const tutWide=()=>{try{return document.body.classList.contains('land')}catch(e){return false}};
-const tutChunks=st=>{const t=st&&st.t;return(Array.isArray(t)?t:[t]).filter(x=>x!=null&&x!=='').map(x=>typeof x==='string'?{t:x}:x)};
+// 0.9911a: {x:ende} = Symbol des Tag-Knopfs gerade jetzt (💤 / ▶ / 🏁), erst beim Anzeigen eingesetzt
+const tutEndIc=()=>{try{const rv=state.phase==='review',se=rv&&(state.seasonScore>=seOf(state.season).target||state.day===DAYS-1);return rv?(se?'🏁':'▶'):'💤'}catch(e){return'💤'}};
+const tutEnde=s=>{if(typeof s!=='string')return s;if(s===TUT_DATEN.texte.tag_ende&&state&&state.phase==='review'&&TUT_DATEN.texte.tag_ende_rv)s=TUT_DATEN.texte.tag_ende_rv;return s.includes('{x:ende}')?s.replace(/\{x:ende\}/g,tutEndIc()):s};
+const tutChunks=st=>{const t=st&&st.t;return(Array.isArray(t)?t:[t]).filter(x=>x!=null&&x!=='').map(x=>typeof x==='string'?{t:tutEnde(x)}:Object.assign({},x,{t:tutEnde(x.t)}))};
 const tutK=st=>Math.min((state.tut&&(st&&st._pv?state.tut.pk:state.tut.k))||0,Math.max(0,tutChunks(st).length-1));
 // 0.70a: Pause in der Vorschau (Schritt-Feld pv): liegt die Karte genau auf den Zielfeldern, aber noch nicht gebaut → eigener Text, 🔨 erst nach dem letzten Häppchen
 const tutPvOn=st=>{try{if(!st||!st.pv||!st.at||state.phase!=='play'||state.selected==null||state.hand[state.selected]!==st.only)return false;const c=ghostCells();return!!c&&tutCellsEq(c,st.at)}catch(e){return false}};
@@ -96,6 +99,8 @@ const tutStep=()=>{const st=tutStep0();if(!st)return st;if(tutPvOn(st)){const o=
 // 0.9910a: Besucher (B) orange, Natur (N) türkis wie die Zähler oben – nur „(B)“, „(N)“ und Zahl + B/N, nie Wörter wie „Bauen“ oder „BP“
 const tutBN=t=>typeof t!=='string'?t:t.replace(/\((B|N)\)/g,(m,l)=>`(<b class="tb${l==='B'?'a':'s'}">${l}</b>)`).replace(/((?:[+−-]|×)?\d[\d.,]*) (B und N|B|N)(?![\wäöüÄÖÜß])/g,(m,n,l)=>l==='B und N'?`${n} <b class="tba">B</b> und <b class="tbs">N</b>`:`<b class="tb${l==='B'?'a':'s'}">${n} ${l}</b>`);
 const tutText=st=>{const C=tutChunks(st);if(!C.length)return'';if(tutWide())return C.map(c=>'<p>'+tutBN(c.t)+'</p>').join('');const k=tutK(st);return'<p>'+tutBN(C[k].t)+'</p>'+(C.length>1?`<div class="tdots">${C.map((_,i)=>`<i class="${i<=k?'on':''}"></i>`).join('')}</div>`:'')};
+// 0.9911a: beim letzten Häppchen eines Schritts ohne Weiter-Knopf steht die Aufgabe schon unter dem Text (vor dem Antippen)
+const tutTaskP=(st,w)=>{if(!st||w||st.btn||st._read||tutMore(st))return'';const h=st._pv?'Tippen Sie auf 🔨 Bauen.':st.h;return h?`<p class="ctask">👉 <b>Ihre Aufgabe:</b> ${tutBN(h)}</p>`:''};
 const tutBack=st=>!tutWide()&&tutChunks(st).length>1&&tutK(st)>0; // 0.70a: ◂ Zurück in Häppchen-Texten
 const tutNav=(st,back,more,btn)=>{const b=tutBack(st)?`<button class="btn sub" ${back}>◂ Zurück</button>`:'',m=tutMore(st)?`<button class="btn main" ${more}>Weiter ▸</button>`:btn||'';return(b||m)?`<div class="tnav">${b}${m}</div>`:''}; // 0.71a: Knöpfe immer rechts
 const tutMore=st=>{const C=tutChunks(st);return!tutWide()&&C.length>1&&tutK(st)<C.length-1};
@@ -120,12 +125,14 @@ function tutCardFit(el,co){try{const oc=el.querySelector('.ocard');if(!oc)return
 // 0.9910a: Spotlight – alles abdunkeln außer Jaspers Kasten und den Zielen (Erklär-Häppchen 55 %, Handlungs-Schritte 25 %, dann bleibt alles bedienbar)
 let TDIM=null,tdimT=0;
 function tutDimTargets(){if(!state||!state.tut||!gRun()||modal||screen)return null;const st=tutStep();if(!st)return null;
+  /* 0.9911a: offenes Fenster (Kartenwahl, Shop): Löcher nur für Jasper im Fenster und die Leucht-Ziele darin, kein Loch für den Kasten unter dem Fenster */
+  const ov=$('modalRoot')&&$('modalRoot').querySelector('.overlay');if(ov){const L=[...ov.querySelectorAll('.ghint,.tutglow,.tutgo')];if(!L.length)return null;return{strong:!!st.btn||tutMore(st),els:L,ov:1}}
   const act=!st._read&&!(st._pv&&tutMore(st))&&state.phase==='play'&&!!(st.at||st.up||st.end||st.undo||st.redraw||st.mv||st.ev||st._pv);
   const els=[...document.querySelectorAll('.tutglow,.tutgo,#board polygon.tgo,#tutCard .ocard')].filter(e=>!e.closest('#coach'));
   if(act){const sel=state.selected!=null?document.querySelectorAll('#hand .card')[state.selected]:null;if(sel)els.push(sel);if(state.selected!=null&&$('info'))els.push($('info'))}
   if(!els.length)return null;return{strong:!act,els}}
 function tutDimRender(){let el=$('tutDim');const T=tutDimTargets();if(!T){if(el)el.remove();TDIM=null;return}
-  const W=innerWidth,H=innerHeight,pad=6,hs=[];const co=$('coach');const all=co&&co.offsetHeight?[co,...T.els]:T.els;
+  const W=innerWidth,H=innerHeight,pad=6,hs=[];const co=T.ov?null:$('coach');const all=co&&co.offsetHeight?[co,...T.els]:T.els;
   for(const e of all){try{if(e instanceof SVGPolygonElement&&e.getScreenCTM()){const M=e.getScreenCTM(),pts=[...e.points].map(p=>{const q=p.matrixTransform?p.matrixTransform(M):new DOMPoint(p.x,p.y).matrixTransform(M);return q.x.toFixed(1)+','+q.y.toFixed(1)});hs.push(`<polygon points="${pts.join(' ')}" stroke="#000" stroke-width="8" stroke-linejoin="round"/>`);continue}
     const r=e.getBoundingClientRect();if(r.width<1||r.height<1)continue;hs.push(`<rect x="${(r.left-pad).toFixed(1)}" y="${(r.top-pad).toFixed(1)}" width="${(r.width+2*pad).toFixed(1)}" height="${(r.height+2*pad).toFixed(1)}" rx="12"/>`)}catch(x){}}
   if(!el){el=document.createElementNS('http://www.w3.org/2000/svg','svg');el.id='tutDim';document.body.appendChild(el)}
@@ -135,7 +142,7 @@ function tutDimRender(){let el=$('tutDim');const T=tutDimTargets();if(!T){if(el)
 // Erklär-Häppchen: Antippen der dunklen Fläche bewirkt nichts (Jasper, große Karte und die hellen Ziele bleiben bedienbar)
 ['pointerdown','click'].forEach(ev=>document.addEventListener(ev,e=>{try{if(!TDIM||!TDIM.strong||!$('tutDim'))return;const t=e.target;if(!t||!t.closest||t.closest('#coach,#tutCard,.modal,.overlay,#hintBox,.bigpop'))return;
   const x=e.clientX,y=e.clientY;for(const el of document.querySelectorAll('.tutglow,.tutgo')){const r=el.getBoundingClientRect();if(x>=r.left-6&&x<=r.right+6&&y>=r.top-6&&y<=r.bottom+6)return}e.stopPropagation();e.preventDefault()}catch(x){}},true));
-try{addEventListener('resize',()=>{try{tutDimRender()}catch(e){}});setInterval(()=>{try{if(state&&state.tut||$('tutDim'))tutDimRender()}catch(e){}},300)}catch(e){}
+try{addEventListener('resize',()=>{try{tutDimRender()}catch(e){}});document.addEventListener('scroll',()=>{try{if($('tutDim'))tutDimRender()}catch(e){}},true);setInterval(()=>{try{if(state&&state.tut||$('tutDim'))tutDimRender()}catch(e){}},300)}catch(e){}
 // ===== 0.9903a: Tutorial-Weltreise =====
 // fester Plan eines geführten Zoos (wie rollPlan1 ihn liefert)
 function tutPlan(z){const P=TUT_DATEN.zoos[z],cells=P.felder==='sechseck5'?hexDisc(5):P.felder.map(k=>k.split(',').map(Number));
@@ -175,7 +182,8 @@ function renderCoach(){const gr0=state&&gRun();if(gr0)tutChapter();
   else{const small=!st._pv&&!w&&((!st.btn&&(state.selected!=null||state.moving!=null||state.phase==='scoring'))||(coachMin&&!st.btn)),task=small&&!coachMin&&!!st.h;c.classList.toggle('small',small&&!task);c.classList.toggle('task',task);
   /* 0.9910a: die Aufgabe steht im gleichen Jasper-Kasten (einklappen nur auf Wunsch) */
   c.innerHTML=task?`<div class="ch"><span>👉 Ihre Aufgabe</span><span><button data-cmin="1" class="cmb">▾ einklappen</button></span></div><p>${tutBN(st.h)}</p>`:small?`<div class="ch" data-cmin="1"><span>Schritt ${state.tut.i+1}/${T.steps.length}${st.h?' · <b>'+tutBN(st.h)+'</b>':''}</span><span class="cmx">▴ aufklappen</span></div>`
-    :`<div class="ch"><span>${gRun()?'🧑‍💼 Jasper · '+T.name:'Kapitel '+state.tut.ch+' · '+T.name}</span><span><button data-cmin="1" class="cmb">▾ einklappen</button></span></div>${tutText(st)}${w?`<p class="bad">${w}</p>`:''}${tutNav(st,'id="tutBack"','id="tutMore"',st.btn?`<button class="btn main" id="tutBtn">${st.btn}</button>`:'')}`;
+    :`<div class="ch"><span>${gRun()?'🧑‍💼 Jasper · '+T.name:'Kapitel '+state.tut.ch+' · '+T.name}</span><span><button data-cmin="1" class="cmb">▾ einklappen</button></span></div>${tutText(st)}${tutTaskP(st,w)}${w?`<p class="bad">${w}</p>`:''}${tutNav(st,'id="tutBack"','id="tutMore"',st.btn?`<button class="btn main" id="tutBtn">${st.btn}</button>`:'')}`;
+  {const sg=state.tut.ch+':'+state.tut.i+':'+tutK(st)+':'+(c.classList.contains('task')?1:0);if(c.dataset.sg!==sg){c.dataset.sg=sg;c.scrollTop=0}} /* 0.9911a: neuer Text beginnt oben (Querformat scrollt) */
   if(st.arot&&!st._read&&state.phase==='play'&&state.selected!=null&&state.hand[state.selected]===st.only&&state.tut.ar!==state.tut.i){const r0=tutRotFor(st.only,st.at);if(r0!=null){state.tut.ar=state.tut.i;if(state.rot!==r0){state.rot=r0;setTimeout(()=>{try{render()}catch(e){}},0)}}}}
   document.querySelectorAll('#hand .card').forEach((el,i)=>{const k=state.hand[i];el.classList.toggle('tutgo',!!st.only&&k===st.only&&state.selected!==i);el.classList.toggle('tutno',!!st.only&&k!==st.only)});
   $('btnEnd').classList.toggle('tutgo',!!st.end&&(state.phase==='play'||state.phase==='review'));$('btnRot').classList.toggle('tutgo',!!st.rot&&state.selected!=null);$('btnUndo').classList.toggle('tutgo',!!st.undo);document.querySelectorAll('.tutglow').forEach(e=>e.classList.remove('tutglow'));tutGlowAll(st).forEach(id=>{const L=id[0]==='~'?[...document.querySelectorAll('#info .mkc,#info li')].filter(e=>(e.title+' '+e.textContent).includes(id.slice(1))):/^[#.\[]/.test(id)?document.querySelectorAll(id):[$(id)];L.forEach(e=>{if(e)e.classList.add('tutglow')})});$('btnRedraw').classList.toggle('tutgo',!!st.redraw);

@@ -92,7 +92,7 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
 - GitHub Pages: Die Veröffentlichung („pages build and deployment“) kann auf GitHubs Seite mit `startup_failure` scheitern oder in der Warteschlange hängen
   (so bei 0.78a). Dann Lauf abbrechen und mit dem nächsten echten Commit neu auslösen; Stand prüfen über die Actions-Liste.
 
-## 6. Liste fürs nächste Bauen (wird 0.9911a) – erst bauen, wenn Tobi „bauen“ sagt
+## 6. Liste fürs nächste Bauen (wird 0.9912a) – erst bauen, wenn Tobi „bauen“ sagt
 
 **Rest Englisch Schritt 1 (aus 0.9908a, noch nicht ausgelagert):** Spielertexte, die noch im Code stehen: Modul 07 `infoHtml`/`renderModal`-Fenster und Vorschau-Texte, Modul 08 Shop/Menü (außer `HINTS`), Modul 11 Bildschirme und die 13 Glossar-Zeilen mit eingesetzten Werten (`r(…,\`…\`)`), Modul 10 nur Tutorial-Menü erledigt. Weg: nach `daten/texte_de.json` (Abschnitte `ui`, `fenster`, `shop`, `menue`), im Code `tx(…)`; `bash tests/textvergleich.sh` muss gleich bleiben.
 
@@ -110,6 +110,8 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
 **Bewerbermappe nur 2 Bewerber (Tobi 20.12., Zoolatro-Modus)** – **beauftragt** ([Auftrag 0.9911a](docs/auftraege/0.9911a-tutorial-schliff-mappe-lage-verlauf.md)). Heute 3 (bzw. 4 mit Ausbau „mappe“): Shop-Mappe und Profi-Mappe `rollSpecs(runAus('mappe')?4:3…)` (Modul 07, 4 Stellen), Gratis-Mappe nach dem Zoo `rollSpecs(3)` (Modul 11 Z. 79, Wiederherstellung Modul 09 Z. 23). Vorschlag: überall 2 (mit Ausbau 3); Regelbrecher ersetzt weiter den letzten Platz (`z2Rb`). Texte anpassen: Shop-Karten (Modul 07 Z. 824/827), Gratis-Mappe „Wähle 1 von 3“ (Modul 11 Z. 50), Regeln (Modul 08 Z. 325), Glossar `regelbrecher` („einer der drei Bewerber“), Ausbau-Text `AUSBAU.mappe`. **Tobi 20.12.: gilt für alle Mappen** (Shop, Profi-Mappe, Gratis-Mappe nach dem Zoo); Profi-Mappe behält „mind. 1 selten/legendär“. Tutorial-Mappe (Zoo 1 Sommer, feste Bewerber?) beim Bauen prüfen und gleich behandeln.
 
 **Tutorial als Mini-Kampagne (Chat 20.12.)** – Plan [`docs/plan/tutorial-kampagne.md`](docs/plan/tutorial-kampagne.md), **noch kein Bauauftrag.** Stand 20.12.: **eigener Kampagnen-Modus mit 12 Zoos in 4 Akten**, heutiges Tutorial bleibt vorerst. Gewollt: Jahreszeiten-Aufträge (Kartograph), Sterne mit Freischaltungen, mehrere Jahre je Zoo, Erbe, Konkurrent, Krisen, wechselnde Decks je Zoo, Speichern + Kapitelwahl. Dazu (Klick-Fragen 20.12.): Zoo-Typen mit Sonderregeln, Konkurrent als Punktekurve, Leittier, Bonus-Zoos über Sterne; Lebensraum-Reihenfolge wie im Plan. Gerade in Arbeit: Entwurf Akt I (Zoo 1–3).
+
+**Nach 0.9911a beobachten:** Jasper-Kasten im Papier-Look am Handy (hoch/quer, Lesbarkeit B/N), Mappen mit 2 Bewerbern (zu knapp? Personalbüro attraktiv genug?), Spotlight in Shop/Kartenwahl.
 
 **Nach 0.9910a beobachten:** Tutorial-Spotlight am Handy (Stärke 55 %/25 %, wird etwas verdeckt?), Aufgaben-Kasten (verdeckt er Zielfelder bei großen Gehegen?), Querformat-Tutorial mit Spotlight (nur kurz angesehen).
 
@@ -157,6 +159,9 @@ Feedback per Online-Formular (vor Veröffentlichung, mit Datenschutz-Hinweis) ·
 am 1. Wintertag werden 2 zufällige Tiere ausgewildert (Gehege und Karte weg); Bauverbot für Gastro, Attraktionen oder Naturschutz.
 
 ## 7. Erledigt (zuletzt)
+
+- **0.9911a** ([Auftrag](docs/auftraege/0.9911a-tutorial-schliff-mappe-lage-verlauf.md), Regeln `docs/regeln.md` 40): `tutTaskP` (Aufgabe beim letzten Häppchen), `tutEnde`/`tutEndIc` (`{x:ende}`, `texte.tag_ende_rv`), Spotlight mit `.overlay` (kein `#coach`-Loch), `hintOk` im Tutorial aus, Jasper nach Zoo 1 (`zwischen_karten`/`zwischen_team`), `ZOOAUTO`, Jasper-Kasten im Papier-Look;
+  `mappeN()` 2/3 Bewerber überall; `lageLog`/`lageTxt` in `logSeason`/`logZoo`/`rpSnap`, `runText`, Rückblick; Hinweis-Texte `wish`/`show`/`jagd`/`habr`/`mile`. Test neu `jsd9911a.js`, `quer.js` Schritt 24 (Bilder `build/quer-jasper-*.png`).
 
 - **0.9910a** ([Auftrag](docs/auftraege/0.9910a-tutorial-feedback-spotlight.md), Regeln `docs/regeln.md` 39): Spotlight `#tutDim` (`tutDimTargets`/`tutDimRender`, Klick-Abfänger), Aufgabe im Jasper-Kasten (`#coach.task`), `bau_hinweis` mit `{F}`, `DET` zu bei Bau-Schritten, `fitUnderInfo` mit `at`-Feldern; `tutBN`, `tutX` `{w:…}`, Glow `~Text`;
   Warzenschweine-Karte groß, Zebras/Bratwurst/Giraffen-Texte; `ownLbl`/`hbBadge`/`natIc`, `bmkGain(…,lbl)`, `.info.paper` 40vh; Texte `scheu`, Bratwurst „🌾 Savannen-Gehege“. Tests: neu `jsd9910a.js`, `quer.js` Schritt 23 (Bilder `build/quer-spot-*.png`).

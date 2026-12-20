@@ -326,4 +326,17 @@ async function bisUebersicht(p,wo,seen){for(const re of[/^Spielen/,/Neuer Zoo/,/
   const e=await p2.evaluate(()=>{const I=document.getElementById('info').getBoundingClientRect();return{h:Math.round(I.height),max:Math.round(innerHeight*.4)+2,det:DET}});
   T(e.det&&e.h<=e.max,`${wo}: Info-Feld mit Details (Elefant) höchstens 40 % hoch (${e.h} von ${e.max} px)`);await p2.screenshot({path:img('elefant')});
   if(p2._errs.length)T(false,`${wo}: Seitenfehler (0.9910a Elefant): ${p2._errs.slice(0,3).join(' | ')}`);await p2.close()}
+ // 24) 0.9911a: Jasper im Hinweis-Look, Aufgabe vor dem Antippen, Spotlight im Shop (kein Loch für den Kasten unter dem Fenster), Querformat; Bilder build/quer-jasper-*.png
+ for(const[vp,wo]of[[{width:360,height:740},'360×740'],[{width:900,height:420},'900×420']]){const p=await seite(b,vp),img=n=>require('path').join(__dirname,'..','build','quer-jasper-'+n+'-'+vp.width+'.png');
+  await p.evaluate(()=>{META.noHints=1;screen='tut';screenArg={};renderAll()});await klick(p,'[data-tutch]');await p.waitForTimeout(300);await p.evaluate(()=>document.querySelector('[data-wrgo]').dispatchEvent(new MouseEvent('click',{bubbles:true})));await p.waitForTimeout(600);
+  for(let i=0;i<14&&await p.evaluate(()=>tutStep0().only!=='warzenschweine');i++){if(!await klick(p,'#tutMore')&&!await klick(p,'#tutBtn'))break;await p.waitForTimeout(150)}
+  for(let i=0;i<8&&await klick(p,'#tutMore');i++)await p.waitForTimeout(150);await p.waitForTimeout(400);
+  const a=await p.evaluate(()=>{const c=document.getElementById('coach'),t=c.querySelector('.ctask'),cs=getComputedStyle(c),r=c.getBoundingClientRect();return{task:!!t&&/Ihre Aufgabe/.test(t.textContent),bg:cs.backgroundColor,col:cs.color,in:r.top>=0&&r.bottom<=innerHeight,ic:getComputedStyle(c,'::before').content}});
+  T(a.task&&/244, 239, 225/.test(a.bg)&&/29, 42, 33/.test(a.col)&&a.in&&/🧑/.test(a.ic),`${wo}: Jasper im Papier-Look mit Aufgabe vor dem Antippen (${JSON.stringify(a)})`);await p.screenshot({path:img('aufgabe')});
+  await p.evaluate(()=>{const r=runOf();r.guide.ch.z1fr=1;state.tut=null;state.selected=null;state.preview=null;openShop();renderAll()});await p.waitForTimeout(700);
+  const s=await p.evaluate(()=>{const g=document.querySelector('#modalRoot .ghint'),D=document.getElementById('tutDim'),co=document.getElementById('coach').getBoundingClientRect(),T0=tutDimTargets();
+    const holes=D?[...D.querySelectorAll('mask g rect')].map(e=>({x:+e.getAttribute('x'),y:+e.getAttribute('y'),w:+e.getAttribute('width'),h:+e.getAttribute('height')})):[],inH=(x,y)=>holes.some(h=>x>=h.x&&x<=h.x+h.w&&y>=h.y&&y<=h.y+h.h);
+    const gr=g&&g.getBoundingClientRect();return{ch:state.tut&&state.tut.ch,g:!!g,dim:!!D,ov:!!(T0&&T0.ov),gHole:!!gr&&inH(gr.left+gr.width/2,gr.top+Math.min(20,gr.height/2)),coHole:!T0||T0.els.includes(document.getElementById('coach'))||holes.length!==T0.els.length,gbg:g?getComputedStyle(g).backgroundColor:''}});
+  T(s.g&&s.dim&&s.ov&&s.gHole&&!s.coHole&&/244, 239, 225/.test(s.gbg),`${wo}: Shop im Tutorial: Jasper im Fenster hell, kein Loch für den Kasten (${JSON.stringify(s)})`);await p.screenshot({path:img('shop')});
+  if(p._errs.length)T(false,`${wo}: Seitenfehler (0.9911a): ${p._errs.slice(0,3).join(' | ')}`);await p.close()}
 }catch(e){L('EXC',e.stack)}await b.close();process.exit(0)})();

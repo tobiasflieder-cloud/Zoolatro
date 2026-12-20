@@ -5,6 +5,17 @@ Neueste Version oben. Nach 0.96 hat die Zählung neu begonnen: Auf 0.96 folgt 0.
 
 ---
 
+## 0.9911a · 20.12.2026 · Tutorial-Schliff, Mappen mit 2 Bewerbern
+- Tutorial: Jasper zeigt die Aufgabe („👉 Ihre Aufgabe: …“) schon beim letzten Häppchen, bevor man eine Karte antippt.
+- Tutorial: Shop und Kartenwahl werden richtig abgedunkelt (Jasper im Fenster bleibt hell, kein heller Kasten mitten im Shop).
+- Tutorial: Jasper nennt das Symbol, das der Tag-Knopf gerade zeigt (💤, ▶ oder 🏁).
+- Tutorial: keine Erstmal-Hinweise mehr – sie kommen im ersten echten Zoo. Nach Zoo 1 erklärt Jasper kurz „Karten & Deck“ und „Team“.
+- Jaspers Kasten sieht aus wie die Hinweise: Papier, dunkle Schrift, goldener Rand, großes 🧑‍💼 links.
+- Zoo-Übersicht: „Los geht’s“ nur beim Zoo-Start, sonst „Zurück zum Zoo“.
+- Hinweise überarbeitet: Besucherwünsche (nur Sommer), Showtiere (×1,4 je Trubel, höchstens ×2,25), Raubtier-Revier (×1,4 je Beutetier), Lebensraum-Regeln (im Profil-Knopf), Meilenstein.
+- Bewerbermappen (Shop, Profi, gratis nach dem Zoo) zeigen 2 Bewerber, mit Personalbüro 3.
+- 🧪 Lage am Rand: Im Verlauf („· Lage 🛣️ Autobahn“ bzw. „· Lage –“) und im Rückblick steht, ob eine Lage kam.
+
 ## 0.9910a · 15.12.2026 · Tutorial deutlicher
 
 - 🎓 Tutorial: Jasper hebt Dinge deutlicher hervor – der Rest wird abgedunkelt (beim Erklären stark, beim Bauen nur leicht).
