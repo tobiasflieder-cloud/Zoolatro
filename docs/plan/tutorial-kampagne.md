@@ -152,3 +152,18 @@ Neuer Vorschlag:
 - Zoo 1 ★★ **Treffpunkt:** ein Gastro-Gebäude mit 4 verschiedenen Tierarten als Nachbarn (Alternative: an einem Tag Besucher und Natur beide mindestens 50).
 - Zoo 2 ★★ **Oasen-Mosaik:** gleichzeitig 3 Wüsten-Gehege als Einzelgänger (×2) und eine Savannen-Herde aus 4 Gehegen.
 - **Tobi 20.12.: Zoo 1 ★★ = „Treffpunkt“** (Gastro-Gebäude mit 4 verschiedenen Tierarten als Nachbarn). Zoo 2 ★★ „Oasen-Mosaik“ ohne Widerspruch übernommen.
+
+
+### Fragen Tobi 20.12.: Kartenwahl je Szenario, Meta-Aufgabe (Vorschlag)
+**Kartenwahl ans Szenario anpassen: ja, gewichtet statt ausschließlich.**
+- Jeder Zoo hat ein Thema (z. B. Show: Showtiere + 🎉 Trubel-Gebäude). In der Kartenwahl nach dem Bauen ist **mindestens 1 von 3 Karten thematisch**, die anderen gewichtet (etwa doppelt so oft Themenkarten), damit man nicht nur „das Richtige“ vorgesetzt bekommt.
+- Dasselbe für den Shop (Bewerber passend zum Thema öfter) und das Startdeck je Zoo.
+- Akt I eher stark gesteuert (lernen), ab Akt III fast normal (Können zeigen).
+
+**Meta-Aufgabe zwischen den Zoos: ja, als „Verbund-Zentrale“** (ersetzt/enthält das Erbe):
+- Währung **🏛️ Ansehen**: aus Sternen und Punkten über dem Ziel.
+- Drei Bereiche:
+  - **🔬 Forschung:** kleiner Baum mit dauerhaften Kampagnen-Vorteilen (z. B. +1 Handkarte in Akt III, Leittier-Fähigkeit früher, Krisen eine Jahreszeit früher sichtbar).
+  - **🧭 Expedition:** Forscher vor einem Zoo losschicken; kommt nach 1–2 Zoos zurück mit einem neuen Tier (Karte nur in der Kampagne) oder einem Fundstück. Verzögerte Belohnung = Entscheidung.
+  - **🤝 Kooperationen:** geschaffte Zoos werden Partner und liefern je Zoo einen kleinen Bonus (Oase: Wüsten-Karte im Startdeck; Regenwald: 1× Futter). Prunk wirbt Partner ab, wenn man gegen seine Kurve verliert.
+- Bewusst klein halten (je Besuch 1–2 Entscheidungen), damit es nicht vom Zoo-Bauen ablenkt.
