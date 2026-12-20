@@ -32,7 +32,7 @@ const L=(...a)=>console.log(...a);const w=dom.window,d=w.document;setTimeout(()=
  T(dm==='1,0,1',`Abreißen: weg (Karte nicht zurück ins Deck, seit 0.94), 1 BP (${dm})`);
  ev(`state.info=state.buildings[0].id;render()`);T(d.getElementById('btnDem').style.display==='grid'&&/Abreißen/.test(d.getElementById('btnDem').title),'Gebäude angetippt: 💥-Knopf „Abreißen“ (statt Text im Info-Kasten)');
  // Spezialisten-Gewichte 8/2/1
- const sw=ev(`(()=>{let c={1:0,2:0,3:0};for(let i=0;i<600;i++)for(const id of rollSpecs(3))c[SPEC[id].tier]++;const t=c[1]+c[2]+c[3];return c[1]/t})()`);T(sw>.55,'Spezialisten meist gewöhnlich: '+(sw*100).toFixed(0)+' %');
+ const sw=ev(`(()=>{let c={1:0,2:0,3:0};for(let i=0;i<600;i++)for(const id of rollSpecs(3))c[SPEC[id].tier]++;const t=c[1]+c[2]+c[3];return c[1]/t})()`);T(sw>.5/* 0.9912a: „meist“ = über die Hälfte; erwartet etwa 57 %, 600 Ziehungen streuen ±2 % */,'Spezialisten meist gewöhnlich: '+(sw*100).toFixed(0)+' %');
  // Winter
  T(ev(`!INSP.einmal&&['heiz','ruhe','inventur','glatteis','wenig','chaos','futter'].every(k=>INSP[k]&&INSP[k].name)`),'Winter: Artenzählung weg, 7 neue Bedingungen');
  ev(`(()=>{state.zl.insp='klein';state.zl.hard=true;state.season=3;syncCtx()})()`);

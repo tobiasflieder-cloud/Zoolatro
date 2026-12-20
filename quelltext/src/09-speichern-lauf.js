@@ -24,17 +24,17 @@ function enterCamp(i,fresh,deckId,zl,habs,prof,stage){META.active=i;META.lastSlo
   if(run.game&&restoreGame(run.game)){run.game=state;screen=null;modal=null;saveMeta();renderAll();return}
   if(run.wr&&!(run.plan&&run.plan.zoo===run.zoo)){run.reward={step:'wr',first:run.zoo===0?1:undefined};wrRollOpts(run);state=null;modal=null;screen='creward';screenArg=run.reward;saveMeta();renderAll();return} // 0.85a: Kontinent-Wahl vor Zoo 1
   startZoo()}
-function startZoo(){const sl=activeSlot(),run=sl.run;if(run&&run.tut)try{tutHabs(run)}catch(e){console.warn(e)}if(run&&(run.spec||[]).includes('floss')&&!run.flossGot){run.flossGot=1;for(let i=0;i<6;i++)run.deck.push('flossteil')}mapRoll(run);const cf=cfOf(run),pl=run.plan&&run.plan.zoo===run.zoo&&Array.isArray(run.plan.cells)?run.plan:null,ev0=pl?pl.ev:(run.reward&&run.reward.ev);run.reward=null;run.plan=null;applyRun(run);modal=null;
+function startZoo(){const sl=activeSlot(),run=sl.run;if(run&&run.tut&&!run.kamp)try{tutHabs(run)}catch(e){console.warn(e)}if(run&&(run.spec||[]).includes('floss')&&!run.flossGot){run.flossGot=1;for(let i=0;i<6;i++)run.deck.push('flossteil')}mapRoll(run);const cf=cfOf(run),pl=run.plan&&run.plan.zoo===run.zoo&&Array.isArray(run.plan.cells)?run.plan:null,ev0=pl?pl.ev:(run.reward&&run.reward.ev);run.reward=null;run.plan=null;applyRun(run);modal=null;
   const zl0={prof:null,opts:null,fix:false,gold:[],crown:null,insp:null,ban:null,tv:false,tvNext:false,edq:{},grow:Object.fromEntries(Object.entries(run.grow||{}).filter(([k])=>!/^z_(wald|wasser|wueste|savanne|arktis|gebirge)$/.test(k)))};
   if(pl&&run.zl)Object.assign(zl0,{prof:pl.prof||run.prof||null,opts:pl.opts,gold:pl.gold,crown:pl.crown,insp:pl.insp||(pl.inspOpts&&pl.inspOpts[0]),inspOpts:undefined,ban:null});
   if(run.zl)zl0.prof=run.prof||NOPROF;
-  GENHABS=run.habs||null;const gm=pl?{cells:pl.cells,terr:new Map(pl.terr)}:genMap(cf.map,Math.random,cf.rocks);GENHABS=null;newGame(cf.map,gm,{deck:run.deck,events:ev0,plan:!!pl,state:Object.assign({north:pl&&pl.north||undefined,mode:'camp',money:10,habs:run.habs||null,zoo:run.zoo,tmult:run.zl?ZLMULT(run.zoo):cf.mult,spec:(run.spec||[]).slice(),stats:run.stats||newStats()},run.zl?Object.assign({zl:zl0},pl?(pl.rule?{rule:pl.rule,infoProg:'rule',ruleIntro:1}:{}):!run.tut?{rule:{id:(SEEN=seenOf(run,run.zoo),ruleRoll(cf.map))},ruleIntro:1}:{}):{})});SEEN={r:new Set(),i:new Set()};if(run.zl&&!run.tut)noteOffered(run);if(run.tut)tutZooStart(run);lageRoll(run);if(run.wr&&!(run.tut&&!run.zoo))try{wrArrive(run)}catch(e){console.warn(e)}if((!run.zl||state.zl.prof)&&!(run.tut&&run.zoo<2)){modal='zoo';ZRULES=0;ZOOAUTO=1}saveMeta();renderAll()}
+  GENHABS=run.habs||null;const gm=pl?{cells:pl.cells,terr:new Map(pl.terr)}:genMap(cf.map,Math.random,cf.rocks);GENHABS=null;newGame(cf.map,gm,{deck:run.deck,events:ev0,plan:!!pl,state:Object.assign({north:pl&&pl.north||undefined,mode:'camp',money:10,habs:run.habs||null,zoo:run.zoo,tmult:run.zl?ZLMULT(run.zoo):cf.mult,spec:(run.spec||[]).slice(),stats:run.stats||newStats()},run.zl?Object.assign({zl:zl0},pl?(pl.rule?{rule:pl.rule,infoProg:'rule',ruleIntro:1}:{}):!run.tut?{rule:{id:(SEEN=seenOf(run,run.zoo),ruleRoll(cf.map))},ruleIntro:1}:{}):{})});SEEN={r:new Set(),i:new Set()};if(run.zl&&!run.tut)noteOffered(run);if(run.kamp)kampZooStart(run);else if(run.tut)tutZooStart(run);lageRoll(run);if(run.wr&&!(run.tut&&!run.zoo))try{wrArrive(run)}catch(e){console.warn(e)}if((!run.zl||state.zl.prof)&&!(run.tut&&run.zoo<2)){modal='zoo';ZRULES=0;ZOOAUTO=1}saveMeta();renderAll()}
 const UNLOCK_DECK=JSON.parse(JSON.stringify(PROFIL_DATEN.freischalten)); // Godot-Vorbereitung 2b: daten/profile.json
 function cuOf(sl){if(!sl.cu){sl.ulv=ULV;const c=sl.ctype||{};sl.cu={wB:0,eB:0,aB:Math.round(c.attr||0),sN:Math.round(c.schutz||0),wald:0,day:0,sav:0,open:Object.keys(DECKS).filter(id=>DECKS[id].type&&(c[DECKS[id].type]||0)>=DECKGOAL)}}return sl.cu}
 // ab 0.66: Decks sind erst offen, wenn sie freigeschaltet wurden (höchstens eine Freischaltung je geschafftem Zoo); alte Spielstände behalten, was schon offen war
 const ULV=2,OLDGOAL={dschungel:7,oase:70000,steppe:20};
 function ulMig(sl){const cu=sl.cu;if(!cu||sl.ulv===ULV)return;for(const id in UNLOCK_DECK){const U=UNLOCK_DECK[id];if(!cu.open.includes(id)&&(cu[U.k]||0)>=(OLDGOAL[id]||U.goal))cu.open.push(id)}sl.ulv=ULV}
-const deckOpen=(sl,id)=>{if(!DECKS[id].type||DECKS[id].free)return true;const cu=cuOf(sl);ulMig(sl);return cu.open.includes(id)||!!(sl.fs&&sl.fs['d:'+id])};
+const deckOpen=(sl,id)=>{if(!DECKS[id].type||DECKS[id].free)return true;const cu=cuOf(sl);ulMig(sl);return cu.open.includes(id)||!!(sl.fs&&sl.fs['d:'+id])||kampRw('p:'+id)}; /* 0.9912a: auch über Kampagnen-Sterne */
 
 // am Ende jedes Kampagnen-Zoos: Fortschritt der Freischalt-Aufgaben und Lauf-Statistik fortschreiben (nur neu gesetzte Gebäude, Ausbau zählt nicht)
 function tallyUnlock(sl,run){const cu=cuOf(sl),before=Object.keys(DECKS).filter(id=>deckOpen(sl,id)),bs=state.buildings,n=f=>cnt(bs,b=>f(CARDS[b.key]));
@@ -177,7 +177,7 @@ const fsOf=sl=>{sl.fs=sl.fs||{};sl.fsb=sl.fsb||{};return sl.fs};
 const fsSl=()=>{try{const sl=activeSlot();if(!sl||(sl.run&&(sl.run.seed||sl.run.tut)))return null;return sl}catch(e){return null}};
 const fsLocked=(k,sl)=>{if(sl===undefined)sl=fsSl();if(!isNew91(sl))return false;const b=baseK(String(k).split('^')[0]);return LOCK91.includes(b)&&!fsOf(sl)['c:'+b]};
 const habOpen=(sl,h)=>!NEWHABS.includes(h)||!isNew91(sl)||!!fsOf(sl)['h:'+h];
-const specLocked=id=>{const sl=fsSl();return isNew91(sl)&&LEGEND91.includes(id)&&!fsOf(sl)['s:'+id]};
+const specLocked=id=>{const sl=fsSl();return isNew91(sl)&&LEGEND91.includes(id)&&!fsOf(sl)['s:'+id]&&!kampRw('s:'+id)};
 // Zähl-Helfer für den aktuellen Zoo
 const fsG=f=>cnt(state.buildings,b=>{const c=CARDS[b.key];return c.cat==='gehege'&&!c.ms&&f(c)}),fsK=f=>new Set(state.buildings.filter(b=>{const c=CARDS[b.key];return!c.ms&&f(c)}).map(b=>spK(baseK(b.key)))).size,fsB=f=>cnt(state.buildings,b=>{const c=CARDS[b.key];return!c.ms&&f(c)});
 const fsMile=t=>!!(state.miles||{})[t];
@@ -359,10 +359,10 @@ function habRule(b,c,nb,idx){if(c.cat!=='gehege'||!c.hab)return null;if(TUTNOW&&
   if(HABBRK[h]){const G=grpList(b,idx,h);if(G.some(x=>habViol(x,idx)))return[`${HABBRK[h]}: ${G.length>1?'ganze Gruppe ('+G.length+') ':''}×0,5`,.5,.5];
     if(h==='wasser'){if(!wSides(b,idx))return null;const f=f2(1.5+.25*Math.floor(G.length/3));return[`💧 Fluss: Kette aus ${G.length} ×${fx(f)}`,f,f]}
     if(h==='arktis')return['🧊 Nordlage ×2',2,2];
-    if(h==='gebirge'){const n=gebN(b),f=f2(1.5+.25*(n-1));return[`⛰️ Rand/Felsen (${n}) ×${fx(f)}`,f,f]}}
+    if(h==='gebirge'){const n=gebN(b)*(baseK(b.key)==='andenkondor'?2:1)/* 0.9912a: Andenkondor zählt Rand/Felsen doppelt */,f=f2(1.5+.25*(n-1));return[`⛰️ Rand/Felsen (${n}) ×${fx(f)}`,f,f]}}
   if(h==='wald')return nb.some(n=>isCat(n,'schutz'))?['🌿 Schutzgebiet: Naturschutz daneben ×2',2,2]:['🌿 Schutzgebiet: kein Naturschutz daneben ×0,5',.5,.5];
   if(h==='savanne'){const g=grpN(b,idx,'savanne');if(g<2)return['🌾 Herde: allein ×0,5',.5,.5];if(g===2)return['🌾 Herde aus 2 ×1',1,1];const f=+Math.min(HERDMAX,HERD3+(CTX.dk==='steppe'?.15:.1)*(g-3)).toFixed(2);return[`🌾 Herde aus ${g} ×${fx(f)}`,f,f]} // 0.86a: Herde erst ab 3 (×1,15), je weiteres +0,1 (Steppe +0,15), höchstens ×1,75
-  if(h==='wueste')return nb.some(n=>isCat(n,'gehege')&&isHab(n,'wueste'))?['🏜️ Einzelgänger: Wüsten-Nachbar ×0,5',.5,.5]:['🏜️ Einzelgänger: allein ×2',2,2];
+  if(h==='wueste')return nb.some(n=>isCat(n,'gehege')&&isHab(n,'wueste'))?['🏜️ Einzelgänger: Wüsten-Nachbar ×0,5',.5,.5]:(baseK(b.key)==='karakal'?['🏜️ Einzelgänger: Karakal allein ×2,5',2.5,2.5]:['🏜️ Einzelgänger: allein ×2',2,2]);
   return null}
 // Vorschau: bricht ein neues Gehege/Gebäude eine Gruppe?
 function habBreakTxt(all,nb0){if(!habRulesOn())return'';const ix=mkIndex(all),ix0=mkIndex(all.filter(x=>x!==nb0)),out=[];const cand=new Set();for(const x of all)if(x!==nb0&&isCat(x,'gehege')&&HABBRK[K(x).hab])cand.add(x);

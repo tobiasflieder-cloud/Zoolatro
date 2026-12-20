@@ -19,8 +19,8 @@ Es ist eine einzige HTML-Datei, die aus Modulen zusammengebaut und über GitHub 
 
 | Pfad | Inhalt |
 |---|---|
-| `quelltext/src/` | **Quelle der Wahrheit.** Module 00–11 + `00-seite-und-stil.html` (Kopf, CSS) + `99-ende.html` |
-| `daten/` | **Inhalte als Daten** (Godot-Vorbereitung 2a–2c): `karten.json`, `merkmale.json`, `spezialisten.json`, `futter.json`, `winter.json`, `gelaende.json`, `stufen.json`, `profile.json`, `texte_de.json` (alle Namen/Texte aus `TXT`), `tutorial.json`, `foerderprogramme.json`, `werbung.json`, `ereignisse.json`, `praegungen.json`, `herausforderungen.json`, `kontinente.json` (🌍 Weltreise), `ensembles.json`, `auflagen.json` (Kategorien, Kontinente, Vorlieben), `lagen.json` (🧪 Lage am Rand, 0.9907a; Schalter beim Laufstart → `run.lage` seit 0.9909a). Werden von `mache.py` ins Spiel eingebaut |
+| `quelltext/src/` | **Quelle der Wahrheit.** Module 00–11 (+ `10k-kampagne.js`) + `00-seite-und-stil.html` (Kopf, CSS) + `99-ende.html` |
+| `daten/` | **Inhalte als Daten** (Godot-Vorbereitung 2a–2c): `karten.json`, `merkmale.json`, `spezialisten.json`, `futter.json`, `winter.json`, `gelaende.json`, `stufen.json`, `profile.json`, `texte_de.json` (alle Namen/Texte aus `TXT`), `tutorial.json`, `foerderprogramme.json`, `werbung.json`, `ereignisse.json`, `praegungen.json`, `herausforderungen.json`, `kontinente.json` (🌍 Weltreise), `ensembles.json`, `auflagen.json` (Kategorien, Kontinente, Vorlieben), `lagen.json` (🧪 Lage am Rand, 0.9907a; Schalter beim Laufstart → `run.lage` seit 0.9909a), `kampagne.json` (🗺️ Kampagne, 0.9912a). Werden von `mache.py` ins Spiel eingebaut |
 | `quelltext/mache.py` | baut `build/zoodeck.html` (Tests), `index.html` (GitHub Pages), setzt die Daten aus `daten/` ein und den Cache in `sw.js` |
 | `quelltext/huelle/` | Rahmen um das Spiel für Web (`web-*`, mit Service Worker) und App (`app-*`) |
 | `index.html`, `sw.js`, `manifest.webmanifest`, Icons | die veröffentlichte Seite. **`index.html` nie von Hand ändern.** |
@@ -33,7 +33,7 @@ Es ist eine einzige HTML-Datei, die aus Modulen zusammengebaut und über GitHub 
 | `tests/referenz/` | 51 Referenzfälle der Wertung (`node tests/referenz/referenz.js`, neu erzeugen mit `… erzeuge`) |
 
 Module: 01 Karten · 02 Zoolatro-Regeln · 03 Sprache (TXT, Kartentexte) · 04 Wertung · 05 Ton · 06 Spiel ·
-07 Anzeige · 08 Shop/Menüs · 09 Speichern/Lauf · 10 Tutorial · 11 Bildschirme.
+07 Anzeige · 08 Shop/Menüs · 09 Speichern/Lauf · 10 Tutorial · 10k Kampagne (vor 11, weil `start()` am Ende von 11 läuft) · 11 Bildschirme.
 
 ## 3. Bauen – Ablauf
 
@@ -92,24 +92,15 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
 - GitHub Pages: Die Veröffentlichung („pages build and deployment“) kann auf GitHubs Seite mit `startup_failure` scheitern oder in der Warteschlange hängen
   (so bei 0.78a). Dann Lauf abbrechen und mit dem nächsten echten Commit neu auslösen; Stand prüfen über die Actions-Liste.
 
-## 6. Liste fürs nächste Bauen (wird 0.9912a) – erst bauen, wenn Tobi „bauen“ sagt
+## 6. Liste fürs nächste Bauen (wird 0.9913a) – erst bauen, wenn Tobi „bauen“ sagt
 
 **Rest Englisch Schritt 1 (aus 0.9908a, noch nicht ausgelagert):** Spielertexte, die noch im Code stehen: Modul 07 `infoHtml`/`renderModal`-Fenster und Vorschau-Texte, Modul 08 Shop/Menü (außer `HINTS`), Modul 11 Bildschirme und die 13 Glossar-Zeilen mit eingesetzten Werten (`r(…,\`…\`)`), Modul 10 nur Tutorial-Menü erledigt. Weg: nach `daten/texte_de.json` (Abschnitte `ui`, `fenster`, `shop`, `menue`), im Code `tx(…)`; `bash tests/textvergleich.sh` muss gleich bleiben.
 
-**Tutorial-Feedback Viv 17.12. (0.9910a, 10 Bilder)** – **beauftragt** ([Auftrag 0.9911a](docs/auftraege/0.9911a-tutorial-schliff-mappe-lage-verlauf.md)).
-   1. **Aufgabe fehlt vor dem Antippen** (Zoo 1 Frühling, Warzenschweine): Nach dem letzten Häppchen (ohne Weiter-Knopf) steht nur der Häppchen-Text, die Aufgabe `st.h` erscheint erst, wenn eine Karte gewählt ist (`renderCoach`, Modul 10 Z. 175: `task` nur bei `small`). Vorschlag: beim letzten Häppchen eines Schritts mit `h` und ohne `btn` die Aufgabe direkt darunter zeigen („👉 Ihre Aufgabe: …“).
-   2. **Jasper-Text verdunkelt** (Kartenwahl) und **Shop fehlerhaft** (heller Kasten mitten im Shop): `tutDimTargets` (Modul 10 Z. 122) prüft nur `modal`/`screen`; Kartenwahl (`phase==='draft'`) und Shop (`phase==='shop'`) laufen über `renderModal` ohne `modal` → Spotlight liegt über dem Fenster (z-index 25 > `.overlay` 20), das Loch für `#coach` (unter dem Fenster) erscheint als heller Kasten, `.ghint` im Fenster ist kein Loch. Vorschlag: bei offenem `.overlay` nur Löcher für `.ghint` und Leucht-Ziele im Fenster, kein `#coach`-Loch.
-   3. **💤 statt 🏁:** Jasper sagt „Tippen Sie auf 💤“, am letzten Tag ist der Knopf aber schon 🏁 (`btnEnd`, Modul 07 Z. 109). Vorschlag: Platzhalter `{x:ende}` = aktuelles Knopf-Symbol (`tutorial.json` Z. 814/1072/1447 und `texte.tag_ende`).
-   4. **Hinweise im Tutorial** (Spezialisten nach Zoo 1 Sommer, Besucherwünsche, Showtiere …): `hintOk` (Modul 08 Z. 583) erlaubt alle Hinweise außerhalb der geführten Schritte. **Tobi 17.12.: im ganzen Tutorial keine Erstmal-Hinweise**, erst ab dem ersten echten Zoo (`hintOk` → `!sl.run.tut`; Tutorial hat eigenen Slot, also kommen sie dort vollständig).
-   5. **Nach „Zoo 1 geschafft“ keine Führung** (Reiter Karten & Deck / Team): Vorschlag: kurzer Jasper-Kasten je Reiter im Tutorial (Karten wählen; Gratis-Bewerbermappe, Spezialisten bleiben den ganzen Lauf).
-   6. **Zoo-Übersicht im Tutorial „Los geht's“** (Jasper: „Schließen Sie das Fenster danach wieder“): Knopf in `zooBoxHtml` (Modul 06 Z. 590) immer „Los geht's“. Vorschlag: nur beim automatischen Öffnen zum Zoo-Start „Los geht's“, sonst „Zurück zum Zoo“.
-   7. **Text veraltet „Besucherwünsche“:** `texte_de.json` `hinweise.wish` sagt „In Frühling, Sommer und Herbst“, in der Weltreise gibt es Wünsche nur im Sommer (`wishOn`). Vorschlag: „Im Sommer wünschen sich die Besucher etwas …“.
-   8. **Text veraltet „Showtiere“:** `hinweise.show` nennt ×1,35/×1,7, „Trubel zählt doppelt, Ruhig gar nicht“; seit 0.99a/0.9901a zählen nur 🎉 Trubel-Gebäude, je ×1,4 B und N (`MERK.show`, `merkF`, höchstens ×2,25), ohne Trubel 😴 ×0,8 B. Vorschlag: „Showtiere lieben Trubel: Jedes 🎉 Trubel-Gebäude daneben bringt ×1,4 B und N, zwei ×1,8 (höchstens ×2,25). 🤫 Ruhige zählen nicht. Ohne Trubel langweilen sie sich (😴 ×0,8 B).“ Beim Bauen die übrigen Hinweise gegen die Regeln prüfen.
-   9. **Jasper-Kasten wie die Hinweise gestalten** (Viv): großes Jasper-Symbol links, heller Papier-Hintergrund, dunkle Schrift, goldener Rand, farbige Knöpfe (Weiter gelb, Zurück grün) – für `#coach` und `.ghint` (in Fenstern). B/N-Farben (`tutBN`) auf hellem Grund prüfen, Spotlight-Loch bleibt.
+**Tutorial als Mini-Kampagne (Chat 20.12.)** – Plan [`docs/plan/tutorial-kampagne.md`](docs/plan/tutorial-kampagne.md), **Gerüst + Zoo 1 gebaut (0.9912a)**; nächster Auftrag Zoo 2 Oase und Zoo 3 Regenwald (Daten in `kampagne.json` + wenige Wirkungen, siehe „Offen aus 0.9912a“). Stand 20.12.: **eigener Kampagnen-Modus mit 12 Zoos in 4 Akten**, heutiges Tutorial bleibt vorerst. Gewollt: Jahreszeiten-Aufträge (Kartograph), Sterne mit Freischaltungen, mehrere Jahre je Zoo, Erbe, Konkurrent, Krisen, wechselnde Decks je Zoo, Speichern + Kapitelwahl. Dazu (Klick-Fragen 20.12.): Zoo-Typen mit Sonderregeln, Konkurrent als Punktekurve, Leittier, Bonus-Zoos über Sterne; Lebensraum-Reihenfolge wie im Plan. Akt I entschieden (Plan + `kampagne-akt1-texte.md` + `kampagne-akt1-inhalte.md`); erster Auftrag = Gerüst + Zoo 1.
 
-**Bewerbermappe nur 2 Bewerber (Tobi 20.12., Zoolatro-Modus)** – **beauftragt** ([Auftrag 0.9911a](docs/auftraege/0.9911a-tutorial-schliff-mappe-lage-verlauf.md)). Heute 3 (bzw. 4 mit Ausbau „mappe“): Shop-Mappe und Profi-Mappe `rollSpecs(runAus('mappe')?4:3…)` (Modul 07, 4 Stellen), Gratis-Mappe nach dem Zoo `rollSpecs(3)` (Modul 11 Z. 79, Wiederherstellung Modul 09 Z. 23). Vorschlag: überall 2 (mit Ausbau 3); Regelbrecher ersetzt weiter den letzten Platz (`z2Rb`). Texte anpassen: Shop-Karten (Modul 07 Z. 824/827), Gratis-Mappe „Wähle 1 von 3“ (Modul 11 Z. 50), Regeln (Modul 08 Z. 325), Glossar `regelbrecher` („einer der drei Bewerber“), Ausbau-Text `AUSBAU.mappe`. **Tobi 20.12.: gilt für alle Mappen** (Shop, Profi-Mappe, Gratis-Mappe nach dem Zoo); Profi-Mappe behält „mind. 1 selten/legendär“. Tutorial-Mappe (Zoo 1 Sommer, feste Bewerber?) beim Bauen prüfen und gleich behandeln.
+**Offen aus 0.9912a (Kampagne):** Zoo-Ziele Flussufer nach Bot-Messung 2 800 / 24 000 / 74 000 / 155 000 (55 % des Bot-Medians 5 203 / 43 770 / 134 970 / 284 675), am Handy prüfen · Abfragen „Tutorial und Zoo 0“ (Wünsche, Glück, Auflagen-Los) gelten für **jeden** Kampagnen-Zoo (`run.zoo` immer 0) – für Zoo 2/3 je Zoo über `regeln` schalten · doppelte Lebensräume (Schnabeltier Wasser+Wald, Okapi Savanne+Wald, Narwal Arktis+Wasser) nicht gebaut (Gruppenlogik kennt nur einen `hab`) · Nasenbär-Stufen (Zoo 2: 3/3, Zoo 3 Waldgehege + Persönlichkeit), Bonus-Zoo und Leittier nur als Daten (`bald`) · Querformat: Jasper-Kasten verdeckt einen Teil des kleinen Bretts (wie im Tutorial).
 
-**Tutorial als Mini-Kampagne (Chat 20.12.)** – Plan [`docs/plan/tutorial-kampagne.md`](docs/plan/tutorial-kampagne.md), **Gerüst + Zoo 1 beauftragt** ([Auftrag 0.9912a](docs/auftraege/0.9912a-kampagne-geruest-zoo1.md)); Zoo 2–3 danach. Stand 20.12.: **eigener Kampagnen-Modus mit 12 Zoos in 4 Akten**, heutiges Tutorial bleibt vorerst. Gewollt: Jahreszeiten-Aufträge (Kartograph), Sterne mit Freischaltungen, mehrere Jahre je Zoo, Erbe, Konkurrent, Krisen, wechselnde Decks je Zoo, Speichern + Kapitelwahl. Dazu (Klick-Fragen 20.12.): Zoo-Typen mit Sonderregeln, Konkurrent als Punktekurve, Leittier, Bonus-Zoos über Sterne; Lebensraum-Reihenfolge wie im Plan. Akt I entschieden (Plan + `kampagne-akt1-texte.md` + `kampagne-akt1-inhalte.md`); erster Auftrag = Gerüst + Zoo 1.
+**Nach 0.9912a beobachten:** Kampagne Zoo 1 am Handy (Szenen-Länge, Führung beim ersten Bau, Tipps zu oft/zu selten, Sterne-Leiste lesbar), Ziele Flussufer (leicht genug?), Treffpunkt/Schnellstarter (zu schwer/zu leicht?).
 
 **Nach 0.9911a beobachten:** Jasper-Kasten im Papier-Look am Handy (hoch/quer, Lesbarkeit B/N), Mappen mit 2 Bewerbern (zu knapp? Personalbüro attraktiv genug?), Spotlight in Shop/Kartenwahl.
 
@@ -118,7 +109,7 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
 **Nach 0.9909a beobachten:** Lage am Rand je Lauf (Schalter beim Laufstart).
 
 **Lauf-Protokoll Tobi 17.12. (0.9910a, Stufe 4 per Stufen-Test, Sterneköchin, Wasser/Savanne/Dschungel, Weltreise 6/6 geschafft, 18,6 Mio.)** – Auswertung, **noch kein Bauauftrag.**
-   - **Lage im Verlauf fehlt** – **beauftragt** ([Auftrag 0.9911a](docs/auftraege/0.9911a-tutorial-schliff-mappe-lage-verlauf.md)): Lauf hatte „🧪 Lage am Rand“ an, aber die Zoo-Zeilen in `runText` (Modul 06 Z. 55: „· Auflage … · Winter …“) nennen keine Lage → nicht prüfbar, ob/welche Lage kam. Vorschlag: `state.lage.key` beim Saisonende in `zlog` mitschreiben (`logSeason`, Modul 06 Z. 30) und in der Zoo-Zeile „· Lage 🛣️ Autobahn“ bzw. „· Lage –“ ausgeben (auch Rückblick).
+   - **Lage im Verlauf fehlt** – erledigt in 0.9911a (Zoo-Zeile „· Lage …“).
    - **Beobachtung Schwierigkeit:** Stufe 4 mit neuer Sterneköchin durchgehend deutlich über Ziel (Frühling 126–249 %, Winter 111–195 %, Mittel ≈ ×1,45). Wünsche 0 von 6 erfüllt, Meilensteine 1 in 6 Zoos, Förderprogramme fast nie (1×). Team ab Zoo 3 unverändert (Tagesfeld, Doppelgänger, Artenpatin, Sammlerstück, Sprengmeisterin); Futter fast nur Dschungel-Stufen (Tropenfrüchte bis Stufe 5) → Gorillawald/Papageien-Voliere tragen. **Tobi 17.12.: „fand es schon ok so“** – Stärke kam aus der Kombi Artenpatin + Doppelgänger (jedes bedrohte Tier sehr stark); bewusst so lassen, nichts ändern. Weiter beobachten, ob diese Kombi in anderen Läufen alles dominiert.
 
 **Nach 0.9908a beobachten:** Platzier-Vorschau am Handy (Kärtchen antippen öffnet das Detail-Blatt, nochmal tippen schließt es).
@@ -159,6 +150,10 @@ Feedback per Online-Formular (vor Veröffentlichung, mit Datenschutz-Hinweis) ·
 am 1. Wintertag werden 2 zufällige Tiere ausgewildert (Gehege und Karte weg); Bauverbot für Gastro, Attraktionen oder Naturschutz.
 
 ## 7. Erledigt (zuletzt)
+
+- **0.9912a** ([Auftrag](docs/auftraege/0.9912a-kampagne-geruest-zoo1.md), Regeln `docs/regeln.md` 41): Kampagne in `10k-kampagne.js` (`KAMP_DATEN`, `META.kamp`/`META.slots.kamp`, `kampLoad`, `kampHtml`, `kampStart`/`kampWeiter`/`kampPlan`/`kampZooStart`, `STERN_WIRKUNG`, `TIPP_WIRKUNG`, `kampCheck`, `kampModalHtml`, `kampCoach`, `kampMarks`, `kampBadge`, `kampFin`, `kampRw`/`kampSync`);
+  Haken: `gRun` ohne Kampagne, `TUTNOW` über `kampEinfach`, `startZoo` (`kampZooStart`), `advance` (Shop aus), `makeOffer`/`weightOf`, `deckOpen`/`specLocked`, `renderModal`/`guideHtml`/`renderCoach`, ☰-Schalter, Titel-Knopf; Karten Nasenbär (`hab:'frei'`) + 14 Exoten (`kamp`, sonst `gone`), Karakal/Andenkondor in `habRule`.
+  Tests: neu `jsd9912a.js`, Bot `kamp9912a.js` (`MEAS=1 SEEDS=6`), `quer.js` Schritt 25 (Bilder `build/quer-kamp-*.png`).
 
 - **0.9911a** ([Auftrag](docs/auftraege/0.9911a-tutorial-schliff-mappe-lage-verlauf.md), Regeln `docs/regeln.md` 40): `tutTaskP` (Aufgabe beim letzten Häppchen), `tutEnde`/`tutEndIc` (`{x:ende}`, `texte.tag_ende_rv`), Spotlight mit `.overlay` (kein `#coach`-Loch), `hintOk` im Tutorial aus, Jasper nach Zoo 1 (`zwischen_karten`/`zwischen_team`), `ZOOAUTO`, Jasper-Kasten im Papier-Look;
   `mappeN()` 2/3 Bewerber überall; `lageLog`/`lageTxt` in `logSeason`/`logZoo`/`rpSnap`, `runText`, Rückblick; Hinweis-Texte `wish`/`show`/`jagd`/`habr`/`mile`. Test neu `jsd9911a.js`, `quer.js` Schritt 24 (Bilder `build/quer-jasper-*.png`).

@@ -411,12 +411,12 @@ function sourcesOf(b,bs){const idx=mkIndex(bs),full=evalB(b,bs,idx),out=[];
 const builtUnique=(bs,key)=>CARDS[key].tags.includes('einmalig')&&cnt(bs,b=>sameArt(b.key,key))>=(hasSpec('sammel')?2:1);
 function fits(bs,cells,key){const idx=mkIndex(bs),c=CARDS[key];if(builtUnique(bs,key))return false;
   return cells.every(([q,r])=>{const k=hk(q,r);if(!ONBOARD.has(k)||idx.has(k))return false;if(typeof state!=='undefined'&&state&&(state.nests||[]).includes(k))return false;const t=TERR.get(k);return!t||c.ms||(t==='block'?hasSpec('spreng'):(c.cat!=='gehege'||c.hab===t||hasSpec('rb_wild')))})}
-function weightOf(k){const c=CARDS[k];if(isLocked(k))return 0;return c.rar==='winter'?(CTX.winter?8:0):c.rar==='saison'?(sea(c.only)?8:0):(c.cat==='verst'?RARW.promi:RARW[c.rar])*((c.rar==='selten'||c.rar==='sehr selten')&&hasSpec('talent')?2.5:1)} // 0.98a: Promis legendär mit eigenem Gewicht 3
+function weightOf(k){const c=CARDS[k];if(isLocked(k))return 0;return c.rar==='winter'?(CTX.winter?8:0):c.rar==='saison'?(sea(c.only)?8:0):(c.cat==='verst'?RARW.promi:RARW[c.rar])*((c.rar==='selten'||c.rar==='sehr selten')&&hasSpec('talent')?2.5:1)*kampThemaF(c)} // 0.98a: Promis legendär mit eigenem Gewicht 3
 function pickWeighted(keys,rnd=Math.random){const tot=keys.reduce((t,k)=>t+weightOf(k),0);let r=rnd()*tot;
   for(const k of keys){r-=weightOf(k);if(r<=0)return k}return keys[keys.length-1]}
 const ownsUnique=k=>CARDS[k].tags.includes('einmalig')&&typeof state!=='undefined'&&!!state&&(cnt(state.buildings,b=>sameArt(b.key,k))+cnt([...state.hand,...state.deck,...state.discard],x=>baseK(x)===baseK(k)))>=(hasSpec('sammel')?2:1);
 function makeOffer(n=3,rnd=Math.random,bs=(typeof state!=='undefined'&&state)?state.buildings:[]){const Z=typeof state!=='undefined'&&state&&state.zl;
-  const TH=['wasser','savanne','wueste'],pool=Object.keys(CARDS).filter(k=>weightOf(k)>0&&!builtUnique(bs,k)&&!ownsUnique(k)&&(!TUTNOW||(!k.includes('^')&&!k.includes('~')&&!k.includes('#')&&(!CARDS[k].hab||TH.includes(CARDS[k].hab))&&(!CARDS[k].rq||TH.includes(CARDS[k].rq))))),out=[];
+  const TH=kampHabs()||['wasser','savanne','wueste'],pool=Object.keys(CARDS).filter(k=>weightOf(k)>0&&!builtUnique(bs,k)&&!ownsUnique(k)&&(!TUTNOW||(!k.includes('^')&&!k.includes('~')&&!k.includes('#')&&(!CARDS[k].hab||TH.includes(CARDS[k].hab))&&(!CARDS[k].rq||TH.includes(CARDS[k].rq))))),out=[];
   while(out.length<n){let p=pool.filter(x=>!out.includes(x));{const last=(Z&&state.lastOffer)||[],q=p.filter(x=>!last.includes(x));if(q.length>=n)p=q}
     {const dk=typeof runDeck==='function'?runDeck():'';if(dk&&dk!=='grund'&&DECKS[dk]&&DECKS[dk].type&&rnd()<.2){const T=DECKS[dk].type,t=p.filter(x=>HAB[T]?CARDS[x].hab===T:CARDS[x].cat===T);if(t.length)p=t}}
     out.push(pickWeighted(p,rnd))}return out}

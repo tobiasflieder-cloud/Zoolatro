@@ -339,4 +339,21 @@ async function bisUebersicht(p,wo,seen){for(const re of[/^Spielen/,/Neuer Zoo/,/
     const gr=g&&g.getBoundingClientRect();return{ch:state.tut&&state.tut.ch,g:!!g,dim:!!D,ov:!!(T0&&T0.ov),gHole:!!gr&&inH(gr.left+gr.width/2,gr.top+Math.min(20,gr.height/2)),coHole:!T0||T0.els.includes(document.getElementById('coach'))||holes.length!==T0.els.length,gbg:g?getComputedStyle(g).backgroundColor:''}});
   T(s.g&&s.dim&&s.ov&&s.gHole&&!s.coHole&&/244, 239, 225/.test(s.gbg),`${wo}: Shop im Tutorial: Jasper im Fenster hell, kein Loch für den Kasten (${JSON.stringify(s)})`);await p.screenshot({path:img('shop')});
   if(p._errs.length)T(false,`${wo}: Seitenfehler (0.9911a): ${p._errs.slice(0,3).join(' | ')}`);await p.close()}
+ // 25) 0.9912a: Kampagne – Bildschirm, Start-Szene, Sterne-Leiste und geführter erster Bau hoch/quer; Bilder build/quer-kamp-*.png
+ for(const[vp,wo]of[[{width:360,height:740},'360×740'],[{width:900,height:420},'900×420']]){const p=await seite(b,vp),img=n=>require('path').join(__dirname,'..','build','quer-kamp-'+n+'-'+vp.width+'.png');
+  await p.evaluate(()=>{META.noHints=1;state=null;screen='title';screenArg={};renderAll()});await p.waitForTimeout(200);
+  if(!await klick(p,'[data-go="kamp"]'))T(false,`${wo}: Menüpunkt Kampagne fehlt`);await p.waitForTimeout(300);
+  const k=await p.evaluate(()=>{const z=[...document.querySelectorAll('.kzoo')];return{scr:screen,n:z.length,ov:document.documentElement.scrollWidth<=innerWidth+1,st:!!document.querySelector('[data-kstart="flussufer"]'),t:/0 \/ 36/.test(document.body.textContent)}});
+  T(k.scr==='kamp'&&k.n===3&&k.ov&&k.st&&k.t,`${wo}: Kampagnen-Bildschirm mit 3 Zoos, ohne Querscrollen (${JSON.stringify(k)})`);await p.screenshot({path:img('bildschirm')});
+  await klick(p,'[data-kstart="flussufer"]');await p.waitForTimeout(500);
+  const s=await p.evaluate(()=>{const m=document.querySelector('#modalRoot .modal'),g=m&&m.querySelector('.ghint'),r=m&&m.getBoundingClientRect();return{m:!!m,g:!!g,in:!!r&&r.top>=-1&&r.bottom<=innerHeight+1,bg:g?getComputedStyle(g).backgroundColor:''}});
+  T(s.m&&s.g&&s.in&&/244, 239, 225/.test(s.bg),`${wo}: Start-Szene als Jasper-Kasten im Fenster (${JSON.stringify(s)})`);await p.screenshot({path:img('szene')});
+  for(let i=0;i<8&&await p.evaluate(()=>state.kamp.q.length);i++){await klick(p,'[data-kq="1"]');await p.waitForTimeout(120)}
+  await p.waitForTimeout(300);
+  const l=await p.evaluate(()=>{const e=document.querySelector('#evs .kstb'),r=e&&e.getBoundingClientRect(),c=document.getElementById('coach'),cr=c.getBoundingClientRect(),h=document.querySelector('#hand .card.tutgo');return{bar:!!e&&r.width>0&&r.right<=innerWidth+1&&r.top>=0,txt:e?e.textContent:'',coach:c.classList.contains('gshow')&&cr.top>=0&&cr.bottom<=innerHeight+1,hand:!!h}});
+  T(l.bar&&/☆☆☆/.test(l.txt)&&l.coach&&l.hand,`${wo}: Sterne-Leiste oben, Jasper führt den ersten Bau (${JSON.stringify(l)})`);await p.screenshot({path:img('leiste')});
+  await klick(p,'#evs .kstb');await p.waitForTimeout(300);
+  const a=await p.evaluate(()=>{const m=document.querySelector('#modalRoot .modal'),r=m&&m.getBoundingClientRect();return{n:m?m.querySelectorAll('.kstr').length:0,in:!!r&&r.top>=-1&&r.bottom<=innerHeight+1}});
+  T(a.n===3&&a.in,`${wo}: Antippen der Sterne zeigt die 3 Aufgaben (${JSON.stringify(a)})`);await p.screenshot({path:img('sterne')});
+  if(p._errs.length)T(false,`${wo}: Seitenfehler (0.9912a Kampagne): ${p._errs.slice(0,3).join(' | ')}`);await p.close()}
 }catch(e){L('EXC',e.stack)}await b.close();process.exit(0)})();

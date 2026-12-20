@@ -1,0 +1,326 @@
+{
+ "hinweis": "Kampagne (0.9912a). Wird von quelltext/mache.py ins Spiel eingebaut (KAMP_DATEN, Modul 12). Alle Spielertexte der Kampagne stehen hier. Bedingungen von Sternen und Tipps sind Kennungen in STERN_WIRKUNG bzw. TIPP_WIRKUNG (quelltext/src/12-kampagne.js).",
+ "felder": {
+  "akte": "Akte mit ihren Zoos (Reihenfolge = Freischalt-Reihenfolge)",
+  "zoos.*.bald": "true = Platzhalter „kommt bald“",
+  "zoos.*.gelaende": "karte = Geländeform (gelaende.json), seed = fester Startwert (für alle gleich), gold/krone = Gold-/Kronenfelder (Zoo 1: keine)",
+  "zoos.*.ziele": "Saisonziele Frühling/Sommer/Herbst/Winter (Flussufer 0.9912a: etwa 55 % des Bot-Medians aus tests/kamp9912a.js MEAS=1 SEEDS=6: 5 203 / 43 770 / 134 970 / 284 675)",
+  "zoos.*.startdeck": "feste Karten (Erbe wie der Nasenbär und Expeditions-Exoten kommen dazu)",
+  "zoos.*.regeln": "einfach = vereinfachte Regeln wie Tutorial Zoo 1 (keine Merkmale/Stress/Bänder/Freundschaften, Lebensraum-Regel nur Savanne, keine Rote Liste, kein Früh-geschafft-Bonus)",
+  "zoos.*.shop": "false = Shop gesperrt (Kasse läuft weiter)",
+  "zoos.*.auflage": "Kennung einer Auflage (rules) oder null",
+  "zoos.*.thema": "Lebensräume, deren Karten in der Kartenwahl ×thema_f öfter kommen (null = keine)",
+  "zoos.*.sterne": "3 Sterne: id = Kennung in STERN_WIRKUNG, n = Zielzahl",
+  "zoos.*.szenen": "Jasper-Häppchen (start, ende)",
+  "zoos.*.gefuehrt": "true = geführter erster und zweiter Bau",
+  "belohnungen": "Stern-Schwellen über alle Zoos: karten = Exoten fürs echte Spiel, profil = Profil, spez = Spezialist, bald = noch nicht gebaut",
+  "tipps": "💡 Jasper meldet sich nach dem ersten Mal: id = Kennung in TIPP_WIRKUNG, höchstens einer pro Tag, je Kampagne einmal"
+ },
+ "thema_f": 1.3,
+ "sterne_max": 36,
+ "akte": [
+  {
+   "key": "akt1",
+   "name": "Akt I",
+   "titel": "Der Zooverbund Wildwelt",
+   "zoos": [
+    "flussufer",
+    "oase",
+    "regenwald"
+   ]
+  }
+ ],
+ "zoos": {
+  "flussufer": {
+   "name": "Flussufer",
+   "icon": "🏞️",
+   "region": "Afrika · am großen Fluss",
+   "habs": [
+    "savanne",
+    "wasser"
+   ],
+   "gelaende": {
+    "karte": "flusstal",
+    "seed": "flussufer-1",
+    "gold": 0,
+    "krone": false
+   },
+   "ziele": [
+    2800,
+    24000,
+    74000,
+    155000
+   ],
+   "startdeck": [
+    "warzenschweine",
+    "warzenschweine",
+    "zebras",
+    "zebras",
+    "giraffen",
+    "elefanten",
+    "flamingos",
+    "flamingos",
+    "korallenriff",
+    "nilpferde",
+    "bratwurst",
+    "popcorn",
+    "gruen",
+    "gruen"
+   ],
+   "erbe": [
+    "nasenbaer"
+   ],
+   "regeln": {
+    "einfach": true
+   },
+   "shop": false,
+   "auflage": null,
+   "thema": null,
+   "gefuehrt": true,
+   "sterne": [
+    {
+     "id": "geschafft",
+     "name": "Zoo geschafft",
+     "text": "Alle vier Jahreszeiten schaffen."
+    },
+    {
+     "id": "treffpunkt",
+     "name": "Treffpunkt",
+     "text": "Ein Gastro-Gebäude mit 4 verschiedenen Tierarten als Nachbarn (irgendwann im Zoo).",
+     "n": 4
+    },
+    {
+     "id": "schnellstart",
+     "name": "Schnellstarter",
+     "text": "Zwei Jahreszeiten schon an Tag 3 schaffen.",
+     "n": 2
+    }
+   ],
+   "szenen": {
+    "start": [
+     "Ah, da sind Sie ja! Jasper, sehr erfreut. Ich bin hier seit dreißig Jahren der Mann für alles – und seit gestern auch Ihr Assistent.",
+     "Willkommen im Zooverbund Wildwelt. Na ja, „Verbund“ … im Moment sind wir ein Zoo. Ein leerer. Am Fluss. Mit sehr viel Gras.",
+     "Gebaut wird mit Karten. Es gibt drei Arten von Gebäuden: <b>Gehege</b>, <b>Gastro</b> und <b>Naturschutz</b> – jede hat ihre Farbe auf der Karte. Attraktionen kommen später.",
+     "Unser Ziel: Bis zum Winter soll hier wieder etwas los sein. Die kleinen Sterne oben zeigen, was Sie zusätzlich schaffen können. Muss aber nicht alles beim ersten Mal sein.",
+     "Ach, und dann war da noch diese Kiste vor dem Tor. Lieferschein: „1 Nasenbär, Absender unleserlich“. Er wohnt jetzt bei uns. Er hat beschlossen, dass Sie seine Mutter sind."
+    ],
+    "ende": [
+     "Der erste Winter ist geschafft – und die Besucher kommen wieder! Ich habe vor Rührung fast meinen Kaffee verschüttet.",
+     "Der Nasenbär hat übrigens gelernt, Eis aus Bechern zu stibitzen. Ich werte das als Zeichen von Intelligenz.",
+     "Eine Nachricht vom Verbund: In der Wüste gibt es eine Oase, die dringend Hilfe braucht. Und vorher schicken wir unsere Forscher los …"
+    ],
+    "verloren": [
+     "Hm. Der {saison} war zu ruhig, die Besucher sind ausgeblieben. Kein Grund zur Sorge – ich habe schon Schlimmeres gesehen. Damals, 1998, mit den Lamas …",
+     "Versuchen wir es noch einmal? Die Karten kennen Sie ja jetzt."
+    ]
+   },
+   "expedition": true
+  },
+  "oase": {
+   "name": "Oase",
+   "icon": "🌴",
+   "region": "Nordafrika · Wüste",
+   "habs": [
+    "wueste",
+    "savanne"
+   ],
+   "bald": true
+  },
+  "regenwald": {
+   "name": "Regenwaldstation",
+   "icon": "🌿",
+   "region": "Südamerika · Regenwald",
+   "habs": [
+    "wald"
+   ],
+   "bald": true
+  }
+ },
+ "sterne_szenen": [
+  "Zoo geschafft! Das ist schon mal ein Stern, den Ihnen keiner mehr nimmt.",
+  "Ein zweiter Stern! Sie haben <b>{stern}</b> geschafft – ich schreibe das in mein Notizbuch. Mit Ausrufezeichen.",
+  "Drei Sterne! Ich muss mich kurz setzen. <b>{stern}</b> – das hätte ich selbst nicht hinbekommen. Sagen Sie es niemandem."
+ ],
+ "gefuehrt": {
+  "karte": "zebras",
+  "antippen": "Fangen wir an! Tippen Sie unten auf die Karte <b>{karte}</b>.",
+  "feld": "Gut! Tippen Sie jetzt auf die leuchtenden Felder – dort sieht das Gehege schön aus.",
+  "drehen": "Mit 🔄 drehen Sie das Gehege, bis es auf die leuchtenden Felder passt. Dann tippen Sie auf 🔨 <b>Bauen</b>.",
+  "frei": "Bauen Sie, wo Sie mögen – die Vorschau zeigt, was es bringt."
+ },
+ "tipps": [
+  {
+   "id": "tagende",
+   "t": "Der erste Tag ist vorbei! Die Punkte des Tages sind <b>Besucher (B) × Natur (N)</b>. Der Balken oben zeigt, wie viel bis zum Saisonziel noch fehlt."
+  },
+  {
+   "id": "kartenwahl",
+   "t": "Für jede Karte, die Sie heute gebaut haben, dürfen Sie eine neue wählen. Sie kommt auf die Ablage und später wieder auf die Hand."
+  },
+  {
+   "id": "nachbar",
+   "t": "Sehen Sie das? Ein Gebäude bekommt einen Bonus von seinen Nachbarn. Es lohnt sich, genau hinzuschauen, was neben was steht."
+  },
+  {
+   "id": "gastro",
+   "t": "Eine Gastro-Karte! Gastro <b>bringt Besucher und Taler</b> – am meisten neben den Tieren, die sie mag."
+  },
+  {
+   "id": "natur",
+   "t": "Naturschutz bringt kaum Besucher, aber <b>Natur für jedes Gehege daneben</b> – je mehr Tiere drumherum, desto besser."
+  },
+  {
+   "id": "bratwurst",
+   "t": "Eine Bratwurstbude! Das Symbol oben auf der Karte zeigt, welche Nachbarn sie mag."
+  },
+  {
+   "id": "bp_leer",
+   "t": "Die Baupunkte (BP) für heute sind aufgebraucht. Tippen Sie auf 💤, dann geht es mit dem nächsten Tag weiter."
+  },
+  {
+   "id": "frueh",
+   "t": "Saisonziel schon vor dem letzten Tag geschafft – hervorragend! Die Jahreszeit ist damit vorbei, es geht direkt weiter."
+  },
+  {
+   "id": "knapp",
+   "t": "Knapp verfehlt! Im Frühling ist das kein Beinbruch: Der Rest kommt aufs Sommerziel. Ab dem Sommer muss jedes Ziel sitzen."
+  },
+  {
+   "id": "nasenbaer",
+   "t": "Ihr Nasenbär hat ein Zuhause! Er braucht keinen Lebensraum und fühlt sich auf jedem freien Feld wohl."
+  }
+ ],
+ "expedition": {
+  "habs": [
+   "wasser",
+   "savanne",
+   "wueste",
+   "wald"
+  ],
+  "zurueck": "regenwald",
+  "exoten": {
+   "wasser": [
+    "seekuh",
+    "schnabeltier"
+   ],
+   "savanne": [
+    "erdferkel",
+    "sekretaer",
+    "okapi"
+   ],
+   "wueste": [
+    "karakal",
+    "dornteufel",
+    "saiga"
+   ],
+   "wald": [
+    "tapir",
+    "fossa"
+   ],
+   "gebirge": [
+    "andenkondor",
+    "goldstumpfnase"
+   ],
+   "arktis": [
+    "walross",
+    "narwal"
+   ]
+  },
+  "abschied": "Unsere Forscher sind bereit! Wohin soll die Reise gehen? Sie kommen in ein, zwei Zoos zurück – hoffentlich mit etwas Seltenem und nicht nur mit Sonnenbrand.",
+  "rueckkehr": "Die Forscher sind zurück! Sonnenbrand: ja. Aber sie haben auch etwas mitgebracht: {tier}. Es liegt ab jetzt in Ihrem Startdeck.",
+  "unterwegs": "🧭 unterwegs: {hab}, zurück in {zoo}"
+ },
+ "belohnungen": [
+  {
+   "sterne": 6,
+   "icon": "🧭",
+   "text": "Exoten Savanne + Wüste fürs echte Spiel",
+   "karten": [
+    "erdferkel",
+    "sekretaer",
+    "okapi",
+    "karakal",
+    "dornteufel",
+    "saiga"
+   ]
+  },
+  {
+   "sterne": 12,
+   "icon": "🎭",
+   "text": "Profil Oase",
+   "profil": "oase"
+  },
+  {
+   "sterne": 18,
+   "icon": "👥",
+   "text": "Spezialist Zwillingsforscher",
+   "spez": "zwilling"
+  },
+  {
+   "sterne": 24,
+   "icon": "🧭",
+   "text": "Exoten Wasser, Wald, Gebirge, Arktis fürs echte Spiel",
+   "karten": [
+    "seekuh",
+    "schnabeltier",
+    "tapir",
+    "fossa",
+    "andenkondor",
+    "goldstumpfnase",
+    "walross",
+    "narwal"
+   ]
+  },
+  {
+   "sterne": 30,
+   "icon": "🎭",
+   "text": "Profil Dschungel",
+   "profil": "dschungel"
+  },
+  {
+   "sterne": 33,
+   "icon": "🗺️",
+   "text": "Bonus-Zoo (sagenhafte Region)",
+   "bald": true
+  }
+ ],
+ "leittier": {
+  "text": "Alle 9 Sterne eines Akts: das Leittier des Akts als Karte im echten Spiel",
+  "bald": true
+ },
+ "texte": {
+  "titel": "🗺️ Kampagne",
+  "zurueck": "Zurück",
+  "sterne_ges": "{n} / {max} ★",
+  "weiter": "▶ Weiterspielen",
+  "start": "Starten",
+  "nochmal": "Nochmal spielen",
+  "bald": "kommt bald",
+  "gesperrt": "🔒 erst {zoo} mit ★ schaffen",
+  "laeuft": "läuft: {saison}, Tag {tag}",
+  "naechste": "Nächste Belohnung bei {n} ★: {icon} {text}",
+  "alle_bel": "Alle Belohnungen erreicht",
+  "intro": "Jasper führt Sie durch den Zooverbund Wildwelt. Jeder Zoo dauert ein Jahr (4 Jahreszeiten à 4 Tage). Sterne bringen Belohnungen fürs echte Spiel.",
+  "neu_start": "Ein anderer Zoo läuft noch ({zoo}). Neu starten bricht ihn ab.",
+  "abbrechen": "Zoo abbrechen",
+  "stern_titel": "⭐ Sterne in {zoo}",
+  "stern_ok": "✓ geschafft",
+  "stern_offen": "offen",
+  "zur_kampagne": "Zur Kampagne",
+  "nochmal_zoo": "🔁 Noch einmal versuchen",
+  "weiter_btn": "Weiter ▸",
+  "zurueck_btn": "◂ Zurück",
+  "ok": "Verstanden",
+  "exp_titel": "🧭 Expedition",
+  "exp_wahl": "Forscher losschicken: {hab}",
+  "exp_frei": "Die Forscher bringen ein seltenes Tier aus diesem Lebensraum mit.",
+  "tipps_aus": "💡 Jasper-Tipps aus",
+  "tipps_an": "💡 Jasper-Tipps an",
+  "geschafft_t": "{icon} {zoo} geschafft!",
+  "verloren_t": "Saisonziel verfehlt",
+  "jasper": "🧑‍💼 Jasper",
+  "neue_bel": "🎁 Neu freigeschaltet: {icon} {text}",
+  "beste": "Bestes Ergebnis: {sterne}",
+  "ziel": "Ziel {n}"
+ }
+}

@@ -5,7 +5,7 @@ const L=(...a)=>console.log(...a);const w=dom.window,d=w.document;setTimeout(()=
 // 0.63a: Zoom, Lebensraum-Symbol, Tagesfeld, Meldungen, Fluss-Übeltäter, Lexikon, Glossar, Jäger, Karawane-Symbol, Bedrohte
  ev(`for(const k in Sfx)if(typeof Sfx[k]==='function')Sfx[k]=function(){};META.noHints=1;META.klassik=1;META.slots[0]={name:'T',created:1,last:1,game:null,perks:{},games:0,ctype:{},v91:1};META.lastSlot=0;META.active=0;screen=null;enterCamp(0,true,'grund',true,['wasser','savanne','wueste'],NOPROF);modal=null;state.season=1;syncCtx();render()`);
  T(ev('VERSION')==='0.63a','Version '+ev('VERSION'));
- const bd=ev(`Object.keys(HAB).map(h=>h+':'+Object.keys(CARDS).filter(k=>!/[~^]/.test(k)&&CARDS[k].cat==='gehege'&&CARDS[k].hab===h&&!CARDS[k].jt&&!CARDS[k].ms&&(CARDS[k].tags||[]).includes('bedroht')).length).join(' ')`);
+ const bd=ev(`Object.keys(HAB).map(h=>h+':'+Object.keys(CARDS).filter(k=>!/[~^]/.test(k)&&CARDS[k].cat==='gehege'&&CARDS[k].hab===h&&!CARDS[k].jt&&!CARDS[k].ms&&!CARDS[k].kamp/* 0.9912a: Kampagnen-Exoten zählen nicht */&&(CARDS[k].tags||[]).includes('bedroht')).length).join(' ')`);
  T(/wasser:3 savanne:3 wald:3 wueste:3 arktis:3 gebirge:3/.test(bd),'3 bedrohte je Lebensraum: '+bd);
  T(ev(`CARDS['otter~g']?(CARDS['otter~g'].tags||[]).includes('bedroht'):true`)&&!ev(`(CARDS.koalas.tags||[]).includes('bedroht')`),'Varianten übernehmen, Koala nicht mehr bedroht');
  T(ev(`CARDS.karawane.icon`)==='🏕️','Karawane 🏕️');

@@ -1,12 +1,12 @@
 //@@ modul: 01-regeln-karten
 //ENGINE-START
 let VERTAP={n:0,t:0};
-const VERSION='0.9911a';
+const VERSION='0.9912a';
 // 0.66a Neuigkeiten: gleiche Texte wie CHANGELOG.md (nur die letzten Versionen). Bei jedem Bauen oben ergänzen.
 const CHANGES=[
+ {v:'0.9912a',d:'20.12.2026',t:'Neu: Kampagne (Akt I, Zoo 1)',i:['🗺️ Neuer Menüpunkt „Kampagne“: Jasper führt Sie durch den Zooverbund Wildwelt. Der erste Zoo „Flussufer“ ist spielbar, Oase und Regenwald kommen bald.','⭐ Jeder Zoo hat 3 Sterne – geschafft, Treffpunkt, Schnellstarter. Sterne schalten später Belohnungen fürs echte Spiel frei.','🦝 Ein Nasenbär-Fundtier begleitet Sie, und nach Zoo 1 schicken Sie Forscher auf Expedition.','💡 Jasper gibt kurze Tipps, wenn etwas zum ersten Mal passiert (im ☰-Menü abschaltbar). Fortschritt wird gespeichert.']},
  {v:'0.9911a',d:'20.12.2026',t:'Tutorial-Schliff, Mappen mit 2 Bewerbern',i:['🎓 Jasper zeigt die Aufgabe schon vor dem Antippen, sagt am letzten Tag 🏁 statt 💤 und hat den Look der Hinweise (Papier, goldener Rand).','🎓 Im Tutorial keine Erstmal-Hinweise mehr, dafür kurze Tipps von Jasper nach Zoo 1. Shop und Kartenwahl werden richtig abgedunkelt.','📁 Bewerbermappen zeigen 2 Bewerber (mit Personalbüro 3).','🧪 Die Lage am Rand steht im Verlauf und im Rückblick. „Zurück zum Zoo“ statt „Los geht’s“, wenn die Zoo-Übersicht später geöffnet wird.']},
- {v:'0.9910a',d:'15.12.2026',t:'Tutorial deutlicher',i:['🎓 Jasper hebt Dinge deutlicher hervor – der Rest wird abgedunkelt.','🎓 Aufgaben stehen im gleichen Jasper-Kasten, Karten öffnen sich groß, B und N sind farbig.','📋 Das Info-Feld oben deckt das Gelände nicht mehr zu. Vorschau: „Dieses Gehege/Gebäude“ und „Ganzer Zoo“.']},
- {v:'0.9909a',d:'13.12.2026',t:'Lage am Rand beim Laufstart',i:['🧪 Der Schalter „Lage am Rand“ sitzt jetzt beim Laufstart neben „5 Tage“ und gilt für den ganzen Lauf.']}];
+ {v:'0.9910a',d:'15.12.2026',t:'Tutorial deutlicher',i:['🎓 Jasper hebt Dinge deutlicher hervor – der Rest wird abgedunkelt.','🎓 Aufgaben stehen im gleichen Jasper-Kasten, Karten öffnen sich groß, B und N sind farbig.','📋 Das Info-Feld oben deckt das Gelände nicht mehr zu. Vorschau: „Dieses Gehege/Gebäude“ und „Ganzer Zoo“.']}];
 let NEWSPEND=0;
 function showNews(){let o=document.getElementById('newsOv');if(o)o.remove();o=document.createElement('div');o.id='newsOv';o.className='newsov';
   o.innerHTML=`<div class="newsbox"><h2>📜 Neu in Zoolatro ${VERSION}</h2>${CHANGES.map((c,j)=>`<div class="newsv${j?' old':''}"><h3>${c.v} · ${c.t}<small>${c.d}</small></h3><ul>${c.i.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}<button class="btn main big" id="newsOk">Los geht’s</button></div>`;
@@ -50,6 +50,8 @@ const CAT={gehege:{label:'Gehege',col:'var(--c-gehege)'},attr:{label:'Attraktion
 const HAB={wasser:{label:'Wasser',icon:'💧',col:'var(--h-wasser)',terr:'Wasser'},savanne:{label:'Savanne',icon:'🌾',col:'var(--h-savanne)',terr:'Savanne'},
   wald:{label:'Dschungel',icon:'🌿',col:'var(--h-wald)',terr:'Dschungel'},wueste:{label:'Wüste',icon:'🏜️',col:'var(--h-wueste)',terr:'Wüste'},
   arktis:{label:'Arktis',icon:'🧊',col:'var(--h-arktis)',terr:'Arktis'},gebirge:{label:'Gebirge',icon:'⛰️',col:'var(--h-gebirge)',terr:'Gebirge'}};
+/* 0.9912a: Nasenbär-Jungtier hat hab:'frei' = kein Lebensraum (steht nur auf freien Feldern, keine Lebensraum-Regel); nicht aufzählbar, taucht in keiner Lebensraum-Liste auf */
+Object.defineProperty(HAB,'frei',{value:{label:'ohne Lebensraum',icon:'🦝',col:'#b08a5a',terr:null},enumerable:false});
 const DEFHABS=['wasser','savanne','wald','wueste'],NEWHABS=['arktis','gebirge'];let GENHABS=null;
 // Lebensräume: im Spiel aus CTX, zwischen den Zoos (kein state) aus dem gespeicherten Lauf, sonst Standard
 let DKHABS=null; // 0.9905a: Lebensräume des Decks, das gerade gebaut wird (sonst gälten deren Tiere als gesperrt)
@@ -175,8 +177,20 @@ const KARTEN_WIRKUNG=(()=>{const W=(nb,h)=>cnt(nb,n=>isCat(n,'gehege')&&isHab(n,
   gt('beduinen',nb=>W(nb,'wueste'));gt('bratwurst',nb=>W(nb,'savanne'));gt('picknick',nb=>E(nb));gt('cafe',nb=>S(nb));gt('berghuette',nb=>W(nb,'gebirge'));gt('teestube',nb=>W(nb,'arktis'));
   // Naturschutz: +2 N je benachbartes Gehege eines Lebensraums
   for(const[k,h]of[['baumschule','wald'],['oase','wueste'],['wasserfall','wasser'],['wasserloch','savanne'],['bergwacht','gebirge'],['polarstation','arktis']])bonus[k]=nb=>({s:2*W(nb,h)});
+  /* 0.9912a: Expeditions-Exoten der Kampagne (Karakal/Andenkondor über habRule) */
+  bonus.seekuh=nb=>({s:S(nb)});
+  bonus.sekretaer=nb=>({a:Math.min(3,W(nb,'savanne'))});
+  bonus.saiga=(nb,bs,b)=>{const n=Math.min(3,cnt(bs||[],x=>x!==b&&isCat(x,'gehege')&&isHab(x,'wueste')));return{a:n,s:n}};
+  bonus.tapir=nb=>({s:W(nb,'wasser')?2:0});
+  bonus.walross=nb=>({s:W(nb,'wasser')?2:0});
+  bonus.goldstumpfnase=nb=>({a:cnt(nb,n=>has(n,'trubel'))});
+  km.erdferkel=nb=>!nb.some(n=>has(n,'trubel'))?{fs:1.3,l:'kein Trubel daneben'}:null;
+  km.dornteufel=()=>sea(1)?{fs:2,l:'Sommer'}:null;
+  km.fossa=nb=>!E(nb)?{fa:1.3,l:'kein Gastro-Gebäude daneben'}:null;
   return{bonus,km,mult,tal}})();
 const CARDS={};for(const d of KARTEN_DATEN.karten){const c={};for(const p in d){if(p==='key')continue;const v=d[p];c[p]=Array.isArray(v)?v.slice():v;if((p==='bonus'||p==='km'||p==='mult'||p==='tal')&&typeof v==='string'){c[p]=KARTEN_WIRKUNG[p][v];if(!c[p])throw new Error('Wirkung fehlt: '+p+' '+v)}}CARDS[d.key]=c}
+/* 0.9912a: Kampagnen-Karten (kamp) gelten außerhalb der Kampagne als „gone“ (nicht in Kartenwahl, Shop, Startdecks, Zoo-Buch); kampSync() schaltet Exoten über Kampagnen-Sterne frei */
+for(const k in CARDS)if(CARDS[k].kamp)CARDS[k].gone=1;
 const spK=k=>(CARDS[k]&&CARDS[k].par)||String(k).split(/[#^]/)[0]; // 0.64a: Futter/Prägung ändern die Art nicht // Jungtier zählt als seine Elternart
 const others=(all,b,f)=>new Set(all.filter(n=>n!==b&&spK(n.key)!==spK(b.key)&&!K(n).ms&&f(n)).map(n=>spK(n.key))).size; // verschiedene andere Arten
 const tribOk=b=>{try{const idx=mkIndex(state.buildings),own=new Set(b.cells.map(c=>hk(...c)));for(const[q,r]of b.cells)for(const[dq,dr]of DIRS){const k=hk(q+dq,r+dr);if(own.has(k))continue;const n=idx.get(k);if(!n||!isCat(n,'gehege'))return false}return true}catch(e){return false}};

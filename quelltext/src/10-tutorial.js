@@ -2,7 +2,7 @@
 const TUT={};
 
 /* ---------- Geführtes Tutorial: ein ganzer Zoolatro-Zoo mit Einblendungen ---------- */
-const gRun=()=>{const sl=activeSlot();return sl&&sl.run&&sl.run.tut?sl.run:null};
+const gRun=()=>{const sl=activeSlot();return sl&&sl.run&&sl.run.tut&&!sl.run.kamp?sl.run:null}; /* 0.9912a: Kampagne läuft mit run.tut (keine Bestwerte usw.), aber ohne Tutorial-Führung */
 const gB=f=>state.buildings.some(b=>f(CARDS[b.key],b)),gH=f=>state.hand.some(k=>f(CARDS[k],k));
 // festes Übungsgelände und Drehbuch für den Frühling
 // ===== Godot-Vorbereitung 2c: Tutorial (Gelände, Ziele, Kartenwahl, Texte, Schritte) steht in daten/tutorial.json (von mache.py eingebaut).
@@ -76,7 +76,7 @@ const guideHint=()=>null; // 0.73a: alte Tutorial-Hinweise (GUIDE) und Kapitel z
 function tutKey(st){const key=state.tut.ch+':'+state.tut.i;if(key!==coachKey){coachKey=key;coachPh=st.ph||state.phase;coachMin=false;const s0=tutStep0()||st;tutFit=!!(st.tap&&st.mark)||!!s0.at;/* 0.9910a: bei Bau-Schritten Details zu, Brett so schieben, dass die Zielfelder frei liegen */if(s0.at||s0.up){DET=false;try{detClose()}catch(e){}}}}
 const TUTGEN={...TUT_DATEN.phasen_texte};
 function tutGen(st){tutKey(st);const phG=p=>['play','scoring','review'].includes(p)?'play':p;if(phG(state.phase)===phG(coachPh)||(st.ph&&st.ph===state.phase))return null;return TUTGEN[state.phase]||''}
-const guideHtml=()=>{const h=guideHint(),st=!h&&gRun()&&state&&!screen&&state.tut?tutStep():null;if(st){const g=tutGen(st);if(g!==null)return g?`<div class="ghint"><div class="gh1">🎓 Tutorial</div><p>${g}</p></div>`:''}if(st)return`<div class="ghint"><div class="gh1">🧑‍💼 Jasper</div>${tutText(st)}${tutTaskP(st)}${tutNav(st,'data-gback="1"','data-gmore="1"',st.btn?`<button class="btn main" data-gstep="1">${st.btn}</button>`:'')}</div>`;return h?`<div class="ghint"><div class="gh1">🎓 Tutorial</div><p>${h.t}</p>${h.go?'':`<button class="btn main" data-gok="${h.id}">Verstanden</button>`}</div>`:''};
+const guideHtml=()=>{if(state&&kampRun())return kampGhint();const h=guideHint(),st=!h&&gRun()&&state&&!screen&&state.tut?tutStep():null;if(st){const g=tutGen(st);if(g!==null)return g?`<div class="ghint"><div class="gh1">🎓 Tutorial</div><p>${g}</p></div>`:''}if(st)return`<div class="ghint"><div class="gh1">🧑‍💼 Jasper</div>${tutText(st)}${tutTaskP(st)}${tutNav(st,'data-gback="1"','data-gmore="1"',st.btn?`<button class="btn main" data-gstep="1">${st.btn}</button>`:'')}</div>`;return h?`<div class="ghint"><div class="gh1">🎓 Tutorial</div><p>${h.t}</p>${h.go?'':`<button class="btn main" data-gok="${h.id}">Verstanden</button>`}</div>`:''};
 document.addEventListener('click',e=>{const t=e.target&&e.target.closest?e.target:null;if(!t)return;const b=t.closest('[data-gok]'),q=t.closest('[data-gend]'),g=t.closest('[data-gstep]'),gm=t.closest('[data-gmore]'),gb=t.closest('[data-gback]');if(!b&&!q&&!g&&!gm&&!gb)return;const run=gRun();if(!run)return;e.stopPropagation();e.preventDefault();if(gm){tutKAdd(1);Sfx.select();renderAll();return}if(gb){tutKAdd(-1);Sfx.select();renderAll();return}if(g){tutNext();return}
   if(q){Sfx.win();guideEnd(true);return}(run.guide=run.guide||{seen:{}}).seen[b.dataset.gok]=1;Sfx.select();saveMeta();renderAll()},true);
 function startGuide(){META.tutNeu=0;const lm=META.lastMode,ls=META.lastSlot;META.tutPrev=META.active==='tut'?null:META.active;META.slots.tut={name:'Tutorial',created:1,last:1,game:null,perks:{},games:0,ctype:{}};enterCamp('tut',true,'grund','z2',(TUT_DATEN.zoos[0].habs||DEFHABS).slice(),undefined,1);META.lastMode=lm;META.lastSlot=ls;saveMeta()}
@@ -171,7 +171,7 @@ let tutBusy=false;
 // 0.71a: mehrere schon erledigte Schritte auf einmal weiterschalten (sonst kurz falsche Hand an Tag 2)
 function tutCheck(){let st=tutStep();if(!st||tutBusy||!st.done||!st.done())return;tutBusy=true;try{let n=0;do{tutNext();st=state&&state.tut?tutStep():null}while(st&&st.done&&st.done()&&++n<12)}finally{tutBusy=false}}
 function tutNudge(){const c=$('coach');c.classList.remove('nudge');void c.offsetWidth;c.classList.add('nudge')}
-function renderCoach(){const gr0=state&&gRun();if(gr0)tutChapter();
+function renderCoach(){if(state&&!screen&&kampRun()){kampCoach();return} /* 0.9912a: Kampagne hat eigenen Jasper (Führung, Tipps) */const gr0=state&&gRun();if(gr0)tutChapter();
   const st=tutStep(),c=$('coach');if(state&&gRun()&&!st){const gh=null;document.body.classList.remove('tutmode');c.classList.remove('small');c.classList.toggle('gshow',!!gh);$('btnUmb').classList.toggle('ugl',!!gh&&gh.id==='umbuse');c.innerHTML=gh?`<div class="ch"><span>🎓 Tutorial</span><button id="tutQuit">Tutorial beenden</button></div><p>${gh.t}</p><button class="btn main" data-gok="${gh.id}">Verstanden</button>`:'';return}c.classList.remove('gshow');document.body.classList.toggle('tutmode',!!st);if(!st){c.innerHTML='';document.querySelectorAll('.tutglow').forEach(e=>e.classList.remove('tutglow'));$('btnRot').classList.remove('tutgo');$('btnUndo').classList.remove('tutgo');return}
   const T=TUT[state.tut.ch],w=st.wrong&&state.phase==='play'?st.wrong():null;
   // beim Platzieren klappt der Hinweis auf eine Zeile zusammen, damit das Gelände frei bleibt

@@ -242,6 +242,7 @@ function renderScreen0(){if(screen)hintHide();if(BUCHALT[screen]){screenArg={...
   if(screen==='title')h=`<div class="scr"><div class="titlebg">${titleBg()}</div><div class="titlebox"><h1 class="logo">Zoolatro<span>Baue deinen Zoo, Karte für Karte</span><button class="ver verb" data-vertap="1">Version ${VERSION}${META.dev?' · 🛠️':''}</button></h1>
     ${last&&META.lastMode==='camp'&&last.run?`<button class="btn main big" data-ccont="${META.lastSlot}">▶ Weiterspielen<small>${esc(last.name)} · Zoolatro${last.run.z2?'':' (alter Modus)'} · ${campStatus(last.run)}</small></button>`:last&&last.game?`<button class="btn main big" data-cont="${META.lastSlot}">▶ Weiterspielen<small>${esc(last.name)} · ${gameStatus(last.game)}</small></button>`:''}
     <button class="btn ${last&&(last.game||last.run)?'sub':'main'} big" data-go="slots">Spielen</button>
+    <button class="btn sub big kampbtn" data-go="kamp">${KAMP_DATEN.texte.titel}${kampTitleSub()}</button>
     <div class="trow"><button class="btn sub" data-go="buch">📖 Zoo-Buch</button><button class="btn sub" data-go="scores">🏆 Highscores</button><button class="btn sub" data-go="stat">📊 Statistik</button><button class="btn sub" data-go="tut">🎓 Tutorial</button></div>
     ${(()=>{try{const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone||window.Capacitor;return sa?'':'<p class="hint" style="margin:0;text-align:center;font-size:12.5px">📲 Tipp: Als App installieren (Browser-Menü → „App installieren“ bzw. „Zum Home-Bildschirm“), dann hast du mehr Platz.</p>'}catch(e){return''}})()}
     <button class="btn sub" id="sMute" style="align-self:center;padding:6px 14px">${Sfx.muted?'🔇 Ton aus':'🔊 Ton an'}</button>${META.dev?`<div class="devbox"><small>🛠️ Entwickler-Bereich (5× auf die Version tippen schließt ihn)</small><button class="btn sub" data-fxt="1" style="align-self:center;padding:6px 14px">✨ Effekt-Probe ${META.fxOff?'aus':'an'}</button></div>`:''}</div></div>`;
@@ -250,6 +251,7 @@ function renderScreen0(){if(screen)hintHide();if(BUCHALT[screen]){screenArg={...
   else if(screen==='replay')h=`<div class="scr"><div class="inner">${rpHtml()}</div></div>`;
   else if(screen==='buch')h=`<div class="scr"><div class="inner">${buchHtml()}</div></div>`;
   else if(screen==='tut')h=`<div class="scr"><div class="inner">${tutMenuHtml()}</div></div>`;
+  else if(screen==='kamp')h=`<div class="scr"><div class="inner">${kampHtml()}</div></div>`;
   else if(screen==='stat')h=`<div class="scr"><div class="inner">${statHtml()}</div></div>`;
   else if(screen==='cdeck')h=`<div class="scr"><div class="inner">${deckSelHtml()}</div></div>`;
   else if(screen==='zlsetup')h=`<div class="scr"><div class="inner">${zlSetupHtml()}</div></div>`;
@@ -270,6 +272,7 @@ $('screenRoot').addEventListener('click',e=>{const t=e.target.closest('button,[d
   if(d.hinton){META.noHints=META.noHints?0:1;Sfx.select();saveMeta();renderScreen();return}
   if(d.pslot!=null){screenArg.ps=+d.pslot;Sfx.select();renderScreen();return}
   if(d.vack){screenArg.vAck=1;Sfx.select();saveMeta();renderScreen();return}
+  if(d.kstart){Sfx.select();kampStart(d.kstart);return}if(d.kweiter){Sfx.select();kampWeiter();return} /* 0.9912a: Kampagne */
   if(d.go){if((d.go==='buch'||d.go==='gloss')&&META.lastSlot!=null&&META.slots[META.lastSlot])applySlot(META.slots[META.lastSlot]);sc(d.go,{back:d.go==='scores'&&screen==='perk'?'title':'title',hl:screenArg.hl});return}
   if(d.mode!=null){sc('mode',{slot:+d.mode});return}
   if(d.ccont!=null){Sfx.select();enterCamp(+d.ccont,false,null,'z2');return}
@@ -362,7 +365,7 @@ $('screenRoot').addEventListener('click',e=>{const t=e.target.closest('button,[d
   if(t.id==='sMute'){Sfx.muted=!Sfx.muted;try{localStorage.setItem('zoodeck-muted',Sfx.muted?'1':'0')}catch(e){}renderScreen();return}});
 function appBack(){try{if(modal&&modal!=='inspPick'){modal=null;renderAll();return}if(state&&!screen){modal='help';render();return}if(screen&&screen!=='title'){screen='title';screenArg={};renderAll();return}const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;if(A&&A.exitApp)A.exitApp()}catch(e){}}
 try{const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;if(A&&A.addListener)A.addListener('backButton',appBack)}catch(e){}
-function start(data){loadMeta();try{if(META.seenVer!==VERSION){if(META.seenVer||(META.slots||[]).some(Boolean))NEWSPEND=1;META.seenVer=VERSION;saveMeta()}if(NEWSPEND){NEWSPEND=0;setTimeout(()=>{try{showNews()}catch(e){}},400)}}catch(e){}if(META.active==='tut')META.active=null;if(data&&data.meta&&Array.isArray(data.meta.slots))META=data.meta;
+function start(data){loadMeta();try{if(META.seenVer!==VERSION){if(META.seenVer||(META.slots||[]).some(Boolean))NEWSPEND=1;META.seenVer=VERSION;saveMeta()}if(NEWSPEND){NEWSPEND=0;setTimeout(()=>{try{showNews()}catch(e){}},400)}}catch(e){}if(META.active==='tut'||META.active==='kamp')META.active=null;if(data&&data.meta&&Array.isArray(data.meta.slots))META=data.meta;
   if(data&&data.state&&!META.slots.some(Boolean)){META.slots[0]={name:'Mein Zoo',created:Date.now(),last:Date.now(),game:data.state,perks:{},games:0};META.lastSlot=0}
   if(data&&data.resume!=null&&META.slots[data.resume]&&data.resumeMode==='camp'&&META.slots[data.resume].run){enterCamp(data.resume);return}
   screen='title';renderAll()}

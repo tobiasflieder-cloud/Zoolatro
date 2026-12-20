@@ -5,6 +5,15 @@ Neueste Version oben. Nach 0.96 hat die Zählung neu begonnen: Auf 0.96 folgt 0.
 
 ---
 
+## 0.9912a · 20.12.2026 · Neu: Kampagne (Akt I, Zoo 1)
+- Neuer Menüpunkt „🗺️ Kampagne“: Jasper führt durch den Zooverbund Wildwelt. Akt I hat drei Zoos, der erste („Flussufer“, Savanne + Wasser) ist spielbar, Oase und Regenwaldstation kommen bald.
+- Ein Kampagnen-Zoo dauert ein Jahr (4 Jahreszeiten à 4 Tage), mit festem Gelände und festem Startdeck. Zoo 1 hat vereinfachte Regeln und noch keinen Shop.
+- Jeder Zoo hat 3 Sterne: ★ geschafft, ★★ Treffpunkt (ein Gastro-Gebäude mit 4 verschiedenen Tierarten daneben), ★★★ Schnellstarter (zwei Jahreszeiten schon an Tag 3). Die Sterne-Leiste oben zeigt den Stand, Antippen zeigt die Aufgaben.
+- Sterne zählen über die ganze Kampagne (bis 36) und schalten später Belohnungen fürs echte Spiel frei (ab 6 ★ seltene Exoten).
+- 🦝 Ein Nasenbär-Fundtier kommt mit – er braucht keinen Lebensraum. Nach Zoo 1 gehen Forscher auf Expedition und bringen später ein seltenes Tier mit.
+- Jasper erzählt am Anfang und Ende jedes Zoos, führt beim ersten Bau und gibt kurze 💡-Tipps, wenn etwas zum ersten Mal passiert (im ☰-Menü abschaltbar).
+- Der Kampagnen-Stand wird gespeichert; jeder Zoo lässt sich wiederholen, bessere Sterne bleiben.
+
 ## 0.9911a · 20.12.2026 · Tutorial-Schliff, Mappen mit 2 Bewerbern
 - Tutorial: Jasper zeigt die Aufgabe („👉 Ihre Aufgabe: …“) schon beim letzten Häppchen, bevor man eine Karte antippt.
 - Tutorial: Shop und Kartenwahl werden richtig abgedunkelt (Jasper im Fenster bleibt hell, kein heller Kasten mitten im Shop).

@@ -14,7 +14,7 @@ function render0(){try{applyView()}catch(e){}try{const pb=$('btnProf'),on=profOn
   const p=Math.min(100,state.seasonScore/se.target*100);$('bar').firstElementChild.style.width=p+'%';$('bar').classList.toggle('full',p>=100);
   $('btnMute').textContent=Sfx.muted?'🔇':'🔊';
   {const nb=(state.spec||[]).length,mkOn=false;
-   $('evs').innerHTML=(state.mode==='camp'?`<button class="evb zoob" data-ev="zoo" aria-label="Dein Zoo: alle Regeln anzeigen"><span class="zt">${state.zl?'🃏':'🗺️'} Zoo ${state.zoo+1} ▾</span>${(state.events||[]).filter(e=>EVENTS[e.id]).map(e=>`<span class="zev" data-ev="ev:${e.id}" title="${evName(e)}">${evIcon(e)}</span>`).join('')}</button>${wishBadge()}${wrBadge()}`:(state.rule&&RULES[state.rule.id]?`<button class="evb rl" data-ev="rule" title="Sonderregel" aria-label="Sonderregel: ${RULES[state.rule.id].name}">${RULES[state.rule.id].icon}</button>`:'')+(state.events||[]).filter(e=>EVENTS[e.id]).map(e=>`<button class="evb" data-ev="ev:${e.id}" title="${evName(e)}" aria-label="Ereignis: ${evName(e)}">${evIcon(e)}</button>`).join(''));renderTeam()}
+   $('evs').innerHTML=(state.mode==='camp'?`<button class="evb zoob" data-ev="zoo" aria-label="Dein Zoo: alle Regeln anzeigen"><span class="zt">${state.zl?'🃏':'🗺️'} Zoo ${state.zoo+1} ▾</span>${(state.events||[]).filter(e=>EVENTS[e.id]).map(e=>`<span class="zev" data-ev="ev:${e.id}" title="${evName(e)}">${evIcon(e)}</span>`).join('')}</button>${wishBadge()}${wrBadge()}${kampBadge()}`:(state.rule&&RULES[state.rule.id]?`<button class="evb rl" data-ev="rule" title="Sonderregel" aria-label="Sonderregel: ${RULES[state.rule.id].name}">${RULES[state.rule.id].icon}</button>`:'')+(state.events||[]).filter(e=>EVENTS[e.id]).map(e=>`<button class="evb" data-ev="ev:${e.id}" title="${evName(e)}" aria-label="Ereignis: ${evName(e)}">${evIcon(e)}</button>`).join(''));renderTeam()}
   $('mkBar').classList.remove('on');
   placeZoomBtn();try{renderPts()}catch(e){}
   const mo=$('money');mo.textContent=`🪙 ${monTxt(state.money)}`;mo.classList.toggle('neg',state.money<0);
@@ -51,7 +51,7 @@ function render0(){try{applyView()}catch(e){}try{const pb=$('btnProf'),on=profOn
     if(t==='block'){const pts=hexPts(x,y,SZ*.8);cellsSvg+=`<polygon class="block" data-terr="block" points="${pts}"/><polygon class="hatch" points="${pts}" pointer-events="none"/><text class="tic blk" x="${x}" y="${y}">🪨</text>`}
     else if(t){const ng=habSel&&habSel!==t&&!hasSpec('rb_wild'),go=habSel&&habSel===t;cellsSvg+=`<polygon class="cell t0" data-q="${q}" data-r="${r}" points="${hexPts(x,y,SZ*CK)}"/><polygon class="terr ${t} ${ng?'nogo':''} ${go?'go':''}" data-terr="${t}" data-q="${q}" data-r="${r}" points="${hexPts(x,y,SZ*CK)}"/><polygon class="tpat ${ng?'nogo':''}" fill="url(#pt-${t})" points="${hexPts(x,y,SZ*CK)}"/>${ng?`<text class="tic nogo" x="${x}" y="${y}">🚫</text>`:''}`}
     else cellsSvg+=`<polygon class="cell t${((q-r)%3+3)%3}" data-q="${q}" data-r="${r}" points="${hexPts(x,y,SZ*CK)}"/>`}
-  cellsSvg+=ruleOverlay()+umbSelOverlay()+lageOverlay();marks+=strzMarks(selC,idx)+revierMarks(idx)+vstMarks(idx)+zlMarks()+z2Marks()+twinMarks()+tutMarks();
+  cellsSvg+=ruleOverlay()+umbSelOverlay()+lageOverlay();marks+=strzMarks(selC,idx)+revierMarks(idx)+vstMarks(idx)+zlMarks()+z2Marks()+twinMarks()+tutMarks()+kampMarks();
   const trm={};if(selC&&!pvHide()){const sc=selC,isFood=c=>c.cat==='essen'||c.cat==='attr',stressFood=c=>(c.cat==='essen'||c.cat==='attr')&&!ruhigC(c),stressedNow=b=>{try{return(evalB(b,state.buildings,idx).st||0)>=1}catch(e){return false}},has_=(c,t)=>(c.tags||[]).includes(t);
     // Wechselwirkungen: grün = gut, rot = schlecht, gelb = beides
     // dazu allgemein: was ein Gebäude als Nachbar der neuen Karte bringt (Symbol der neuen Karte) und was die neue Karte ihm bringt
@@ -436,6 +436,7 @@ $('mkBar').addEventListener('click',()=>{if(!state||state.phase!=='play')return;
 $('info').addEventListener('click',e=>{if(e.target.closest('[data-rexp]')&&state){REXP=!REXP;Sfx.select();render();return}if(!e.target.closest('[data-det]')||!state)return;if(document.getElementById('detSheet')){detClose();try{Sfx.select()}catch(x){}render();return} /* 0.9908a: ▴ klappt wieder zu */if(detOpen()){try{Sfx.select()}catch(x){}return}DET=!DET;try{localStorage.setItem('zoodeck-det',DET?'1':'0')}catch(x){}Sfx.select();render()});
 $('evs').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(!b||!state)return;const id=b.dataset.ev;
   if(id==='zl'||id==='zoo'){modal='zoo';ZRULES=0;ZOOAUTO=0;Sfx.select();render();return}
+  if(id==='kstern'){modal='kstern';Sfx.select();render();return} /* 0.9912a: Kampagnen-Sterne */
   if(id==='peek'){zlPeek();return}
   if(id==='market'){if(state.phase!=='play')return;ensureMarket();state.market.seen=true;modal='market';Sfx.shop();render();return}
   state.infoProg=state.infoProg===id?null:id;state.selected=null;state.preview=null;state.info=null;Sfx.select();render()});
@@ -684,7 +685,7 @@ const vNew=k=>{const sl=activeSlot();return CARDS[k].cat==='verst'&&!((sl&&sl.vs
 function pick(i){if(i==null)return;if(tutDraft()&&i!==0){Sfx.deny();return}{const k=state.offer[i],sl=activeSlot();if(k&&sl&&CARDS[k]&&CARDS[k].cat==='verst'){sl.vseen=sl.vseen||{};sl.vseen[baseK(k)]=1}}try{flRare(state.offer[i])}catch(e){}state.discard.push(state.offer[i]);state.offer=[];state.picks--;Sfx.cardpick();
   if(state.picks>0){newOffer();render()}else advance()}
 function advance(){
-  if(state.pendingSeason){openShop();return}
+  if(state.pendingSeason){if(kampShopAus()){beginNextSeason();render();return}openShop();return} /* 0.9912a: Kampagne Zoo 1 ohne Shop */
   state.day++;startDay()}
 function beginNextSeason(){{const turn=(()=>{try{return seasonTurn()}catch(e){console.warn(e);return[]}})();state.newsNext=turn.map(([i,t,x])=>`${i} ${t}`);state.bannerQ=(state.bannerQ||[]).concat(turn.map(([i,t,x])=>[i+' '+t,x]));if(state.luckNext){state.luckNext=0;state.luckBoost='0/'+(state.season+1)}if(runAus('rd'))state.rdBonus=(state.rdBonus||0)+1}if(state.zl){state.zl.tv=!!state.zl.tvNext;state.zl.tvNext=false}state.pendingSeason=false;state.shop=null;state.shopSub=null;
   state.past.push({name:seOf(state.season).name,pts:state.seasonScore});state.sc={};state.season++;state.day=0;state.seasonScore=0;state.dayPts=[];
