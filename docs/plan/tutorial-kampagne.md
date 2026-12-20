@@ -218,3 +218,4 @@ Drei Arten:
 - **Tobi 20.12. bestätigt:** Kampagne als **eigener Menüpunkt, sofort offen**; Auflage Zoo 3 = **Showpflicht** (vorhandene Auflage `show3`); Stern-Schwellen schalten **Expeditions-Exoten, Spezialisten und Profile** im echten Spiel frei; Jasper-Szenen **zu Zoo-Start, Zoo-Ende und bei verdienten Sternen**.
 
 **Story-Texte Akt I:** Entwurf in [`docs/plan/kampagne-akt1-texte.md`](kampagne-akt1-texte.md) (Tobi prüfen).
+**Inhalte Akt I (Exoten, Ziele, Startdecks, Belohnungen):** Entwurf in [`docs/plan/kampagne-akt1-inhalte.md`](kampagne-akt1-inhalte.md) (Tobi prüfen).
