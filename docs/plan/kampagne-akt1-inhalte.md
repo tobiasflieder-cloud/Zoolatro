@@ -33,8 +33,8 @@ Ziele als Startwerte; beim Bauen mit dem Bot nachmessen und auf etwa 50–60 % d
 
 Startdecks (15 Karten, fest; dazu Erbe = Nasenbär und ggf. Expeditions-Exot):
 - **Zoo 1 (Savanne + Wasser):** Warzenschweine ×2, Zebras ×2, Giraffen, Elefanten, Flamingos ×2, Korallenriff, Nilpferde, Bratwurst, Popcorn, Grünfläche ×2 + 🦝 Nasenbär-Jungtier.
-- **Zoo 2 (Wüste + Savanne):** Fennek ×2, Kamele, Wüstenigel ×2, Skorpione, Erdmännchen, Zebras, Warzenschweine ×2, Teestube, Bratwurst, Oase, Grünfläche, Eiswagen + Nasenbär.
-- **Zoo 3 (Wald, Dschungel):** Faultiere ×2, Affen ×2, Papageien ×2, Gorillas, Koalas, Popcorn ×2, Spielplatz, Teestube, Café, Grünfläche, Wasserfall + Nasenbär (wächst zum Waldgehege).
+- **Zoo 2 (Wüste + Savanne):** Fennek ×2, Kamele, Wüstenigel ×2, Skorpione, Erdmännchen, Zebras, Warzenschweine ×2, Beduinenzelt, Bratwurst, Oase, Wasserloch, Eiswagen + Nasenbär.
+- **Zoo 3 (Wald, Dschungel):** Faultiere ×2, Affen ×2, Papageien ×2, Gorillas, Koalas, Popcorn ×2, Spielplatz, Eiswagen, Café, Grünfläche, Baumschule + Nasenbär (wächst zum Waldgehege).
 Kartenwahl: normale Lose mit leichter Gewichtung zum Thema (×1,3), nur Lebensräume des Zoos.
 
 ## 4. Belohnungen (Stern-Schwellen, 36 Sterne gesamt)
@@ -48,3 +48,5 @@ Kartenwahl: normale Lose mit leichter Gewichtung zum Thema (×1,3), nur Lebensr�
 | 33 | 🗺️ Bonus-Zoo (Atlantis/verlorenes Tal) |
 | je Akt 9/9 | Leittier des Akts als Karte im echten Spiel |
 Bisherige Wege (Fleiß/Kunststück) bleiben; die Kampagne ist ein zweiter Weg.
+
+Korrektur 20.12.: Teestube gehört zur Arktis und Wasserfall zum Wasser (`rq` in `karten.json`) → in Zoo 2 Beduinenzelt + Wasserloch, in Zoo 3 Eiswagen + Baumschule.

@@ -226,3 +226,8 @@ Drei Arten:
 - Zoo 1: 🦓 Gehege, 🍿 Gastro, 🌳 Naturschutz (stehen im Startdeck). Jasper erklärt jede Art 💡 beim ersten Mal auf der Hand bzw. beim ersten Bau in einem Satz (Gastro = Besucher + Taler, Naturschutz = Natur für die Nachbarn).
 - Zoo 3: 🎡 Attraktionen, zusammen mit Trubel/Ruhig (Spielplatz im Startdeck), weil Attraktionen vor allem über Trubel wirken.
 - Die Farben der Karten-Köpfe zeigt Jasper einmal in der Startszene von Zoo 1 („Gehege, Gastro, Naturschutz – Attraktionen kommen später“).
+
+**Lebensraum-Gebäude (Vorschlag, Frage Tobi 20.12.):** Gebäude mit Lebensraum-Bindung (`rq`: Bratwurst/Bistro/Wasserloch = Savanne, Beduinenzelt/Oase = Wüste, Wasserfall/Aquarium/Delfinshow = Wasser, Baumschule = Wald, Gebirge/Arktis später).
+- Zoo 1: nur die Bratwurstbude (mag Savannen-Gehege daneben) – 💡 ein Satz beim ersten Mal: „Das Symbol oben zeigt, welche Nachbarn sie mag.“
+- Zoo 2: richtig erklärt zusammen mit den Lebensräumen (Startszene + 💡): solche Gebäude gibt es nur, wenn ihr Lebensraum im Zoo vorkommt, und sie wirken mit Gehegen dieses Lebensraums (Beduinenzelt, Oase, Wasserloch im Startdeck).
+- Zoo 3: Baumschule (Wald) als Wiederholung ohne Erklärung.
