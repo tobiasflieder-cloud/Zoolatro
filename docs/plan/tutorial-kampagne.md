@@ -98,3 +98,17 @@ Rahmen: Der Spieler übernimmt mit Jasper den kleinen Verbund „Wildwelt“. Am
 
 Leittier (Vorschlag): In Zoo 1 eins von drei Jungtieren wählen; es kommt in jedes Startdeck und wird nach jedem Zoo stärker (z. B. +1 B/N oder ein neues Merkmal).
 Jahreszeiten-Aufträge und Krisen erst ab Akt II; in Akt I höchstens ein einzelner Auftrag in Zoo 3 als Vorgeschmack.
+
+
+### Entscheidungen Tobi 20.12. (Leittier, Konkurrent)
+- **Leittier: je Akt ein neues.** Es wächst auf verschiedene Arten, **je Akt ein anderer Schwerpunkt**: das Gehege wächst (größer, Ausbau), Prägung, Persönlichkeit entwickelt sich (wird Show- oder scheues Tier), Familie (bekommt Jungtier), geht viral (wirkt wie ein Promi-Verstärker).
+- **Konkurrent: rivalisierender Zoodirektor** (persönlich, etwas eitel, augenzwinkernd), dazu seine Punktekurve.
+- Stern-Aufgaben Akt I: Frage übersprungen, noch offen.
+
+Vorschlag Leittiere (Schwerpunkt passend zum Akt):
+| Akt | Leittier | Wächst durch |
+|---|---|---|
+| I | Erdmännchen-Gruppe | **Persönlichkeit:** steht es oft neben Trubel, wird es Showtier, neben Ruhe/Natur scheu (passt zu Merkmale in Zoo 3) |
+| II | Schneeleopardin (bedroht) | **Familie und Prägung:** bekommt Jungtiere (Zucht, Zoo 5/6), Futter prägt sie |
+| III | Elefantenfamilie | **Gehege wächst** mit dem großen Zoo, jedes Jahr ein Feld größer/Ausbaustufe |
+| IV | Pinguin-Kolonie | **Geht viral:** wird zum Verstärker wie ein Promi und hilft gegen den Rivalen |
