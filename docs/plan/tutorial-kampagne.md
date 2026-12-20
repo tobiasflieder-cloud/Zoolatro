@@ -151,3 +151,4 @@ Vorschlag Leittiere (neu, keins davon in `karten.json`):
 Neuer Vorschlag:
 - Zoo 1 ★★ **Treffpunkt:** ein Gastro-Gebäude mit 4 verschiedenen Tierarten als Nachbarn (Alternative: an einem Tag Besucher und Natur beide mindestens 50).
 - Zoo 2 ★★ **Oasen-Mosaik:** gleichzeitig 3 Wüsten-Gehege als Einzelgänger (×2) und eine Savannen-Herde aus 4 Gehegen.
+- **Tobi 20.12.: Zoo 1 ★★ = „Treffpunkt“** (Gastro-Gebäude mit 4 verschiedenen Tierarten als Nachbarn). Zoo 2 ★★ „Oasen-Mosaik“ ohne Widerspruch übernommen.
