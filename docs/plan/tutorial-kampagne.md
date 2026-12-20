@@ -205,3 +205,16 @@ Drei Arten:
 - 🎬 Zoo-Ende: Konstantin von Prunk kauft das Nachbargelände; Ausblick Akt II; Expedition kehrt ggf. zurück.
 
 **Tobi 20.12.: Shop in Zoo 1 gesperrt** (bestätigt).
+
+
+### Entscheidungen Tobi 20.12. (6) – offene Punkte Akt I
+- **Nasenbär:** kommt **in Zoo 1 als Jungtier** und wächst bis Zoo 3; Show/Trubel werden erst in Zoo 3 erklärt, also entscheidet sich die Persönlichkeit erst dort. **Endform: Gehege 2 Felder, Wald.**
+  Vorschlag (Tobi fragte „welcher Lebensraum am Anfang?“): Jungtier in Zoo 1–2 = **1 Feld, ohne Lebensraum** (passt überall, kleine Werte), in Zoo 3 wächst es zum 2-Felder-Wald-Gehege; Persönlichkeit in Zoo 3 nach Nachbarn (Trubel = Show-Punkt, Ruhe/Natur = Scheu-Punkt, bei 3 Punkten fest).
+- **Gelände Zoo 1–3:** fester Zufall (generiert mit festem Startwert, für alle gleich).
+- **Ton:** locker und humorvoll.
+- **Expedition:** bringt **seltene Exoten** (neue Tiere nur für die Kampagne, je Lebensraum 2–3).
+- **Schwierigkeit Akt I:** leicht (★ schafft fast jeder, Knobeln in ★★/★★★).
+- **Deck:** fest je Zoo + Erbe (Leittier, Expeditions-Karte).
+- **Tobi 20.12. bestätigt:** Kampagne als **eigener Menüpunkt, sofort offen**; Auflage Zoo 3 = **Showpflicht** (vorhandene Auflage `show3`); Stern-Schwellen schalten **Expeditions-Exoten, Spezialisten und Profile** im echten Spiel frei; Jasper-Szenen **zu Zoo-Start, Zoo-Ende und bei verdienten Sternen**.
+
+**Story-Texte Akt I:** Entwurf in [`docs/plan/kampagne-akt1-texte.md`](kampagne-akt1-texte.md) (Tobi prüfen).
