@@ -219,3 +219,10 @@ Drei Arten:
 
 **Story-Texte Akt I:** Entwurf in [`docs/plan/kampagne-akt1-texte.md`](kampagne-akt1-texte.md) (Tobi prüfen).
 **Inhalte Akt I (Exoten, Ziele, Startdecks, Belohnungen):** Entwurf in [`docs/plan/kampagne-akt1-inhalte.md`](kampagne-akt1-inhalte.md) (Tobi prüfen).
+
+
+### Inhalte Akt I: Tobi 20.12. „passt erst einmal“ (Exoten, Ziele, Startdecks, Belohnungen); Doppel-Lebensraum der Exoten gefällt.
+**Gebäudearten (Vorschlag, Frage Tobi):** bisher nur indirekt geplant. Vorschlag:
+- Zoo 1: 🦓 Gehege, 🍿 Gastro, 🌳 Naturschutz (stehen im Startdeck). Jasper erklärt jede Art 💡 beim ersten Mal auf der Hand bzw. beim ersten Bau in einem Satz (Gastro = Besucher + Taler, Naturschutz = Natur für die Nachbarn).
+- Zoo 3: 🎡 Attraktionen, zusammen mit Trubel/Ruhig (Spielplatz im Startdeck), weil Attraktionen vor allem über Trubel wirken.
+- Die Farben der Karten-Köpfe zeigt Jasper einmal in der Startszene von Zoo 1 („Gehege, Gastro, Naturschutz – Attraktionen kommen später“).
