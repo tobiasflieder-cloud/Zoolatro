@@ -141,3 +141,13 @@ Vorschlag Leittiere (neu, keins davon in `karten.json`):
 | 1 Flussufer | geschafft | **Gute Nachbarschaft:** ein Gehege mit 4 bebauten Nachbarfeldern | **Schnellstarter:** zwei Jahreszeiten schon an Tag 3 geschafft |
 | 2 Oase | geschafft | **Reine Wüste:** 4 Wüsten-Gehege als eine zusammenhängende Gruppe | **Goldgräber:** Kronenfeld und alle Goldfelder bebaut, dazu 3 Spezialisten im Team |
 | 3 Regenwald | geschafft | **Publikumsliebling:** 3 Showtiere gleichzeitig mit 🎉 Trubel daneben | **Nasenbär-Charakter:** Nasenbär bis zum Winter voll entwickelt (Show oder scheu) und kein Tier gelangweilt oder gestresst |
+
+
+### Entscheidungen Tobi 20.12. (3)
+- **Leittier Akt II: Takin** (Gebirge, bedroht).
+- **Sterne-Konzept passt** (★ Pflicht, ★★ Lern-Stern, ★★★ Meister-Stern, Stern-Schwellen).
+- Zoo 1 ★★ „4 bebaute Nachbarfelder“ **zu leicht**. Zoo 2 ★★ „4 Wüsten-Gehege zusammen“ **passt nicht** (Wüste = Einzelgänger, `habRule` Modul 09: Wüsten-Nachbar ×0,5, allein ×2).
+
+Neuer Vorschlag:
+- Zoo 1 ★★ **Treffpunkt:** ein Gastro-Gebäude mit 4 verschiedenen Tierarten als Nachbarn (Alternative: an einem Tag Besucher und Natur beide mindestens 50).
+- Zoo 2 ★★ **Oasen-Mosaik:** gleichzeitig 3 Wüsten-Gehege als Einzelgänger (×2) und eine Savannen-Herde aus 4 Gehegen.
