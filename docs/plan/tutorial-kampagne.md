@@ -215,4 +215,4 @@ Drei Arten:
 - **Expedition:** bringt **seltene Exoten** (neue Tiere nur für die Kampagne, je Lebensraum 2–3).
 - **Schwierigkeit Akt I:** leicht (★ schafft fast jeder, Knobeln in ★★/★★★).
 - **Deck:** fest je Zoo + Erbe (Leittier, Expeditions-Karte).
-- Ohne Antwort, angenommen (Tobi bestätigen): Kampagne als **eigener Menüpunkt, sofort offen**; Auflage Zoo 3 = **Showpflicht** (vorhandene Auflage `show3`); Stern-Schwellen schalten **Expeditions-Exoten und Spezialisten** im echten Spiel frei; Jasper-Szenen **zu Zoo-Start, Zoo-Ende und bei verdienten Sternen**.
+- **Tobi 20.12. bestätigt:** Kampagne als **eigener Menüpunkt, sofort offen**; Auflage Zoo 3 = **Showpflicht** (vorhandene Auflage `show3`); Stern-Schwellen schalten **Expeditions-Exoten, Spezialisten und Profile** im echten Spiel frei; Jasper-Szenen **zu Zoo-Start, Zoo-Ende und bei verdienten Sternen**.
