@@ -233,3 +233,5 @@ Drei Arten:
 - Zoo 3: Baumschule (Wald) als Wiederholung ohne Erklärung.
 
 **Nasenbär bauen (Frage Tobi 20.12.):** ja, schon ab Zoo 1, als normale Karte im Startdeck. Vorschlag Werte: Zoo 1 Jungtier 1 Feld, ohne Lebensraum, 2 B / 2 N; Zoo 2 Jungtier 1 Feld, 3 B / 3 N; Zoo 3 Waldgehege 2 Felder, 5 B / 4 N + Persönlichkeit (Show ×1,4 B und N mit Trubel bzw. scheu ×1,4 N mit Ruhe, je nach Entwicklung). Einmalig (nur 1× im Deck), 💡 Jasper beim ersten Bau.
+
+**Tobi 20.12. (7):** erster Bauauftrag = **Gerüst + Zoo 1** (Zoo 2–3 im nächsten Auftrag). Expedition aus Zoo 1 kommt **zum Start von Zoo 3** zurück. Naturschutz-Erklärung **kürzer: ein Satz beim ersten Mal**, z. B. „Naturschutz bringt kaum Besucher, aber Natur für jedes Gehege daneben – je mehr Tiere drumherum, desto besser.“ (Wald-Satz in Zoo 3 bleibt.)
