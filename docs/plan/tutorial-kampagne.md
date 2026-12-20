@@ -52,3 +52,31 @@ Die Freischaltungen sind nur Beispiele. Tobi wählt aus `daten/freischaltungen.j
 - Konkrete Freischaltung je Mission.
 - Story-Rahmen und Regionen/Kontinente der 6 Zoos (passend zur Weltreise).
 - Startdeck/Team bei freier Kapitelwahl: fest je Zoo oder aus dem eigenen Tutorial-Lauf?
+
+
+---
+
+## Neu 20.12. (Chat): Richtige Kampagne mit 12 Zoos
+
+**Entscheidungen Tobi 20.12.:**
+- Kampagne als eigener Modus mit **12 Zoos in 4 Akten**, nicht nur Tutorial. Das **heutige Tutorial bleibt vorerst** wie es ist (der Plan oben mit 6 Zoos ist damit überholt bzw. wird Akt I/II).
+- Gewollt: **Jahreszeiten-Aufträge** (wie Kartograph, 4 offene Aufträge, je Jahreszeit zählen zwei, von Anfang an bekannt), **Sterne** (Pflichtziel + 2 Zusatzaufträge, Sterne schalten im echten Spiel frei), **mehrere Jahre** in einem Zoo (Gelände wächst je Jahr), **Erbe** (nach jedem Zoo eine Sache mitnehmen) mit kleinen Story-Entscheidungen, **Konkurrent** (Freizeitpark-Konzern), **Krisen** (negative Ereignisse, eine Jahreszeit vorher angekündigt).
+- **Decks wechseln je Zoo** (mal Wasserzoo, mal Dschungel-Zoo …), nicht ein Deck durch die ganze Kampagne.
+
+**Akte (Vorschlag):** I Zoo 1–3 Lernen · II Zoo 4–6 Unterwegs (erste Kampagnen-Regeln) · III Zoo 7–9 der große Zoo über mehrere Jahre · IV Zoo 10–12 Finale gegen den Konkurrenten.
+
+**Lebensräume (Vorschlag):** Spiel kennt Wasser, Savanne, Wald, Wüste (Start) und Gebirge, Arktis (Freischaltung); Dschungel/Küste/Oase/Steppe als Profile.
+| Zoo | Lebensräume | Idee |
+|---|---|---|
+| 1 | Savanne + Wasser | Lernzoo (Pantanal-artig) |
+| 2 | Wüste + Savanne | Oase, Lebensraum-Regeln |
+| 3 | Wald (Dschungel-Deck) | Merkmale, viele scheue Tiere |
+| 4 | Gebirge neu (+ Wald) | Felsen, Raubtiere, Winter |
+| 5 | Wasser (Küsten-Deck) | Futter/Ausbau, Inselzoo |
+| 6 | Arktis neu | harter Winter, Zucht bedrohter Arten |
+| 7–9 | großer Zoo, je Jahr ein Lebensraum dazu | Gelände wächst, Erbe zählt |
+| 10–12 | Mischungen, Finale alle 6 | Konkurrent, Ensembles/Promis |
+
+**Weitere Ideen (zur Auswahl):** Zoo-Typen mit Sonderregeln (Auffangstation, Safaripark, Nachtzoo, Stadtzoo, Aquarium) · Rätsel-Zoos (feste Hand, festes Gelände, genaues Ziel) · Konkurrent als Punktekurve je Jahreszeit · Tier-Gast (Rettungstier kommt angekündigt) · Leittier, das die Kampagne begleitet · Verzweigung auf der Weltkarte innerhalb eines Akts · Bonus-Zoos über Sterne · Schulklassen-/Besuchertage.
+
+**Bau in Etappen (Vorschlag):** zuerst Grundgerüst (Kampagnen-Menü, Speichern, Kapitelwahl, Sterne, feste Pläne je Zoo, Akt I), dann Aufträge + Krisen (Akt II), dann mehrere Jahre + Erbe (Akt III), dann Konkurrent/Finale (Akt IV).
