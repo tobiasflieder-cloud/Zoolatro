@@ -107,6 +107,8 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
    8. **Text veraltet „Showtiere“:** `hinweise.show` nennt ×1,35/×1,7, „Trubel zählt doppelt, Ruhig gar nicht“; seit 0.99a/0.9901a zählen nur 🎉 Trubel-Gebäude, je ×1,4 B und N (`MERK.show`, `merkF`, höchstens ×2,25), ohne Trubel 😴 ×0,8 B. Vorschlag: „Showtiere lieben Trubel: Jedes 🎉 Trubel-Gebäude daneben bringt ×1,4 B und N, zwei ×1,8 (höchstens ×2,25). 🤫 Ruhige zählen nicht. Ohne Trubel langweilen sie sich (😴 ×0,8 B).“ Beim Bauen die übrigen Hinweise gegen die Regeln prüfen.
    9. **Jasper-Kasten wie die Hinweise gestalten** (Viv): großes Jasper-Symbol links, heller Papier-Hintergrund, dunkle Schrift, goldener Rand, farbige Knöpfe (Weiter gelb, Zurück grün) – für `#coach` und `.ghint` (in Fenstern). B/N-Farben (`tutBN`) auf hellem Grund prüfen, Spotlight-Loch bleibt.
 
+**Tutorial als Mini-Kampagne (Chat 20.12.)** – Plan [`docs/plan/tutorial-kampagne.md`](docs/plan/tutorial-kampagne.md), **noch kein Bauauftrag.** Tobi: 6 Zoos, alle komplett (4 Jahreszeiten), je Zoo 1–2 neue Mechaniken + Story + Mission, Missionen schalten im echten Spiel frei, Zwischenspeichern und freie Kapitelwahl. Offen: Reihenfolge, Missionen, Freischaltungen, Story.
+
 **Nach 0.9910a beobachten:** Tutorial-Spotlight am Handy (Stärke 55 %/25 %, wird etwas verdeckt?), Aufgaben-Kasten (verdeckt er Zielfelder bei großen Gehegen?), Querformat-Tutorial mit Spotlight (nur kurz angesehen).
 
 **Nach 0.9909a beobachten:** Lage am Rand je Lauf (Schalter beim Laufstart).
