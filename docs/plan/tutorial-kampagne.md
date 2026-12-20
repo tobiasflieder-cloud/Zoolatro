@@ -167,3 +167,7 @@ Neuer Vorschlag:
   - **🧭 Expedition:** Forscher vor einem Zoo losschicken; kommt nach 1–2 Zoos zurück mit einem neuen Tier (Karte nur in der Kampagne) oder einem Fundstück. Verzögerte Belohnung = Entscheidung.
   - **🤝 Kooperationen:** geschaffte Zoos werden Partner und liefern je Zoo einen kleinen Bonus (Oase: Wüsten-Karte im Startdeck; Regenwald: 1× Futter). Prunk wirbt Partner ab, wenn man gegen seine Kurve verliert.
 - Bewusst klein halten (je Besuch 1–2 Entscheidungen), damit es nicht vom Zoo-Bauen ablenkt.
+
+**Entscheidungen Tobi 20.12. (4):**
+- **Kartenwahl nur gering gewichtet** zum Thema (keine Garantie „1 von 3 thematisch“; Vorschlag: Themenkarten etwa ×1,3 statt ×2; gilt auch für Mappe/Startdeck).
+- **Verbund-Zentrale: erst mal nur 🧭 Expedition.** Forschung und Kooperationen vorerst nicht. Bei der Expedition **wählt man den Lebensraum** selbst (z. B. Gebirge), die Forscher kommen nach 1–2 Zoos mit einem Tier aus diesem Lebensraum zurück. Offen: Kosten (Ansehen oder Taler?), was genau zurückkommt (Kampagnen-Karte, seltenes Tier, Fundstück), wie viele Expeditionen gleichzeitig.
