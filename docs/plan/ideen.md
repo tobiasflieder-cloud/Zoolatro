@@ -5,7 +5,7 @@ Nichts davon ist beauftragt; erst planen bzw. mit Tobi entscheiden.
 
 ## Fürs ganze Spiel
 
-1. **Auszählung als Kettenreaktion** (größter Hebel, keine neue Regel): Am Tagesende leuchten die Gebäude nacheinander auf, und die Zahl wächst sichtbar Schritt für Schritt (Gehege → Nachbarbonus → ×Show → ×Spezialist …), wie das Zählen bei Balatro. Schalter fürs Überspringen/Beschleunigen; aus bei weniger Bewegung.
+1. **Auszählung als Kettenreaktion** – *Tobi 21.12.: umsetzen, steht in CLAUDE.md §6* (größter Hebel, keine neue Regel): Am Tagesende leuchten die Gebäude nacheinander auf, und die Zahl wächst sichtbar Schritt für Schritt (Gehege → Nachbarbonus → ×Show → ×Spezialist …), wie das Zählen bei Balatro. Schalter fürs Überspringen/Beschleunigen; aus bei weniger Bewegung.
 2. **Gehege, die sich verändern:** Gehege sammeln Erfahrung über die Jahreszeiten (z. B. ab der 3. Jahreszeit „eingewöhnt“ ×1,1). Naturfelder breiten sich aus (Wald wächst auf ein leeres Nachbarfeld). Umziehen kostet dann die Eingewöhnung. Der Nasenbär in der Kampagne ist das Vorbild.
 3. **Besucherströme vom Eingang:** Besucher laufen sichtbar über das Brett. Mögliche Regel: Gastro nahe am Eingang bringt mehr Taler, abgelegene Gehege werden weniger besucht. Passt zu den lebendigen Gehegen (0.9913a).
 4. **Tages-Zoo (Daily Seed):** derselbe Zoo für alle an einem Tag, Punkte vergleichen (Tobi und Viv). Feste Startwerte gibt es schon durch die Kampagne.
