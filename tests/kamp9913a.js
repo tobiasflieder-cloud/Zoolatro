@@ -15,7 +15,7 @@ const run1=async seed=>{const dom=new JSDOM('<!doctype html><html><body>'+html+'
  while(guard++<3000){if(!ev('!!state')){L('NOSTATE',ev('screen'));break}
   ev('render()');const K=JSON.parse(ev('JSON.stringify({q:state.kamp.q.length,tip:state.kamp.tip,g:state.kamp.g})'));if(K.tip)tips.add(K.tip);
   if(K.q){ck('[data-kq="1"]');continue}
-  if(K.tip)ev('state.kamp.tip=null');if(K.g<2)ev('state.kamp.g=2');
+  if(K.tip)ev('state.kamp.tip=null');if(K.g<2)ev('state.kamp.g=2');ev('state.kamp.bp=0');
   const ph=ev('state.phase'),sig=ph+'|'+ev('state.season')+'|'+ev('state.day')+'|'+ev('modal');if(sig===last&&ph!=='scoring'){if(++same>5){L('STUCK',sig);break}}else same=0;last=sig;if(V)L(sig);
   if(ev('modal')==='mwarn'){const b=d.getElementById('mEndAnyway');if(b){b.click();continue}}if(ev('modal')&&ev('modal')!=='kstern'){ev('modal=null')}
   if(ph==='shop'){shop++;ev('render()');if(ev(`(()=>{const it=fixedItems().find(i=>i.kind==='mappe');if(it&&canPay(it.price)&&(state.spec||[]).length<maxSpec()){buy(it);render();return 1}return 0})()`)){await sleep(5);ck('[data-mapick]');await sleep(5)}ev('render()');ev('state.shopSub=null;state.mappe=null;beginNextSeason();render()');continue}

@@ -10,8 +10,8 @@ function render0(){try{applyView()}catch(e){}try{const pb=$('btnProf'),on=profOn
   const se=seOf(state.season);
   $('seasonName').textContent=`${se.winter?'❄️ ':''}${se.name} · Tag ${Math.min(state.day+1,DAYS)}/${DAYS}`;
   $('dots').innerHTML=Array.from({length:DAYS},(_,i)=>`<span class="dot ${i<state.day?'done':i===state.day?'now':''}"></span>`).join('');
-  $('sScore').textContent=fmt(state.seasonScore);$('sTarget').innerHTML=fmt(se.target)+(se.rest?`<small class="frrest">+${fmt(se.rest)} aus dem Frühling</small>`:'');
-  const p=Math.min(100,state.seasonScore/se.target*100);$('bar').firstElementChild.style.width=p+'%';$('bar').classList.toggle('full',p>=100);
+  $('sScore').textContent=fmt(state.seasonScore);$('bar').parentElement.classList.toggle('nogoal',!!se.frei);$('sTarget').innerHTML=fmt(se.target)+(se.rest?`<small class="frrest">+${fmt(se.rest)} aus dem Frühling</small>`:'');
+  const p=se.frei?0:Math.min(100,state.seasonScore/se.target*100);$('bar').firstElementChild.style.width=p+'%';$('bar').classList.toggle('full',p>=100);
   $('btnMute').textContent=Sfx.muted?'🔇':'🔊';
   {const nb=(state.spec||[]).length,mkOn=false;
    $('evs').innerHTML=(state.mode==='camp'?`<button class="evb zoob" data-ev="zoo" aria-label="Dein Zoo: alle Regeln anzeigen"><span class="zt">${state.zl?'🃏':'🗺️'} Zoo ${state.zoo+1} ▾</span>${(state.events||[]).filter(e=>EVENTS[e.id]).map(e=>`<span class="zev" data-ev="ev:${e.id}" title="${evName(e)}">${evIcon(e)}</span>`).join('')}</button>${wishBadge()}${wrBadge()}${kampBadge()}`:(state.rule&&RULES[state.rule.id]?`<button class="evb rl" data-ev="rule" title="Sonderregel" aria-label="Sonderregel: ${RULES[state.rule.id].name}">${RULES[state.rule.id].icon}</button>`:'')+(state.events||[]).filter(e=>EVENTS[e.id]).map(e=>`<button class="evb" data-ev="ev:${e.id}" title="${evName(e)}" aria-label="Ereignis: ${evName(e)}">${evIcon(e)}</button>`).join(''));renderTeam()}
@@ -277,7 +277,7 @@ function infoHtml(h,cur){
   if(state.umbT)return umbHintHtml();
   if(state.msg)return`<h3>${state.msg.title}</h3><p class="hint">${state.msg.text}</p>`;
   if(state.phase==='review'&&state.info==null){const se=seOf(state.season),prev=state.dayPts[state.day-1],d=prev!=null?state.lastDay-prev:null,inc=state.lastIncome||{total:0},rest=se.target-state.seasonScore;
-    return`<h3>Tag ${state.day+1}: ${fmt(state.lastDay)} Punkte</h3>${billHtml(inc)}<div class="vals"><span class="chip ${rest<=0?'s':'n'}">${rest<=0?'Saisonziel erreicht!':`noch ${fmt(rest)} bis zum Saisonziel`}</span></div><p class="hint">Tippe auf Gehege/Gebäude, um ihre Punkte zu sehen. Weiter geht es mit dem Button.</p>`}
+    return`<h3>Tag ${state.day+1}: ${fmt(state.lastDay)} Punkte</h3>${billHtml(inc)}${se.frei?'':`<div class="vals"><span class="chip ${rest<=0?'s':'n'}">${rest<=0?'Saisonziel erreicht!':`noch ${fmt(rest)} bis zum Saisonziel`}</span></div>`}<p class="hint">Tippe auf Gehege/Gebäude, um ihre Punkte zu sehen. Weiter geht es mit dem Button.</p>`}
   if(state.phase==='scoring')return`<h3>Der Zoo zahlt aus…</h3><p class="hint">Linien zeigen, welche Nachbarn den Bonus liefern. Tippen beschleunigt.</p>`;
   if(state.hoverTerr){const t=state.hoverTerr;return t==='block'?`<h3>🪨 Felsen</h3><p class="hint">Nicht bebaubar. Im Shop kannst du einen Felsen wegbaggern lassen.</p>`
     :`<h3>${HAB[t].icon} ${HAB[t].label}-Naturfläche</h3><p class="hint"> Gehege nur mit Lebensraum ${HAB[t].label}, die bekommen +1 Natur je Feld darauf. Attraktionen, Gastro & Shops und Naturschutz-Gebäude dürfen hier ohne Bonus stehen.</p>`}
@@ -330,7 +330,7 @@ function renderLog(){const se=seOf(state.season),vals=Array.from({length:DAYS},(
     g+=`<text x="${x+w/2}" y="${H-3}">Tag ${i+1}</text>`});
   const past=state.past.map(p=>`<span>${p.name} <b>${fmt(p.pts)}</b> ✓</span>`).join('');
   const inc=state.lastIncome?`<span>Letzte Bilanz: Eintritt ${sgn(state.lastIncome.base)}, Zinsen ${sgn(state.lastIncome.interest)}</span>`:'';
-  $('log').innerHTML=`<h4><span>${MAPS[state.map].icon} ${MAPS[state.map].name} · ${se.name}</span><span>noch ${fmt(Math.max(0,se.target-state.seasonScore))} bis zum Ziel</span></h4><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Punkte pro Tag">${g}</svg><div class="past">${inc}${past}</div>`}
+  $('log').innerHTML=`<h4><span>${MAPS[state.map].icon} ${MAPS[state.map].name} · ${se.name}</span><span>${se.frei?`${fmt(state.seasonScore)} Punkte`:`noch ${fmt(Math.max(0,se.target-state.seasonScore))} bis zum Ziel`}</span></h4><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Punkte pro Tag">${g}</svg><div class="past">${inc}${past}</div>`}
 // ===== 0.81a: Detail-Fenster für Gehege und Gebäude (von unten, im Querformat rechts) =====
 // Alle Zeilen und die Rechnung kommen aus derselben Wertung (breakdown → evalB mit Faktor-Angabe fa/fs je Schritt), gerundet wird wie dort: nach jedem Faktor-Schritt.
 const fF=f=>String(+(+f).toFixed(2)).replace('.',',');
@@ -591,6 +591,28 @@ function build(){const h=hypo();if(!h||!h.ok||state.phase!=='play')return;if(typ
 async function startScoring(){if(!state)return;state._scM=0;try{await startScoring0()}catch(e){logErr('Auszählen',e);if(!state)return;
   if(!state._scM&&state.phase==='scoring'){try{await startScoring0(1);showErr('⚠️ Beim Auszählen ist ein Fehler passiert, der Tag wurde ohne Effekte ausgezählt. Bitte „📋 Lauf kopieren“ an Claude schicken.');return}catch(e2){logErr('Auszählen (2. Versuch)',e2)}}
   if(state&&state.phase==='scoring'){state.phase='review';try{render()}catch(e3){logErr('Anzeige nach Auszählen',e3)}}showErr('⚠️ Fehler beim Auszählen. Bitte „📋 Lauf kopieren“ an Claude schicken.')}}
+/* ---------- 0.9914a: Auszählung als Kettenreaktion ----------
+   Für Gebäude mit mindestens einem ×-Faktor: Grundwert, Nachbar-Plus, dann je Faktor ein Schritt (Daten aus breakdown wie im Detail-Fenster detCalc).
+   Höchstens CHMAX Schritte, der Rest als ein Schild; die Summe der Schritte ist genau der Endwert des Gebäudes (st.a/st.s). Ohne Faktor: null (alter Weg). */
+const CHMAX=6;
+function chainSteps(b,bs,st){let bd;try{bd=breakdown(b,bs)}catch(e){return null}
+  const isF=p=>(p.fa!=null&&p.fa!==1)||(p.fs!=null&&p.fs!==1);if(!bd||!bd.parts.some(isF))return null;
+  const out=[{k:'g',t:'',l:'',a:bd.a0||0,s:bd.s0||0}];let plus=null;
+  for(const p of bd.parts){const da=p.a||0,ds=p.s||0;
+    if(!isF(p)){if(!da&&!ds)continue;if(!plus){plus={k:'p',t:'',l:'',a:0,s:0};out.push(plus)}plus.a+=da;plus.s+=ds;continue}
+    plus=null;const fa=p.fa!=null&&p.fa!==1?p.fa:null,fs=p.fs!=null&&p.fs!==1?p.fs:null;
+    out.push({k:'f',t:fa!=null&&fs!=null&&fa===fs?'×'+fF(fa):[fa!=null?'×'+fF(fa)+' B':'',fs!=null?'×'+fF(fs)+' N':''].filter(Boolean).join(' '),l:String(p.label||'').replace(/\s*×\d+(?:,\d+)?(?:\s*[BN])?\s*$/,''),a:da,s:ds})}
+  if(out.length>CHMAX){const rest=out.splice(CHMAX-1);out.push({k:'f',t:rest.map(x=>x.t).filter(Boolean).join(' '),l:rest.length+' weitere',a:rest.reduce((n,x)=>n+x.a,0),s:rest.reduce((n,x)=>n+x.s,0)})}
+  const sa=out.reduce((n,x)=>n+x.a,0),ss=out.reduce((n,x)=>n+x.s,0);if(st&&(sa!==st.a||ss!==st.s)){const L=out[out.length-1];L.a+=st.a-sa;L.s+=st.s-ss}
+  return out}
+async function chainAnim(b,c,ch,A0,S0,bs,byId,dt,quick){const fh=$('fxh');fh.querySelectorAll('.chval,.chlab').forEach(e=>e.remove());const [lx,ly]=pct(c),val=document.createElement('span');val.className='chval';val.style.left=lx+'%';val.style.top=ly+'%';fh.appendChild(val);fxClamp(val,lx,ly);
+  let ca=0,cs=0,lab=null;const show=()=>{val.innerHTML=[ca?`<b class="a">${ca} B</b>`:'',cs?`<b class="s">${cs} N</b>`:''].filter(Boolean).join(' ')||'0'};
+  for(const[k,x]of ch.entries()){ca+=x.a;cs+=x.s;if(quick())continue;show();val.classList.remove('chb');void val.offsetWidth;val.classList.add('chb');
+    if(x.k!=='g'){fh.querySelectorAll('.chlab').forEach(e=>e.remove());lab=document.createElement('span');lab.className='chlab '+x.k;lab.innerHTML=x.k==='p'?bTxt(x.a,x.s):`<b>${x.t}</b>${x.l?`<i>${esc(x.l)}</i>`:''}`;lab.style.left=lx+'%';lab.style.top=Math.max(4,ly-7)+'%';fh.appendChild(lab);fxClamp(lab,lx,Math.max(4,ly-7));const L0=lab;setTimeout(()=>L0.remove(),Math.max(600,dt*1.6))}
+    if(x.k==='p'){try{const fx=$('fxl');for(const src of sourcesOf(b,bs)){if(src.da+src.ds<=0||!byId[src.id])continue;const n=centroid(byId[src.id].cells);fx.insertAdjacentHTML('beforeend',`<line class="link flash" x1="${n[0]}" y1="${n[1]}" x2="${c[0]}" y2="${c[1]}"/>`)}setTimeout(()=>fx.querySelectorAll('.flash').forEach(l=>l.remove()),Math.max(600,dt*1.5))}catch(e){}}
+    try{if(x.k==='f')Sfx.mult(Math.min(k,5));else Sfx.bonus(k,ch.length,k)}catch(e){}
+    setCounters(Math.max(0,A0+ca),Math.max(0,S0+cs));if(x.a)bump('cA');if(x.s)bump('cS');await wait(dt)}
+  setTimeout(()=>{val.remove();if(lab)lab.remove()},quick()?0:Math.min(650,dt*3))}
 async function startScoring0(retry){state.phase='scoring';fast=!!retry;if(!retry)try{rollLuck()}catch(e){console.warn(e)}render();{const L=LK();if(L&&L.spec.wb&&!reduced)setTimeout(()=>hopTeam('wettbuero','🪙×2'),200)}
   const bs=state.buildings,r=scoreZoo(bs),byId=Object.fromEntries(bs.map(b=>[b.id,b]));let a=0,s=0,i=0;
   setCounters(0,0,0);$('tLabel').textContent=`Tag ${state.day+1}`;
@@ -600,6 +622,9 @@ async function startScoring0(retry){state.phase='scoring';fast=!!retry;if(!retry
   const dt=()=>quick()?0:base*(1.3-.6*i/N);
   const posOf=st=>{const sr=sourcesOf(byId[st.id],bs),p=cnt(sr,x=>x.da+x.ds>0),n=cnt(sr,x=>x.da+x.ds<0);return n>p?0:p};
   const maxPos=Math.max(0,...r.steps.map(posOf));let paused=false;
+  /* 0.9914a: Ketten vorab (nur mit Effekten), Zusatz-Budget etwa 2,2 s über alle Ketten-Schritte verteilt */
+  const CH=new Map();if(!quick()&&fxStrong())for(const st of r.steps){const b=byId[st.id];if(!b||(state.zl&&!st.a&&!st.s&&zlDead(b,bs)))continue;const x=chainSteps(b,bs,st);if(x)CH.set(st.id,x)}
+  const CS=[...CH.values()].reduce((n,x)=>n+x.length,0),chB=Math.max(SCFAST?700:1400,(SCFAST?2500:5000)-base*(N-CH.size)),chDt=CS?Math.max(SCFAST?25:45,Math.min(SCFAST?170:340,chB/CS)):0; /* 0.9914a: Gebäude-Teil etwa 5 s; Ketten bekommen, was die schnellen Gebäude übrig lassen */
   // Zähler heizen sich auf, je näher das Tagesergebnis ans Saisonziel kommt
   const tgt=seOf(state.season).target,ctr=document.querySelector('.counters');let heat=0;
   const setHeat=v=>{const hNow=quick()?0:v>=tgt?4:v>=tgt*.4?3:v>=tgt*.2?2:v>=tgt*.1?1:0;if(hNow===heat)return;const up=hNow>heat;heat=hNow;Sfx.heat=heat;ctr.classList.remove('h1','h2','h3','h4');if(heat)ctr.classList.add('h'+heat);
@@ -626,16 +651,17 @@ async function startScoring0(retry){state.phase='scoring';fast=!!retry;if(!retry
         }}
     a+=st.a;s+=st.s;{const e=state.stats.cards[b.key]=state.stats.cards[b.key]||{a:0,s:0};e.a+=st.a;e.s+=st.s}
     if(!quick()){{const mx=N>24?1:N>14?2:4;if(st.a>0)fxFly(c,'cA','a',Math.min(mx,1+Math.floor(Math.log10(st.a+1))));if(st.s>0)fxFly(c,'cS','s',Math.min(mx,1+Math.floor(Math.log10(st.s+1))))}}
-    {const bg=fxStrong()&&!quick()&&posOf(st)>=2?' big':'';if(st.a)floatAt(c,(st.a>0?'+':'−')+Math.abs(st.a)+' B',(st.a>0?'a':'a neg')+bg);
+    const ch=CH.get(st.id);if(ch&&!quick())await chainAnim(b,c,ch,a,s,bs,byId,chDt,quick);
+    if(!ch){const bg=fxStrong()&&!quick()&&posOf(st)>=2?' big':'';if(st.a)floatAt(c,(st.a>0?'+':'−')+Math.abs(st.a)+' B',(st.a>0?'a':'a neg')+bg);
     if(st.s)floatAt(c,(st.s>0?'+':'−')+Math.abs(st.s)+' N',(st.s>0?'s':'s neg')+bg)}
     if(!quick()&&N<=30){try{const ix=mkIndex(bs),nb=nbrs(b,ix);for(const id of teamAct()){const S=SPEC[id];if(S&&S.per&&S.per(b,CARDS[b.key],nb,bs))twitchTeam(id)}}catch(e){}}
-    if(!quick()){Sfx.chip(i,r.steps.length,st.a!==0,st.s!==0);const fx=$('fxl');let k=0;
+    if(!quick()&&!ch){Sfx.chip(i,r.steps.length,st.a!==0,st.s!==0);const fx=$('fxl');let k=0;
       for(const src of sourcesOf(b,bs)){const n=centroid(byId[src.id].cells),neg=src.da+src.ds<0;
         fx.insertAdjacentHTML('beforeend',`<line class="link flash ${neg?'neg':''}" x1="${n[0]}" y1="${n[1]}" x2="${c[0]}" y2="${c[1]}"/>`);
         const[x,y]=pct(n),bd=document.createElement('span');bd.className='badge flash'+(neg?' neg':'');bd.style.left=x+'%';bd.style.top=y+'%';bd.innerHTML=bTxt(src.da,src.ds);$('fxh').appendChild(bd);
         setTimeout(()=>bd.remove(),1000);if(neg)Sfx.neg();else Sfx.bonus(i,r.steps.length,k++)}
       setTimeout(()=>fx.querySelectorAll('.flash').forEach(l=>l.remove()),950)}
-    setCounters(Math.max(0,a),Math.max(0,s));setHeat(Math.max(0,a)*Math.max(0,s));if(st.a)bump('cA');if(st.s)bump('cS');i++;await wait(dt())}
+    setCounters(Math.max(0,a),Math.max(0,s));setHeat(Math.max(0,a)*Math.max(0,s));if(st.a)bump('cA');if(st.s)bump('cS');i++;await wait(ch?0:dt())}
   const MS=r.mults.reduce((n,m)=>n+(m.ma?1:0)+(m.ms?1:0),0);let mk=0;const mfac=()=>{let tot=0;for(let j=0;j<MS;j++)tot+=Math.max(.25,Math.pow(.8,j));return Math.max(.25,Math.pow(.8,mk))*Math.min(1,(SCFAST?2000:3500)/((SCFAST?600:1050)*tot))};
   let mi=0;for(const m of r.mults){if(m.spec&&!quick())hopTeam(m.spec,m.ma?'×'+mxs(m.ma):m.ms?'×'+mxs(m.ms):'');const src=m.id!=null?byId[m.id]:null,c=src?centroid(src.cells):boardCenter(),ic=m.icon||(src?CARDS[src.key].icon:'');
     for(const[key,cid,unit]of[['ma','cA','B'],['ms','cS','N']]){if(!m[key])continue;const tx='×'+String(m[key]).replace('.',',');
@@ -659,13 +685,13 @@ async function startScoring0(retry){state.phase='scoring';fast=!!retry;if(!retry
   floatAt([VB[0]+VB[2]/2,VB[1]+VB[3]*.12],`🪙 ${sgn(inc.total)}`,inc.total>=0?'m':'m neg');if(!quick()&&inc.total)Sfx.till();
   state.prevY=state.day||state.season?state.yday:null;state.yday={A:r.A,S:r.S,total:r.total,auf:aufOf(r)};state.seasonScore+=r.total;state.totalScore+=r.total;state.lastDay=r.total;state.dayPts[state.day]=r.total;
   const se=seOf(state.season);$('sScore').textContent=fmt(state.seasonScore);
-  $('bar').firstElementChild.style.width=Math.min(100,state.seasonScore/se.target*100)+'%';renderLog();
+  $('bar').firstElementChild.style.width=(se.frei?0:Math.min(100,state.seasonScore/se.target*100))+'%';renderLog();
   await wait(quick()?0:400);
   Sfx.heat=0;ctr.classList.remove('h1','h2','h3','h4');state.phase='review';state.info=null;Sfx.select();render()}
 function endDay(){try{kampDayEnd()}catch(e){console.warn(e)}try{eveMoment()}catch(e){console.warn(e)}const se=seOf(state.season);try{z2Breed()}catch(e){console.warn(e)} // 0.96a: Zucht am Ende jedes Tages
   try{wishEval(false)}catch(e){}try{fsCheck('day')}catch(e){}state.picks=state.pickTotal=state.builtToday;state.earlyBonus=0;state.draftRolls=0;
   const scr=tutGuided();
-  const reach=scr?state.day===DAYS-1&&state.seasonScore>=se.target:state.seasonScore>=se.target,wg=reach&&state.season===SEASONS.length-1&&wrOn()?wrGoal():null; // 0.85a: Ziel-Auflage der Weltreise, Frist Ende Winter
+  const reach=se.frei?state.day===DAYS-1:scr?state.day===DAYS-1&&state.seasonScore>=se.target:state.seasonScore>=se.target,wg=reach&&state.season===SEASONS.length-1&&wrOn()?wrGoal():null; // 0.85a: Ziel-Auflage der Weltreise, Frist Ende Winter
   if(wg&&!wg.ok){if(state.day<DAYS-1){state.wrWait=1;state.bannerQ=(state.bannerQ||[]).concat([[`${wg.Z.icon} Saisonziel geschafft, Auflage noch offen`,`${wg.Z.name}: ${wg.n} von ${wg.need}${wg.unit}. Erfülle sie bis zum letzten Wintertag, sonst ist der Zoo gescheitert.`]]);bornBanner();nextDraft();try{flushBanners()}catch(e){}return}
     state.wrFail=1;try{fsCheck('season')}catch(e){}logSeason(0);state.phase='lost';Sfx.lose();render();return}
   if(reach){const left=DAYS-1-state.day;try{wishEval(true,left)}catch(e){}try{fsCheck('won',{left})}catch(e){console.warn(e)}if(state.zl&&left>=2&&(state.spec||[]).includes('z_rekord'))state.zl.grow.z_rekord=(state.zl.grow.z_rekord||0)+1;state.earlyR=null;state.earlyBonus=TUTNOW||kampAus('frueh_bonus')?0:left*EARLY_BONUS;state.money+=state.earlyBonus;state.earlyInfo=TUTNOW||kampAus('frueh_bonus')?'':earlyReward(left);state.stats.earned+=state.earlyBonus;(state.ledger=state.ledger||{entry:0,care:0,interest:0,early:0}).early+=state.earlyBonus;

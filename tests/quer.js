@@ -366,8 +366,8 @@ async function bisUebersicht(p,wo,seen){for(const re of[/^Spielen/,/Neuer Zoo/,/
   await p.evaluate(()=>{kampFin(false);META.kamp.best.oase=[1,0,0]});await p.waitForTimeout(200);await klick(p,'[data-kstart="regenwald"]');await p.waitForTimeout(500);
   for(let i=0;i<8&&await p.evaluate(()=>state.kamp.q.length);i++){await klick(p,'[data-kq="1"]');await p.waitForTimeout(120)}
   await p.evaluate(()=>{state.ruleIntro=0;state.kamp.q=[{a:'ende'}];state.kamp.qk=2;state.kamp.endQ=1;state.phase='win';render()});await p.waitForTimeout(300);
-  const k=await p.evaluate(()=>{const g=document.querySelector('#modalRoot .kgh.prunk'),r=g&&g.getBoundingClientRect(),cs=g&&getComputedStyle(g);return{g:!!g,in:!!r&&r.top>=-1&&r.bottom<=innerHeight+1,bord:cs?cs.borderTopColor:'',name:g?g.querySelector('.gh1').textContent:''}});
-  T(k.g&&k.in&&/🎩/.test(k.name)&&/212, 160, 23/.test(k.bord),`${wo}: Prunk-Kasten mit 🎩 und goldenem Rand (${JSON.stringify(k)})`);await p.screenshot({path:img('prunk')});
+  const k=await p.evaluate(()=>{const g=document.querySelector('#modalRoot .kgh.prunk'),r=g&&g.getBoundingClientRect(),cs=g&&getComputedStyle(g);return{g:!!g,in:!!r&&r.top>=-1&&r.bottom<=innerHeight+1,bord:cs?cs.borderTopColor:'',name:g?g.querySelector('.gh1').textContent:'',av:g?getComputedStyle(g,'::before').content:''}});
+  T(k.g&&k.in&&/Konstantin von Prunk/.test(k.name)&&!/🎩/.test(k.name)&&/🎩/.test(k.av)&&/212, 160, 23/.test(k.bord),`${wo}: Prunk-Kasten mit 🎩 und goldenem Rand (${JSON.stringify(k)})`);await p.screenshot({path:img('prunk')});
   if(p._errs.length)T(false,`${wo}: Seitenfehler (0.9913a Kampagne): ${p._errs.slice(0,3).join(' | ')}`);await p.close()}
  // 27) 0.9913a: lebendige Gehege mit vollem Zoo (≈ 28 Gebäude) – Bewegung/Deko da, Bänder und Schilder darüber; Bilder build/quer-live-*.png
  for(const[vp,wo]of[[{width:360,height:740},'360×740'],[{width:900,height:420},'900×420']]){const p=await seite(b,vp),img=n=>require('path').join(__dirname,'..','build','quer-live-'+n+'-'+vp.width+'.png');
@@ -382,4 +382,33 @@ async function bisUebersicht(p,wo,seen){for(const re of[/^Spielen/,/Neuer Zoo/,/
   T(n>=24&&v.liv>=10&&v.deko>0&&/lv(Wack|Hupf|Dreh)/.test(v.anim)&&v.order&&v.pe&&v.band>0,`${wo}: voller Zoo (${n}) – Tiere bewegen sich, Deko unter Bändern/Schildern (${JSON.stringify(v)})`);
   T(dt<400,`${wo}: Neuzeichnen mit vollem Zoo ${dt.toFixed(0)} ms`);await p.screenshot({path:img('zoo')});
   if(p._errs.length)T(false,`${wo}: Seitenfehler (0.9913a lebendige Gehege): ${p._errs.slice(0,3).join(' | ')}`);await p.close()}
+ // 28) 0.9914a: Sterne-Bildschirm am Ende von Zoo 1 (Große Herde, 2 neue Sterne) hoch/quer; Bilder build/quer-sterne-*.png
+ for(const[vp,wo]of[[{width:360,height:740},'360×740'],[{width:900,height:420},'900×420']]){const p=await seite(b,vp),img=n=>require('path').join(__dirname,'..','build','quer-sterne-'+n+'-'+vp.width+'.png');
+  await p.evaluate(()=>{META.noHints=1;kampMeta();META.kamp.best={};state=null;screen='kamp';screenArg={};renderAll()});await p.waitForTimeout(200);
+  await klick(p,'[data-kstart="flussufer"]');await p.waitForTimeout(400);
+  await p.evaluate(()=>{state.kamp.q=[];state.kamp.g=2;state.kamp.bp=0;state.buildings=[];let id=800;const P=(key,ok)=>{for(const[q,r]of BOARD)for(let rot=0;rot<6;rot++){const cs=placeCells(key,rot,q,r);if(cs&&fits(state.buildings,cs,key)&&(!ok||ok(cs))){const x={id:++id,key,cells:cs,lvl:1};state.buildings.push(x);return x}}return null},adj=(cs,x)=>cs.some(([q,r])=>DIRS.some(([a,c])=>x.cells.some(([u,v])=>u===q+a&&v===r+c)));
+   let p=P('zebras');for(let i=0;i<4;i++)p=P('warzenschweine',cs=>adj(cs,p));state.season=3;state.day=3;state.phase='win';render()});await p.waitForTimeout(500);
+  const a=await p.evaluate(()=>{const m=document.querySelector('#modalRoot .modal'),r=m&&m.getBoundingClientRect(),q=state.kamp.q.map(x=>x.a).join();return{q,n:m?m.querySelectorAll('.kstr').length:0,on:m?m.querySelectorAll('.kstr.on').length:0,neu:m?m.querySelectorAll('.kstr.neu').length:0,in:!!r&&r.top>=-1&&r.bottom<=innerHeight+1,btn:!!document.querySelector('#modalRoot [data-kq="1"]')}});
+  T(a.q==='sterne,ende'&&a.n===3&&a.on===2&&a.neu===2&&a.btn,`${wo}: Sterne-Bildschirm mit 3 Sternen, 2 neu leuchten (${JSON.stringify(a)})`);
+  {const sc=await p.evaluate(()=>{const m=document.querySelector('#modalRoot .modal');return m?m.scrollHeight<=m.clientHeight+2||getComputedStyle(m).overflowY!=='visible':true});T(sc,`${wo}: Sterne-Bildschirm passt oder scrollt`)}
+  await p.screenshot({path:img('ende')});
+  if(p._errs.length)T(false,`${wo}: Seitenfehler (0.9914a Sterne): ${p._errs.slice(0,3).join(' | ')}`);await p.close()}
+ // 29) 0.9914a: Kettenreaktion mit vollem Zoo (Regenwald, viele Faktoren) – Schilder im Bild, nicht übereinander, Dauer und Ruckler; Bilder build/quer-kette-*.png
+ for(const[vp,wo]of[[{width:360,height:740},'360×740'],[{width:900,height:420},'900×420']]){const p=await seite(b,vp),img=n=>require('path').join(__dirname,'..','build','quer-kette-'+n+'-'+vp.width+'.png');
+  await p.evaluate(()=>{META.noHints=1;META.fxOff=0;META.liveOff=0;kampMeta();META.kamp.best={flussufer:[1,0,0],oase:[1,0,0]};state=null;screen='kamp';screenArg={};renderAll()});await p.waitForTimeout(200);
+  await klick(p,'[data-kstart="regenwald"]');await p.waitForTimeout(400);
+  const n=await p.evaluate(()=>{state.kamp.q=[];state.kamp.g=2;state.kamp.tip=null;state.ruleIntro=0;state.buildings=[];let id=900;const L=['gorillas','papageien','affen','popcorn','faultiere','koalas','cafe','gruen','spielplatz','eiswagen','baumschule','nasenbaer3','zebras','giraffen'];
+   for(let i=0;i<120&&state.buildings.length<28;i++){const key=L[i%L.length];let done=false;for(const[q,r]of BOARD){for(let rot=0;rot<6&&!done;rot++){const cs=placeCells(key,rot,q,r);if(cs&&fits(state.buildings,cs,key)){state.buildings.push({id:++id,key,cells:cs,lvl:1});done=true}}if(done)break}}
+   state.selected=null;state.preview=null;state.phase='play';syncCtx();render();
+   const bs=state.buildings,r=scoreZoo(bs),byId=Object.fromEntries(bs.map(b=>[b.id,b]));window._nch=r.steps.filter(st=>chainSteps(byId[st.id],bs,st)).length;window._R={A:r.A,S:r.S};
+   window._gap=0;window._ov=0;window._out=0;window._seen=0;let last=performance.now();const tick=()=>{const t=performance.now();window._gap=Math.max(window._gap,t-last);last=t;const V=[...document.querySelectorAll('#fxh .chval,#fxh .chlab')].map(e=>e.getBoundingClientRect());if(V.length)window._seen=1;
+    for(const x of V)if(x.left<-2||x.right>innerWidth+2||x.top<-2||x.bottom>innerHeight+2)window._out++;const C=[...document.querySelectorAll('#fxh .chlab')];if(C.length>1)window._ov++;if(window._run)requestAnimationFrame(tick)};
+   window._run=1;requestAnimationFrame(tick);window._t0=performance.now();window._done=0;startScoring().then(()=>{window._done=performance.now()-window._t0;window._run=0});return bs.length});
+  await p.waitForTimeout(1600);await p.screenshot({path:img('kette')});
+  for(let i=0;i<200&&!await p.evaluate(()=>window._done);i++)await p.waitForTimeout(100);
+  const k=await p.evaluate(()=>({n:window._nch,dur:Math.round(window._done),gap:Math.round(window._gap),ov:window._ov,out:window._out,seen:window._seen,ok:state.yday&&state.yday.A===window._R.A&&state.yday.S===window._R.S}));
+  T(n>=24&&k.n>0&&k.seen&&k.ok,`${wo}: voller Zoo (${n}), ${k.n} Gebäude mit Kette, Ergebnis gleich (${JSON.stringify(k)})`);
+  T(k.ov===0&&k.out===0,`${wo}: Ketten-Schilder nicht übereinander und im Bild (${k.ov}/${k.out})`);
+  T(k.dur<14000,`${wo}: Auszählung ${k.dur} ms`);if(k.gap>250)L(`HINWEIS ${wo}: längster Bild-Abstand während der Auszählung ${k.gap} ms`);
+  if(p._errs.length)T(false,`${wo}: Seitenfehler (0.9914a Kette): ${p._errs.slice(0,3).join(' | ')}`);await p.close()}
 }catch(e){L('EXC',e.stack)}await b.close();process.exit(0)})();

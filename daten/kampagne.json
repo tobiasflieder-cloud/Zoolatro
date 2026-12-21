@@ -4,14 +4,14 @@
   "akte": "Akte mit ihren Zoos (Reihenfolge = Freischalt-Reihenfolge)",
   "zoos.*.bald": "true = Platzhalter „kommt bald“",
   "zoos.*.gelaende": "karte = Geländeform (gelaende.json), seed = fester Startwert (für alle gleich), gold/krone = Gold-/Kronenfelder (Zoo 1: keine)",
-  "zoos.*.ziele": "Saisonziele Frühling/Sommer/Herbst/Winter (Flussufer 0.9912a: etwa 55 % des Bot-Medians aus tests/kamp9912a.js MEAS=1 SEEDS=6: 5 203 / 43 770 / 134 970 / 284 675; Oase/Regenwald 0.9913a aus tests/kamp9913a.js MEAS=1 SEEDS=6, Median Oase 12 644 / 97 145 / 285 200 / 388 811, Regenwald 54 715 / 505 448 / 1 623 426 / 3 696 821)",
+  "zoos.*.ziele": "Saisonziele Frühling/Sommer/Herbst/Winter (Flussufer 0.9912a: etwa 55 % des Bot-Medians aus tests/kamp9912a.js MEAS=1 SEEDS=6: 5 203 / 43 770 / 134 970 / 284 675; Oase/Regenwald 0.9913a aus tests/kamp9913a.js MEAS=1 SEEDS=6, Median Oase 12 644 / 97 145 / 285 200 / 388 811, Regenwald 54 715 / 505 448 / 1 623 426 / 3 696 821); Flussufer 0.9914a nur Winter: 55 % des Bot-Medians 418 880 aus tests/kamp9914a.js MEAS=1 SEEDS=6 = 230 400; null = Jahreszeit ohne Ziel (endet nach den Tagen, kein Verfehlen)",
   "zoos.*.startdeck": "feste Karten (Erbe wie der Nasenbär und Expeditions-Exoten kommen dazu)",
   "zoos.*.regeln": "einfach = vereinfachte Regeln wie Tutorial Zoo 1 (keine Merkmale/Stress/Bänder/Freundschaften, Lebensraum-Regel nur Savanne, keine Rote Liste, kein Früh-geschafft-Bonus)",
   "zoos.*.shop": "false = kein Shop; Liste = offene Shop-Reiter (run Team, umb Umbau & Futter, more Extras), die anderen sind gesperrt (Hinweis texte.shop_akt2)",
   "zoos.*.auflage": "Kennung einer Auflage (rules) oder null",
   "zoos.*.thema": "Lebensräume, deren Karten in der Kartenwahl ×thema_f öfter kommen (null = keine)",
   "zoos.*.sterne": "3 Sterne: id = Kennung in STERN_WIRKUNG, n = Zielzahl",
-  "zoos.*.szenen": "Jasper-Häppchen (start, ende)",
+  "zoos.*.szenen": "Jasper-Häppchen (start, ende, verloren; herbst/winter = zu Beginn dieser Jahreszeit)",
   "zoos.*.gefuehrt": "true = geführter erster Bau aus gefuehrt; Objekt = eigene Karte/Texte (allein: Feld ohne gleichen Lebensraum daneben, frei: Satz „Bauen Sie, wo Sie mögen“ danach)",
   "belohnungen": "Stern-Schwellen über alle Zoos: karten = Exoten fürs echte Spiel, profil = Profil, spez = Spezialist, bald = noch nicht gebaut",
   "tipps": "💡 Jasper meldet sich nach dem ersten Mal: id = Kennung in TIPP_WIRKUNG, höchstens einer pro Tag, je Kampagne einmal",
@@ -19,7 +19,8 @@
   "zoos.*.shop_gefuehrt": "erster Shop geführt: Bewerbermappe öffnen und einen Bewerber einstellen (einmal je Kampagne)",
   "zoos.*.expedition": "true/Objekt: nach dem Zoo kann eine Expedition starten (zurueck = Zoo, zu dessen Start sie zurückkehrt, oder akt2)",
   "zoos.*.erbe": "Kampagnen-Erbe im Startdeck (Nasenbär-Stufe dieses Zoos); Expeditions-Exoten kommen ab dem Rückkehr-Zoo dazu",
-  "nasen": "Nasenbär-Persönlichkeit (Zoo 3): Punkte am Tagesende je Trubel-Nachbar (Show) bzw. Ruhe-/Naturschutz-Nachbar (Scheu); bei n Punkten fest, Karte wird zu show/scheu"
+  "nasen": "Nasenbär-Persönlichkeit (Zoo 3): Punkte am Tagesende je Trubel-Nachbar (Show) bzw. Ruhe-/Naturschutz-Nachbar (Scheu); bei n Punkten fest, Karte wird zu show/scheu",
+  "zoos.*.kategorien": "Kartenarten in der Kartenwahl je Jahreszeit (fruehling/sommer/herbst/winter: Liste aus gehege, essen, schutz, attr …); fehlt das Feld, gibt es alle Arten"
  },
  "thema_f": 1.3,
  "sterne_max": 36,
@@ -51,32 +52,33 @@
     "krone": false
    },
    "ziele": [
-    2800,
-    24000,
-    74000,
-    155000
+    null,
+    null,
+    null,
+    230400
    ],
    "startdeck": [
     "warzenschweine",
     "warzenschweine",
     "zebras",
     "zebras",
+    "zebras",
+    "giraffen",
     "giraffen",
     "elefanten",
     "flamingos",
     "flamingos",
+    "flamingos",
     "korallenriff",
     "nilpferde",
-    "bratwurst",
-    "popcorn",
-    "gruen",
-    "gruen"
+    "schildkroeten"
    ],
    "erbe": [
     "nasenbaer"
    ],
    "regeln": {
-    "einfach": true
+    "einfach": true,
+    "lebensraum": true
    },
    "shop": false,
    "auflage": null,
@@ -86,27 +88,27 @@
     {
      "id": "geschafft",
      "name": "Zoo geschafft",
-     "text": "Alle vier Jahreszeiten schaffen."
+     "text": "Das Winterziel schaffen."
     },
     {
      "id": "treffpunkt",
      "name": "Treffpunkt",
-     "text": "Ein Gastro-Gebäude mit 4 verschiedenen Tierarten als Nachbarn (irgendwann im Zoo).",
+     "text": "Am Ende des Zoos: ein Gastro-Gebäude mit 4 verschiedenen Tierarten als Nachbarn.",
      "n": 4
     },
     {
-     "id": "schnellstart",
-     "name": "Schnellstarter",
-     "text": "Zwei Jahreszeiten schon an Tag 3 schaffen.",
-     "n": 2
+     "id": "herde",
+     "name": "Große Herde",
+     "text": "Am Ende des Zoos: eine zusammenhängende Savannen-Herde aus 5 Gehegen.",
+     "n": 5
     }
    ],
    "szenen": {
     "start": [
      "Ah, da sind Sie ja! Jasper, sehr erfreut. Ich bin hier seit dreißig Jahren der Mann für alles – und seit gestern auch Ihr Assistent.",
      "Willkommen im Zooverbund Wildwelt. Na ja, „Verbund“ … im Moment sind wir ein Zoo. Ein leerer. Am Fluss. Mit sehr viel Gras.",
-     "Gebaut wird mit Karten. Es gibt drei Arten von Gebäuden: <b>Gehege</b>, <b>Gastro</b> und <b>Naturschutz</b> – jede hat ihre Farbe auf der Karte. Attraktionen kommen später.",
-     "Unser Ziel: Bis zum Winter soll hier wieder etwas los sein. Die kleinen Sterne oben zeigen, was Sie zusätzlich schaffen können. Muss aber nicht alles beim ersten Mal sein.",
+     "Gebaut wird mit Karten. Am Anfang gibt es nur <b>Gehege</b> – Gastro und Naturschutz lernen Sie später kennen.",
+     "Die Jahreszeiten dauern je vier Tage. Erst im Winter zählt es: Dann kommen die Besucher in Scharen – oder eben nicht. Die kleinen Sterne oben zeigen, was Sie zusätzlich schaffen können.",
      "Ach, und dann war da noch diese Kiste vor dem Tor. Lieferschein: „1 Nasenbär, Absender unleserlich“. Er wohnt jetzt bei uns. Er hat beschlossen, dass Sie seine Mutter sind."
     ],
     "ende": [
@@ -117,10 +119,34 @@
     "verloren": [
      "Hm. Der {saison} war zu ruhig, die Besucher sind ausgeblieben. Kein Grund zur Sorge – ich habe schon Schlimmeres gesehen. Damals, 1998, mit den Lamas …",
      "Versuchen wir es noch einmal? Die Karten kennen Sie ja jetzt."
+    ],
+    "herbst": [
+     "Der Herbst ist da – und mit ihm die Hungrigen. Ab jetzt kommen <b>Gastro-Karten</b> in die Kartenwahl: Imbiss, Popcorn und Co. bringen Besucher und Taler, am liebsten neben bestimmten Tieren."
+    ],
+    "winter": [
+     "Winter! Jetzt wird es ernst: Zum ersten Mal gibt es ein <b>Saisonziel</b> – der Balken oben zeigt, wie viele Punkte Sie bis zum letzten Wintertag brauchen.",
+     "Dafür gibt es Verstärkung: Ab jetzt kommen auch <b>Naturschutz-Karten</b>. Sie bringen Natur für jedes Gehege daneben."
     ]
    },
    "expedition": {
     "zurueck": "regenwald"
+   },
+   "kategorien": {
+    "fruehling": [
+     "gehege"
+    ],
+    "sommer": [
+     "gehege"
+    ],
+    "herbst": [
+     "gehege",
+     "essen"
+    ],
+    "winter": [
+     "gehege",
+     "essen",
+     "schutz"
+    ]
    }
   },
   "oase": {
@@ -193,14 +219,14 @@
     {
      "id": "mosaik",
      "name": "Oasen-Mosaik",
-     "text": "Gleichzeitig 3 Wüsten-Gehege als Einzelgänger (×2) und eine Savannen-Herde aus 4 Gehegen.",
+     "text": "Am Ende des Zoos: 3 Wüsten-Gehege als Einzelgänger (×2) und eine Savannen-Herde aus 4 Gehegen.",
      "n": 3,
      "herde": 4
     },
     {
      "id": "goldgraeber",
      "name": "Goldgräber",
-     "text": "Kronenfeld und alle Goldfelder bebaut, dazu 3 Spezialisten im Team.",
+     "text": "Am Ende des Zoos: Kronenfeld und alle Goldfelder bebaut, dazu 3 Spezialisten im Team.",
      "n": 3
     }
    ],
@@ -287,7 +313,7 @@
     {
      "id": "publikum",
      "name": "Publikumsliebling",
-     "text": "3 Showtiere gleichzeitig mit 🎉 Trubel daneben.",
+     "text": "Am Ende des Zoos: 3 Showtiere mit 🎉 Trubel daneben.",
      "n": 3
     },
     {
@@ -328,21 +354,22 @@
   }
  },
  "sterne_szenen": [
-  "Zoo geschafft! Das ist schon mal ein Stern, den Ihnen keiner mehr nimmt.",
-  "Ein zweiter Stern! Sie haben <b>{stern}</b> geschafft – ich schreibe das in mein Notizbuch. Mit Ausrufezeichen.",
-  "Drei Sterne! Ich muss mich kurz setzen. <b>{stern}</b> – das hätte ich selbst nicht hinbekommen. Sagen Sie es niemandem."
+  "Ein Stern – der Zoo steht! Das nimmt Ihnen keiner mehr. Die anderen Sterne laufen nicht weg.",
+  "Zwei Sterne! Ich schreibe das in mein Notizbuch. Mit Ausrufezeichen.",
+  "Drei Sterne! Ich muss mich kurz setzen. Das hätte ich selbst nicht hinbekommen – sagen Sie es niemandem."
  ],
  "gefuehrt": {
   "karte": "zebras",
   "antippen": "Fangen wir an! Tippen Sie unten auf die Karte <b>{karte}</b>.",
   "feld": "Gut! Tippen Sie jetzt auf die leuchtenden Felder – dort sieht das Gehege schön aus.",
-  "drehen": "Mit 🔄 drehen Sie das Gehege, bis es auf die leuchtenden Felder passt. Dann tippen Sie auf 🔨 <b>Bauen</b>.",
-  "frei": "Bauen Sie, wo Sie mögen – die Vorschau zeigt, was es bringt."
+  "drehen": "Mit ↻ drehen Sie das Gehege, bis es auf die leuchtenden Felder passt. Dann tippen Sie auf 🔨 <b>Bauen</b>.",
+  "frei": "Bauen Sie, wo Sie mögen – die Vorschau zeigt, was es bringt.",
+  "bp": "Jeder Bau kostet <b>Baupunkte</b> – die Kreise unten links. Sind sie aufgebraucht oder sind Sie fertig, tippen Sie auf 💤 <b>Tag beenden</b>."
  },
  "tipps": [
   {
    "id": "tagende",
-   "t": "Der erste Tag ist vorbei! Die Punkte des Tages sind <b>Besucher (B) × Natur (N)</b>. Der Balken oben zeigt, wie viel bis zum Saisonziel noch fehlt."
+   "t": "Der erste Tag ist vorbei! Die Punkte des Tages sind <b>Besucher (B) × Natur (N)</b>. Der Balken oben sammelt die Punkte der Jahreszeit."
   },
   {
    "id": "kartenwahl",
@@ -354,11 +381,11 @@
   },
   {
    "id": "gastro",
-   "t": "Eine Gastro-Karte! Gastro <b>bringt Besucher und Taler</b> – am meisten neben den Tieren, die sie mag."
+   "t": "Ihr erstes <b>Gastro-Gebäude</b> – die erkennen Sie an der <b>gelben</b> Farbe. Gastro bringt <b>Besucher und Taler</b>, am meisten neben den Tieren, die sie mag."
   },
   {
    "id": "natur",
-   "t": "Naturschutz bringt kaum Besucher, aber <b>Natur für jedes Gehege daneben</b> – je mehr Tiere drumherum, desto besser."
+   "t": "Ihr erstes <b>Naturschutz-Gebäude</b> – die erkennen Sie an der <b>lila</b> Farbe. Es bringt kaum Besucher, aber <b>Natur für jedes Gehege daneben</b> – je mehr Tiere drumherum, desto besser."
   },
   {
    "id": "bratwurst",
@@ -383,6 +410,14 @@
   {
    "id": "herde",
    "t": "Eine Herde! Ab <b>3 Savannen-Gehegen</b>, die zusammenhängen, gibt es einen Bonus für alle – je größer die Herde, desto besser."
+  },
+  {
+   "id": "fluss",
+   "t": "Eine <b>Fluss-Kette</b>! Wasser-Gehege, die in einer Reihe hängen und nach höchstens drei Seiten an Wasser grenzen, bekommen <b>×1,5</b> – lange Ketten noch mehr."
+  },
+  {
+   "id": "fluss_klump",
+   "t": "Oh, der Fluss ist <b>verklumpt</b>: Ein Wasser-Gehege grenzt an zu viele Wasser-Nachbarn. Dann zählt die ganze Gruppe nur <b>×0,5</b>. Bauen Sie Flüsse lieber als lange Kette."
   },
   {
    "id": "wueste_nb",
@@ -552,7 +587,7 @@
   "tipps_an": "💡 Jasper-Tipps an",
   "geschafft_t": "{icon} {zoo} geschafft!",
   "verloren_t": "Saisonziel verfehlt",
-  "jasper": "🧑‍💼 Jasper",
+  "jasper": "Jasper",
   "neue_bel": "🎁 Neu freigeschaltet: {icon} {text}",
   "beste": "Bestes Ergebnis: {sterne}",
   "ziel": "Ziel {n}",
@@ -566,7 +601,10 @@
   "nasen_info": "🦝 Persönlichkeit",
   "nasen_fest_show": "🎭 Showtier (fest)",
   "nasen_fest_scheu": "🙈 scheu (fest)",
-  "leittier_neu": "🦝 Leittier Nasenbär fürs echte Spiel"
+  "leittier_neu": "🦝 Leittier Nasenbär fürs echte Spiel",
+  "sterne_t": "⭐ Sterne im {zoo}",
+  "stern_neu": "neu!",
+  "sterne_keine": "Diesmal kein neuer Stern – Ihr bester Stand bleibt."
  },
  "regeln_standard": {
   "einfach": false,
@@ -586,7 +624,7 @@
  },
  "sprecher": {
   "prunk": {
-   "name": "🎩 Konstantin von Prunk",
+   "name": "Konstantin von Prunk",
    "klasse": "prunk"
   }
  },

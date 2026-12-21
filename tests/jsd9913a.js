@@ -52,13 +52,13 @@ const help=`window.PID=500;window.adj=(cs,b)=>cs.some(([q,r])=>DIRS.some(([a,c])
  T(ev(`state.kamp.gs`)===2&&ev(`META.kamp.gsDone`)===1&&ev(`(state.spec||[]).length`)===1&&!ev(`kampShopLk()`),'eingestellt: Shop frei');
  // Sterne Oase
  ev(`state.phase='play';state.kamp.q=[];state.kamp.tip=null;state.buildings=[];const s1=P('warzenschweine');let p=s1;for(let i=0;i<3;i++){p=P('warzenschweine',cs=>adj(cs,p))};for(let i=0;i<2;i++)P('wuestenigel',cs=>freeG(cs));render()`);
- T(!ev(`state.kamp.st[1]`)&&/🏜️ 2\/3 · 🌾 4\/4/.test(ev(`kampStarsNow()[1].p`)),'Oasen-Mosaik: 2/3 Einzelgänger, Herde 4/4 – noch nicht');
+ T(!ev(`kampStarsNow()[1].ok`)&&/🏜️ 2\/3 · 🌾 4\/4/.test(ev(`kampStarsNow()[1].p`)),'Oasen-Mosaik: 2/3 Einzelgänger, Herde 4/4 – noch nicht');
  ev(`P('wuestenigel',cs=>freeG(cs));render()`);
- T(ev(`state.kamp.st[1]`)===1&&ev(`META.kamp.best.oase[1]`)===1,'★★ Oasen-Mosaik: 3 Wüsten-Einzelgänger + Herde aus 4');
+ T(ev(`kampStarsNow()[1].ok`),'★★ Oasen-Mosaik: 3 Wüsten-Einzelgänger + Herde aus 4');
  ev(`state.kamp.q=[];state.buildings=[];for(const k of state.zl.gold.concat([state.zl.crown])){const[q,r]=k.split(',').map(Number);state.buildings.push({id:++PID,key:'gruen',cells:[[q,r]],lvl:1})}state.spec=Object.keys(SPEC).slice(0,2);render()`);
- T(!ev(`state.kamp.st[2]`)&&/⭐ 4\/4 · 👥 2\/3/.test(ev(`kampStarsNow()[2].p`)),'Goldgräber: alle Felder, aber 2/3 Spezialisten – noch nicht');
+ T(!ev(`kampStarsNow()[2].ok`)&&/⭐ 4\/4 · 👥 2\/3/.test(ev(`kampStarsNow()[2].p`)),'Goldgräber: alle Felder, aber 2/3 Spezialisten – noch nicht');
  ev(`state.spec=Object.keys(SPEC).slice(0,3);render()`);
- T(ev(`state.kamp.st[2]`)===1,'★★★ Goldgräber: Krone + alle Goldfelder + 3 Spezialisten');
+ T(ev(`kampStarsNow()[2].ok`),'★★★ Goldgräber: Krone + alle Goldfelder + 3 Spezialisten');
  // Zoo 2 Ende: keine Expedition (eine ist unterwegs)
  ev(`META.kamp.exp={hab:'wueste',von:'flussufer',zurueck:'regenwald'};state.kamp.q=[];state.phase='win';render()`);await skip();
  T(!d.querySelector('[data-kexp]')&&!!d.querySelector('[data-kfin]'),'nach Oase keine neue Expedition (eine ist unterwegs)');
@@ -86,13 +86,13 @@ const help=`window.PID=500;window.adj=(cs,b)=>cs.some(([q,r])=>DIRS.some(([a,c])
  T(ev(`!!KARTEN_WIRKUNG.km.nasenbaer3s(nbrs(state.buildings[0],mkIndex(state.buildings)))`)&&ev(`TIPP_WIRKUNG.nasen_pers(state)`)&&/Lieblingsprofil/.test(ev(`(state.kamp.pers&&KAMP_DATEN.nasen.show)`)),'Show-Wirkung ×1,4 mit Trubel, Tipp mit Show-Text');
  // Sterne Regenwald
  ev(`state.kamp.q=[];state.buildings=[];for(let i=0;i<2;i++){const pc=P('popcorn',cs=>freeG(cs)&&!state.buildings.some(b=>adj(cs,b)));P('affen',cs=>adj(cs,pc))}render()`);
- T(!ev(`state.kamp.st[1]`)&&ev(`kampStarsNow()[1].p`)==='2/3','Publikumsliebling 2/3');
+ T(!ev(`kampStarsNow()[1].ok`)&&ev(`kampStarsNow()[1].p`)==='2/3','Publikumsliebling 2/3');
  ev(`(()=>{const pc=P('popcorn',cs=>!state.buildings.some(b=>adj(cs,b)));P('affen',cs=>adj(cs,pc))})();render()`);
- T(ev(`state.kamp.st[1]`)===1,'★★ Publikumsliebling: 3 Showtiere mit Trubel');
+ T(ev(`kampStarsNow()[1].ok`),'★★ Publikumsliebling: 3 Showtiere mit Trubel');
  ev(`state.kamp.q=[];state.kamp.pers={s:3,q:0,fix:'show',fixS:1};state.buildings=[];P('affen');state.phase='win';render()`);
- T(!ev(`state.kamp.st[2]`)&&ev(`kampUnhappy(state.buildings)`)===1,'Nasenbär-Charakter: gelangweiltes Tier am Winterende – kein Stern');
- ev(`state.kamp.pers.fixS=3;state.buildings=[];render()`);T(!ev(`state.kamp.st[2]`),'Persönlichkeit erst im Winter fest – kein Stern');
- ev(`state.kamp.pers.fixS=2;render()`);T(ev(`state.kamp.st[2]`)===1,'★★★ Nasenbär-Charakter: vor dem Winter fest, niemand gelangweilt/gestresst');
+ T(!ev(`kampStarsNow()[2].ok`)&&ev(`kampUnhappy(state.buildings)`)===1,'Nasenbär-Charakter: gelangweiltes Tier am Winterende – kein Stern');
+ ev(`state.kamp.pers.fixS=3;state.buildings=[];render()`);T(!ev(`kampStarsNow()[2].ok`),'Persönlichkeit erst im Winter fest – kein Stern');
+ ev(`state.kamp.pers.fixS=2;render()`);T(ev(`kampStarsNow()[2].ok`),'★★★ Nasenbär-Charakter: vor dem Winter fest, niemand gelangweilt/gestresst');
  // Ende mit Prunk
  ev(`state.kamp.q=[];state.kamp.endQ=0;render()`);let prunk=false;
  for(let i=0;i<14&&ev(`state.kamp.q.length`);i++){if(d.querySelector('#modalRoot .kgh.prunk')&&/Konstantin von Prunk/.test(d.getElementById('modalRoot').textContent))prunk=true;ev(clk('[data-kq="1"]'));await wait(4)}

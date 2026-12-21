@@ -5,6 +5,15 @@ Neueste Version oben. Nach 0.96 hat die Zählung neu begonnen: Auf 0.96 folgt 0.
 
 ---
 
+## 0.9914a · 21.12.2026 · Kampagne Zoo 1 neu, Sterne am Ende, Kettenreaktion
+- Kampagne Zoo 1 „Flussufer“ neu aufgeteilt: Im Frühling und Sommer gibt es nur Gehege (auch im Startdeck), ab Herbst kommen Gastro-Karten dazu, im Winter Naturschutz. Jasper kündigt beides mit einer kurzen Szene an.
+- In Zoo 1 gibt es nur im Winter ein Saisonziel. Frühling, Sommer und Herbst dauern einfach vier Tage, der Balken oben zählt nur die Punkte der Jahreszeit. Das Winterziel liegt bei 230 400.
+- Herde (Savanne) und Fluss (Wasser) zählen schon in Zoo 1. Jasper erklärt sie, sobald sie greifen: erste Herde, erste Fluss-Kette, verklumpter Fluss.
+- Neuer dritter Stern in Zoo 1: „Große Herde“ (5 zusammenhängende Savannen-Gehege) statt Schnellstarter.
+- Sterne gibt es in allen Kampagnen-Zoos erst am Ende und nur, wenn der Zoo geschafft ist. Während des Zoos zeigt die Sterne-Leiste den aktuellen Stand. Am Ende kommt ein Sterne-Bildschirm mit Jaspers Kommentar, neue Sterne leuchten auf.
+- Jasper erklärt nach dem ersten Bau die Baupunkte und 💤 „Tag beenden“. Gastro- und Naturschutz-Tipps kommen erst beim ersten gebauten Gebäude (gelb bzw. lila). Drehen heißt jetzt überall ↻, Jaspers Name steht ohne doppeltes Bild im Kasten.
+- Auszählung als Kettenreaktion: Gebäude mit Faktoren zählen Schritt für Schritt hoch – Grundwert, Nachbar-Plus, dann jeder Faktor als eigenes Schild. Die Zähler oben laufen mit. Antippen überspringt wie bisher, bei „Effekte aus“ bleibt alles wie vorher.
+
 ## 0.9913a · 20.12.2026 · Kampagne: Oase und Regenwald, lebendige Gehege
 - Kampagne Zoo 2 „Oase“ (Wüste): Jetzt gelten Lebensraum-Regeln, dazu Gold- und Kronenfelder. Jasper führt beim ersten Wüsten-Gehege und bei der ersten Bewerbermappe. Der Shop öffnet mit dem Reiter Team, Umbau/Futter und Extras kommen in Akt II.
 - Kampagne Zoo 3 „Regenwaldstation“: Merkmale (Show, scheu, ruhig, Trubel) kommen dazu, Auflage „höchstens drei Showtiere“. Am Ende meldet sich Konstantin von Prunk – Akt II kommt bald.

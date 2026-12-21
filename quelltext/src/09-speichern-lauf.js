@@ -346,16 +346,16 @@ const QUIET=k=>ruhigC({key:k});
 function flossLen(bs){const F=bs.filter(b=>b.key==='flossteil');if(!F.length)return 0;const idx=mkIndex(F),seen=new Set();let best=0;for(const b of F){if(seen.has(b))continue;let n=0;const st=[b];seen.add(b);while(st.length){const x=st.pop();n++;for(const y of nbrs(x,idx))if(!seen.has(y)){seen.add(y);st.push(y)}}best=Math.max(best,n)}return best}
 let NMID=null;const northMid=()=>{if(!NMID||NMID.b!==BOARD){const v=BOARD.map(([q,r])=>r).sort((a,b)=>a-b);NMID={b:BOARD,m:v.length?(v[(v.length-1)>>1]+v[v.length>>1])/2:0}}return NMID.m};
 const isNorth=cells=>{const N=typeof state!=='undefined'&&state&&state.north;if(N&&N.m!=null)return cells.reduce((t,c)=>t+scrY(c,N.rot),0)/cells.length<N.m;const r=cells.reduce((t,c)=>t+c[1],0)/cells.length;return r<northMid()}; // 0.87a: Zone aus state.north (beim Zoo-Start festgelegt), alte Spielstände wie bisher
-const habRulesOn=()=>!!(typeof state!=='undefined'&&state&&state.zl&&state.mode==='camp'&&(!TUTNOW||state.tutHerd)&&!kampAus('lebensraum'));
+const habRulesOn=()=>!!(typeof state!=='undefined'&&state&&state.zl&&state.mode==='camp'&&(!TUTNOW||state.tutHerd||!!(KREG&&KREG.lebensraum))&&!kampAus('lebensraum')); /* 0.9914a: Kampagne Zoo 1 einfach + Lebensraum-Regeln */
 function grpN(b,idx,h){const seen=new Set([b]),st=[b];while(st.length){const x=st.pop();for(const[q,r]of x.cells)for(const[dq,dr]of DIRS){const n=idx.get(hk(q+dq,r+dr));if(n&&!seen.has(n)&&isCat(n,'gehege')&&isHab(n,h)){seen.add(n);st.push(n)}}}return seen.size}
 function grpList(b,idx,h){const seen=new Set([b]),st=[b];while(st.length){const x=st.pop();for(const[q,r]of x.cells)for(const[dq,dr]of DIRS){const n=idx.get(hk(q+dq,r+dr));if(n&&!seen.has(n)&&isCat(n,'gehege')&&isHab(n,h)){seen.add(n);st.push(n)}}}return[...seen]}
 const wSides=(b,idx)=>{let sd=0;for(const[q,r]of b.cells)for(const[dq,dr]of DIRS){const n=idx.get(hk(q+dq,r+dr));if(n&&n!==b&&isCat(n,'gehege')&&isHab(n,'wasser'))sd++}return sd};
 const gebN=b=>{const ks=new Set();let e=0;for(const[q,r]of b.cells){if(isEdge(q,r))e++;for(const[dq,dr]of DIRS){const k=hk(q+dq,r+dr);if(TERR.get(k)==='block')ks.add(k)}}return e+ks.size};
 // 0.95: Verstoß eines einzelnen Geheges (bricht die ganze Gruppe)
-function habViol(b,idx){const c=K(b);if(!c||c.cat!=='gehege')return false;const h=c.hab;if(TUTNOW&&h!=='savanne')return false;
+function habViol(b,idx){const c=K(b);if(!c||c.cat!=='gehege')return false;const h=c.hab;if(TUTNOW&&h!=='savanne'&&!(KREG&&KREG.lebensraum))return false;
   if(h==='wasser')return wSides(b,idx)>3;if(h==='gebirge')return gebN(b)===0;if(h==='arktis')return!isNorth(b.cells);return false}
 const HABBRK={wasser:'Fluss verklumpt',gebirge:'Gebirge: eins ganz innen',arktis:'Nordlage gebrochen'};
-function habRule(b,c,nb,idx){if(c.cat!=='gehege'||!c.hab)return null;if(TUTNOW&&c.hab!=='savanne')return null;const h=c.hab,f2=x=>+Math.min(2,x).toFixed(2),fx=x=>String(x).replace('.',',');
+function habRule(b,c,nb,idx){if(c.cat!=='gehege'||!c.hab)return null;if(TUTNOW&&c.hab!=='savanne'&&!(KREG&&KREG.lebensraum))return null;const h=c.hab,f2=x=>+Math.min(2,x).toFixed(2),fx=x=>String(x).replace('.',',');
   if(HABBRK[h]){const G=grpList(b,idx,h);if(G.some(x=>habViol(x,idx)))return[`${HABBRK[h]}: ${G.length>1?'ganze Gruppe ('+G.length+') ':''}×0,5`,.5,.5];
     if(h==='wasser'){if(!wSides(b,idx))return null;const f=f2(1.5+.25*Math.floor(G.length/3));return[`💧 Fluss: Kette aus ${G.length} ×${fx(f)}`,f,f]}
     if(h==='arktis')return['🧊 Nordlage ×2',2,2];

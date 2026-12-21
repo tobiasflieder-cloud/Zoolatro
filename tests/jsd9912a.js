@@ -20,12 +20,12 @@ const clk=s=>`(()=>{const e=document.querySelector(${JSON.stringify(s)});if(!e)r
  ev(clk('[data-kstart="flussufer"]'));await wait(30);
  T(ev(`!!state&&!screen&&activeSlot()===META.kamp.slot&&META.active==='kamp'`),'Zoo 1 läuft im Kampagnen-Speicher');
  const terr1=J(`[...TERR].sort().join(';')+'#'+BOARD.length`),deck1=J(`[...state.hand,...state.deck,...state.discard].sort()`);
- T(J(`state.tT`).join()==='2800,24000,74000,155000','Saisonziele aus kampagne.json');
- T(deck1.length===15&&deck1.includes('nasenbaer')&&deck1.filter(k=>k==='gruen').length===2,'Startdeck 14 + Nasenbär ('+deck1.length+')');
+ T(J(`state.tT`).join()===J(`KAMP_DATEN.zoos.flussufer.ziele`).join()&&J(`state.tT`)[0]===null&&J(`state.tT`)[3]>0,'Saisonziele aus kampagne.json (0.9914a: nur Winter)');
+ T(deck1.length===15&&deck1.includes('nasenbaer')&&ev(`[...state.hand,...state.deck,...state.discard].every(k=>CARDS[k].cat==='gehege')`),'Startdeck 14 + Nasenbär, nur Gehege ('+deck1.length+')');
  T(ev(`TUTNOW&&!luckOn()&&!wishOn()&&(state.events||[]).length===0&&state.zl.insp==='frei'&&!state.rule`),'Regeln vereinfacht (TUTNOW), keine Ereignisse/Wünsche/Winter-Bedingung/Auflage');
  T(ev(`!state.zl.crown&&!(state.zl.gold||[]).length`),'Zoo 1 ohne Gold-/Kronenfeld');
  const tset=J(`[...new Set([...TERR.values()])].sort()`);T(tset.every(t=>['savanne','wasser','block'].includes(t)),'Naturfelder nur Savanne/Wasser: '+tset.join(','));
- T(/Jasper/.test(d.getElementById('modalRoot').textContent)&&/Gehege<\/b>, <b>Gastro/.test(ev(`KAMP_DATEN.zoos.flussufer.szenen.start.join(' ')`)),'Start-Szene mit Jasper');
+ T(/Jasper/.test(d.getElementById('modalRoot').textContent)&&/nur <b>Gehege<\/b>/.test(ev(`KAMP_DATEN.zoos.flussufer.szenen.start.join(' ')`)),'Start-Szene mit Jasper');
  for(let i=0;i<8&&ev(`state.kamp.q.length`);i++){ev(clk('[data-kq="1"]'));await wait(5)}
  T(ev(`state.kamp.q.length`)===0,'Start-Szene durchgeklickt');
  T(!!d.querySelector('#evs .kstb'),'Sterne-Leiste oben');
@@ -42,7 +42,8 @@ const clk=s=>`(()=>{const e=document.querySelector(${JSON.stringify(s)});if(!e)r
  ev(`(()=>{const at=kampAt();for(let rot=0;rot<6;rot++)for(const[q,r]of BOARD){const c=placeCells('zebras',rot,q,r);if(c&&c.map(x=>hk(...x)).sort().join('|')===at.slice().sort().join('|')){state.rot=rot;state.preview={q,r};return}}})();render()`);await wait(5);
  T(/Bauen/.test(d.getElementById('coach').textContent)&&d.getElementById('btnBuild').classList.contains('tutgo'),'Führung: 🔨 Bauen leuchtet');
  ev(clk('#btnBuild'));await wait(10);
- T(ev(`state.buildings.length`)===1&&ev(`state.kamp.g`)===1&&/Bauen Sie, wo Sie mögen/.test(d.getElementById('coach').textContent),'erster Bau fertig, zweiter nur ein Satz');
+ T(ev(`state.buildings.length`)===1&&ev(`state.kamp.bp`)===1&&/Baupunkte/.test(d.getElementById('coach').textContent),'erster Bau fertig: Häppchen zu Baupunkten');ev(clk('#coach [data-kbpok]'));await wait(5);
+ T(ev(`state.kamp.g`)===1&&/Bauen Sie, wo Sie mögen/.test(d.getElementById('coach').textContent),'danach: zweiter Bau nur ein Satz');
  // Shop gesperrt + Hinweise aus
  T(ev(`hintOk(activeSlot(),'show')`)===false,'keine Erstmal-Hinweise in der Kampagne');
  ev(`state.pendingSeason=true;advance()`);await wait(5);
@@ -63,22 +64,18 @@ const clk=s=>`(()=>{const e=document.querySelector(${JSON.stringify(s)});if(!e)r
  T(ev(`state.kamp.tip`)==null,'Tipp kommt nur einmal');
  // Sterne auf konstruierten Brettern
  ev(`(()=>{const ok=k=>BOARD.find(([q,r])=>!TERR.get(hk(q,r))&&DIRS.every(([a,c])=>ONBOARD.has(hk(q+a,r+c))&&!TERR.get(hk(q+a,r+c))));const A=ok();state.buildings=[{id:1,key:'bratwurst',cells:[A],lvl:1},...['warzenschweine','korallenriff','nasenbaer'].map((k,i)=>({id:2+i,key:k,cells:[[A[0]+DIRS[i][0],A[1]+DIRS[i][1]]],lvl:1}))];state.kamp.q=[];render()})()`);
- T(ev(`state.kamp.tp`)===3&&!ev(`state.kamp.st[1]`),'Treffpunkt 3/4 noch nicht');
+ T(ev(`kampStarsNow()[1].p`)==='3/4 Arten'&&!ev(`kampStarsNow()[1].ok`),'Treffpunkt 3/4 noch nicht');
  ev(`(()=>{const A=state.buildings[0].cells[0];state.buildings.push({id:9,key:'gruen',cells:[[A[0]+DIRS[4][0],A[1]+DIRS[4][1]]],lvl:1},{id:10,key:'flamingos',cells:[[A[0]+DIRS[3][0],A[1]+DIRS[3][1]],[A[0]+2*DIRS[3][0],A[1]+2*DIRS[3][1]]],lvl:1});render()})()`);
- T(ev(`state.kamp.st[1]`)===1&&ev(`META.kamp.best.flussufer[1]`)===1&&/zweiter Stern/.test(d.getElementById('modalRoot').textContent),'★★ Treffpunkt mit 4 Arten + Stern-Szene');
- ev(`state.kamp.q=[];state.season=0;state.day=2;state.phase='seasonWon';render();state.season=1;state.day=3;state.phase='seasonWon';render()`);
- T(!ev(`state.kamp.st[2]`),'Schnellstarter: 1 von 2 noch nicht');
- ev(`state.season=2;state.day=2;state.phase='seasonWon';render()`);
- T(ev(`state.kamp.st[2]`)===1,'★★★ Schnellstarter nach 2 Jahreszeiten an Tag 3');
- ev(`state.kamp.q=[];state.season=3;state.day=3;state.phase='win';render()`);
- T(ev(`state.kamp.st[0]`)===1&&ev(`kampSum()`)===3,'★ Zoo geschafft, 3 Sterne');
+ T(ev(`kampStarsNow()[1].ok`)&&!ev(`state.kamp.st[1]`)&&!ev(`(META.kamp.best.flussufer||[])[1]`)&&!ev(`state.kamp.q.length`),'Treffpunkt mit 4 Arten erfüllt, aber mitten im Zoo kein Stern (0.9914a)');
+  ev(`state.kamp.q=[];state.season=3;state.day=3;state.phase='win';render()`);
+ T(ev(`state.kamp.st[0]`)===1&&ev(`state.kamp.st[1]`)===1&&!ev(`state.kamp.st[2]`)&&ev(`kampSum()`)===2&&ev(`state.kamp.q[0].a`)==='sterne','★ Zoo geschafft + ★★ Treffpunkt am Ende, Sterne-Bildschirm zuerst');
  for(let i=0;i<12&&ev(`state.kamp.q.length`);i++){ev(clk('[data-kq="1"]'));await wait(3)}
  T(!!d.querySelector('[data-kexp="savanne"]'),'Expedition nach Zoo 1: Lebensraum wählen');
  ev(clk('[data-kexp="savanne"]'));await wait(5);
  T(ev(`META.kamp.exp&&META.kamp.exp.hab==='savanne'&&META.kamp.exp.zurueck==='regenwald'`),'Expedition gespeichert (Savanne, zurück in Zoo 3)');
  T(!!d.querySelector('[data-kfin]'),'Ende-Fenster mit „Zur Kampagne“');
  ev(clk('[data-kfin]'));await wait(10);
- T(ev(`screen`)==='kamp'&&/unterwegs: 🌾 Savanne, zurück in Regenwaldstation/.test(d.body.textContent)&&/3 \/ 36/.test(d.body.textContent),'Kampagnen-Bildschirm: 3/36, Expedition unterwegs');
+ T(ev(`screen`)==='kamp'&&/unterwegs: 🌾 Savanne, zurück in Regenwaldstation/.test(d.body.textContent)&&/2 \/ 36/.test(d.body.textContent),'Kampagnen-Bildschirm: 2/36, Expedition unterwegs');
  T(ev(`!!document.querySelector('[data-kstart="oase"]')`),'Zoo 2 nach ★ Flussufer startbar (seit 0.9913a)');
  // Wiederholen: schlechter → beste Sterne bleiben
  ev(clk('[data-kstart="flussufer"]'));await wait(30);
@@ -87,12 +84,12 @@ const clk=s=>`(()=>{const e=document.querySelector(${JSON.stringify(s)});if(!e)r
  for(let i=0;i<6&&ev(`state.kamp.q.length`);i++){ev(clk('[data-kq="1"]'));await wait(3)}
  T(!!d.querySelector('[data-kretry]')&&!d.querySelector('[data-kexp]'),'verloren: Nochmal-Knopf, keine Expedition');
  ev(clk('[data-kfin]'));await wait(10);
- T(J(`META.kamp.best.flussufer`).join()==='1,1,1','Wiederholen behält die besseren Sterne');
+ T(J(`META.kamp.best.flussufer`).join()==='1,1,0','Wiederholen behält die besseren Sterne');
  // keine Highscores / Bestwerte
  T(ev(`(META.cscores||[]).length+(META.scores||[]).length`)===0,'keine Highscores');
  // Kampagnen-Karten nicht im echten Spiel
  T(ev(`isLocked('nasenbaer')&&isLocked('erdferkel')&&!buchKeys().includes('nasenbaer')&&!buchKeys().includes('seekuh')`),'Nasenbär/Exoten nicht in Kartenwahl/Zoo-Buch');
- ev(`META.kamp.best.oase=[1,1,1];kampSync()`);T(ev(`!isLocked('erdferkel')&&isLocked('seekuh')&&kampRw('c:karakal')`),'6 ★: Exoten Savanne+Wüste frei');
+ ev(`META.kamp.best.flussufer=[1,1,1];META.kamp.best.oase=[1,1,1];kampSync()`);T(ev(`!isLocked('erdferkel')&&isLocked('seekuh')&&kampRw('c:karakal')`),'6 ★: Exoten Savanne+Wüste frei');
  ev(`delete META.kamp.best.oase;kampSync()`);
  // Exoten-Wirkungen
  ev(`state=null;META.active=0;META.slots[0]=${slot};enterCamp(0,true,'grund','z2');state.kamp=undefined`);await wait(20);
