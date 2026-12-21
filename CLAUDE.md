@@ -111,7 +111,9 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
    - **Winter: Naturschutz kommt dazu.** Ab Winter Naturschutz in der Kartenwahl; Szene zum Winterbeginn, 💡 beim ersten gebauten Naturschutz-Gebäude mit Farbe **lila**.
    - Umsetzung als Daten: je Zoo z. B. `kategorien: {fruehling:["gehege"], sommer:["gehege"], herbst:["gehege","essen"], winter:["gehege","essen","schutz"]}` + Szenen `jahreszeit.herbst`/`jahreszeit.winter`; Kartenwahl (`zkPools`/`makeOffer`) filtert danach.
    - Startszene anpassen: nur Gehege nennen („Gastro und Naturschutz lernen Sie später kennen“).
-   - **Folgen:** Ziele Flussufer neu messen (Bot, 55 %), weil Frühling/Sommer ohne Gastro/Natur weniger bringen. Stern ★★ Treffpunkt (Gastro mit 4 Tierarten daneben) geht erst ab Herbst – prüfen, ob das noch gut schaffbar ist.
+   - **Saisonziele erst im Winter (Tobi 21.12., Klick-Fragen):** Frühling, Sommer, Herbst ohne Ziel – Jahreszeit endet nach 4 Tagen, kein Verfehlen; der Balken oben zeigt **nur die Punkte der Saison** (zählt hoch, ohne „/ Ziel“). Im Winter erscheint das Ziel (Jasper-Szene zum Winterbeginn erklärt es zusammen mit Naturschutz); ★ „Zoo geschafft“ = Winterziel erreicht. Tipps `tagende` (erwähnt das Saisonziel), `frueh`, `knapp` in Zoo 1 anpassen bzw. erst im Winter. Als Daten je Zoo, z. B. `ziele: [null,null,null,X]`.
+   - **★★★ neu: „Große Herde“** statt Schnellstarter (geht ohne Ziele nicht mehr): eine zusammenhängende Savannen-Herde aus **5 Gehegen** (irgendwann im Zoo). Startdeck braucht dafür genug Savannen-Gehege (heute 6; mit Ersatz-Zebras 7).
+   - **Folgen:** Winterziel Flussufer neu messen (Bot, 55 %), weil Frühling/Sommer ohne Gastro/Natur weniger bringen. Stern ★★ Treffpunkt (Gastro mit 4 Tierarten daneben) geht erst ab Herbst – prüfen, ob das noch gut schaffbar ist.
 
 **Ideenliste (Chat 21.12.):** [`docs/plan/ideen.md`](docs/plan/ideen.md) – Auszählung als Kettenreaktion, Gehege mit Erfahrung, Besucherströme, Tages-Zoo, Klang je Lebensraum; Kampagne: Grundstücke/Parzellen gegen Prunk, sich ausbreitende Krisen, Aufträge aus dem Brett. Noch nichts entschieden.
 
