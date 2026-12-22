@@ -98,7 +98,15 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
 
 **Nach 0.9915a beobachten:** Kampagne Zoo 1/2 am Handy (Szenen ohne Rahmen, Nasenbär-Bild, Tipps zu dicht hintereinander?, ▶-Häppchen mit Spotlight, Zuschuss-Hinweis), neue Ziele, Lage am Rand (Schraffur lesbar? Streifen am Handy, Auto zu unruhig?), Kette nur Top 3 (Dauer).
 
-**UI-Überarbeitung (Chat 22.12.):** Funktionsübersicht mit drei Ebenen in [`docs/plan/ui-ueberarbeitung.md`](docs/plan/ui-ueberarbeitung.md), samt Abgleich mit dem heutigen Spiel. Noch nichts entschieden; nächster Schritt: Anordnung des immer sichtbaren Bereichs (hoch/quer).
+**UI-Überarbeitung (Chat 22.12.):** Funktionsübersicht mit drei Ebenen in [`docs/plan/ui-ueberarbeitung.md`](docs/plan/ui-ueberarbeitung.md), Entwürfe auf der Design-Fläche (Link im Plan). Hochformat noch offen.
+
+**Querformat neu nach Entwurf E (Tobi 22.12.) – Vorschlag, noch kein Bauauftrag.** Vorlage: Artboard „E · Querformat (Tobis Vorschlag)“ auf der Design-Fläche. Heute: `body.land`/`land3` (`applyView`/`railRender`, Modul 07), Zoo-Übersicht in `#rail`, Team wandert in die Leiste.
+   - **Aufteilung:** links schmale Leiste (☰ Menü, Profil `#btnProf`, Zoo-Infos, Aufgaben 🎯 mit rotem ❗, wenn etwas Neues da ist, z. B. Sommerwunsch); **zwei Drittel Brett**; **rechtes Drittel Baubereich**.
+   - **Offene Aufgaben** (Wunsch, Meilenstein, Auflage, Weltreise-Ziel, Kampagnen-Auftrag) als kleine Text-Zeilen oben links auf dem Brett, antippbar (öffnen das passende Fenster); ❗ verschwindet nach dem Ansehen.
+   - **Fußleiste unter dem Brett:** Jahreszeit + Tag (Striche), Saisonbalken mit Punkten/Ziel und Besucher × Natur, 5 Spezialisten-Plätze mit ihrem aktuellen Wert, **Geldbeutel** 👛 mit Kasse; am Tagesende fliegt das Einkommen animiert hinein (+) bzw. heraus (−, Zinsen/Heizkosten). Lupe oben rechts am Brett.
+   - **Baubereich rechts, von oben:** Vorschau-/Info-Feld (ersetzt `#info` im Querformat) mit Name, Lebensraum, Felderzahl, Merkmal, Gewinn B/N, **allen Boni als farbige Kärtchen** (Herde, Naturfeld, Spezialist, Nachbar, Kronenfeld, Abzüge rot) und **„Zoo heute vorher → nachher (+x)“**, darunter Aktionen ↻ Bauen ⇄ 💥 · Zeile mit Baupunkten, **↶ Zurück** (Rückgängig hier, nicht bei der Vorschau), 🔄 Neu ziehen, Stapel/Ablage · Handkarten mit Lebensraum, Baupunkten, Merkmal, B/N · unten die bis zu 3 Umbauten als Plätze und rechts **Tag beenden**.
+   - Wetter/Ereignisse, Förderprogramme, Meilenstein-Leiste, Jasper-Kasten/Spotlight und Tutorial-Leuchten müssen im neuen Querformat weiter funktionieren (Platz klären beim Bauen; Vorschlag: Ereignisse als Chips bei den Aufgaben, Jasper-Kasten über dem Brett).
+   - Nur Querformat; Hochformat bleibt vorerst. `quer.js` an die neue Aufteilung anpassen.
 
 **Rest Englisch Schritt 1 (aus 0.9908a, noch nicht ausgelagert):** Spielertexte, die noch im Code stehen: Modul 07 `infoHtml`/`renderModal`-Fenster und Vorschau-Texte, Modul 08 Shop/Menü (außer `HINTS`), Modul 11 Bildschirme und die 13 Glossar-Zeilen mit eingesetzten Werten (`r(…,\`…\`)`), Modul 10 nur Tutorial-Menü erledigt. Weg: nach `daten/texte_de.json` (Abschnitte `ui`, `fenster`, `shop`, `menue`), im Code `tx(…)`; `bash tests/textvergleich.sh` muss gleich bleiben.
 
