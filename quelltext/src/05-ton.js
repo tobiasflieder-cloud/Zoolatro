@@ -75,7 +75,7 @@ const boardCenter=()=>[VB[0]+VB[2]/2,VB[1]+VB[3]/2];
 // Zoom: eine Stufe, zeigt einen Ausschnitt des Geländes
 const ZF=1.5;let ZOOM=null,ZAUTO=false,ZPREV=null,ZSH=null;
 // Zoom als Standard auf schmalen Bildschirmen (Handy), außer der Spieler hat zuletzt herausgezoomt; nicht im Tutorial
-function zoomAuto(){if(ZAUTO||!state||!state.buildings)return;ZAUTO=true;try{const sl=activeSlot();if(innerWidth>=900||META.zoomOut||(sl&&sl.run&&sl.run.tut))return;const bs=state.buildings,f=bs.length?centroid(bs.flatMap(b=>b.cells)):boardCenter();ZOOM={cx:f[0],cy:f[1]}}catch(e){}}
+function zoomAuto(){if(ZAUTO||!state||!state.buildings)return;ZAUTO=true;try{const sl=activeSlot();if(innerWidth>=900||document.body.classList.contains('land')||META.zoomOut||(sl&&sl.run&&sl.run.tut))return;const bs=state.buildings,f=bs.length?centroid(bs.flatMap(b=>b.cells)):boardCenter();ZOOM={cx:f[0],cy:f[1]}}catch(e){}}
 let OVPX=0,BHPX=1,SHIFT=0,COV=0,coachMin=false,coachKey='',coachPh=''; // OVPX: so viele Pixel des Geländes verdeckt die Info-Leiste oben
 let VNC=null;addEventListener('resize',()=>{VNC=null});
 function viewNow(){if(!ZOOM){const my=Math.max(OVPX*VB[3]/BHPX,VB[3]*.3),ny=Math.max(COV*VB[3]/BHPX,VB[3]*.3),mx=0;SHIFT=Math.max(-ny,Math.min(my,SHIFT));SHX=Math.max(-mx,Math.min(mx,SHX));return[VB[0]-SHX,VB[1]-SHIFT,VB[2],VB[3]]}

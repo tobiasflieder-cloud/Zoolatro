@@ -16,7 +16,7 @@ const L=(...a)=>console.log(...a);const w=dom.window,d=w.document;setTimeout(()=
  T(ev(`CARDS.otter.a===5&&CARDS.otter.s===4`),'Grundwerte bleiben (Otter 5/4)');
  T(ev(`!!CARDS.kraken.bonus||!!CARDS.kraken.km||(fxOwn(CARDS.kraken).fx||[]).length>0`),'Freischaltbare Karte behält Effekt (Krakengrotte)');
  // 3 Ansicht
- T(ev(`(()=>{META.view='quer';applyView();const a=document.body.classList.contains('land3')&&document.getElementById('team').parentNode.id==='rail';META.view='hoch';applyView();const b=!document.body.classList.contains('land')&&document.getElementById('team').parentNode.classList.contains('side');META.view='auto';applyView();return a&&b})()`),'Ansicht Querformat/Hochformat schaltet Klassen und Team-Platz');
+ T(ev(`(()=>{META.view='quer';applyView();const a=document.body.classList.contains('land')&&document.getElementById('team').parentNode.id==='foot'; /* 0.9916a: Team in der Fußleiste */META.view='hoch';applyView();const b=!document.body.classList.contains('land')&&document.getElementById('team').parentNode.classList.contains('side');META.view='auto';applyView();return a&&b})()`),'Ansicht Querformat/Hochformat schaltet Klassen und Team-Platz');
  T(ev(`(()=>{modal='help';render();return document.querySelectorAll('[data-view]').length===3})()`),'Menü: Ansicht mit 3 Knöpfen');
  T(ev(`/body\\.land \\.app\\{/.test(document.querySelector('style').textContent)&&!/min-aspect-ratio:1\\/1\\)\\{/.test(document.querySelector('style').textContent)`),'Querformat-CSS über Body-Klasse');
  ev(`modal=null;render()`);

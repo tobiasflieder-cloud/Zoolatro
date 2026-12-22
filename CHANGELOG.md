@@ -5,6 +5,15 @@ Neueste Version oben. Nach 0.96 hat die Zählung neu begonnen: Auf 0.96 folgt 0.
 
 ---
 
+## 0.9916a · 22.12.2026 · Querformat neu
+
+- Querformat neu aufgeteilt (nach Entwurf E): links eine schmale Leiste mit ☰ Menü, Profil, Zoo-Infos 🗺️ und Aufgaben 🎯, in der Mitte groß das Brett (zwei Drittel), rechts der Baubereich.
+- Baubereich von oben: Vorschau mit Name, Lebensraum, Merkmalen und Gewinn, alle Boni als farbige Kärtchen (Herde/Lebensraum gelb, Naturfeld grün, Spezialist lila, Nachbar orange, Krone/Gold gold, Abzüge rot) und „Zoo heute vorher → nachher (+x)“; darunter ↻ Drehen, 🔨 Bauen, ⇄ Umziehen, 💥 Abreißen; Kopf der Hand mit Baupunkten, ↶ Zurück, 🔄 Neu ziehen und Stapel; die Handkarten; unten die drei Umbau-Plätze und groß „Tag beenden“.
+- Fußleiste unter dem Brett: Jahreszeit und Tag, Saisonbalken mit Besucher × Natur, die fünf Spezialisten-Plätze mit ihrem Wert und ein Geldbeutel 👛 mit der Kasse. Am Tagesende fliegt das Einkommen hinein (+) bzw. heraus (−), der Beutel wackelt (bei „weniger Bewegung“ nur die Zahl).
+- Offene Aufgaben (Auflage, Meilenstein, Besucherwunsch, Weltreise-Ziel, Kampagnen-Sterne, Ereignisse, Förderprogramme) stehen als kleine Zeilen oben links auf dem Brett und lassen sich antippen. 🎯 zeigt alle; ein rotes ❗ meldet Neues (z. B. den Sommerwunsch) und verschwindet nach dem Ansehen.
+- Lupe oben rechts am Brett. Die Zoo-Übersicht steht nicht mehr als dritte Spalte daneben, sondern öffnet sich über 🗺️.
+- Das Querformat gilt jetzt auch für Handys quer (ab etwa 640 × 360); bisher erst ab 860 Pixel Breite. Das Hochformat bleibt unverändert.
+
 ## 0.9915a · 22.12.2026 · Kampagne Akt I geschliffen, Lage am Rand neu
 - Kampagne Zoo 1: Die Startszene kommt ohne Fensterrahmen, Jaspers Kasten ist größer. Den Nasenbären sieht man als großes Bild, die Sterne-Leiste erst im letzten Häppchen.
 - Der erste Bau (Zebras) geht nur auf den leuchtenden Feldern.

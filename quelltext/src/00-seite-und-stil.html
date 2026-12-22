@@ -1408,16 +1408,96 @@ body.land .coach{max-height:calc(100% - 66px);overflow-y:auto;overscroll-behavio
 .modal.kszene .kgh .gh1{font-size:12.5px}.modal.kszene .tnav{justify-content:flex-end}
 .kbild{display:grid;place-items:center;pointer-events:none}.kbild .ocard{width:min(200px,56%);box-shadow:0 0 0 3px var(--gold),0 10px 30px #000a;animation:pop .3s ease}
 body.land .modal.kszene{max-width:600px}
+
+/* ===== 0.9916a: Querformat neu (Entwurf E): Leiste | Brett + Fußleiste | Baubereich ===== */
+.lbar,.foot,.bx,.tasks{display:none}
+body.land .app{max-width:none;height:100%;margin:0;display:grid;grid-template-columns:50px minmax(0,2fr) minmax(270px,1fr);grid-template-rows:minmax(0,1fr) auto;column-gap:10px;row-gap:6px;padding:6px max(8px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+body.land .side,body.land .rail,body.land .app>.handbar,body.land .log{display:none}
+body.land{margin:0}
+body.land .bx>*,body.land .foot>*,body.land .tasks>*,body.land .lbar>*{order:0}
+body.land .lbar{display:flex;flex-direction:column;align-items:center;gap:8px;grid-column:1;grid-row:1/3;padding-top:2px}
+body.land .lbar .icbtn{position:relative;width:44px;height:44px;flex:none;font-size:20px;border-radius:12px;background:#0b1f14cc;box-shadow:inset 0 0 0 1.5px #ffffff26;display:grid;place-items:center;padding:0}
+body.land .lbar #btnMute{margin-top:auto;width:38px;height:38px;font-size:17px;opacity:.85}
+body.land .lbar .profb{width:44px;height:44px}
+.tnew{position:absolute;top:-5px;right:-6px;font-style:normal;font-size:14px;line-height:1;filter:drop-shadow(0 1px 2px #000a);animation:tnewP 1.6s ease-in-out infinite}
+@keyframes tnewP{50%{transform:scale(1.25)}}
+body.land .boardarea{grid-column:2;grid-row:1;min-height:0}
+body.land .boardarea>.actions.ov{display:none}
+body.land #btnZoom.landz{position:absolute;top:8px;right:8px;z-index:9;width:44px;height:40px;padding:0;font-size:19px;border-radius:12px;display:grid;place-items:center;background:#0b1f14e6;color:#fff;box-shadow:inset 0 0 0 2px #ffd166,0 3px 8px #0008}
+body.land #btnZoom.landz.on{background:#ffd166;color:#3a2a00}
+body.land .tasks{display:flex;flex-direction:column;align-items:flex-start;gap:4px;position:absolute;left:8px;top:8px;z-index:9;max-width:min(52%,320px);pointer-events:none}
+body.land .tasks>*,body.land .tasks button{pointer-events:auto}
+body.land .tasks .evs{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:0}
+body.land .tasks .evb{font-size:12.5px;min-height:28px;padding:3px 9px;border-radius:9px;background:#0b1f14e0}
+body.land .tlines{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.tline{font:600 12.5px/1.2 var(--f-body);color:#fff;background:#0b1f14e0;border:0;border-radius:9px;padding:5px 9px;text-align:left;box-shadow:inset 0 0 0 1.5px #ffffff22;cursor:pointer}
+body.land .tasks:not(.all) .tlines .tline:nth-child(n+3),body.land .tasks:not(.all) .progs{display:none}
+body.land .tasks .progs{display:flex;flex-wrap:wrap;gap:4px;margin:0}
+body.land .tasks .mkbar{position:static;margin:0}
+/* Fußleiste */
+body.land .foot{display:grid;grid-column:2;grid-row:2;grid-template-columns:auto minmax(90px,1fr) auto auto;align-items:center;column-gap:10px;background:var(--panel);border-radius:14px;padding:5px 10px;min-width:0}
+body.land .foot .season{grid-column:1;display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin:0}
+body.land .foot .season-name{font-size:12.5px;white-space:nowrap}body.land .foot .dots{display:flex;gap:3px}body.land .foot .dot{width:14px;height:5px;border-radius:3px;margin:0}
+body.land .foot .gcol{grid-column:2;display:flex;flex-direction:column;gap:2px;min-width:0}
+body.land .foot .goal{margin:0;min-width:0}
+body.land .foot .counters{display:flex;align-items:center;margin:0;gap:4px;justify-content:flex-start;flex-wrap:nowrap;min-width:0}
+body.land .foot .counters .cnt{display:flex;align-items:center;gap:4px;padding:1px 8px;min-height:0;flex:0 1 auto;border-radius:8px}body.land .foot .counters .op{font-size:13px}body.land .foot .cnt span{font-size:15px}body.land .foot .cnt small{display:none}body.land .foot .cnt label{font-size:12px}
+body.land .foot>*{grid-row:1}body.land .foot #cT,body.land .foot .counters>:nth-last-child(2){display:none!important}
+body.land .foot .team{grid-column:3;margin:0;gap:3px;flex-wrap:nowrap;display:flex}
+body.land .foot .team .tm{width:34px;height:42px;flex:none}body.land .foot .team .tm .ti{font-size:17px}body.land .foot .team .tm .tv{font-size:9px}body.land .foot .team .tm .tc{display:none}
+body.land .foot .money{grid-column:4;position:relative;display:flex;flex-direction:column;align-items:center;font-size:13px;font-weight:700;line-height:1.05;cursor:pointer;min-width:44px}
+body.land .foot .money::before{content:'👛';font-size:22px}
+@media (max-width:760px){body.land .foot{grid-template-columns:auto minmax(80px,1fr) auto;row-gap:3px}body.land .foot .team{grid-row:2;grid-column:1/3}body.land .foot .money{grid-row:1/3;grid-column:3}}
+@media (min-width:1000px){body.land .foot .team .tm{width:42px;height:48px}body.land .foot .cnt span{font-size:18px}body.land .foot .season-name{font-size:14px}}
+.money.wob{animation:mWob .6s ease}
+@keyframes mWob{20%{transform:rotate(-12deg) scale(1.12)}45%{transform:rotate(9deg)}70%{transform:rotate(-5deg)}}
+.mfly{position:fixed;z-index:60;pointer-events:none;font:700 15px var(--f-body);color:#ffd166;text-shadow:0 1px 3px #000;animation:mFlyIn 1s ease-in forwards}
+.mfly.out{color:#ff9a9a;animation-name:mFlyOut}
+@keyframes mFlyIn{0%{opacity:0;transform:translate(0,-46px) scale(.8)}25%{opacity:1}100%{opacity:0;transform:translate(0,0) scale(.6)}}
+@keyframes mFlyOut{0%{opacity:0;transform:translate(0,0)}25%{opacity:1}100%{opacity:0;transform:translate(26px,-40px)}}
+@media (prefers-reduced-motion:reduce){.mfly{animation:none;opacity:1;transition:opacity .4s}.money.wob{animation:none}}
+/* Baubereich */
+body.land .bx{display:flex;flex-direction:column;gap:6px;grid-column:3;grid-row:1/3;min-height:0;overflow:auto;overscroll-behavior:contain}
+body.land .bx .infowrap{flex:1 1 auto;height:auto;min-height:74px;display:flex}
+body.land .bx .info{position:static;flex:1;min-height:0;max-height:none;overflow:auto;box-shadow:none}
+body.land .bact{display:flex;gap:6px;flex:none}
+body.land .bact .btn{flex:1 1 0;height:40px;min-width:0;padding:0;font-size:19px;border-radius:12px;display:grid;place-items:center}
+body.land .bact #btnBuild{flex:2 1 0}body.land .bact #btnBuild:not(:disabled){background:#e0a400;color:#3a2a00}
+body.land .bact .btn:disabled{opacity:.5}
+body.land .bx.review .bact,body.land .bx.mvb #btnRot{display:none}
+body.land .bx .handbar{display:flex;margin:0;border-radius:14px 14px 0 0;padding:6px 8px 2px;flex:none;gap:6px}
+body.land .bx .handbar{overflow:hidden}body.land .bx .handbar .bp{flex:1 1 auto;min-width:0;overflow:hidden}body.land .bx .handbar .deckbtn,body.land .bx .handbar .redrawbtn{flex:none;font-size:11px;padding:3px 6px}
+body.land .bx .handbar #btnUndo{flex:none;width:38px;height:30px;padding:0;font-size:17px;border-radius:9px;display:grid;place-items:center}
+body.land .bx .hand{margin:0;margin-top:-6px;border-radius:0 0 14px 14px;padding:6px 6px 8px;gap:4px;flex:none}
+body.land .bx .hand .card{min-height:104px;padding:0 4px 4px;gap:2px}
+body.land .bx .hand .card .tx{display:none}
+body.land .bx .hand .card .nm{font-size:11px;line-height:1.1;margin:0 0 2px}
+body.land .bx .hand .card .ic{font-size:20px}
+body.land .bx .hand .hph{min-height:104px}
+@media (max-height:520px){body.land .bx .hand .card{min-height:0}body.land .bx .hand .card .mk-ic{width:32px;height:32px;font-size:19px;margin:24px auto 3px}body.land .bx .hand .card .nm{font-size:10.5px;max-height:24px;overflow:hidden}body.land .bx .hand .hph{min-height:96px}body.land .bx .handbar{padding:4px 8px 2px}body.land .bx .handbar .bp{font-size:0}body.land .bact .btn{height:36px}body.land .bx .infowrap{min-height:120px}}
+body.land .bend{display:flex;align-items:stretch;gap:6px;flex:none;position:sticky;bottom:0;z-index:3;background:var(--bg);padding-top:4px;margin-top:auto}
+body.land .bend #btnUmb{display:none!important}
+body.land .bend .umbwrap{position:static;flex:1;min-width:0;background:none;box-shadow:none;padding:0}
+body.land .bend .umbtray{display:flex;gap:4px;margin:0}
+body.land .bend .ub{flex:1 1 0;min-width:0;min-height:44px;padding:3px;font-size:10px}
+body.land .bend .ub .tv{display:none}body.land .bend .ub.empty{border:1.5px dashed #ffffff40;background:none;color:#ffffff70;display:grid;place-items:center}
+body.land .bend #btnEnd{flex:none;min-width:92px;height:48px;margin-left:auto;font-size:22px;border-radius:14px;background:#e0a400;color:#3a2a00;box-shadow:0 3px 8px #0008}
+body.land .bend #btnEnd:disabled{opacity:.5}
+.zheute{display:none}body.land .zheute{display:block;margin:4px 0 0;font-size:12.5px;color:#5b4a2a}
+/* Boni-Kärtchen farbig nach Art (nur Querformat) */
+body.land .mkc.g.k-hab{background:#ffe9a8;color:#5c4400}body.land .mkc.g.k-nat{background:#cdeec0;color:#1d4d16}body.land .mkc.g.k-spec{background:#e3d9ff;color:#3b2a86}
+body.land .mkc.g.k-nb{background:#ffd9b0;color:#6a3500}body.land .mkc.g.k-gold{background:#ffe066;color:#5a4200;box-shadow:inset 0 0 0 1.5px #d4a017}
 </style>
 
 <div class="app" id="app">
+  <nav class="lbar" id="lbar" aria-label="Menüleiste"><button class="icbtn lbb" id="btnZooI" aria-label="Zoo-Infos" title="Zoo-Infos">🗺️</button><button class="icbtn lbb" id="btnTasks" aria-label="Aufgaben" title="Aufgaben">🎯<i class="tnew" id="tasksNew" hidden>❗</i></button></nav>
   <div class="boardarea"><div class="actions ov">
       <button class="btn sub ic" id="btnUndo" title="Rückgängig (Taste Z)" aria-label="Rückgängig">↶</button>
       <button class="btn sub" id="btnRot" title="Drehen (Taste R)" aria-label="Drehen">↻</button>
       <button class="btn main" id="btnBuild" title="Bauen" aria-label="Bauen">🔨</button>
       <button class="btn sub" id="btnDem" title="Abreißen (1 BP, Karte weg für diesen Zoo)" aria-label="Abreißen">💥</button>
       <button class="btn sub" id="btnEnd" title="Tag beenden" aria-label="Tag beenden">💤</button>
-    </div><div class="wxedge wtp" id="wxTop"></div><div class="wxedge wbt" id="wxBot"></div><div class="wx" id="wx"></div><div class="coach" id="coach"></div><button class="mkbar" id="mkBar">👥 Stellenmarkt: 2 Bewerber warten</button><div class="boardwrap" id="bwrap"><svg id="board" aria-label="Zoogelände"></svg><div class="fxh" id="fxh"></div><div class="skiphint" id="skiphint"></div><button class="zoombtn" id="btnZoom" aria-label="Zoom">🔍</button><svg class="minimap" id="mini" aria-hidden="true"></svg></div></div>
+    </div><div class="wxedge wtp" id="wxTop"></div><div class="wxedge wbt" id="wxBot"></div><div class="wx" id="wx"></div><div class="coach" id="coach"></div><div class="tasks" id="tasks"><div class="tlines" id="tlines"></div></div><button class="mkbar" id="mkBar">👥 Stellenmarkt: 2 Bewerber warten</button><div class="boardwrap" id="bwrap"><svg id="board" aria-label="Zoogelände"></svg><div class="fxh" id="fxh"></div><div class="skiphint" id="skiphint"></div><button class="zoombtn" id="btnZoom" aria-label="Zoom">🔍</button><svg class="minimap" id="mini" aria-hidden="true"></svg></div></div>
   <div class="side">
     <div class="top">
       <div class="brand">Zoolatro</div>
@@ -1441,6 +1521,8 @@ body.land .modal.kszene{max-width:600px}
     <div class="log" id="log"></div>
   </div>
   <div class="rail" id="rail"></div>
+  <div class="foot" id="foot"><div class="gcol" id="gcol"></div></div>
+  <div class="bx" id="bx"><div class="bact" id="bact"><button class="btn sub" id="btnMv" title="Umziehen" aria-label="Umziehen">⇄</button></div><div class="bend" id="bend"></div></div>
   <div class="handbar"><span class="bp" id="bp"></span><span class="money" id="money" title="Kasse">🪙 0</span><button class="umbbtn" id="btnUmb" aria-label="Umbauten">🧰</button><div class="umbwrap" id="umbWrap"></div><button class="redrawbtn" id="btnRedraw" aria-label="Hand neu ziehen">🔄 −1</button><button class="deckbtn" id="btnDeck"></button></div>
   <div class="hand" id="hand"></div>
 </div>

@@ -1,9 +1,45 @@
 //@@ modul: 07-anzeige
 function render(){try{return render0()}catch(e){logErr('Anzeige',e);showErr('⚠️ Anzeigefehler: '+String(e&&e.message||e).slice(0,120)+' – bitte „📋 Lauf kopieren“ an Claude schicken.')}}
 
-// 0.64a Ansicht: META.view = auto | hoch | quer. auto: breit+quer → 3 Spalten ab 1180 px, sonst 2 Spalten (wie bisher); hoch: immer Handy-Aufbau; quer: immer 3 Spalten
-function viewNowK(){const v=META.view||'auto';let wide=false;try{wide=matchMedia('(min-width:860px) and (min-aspect-ratio:1/1)').matches}catch(e){}const w3=wide&&innerWidth>=1180;return v==='hoch'?'':v==='quer'?'l3':w3?'l3':wide?'l2':''}
-function applyView(){const k=viewNowK(),B=document.body;if(!B)return;B.classList.toggle('land',!!k);B.classList.toggle('land3',k==='l3');const tm=document.getElementById('team'),rail=document.getElementById('rail'),side=document.querySelector('.app .side');if(tm&&rail&&side){if(k==='l3'&&tm.parentNode!==rail)rail.appendChild(tm);else if(k!=='l3'&&tm.parentNode!==side){const g=side.querySelector('.goal');side.insertBefore(tm,g)}}}
+// 0.64a Ansicht: META.view = auto | hoch | quer. 0.9916a: quer = Entwurf E (Leiste | Brett + Fußleiste | Baubereich), auto ab 600 px Breite und Seitenverhältnis ≥ 1:1
+/* 0.9916a: Querformat neu (Entwurf E): ab Seitenverhältnis 1:1 und 600 px Breite (auch Handy quer); keine dritte Spalte (#rail) mehr */
+function viewNowK(){const v=META.view||'auto';let wide=false;try{wide=matchMedia('(min-width:600px) and (min-aspect-ratio:1/1)').matches}catch(e){}return v==='hoch'?'':v==='quer'?'l':wide?'l':''}
+/* Elemente wandern im Querformat in die Leiste, die Fußleiste und den Baubereich; ids bleiben. Rückweg über Platzhalter-Kommentare. */
+const LANDMV=[['btnHelp','lbar','btnZooI'],['btnProf','lbar','btnZooI'],['btnMute','lbar',null],['.top .season','foot',null],['.side .goal','gcol',null],['.side .counters','gcol',null],['team','foot',null],['money','foot',null],
+  ['evs','tasks',null],['progs','tasks',null],['mkBar','tasks',null],['.side .infowrap','bx','bact'],['btnRot','bact','btnMv'],['btnBuild','bact','btnMv'],['btnDem','bact',null],['.app > .handbar','bx','bend'],['btnUndo','.handbar',null],['hand','bx','bend'],['btnUmb','bend',null],['umbWrap','bend',null],['btnEnd','bend',null]];
+let LANDNOW=null;const LMEL={};
+const lmEl=k=>LMEL[k]||(LMEL[k]=k[0]==='.'?document.querySelector(k):document.getElementById(k));
+const lmPar=k=>k[0]==='.'?document.querySelector('.app '+k)||document.querySelector(k):document.getElementById(k);
+function landMove(on){if(LANDNOW===on)return;LANDNOW=on;try{
+  if(on){for(const[k,par,bef]of LANDMV){const el=lmEl(k),P=lmPar(par);if(!el||!P)continue;if(!el._home){el._home=document.createComment('home');el.parentNode.insertBefore(el._home,el)}const B=bef?document.getElementById(bef):null;if(B&&B.parentNode===P)P.insertBefore(el,B);else P.appendChild(el)}
+    /* ↶ direkt hinter die Baupunkte */const hb=document.querySelector('.app .handbar'),u=$('btnUndo'),bp=$('bp');if(hb&&u&&bp&&bp.parentNode===hb)hb.insertBefore(u,bp.nextSibling)}
+  else for(const[k]of LANDMV.slice().reverse()){const el=lmEl(k);if(el&&el._home&&el._home.parentNode){el._home.parentNode.insertBefore(el,el._home)}}
+}catch(e){console.warn(e)}}
+function applyView(){const k=viewNowK(),B=document.body;if(!B)return;B.classList.toggle('land',!!k);B.classList.toggle('land3',false);landMove(!!k)}
+/* 0.9916a: Querformat E – Baubereich-Knöpfe, Umbau-Plätze, Aufgaben-Zeilen auf dem Brett, ❗ an 🎯 */
+function taskList(){const L=[];if(!state||state.mode!=='camp')return L;
+  const R=state.rule&&RULES[state.rule.id];if(R)L.push({id:'rule',h:`${R.icon} Auflage: ${R.name}`});
+  if(state.zl&&!TUTNOW){try{const ks=mileKeys().filter(t=>!(state.miles||{})[t]);let best=null;for(const t of ks){const M=MILE[t],n=mileCount(state.buildings,t);if(!best||n/M.n>best.n/best.M.n)best={t,M,n}}if(best&&best.n>0)L.push({id:'mile',h:`🏅 Meilenstein ${best.M.icon} ${Math.min(best.n,best.M.n)}/${best.M.n}`})}catch(e){}}
+  return L}
+function tasksSig(){const W=state.wish;return[(W&&W.id)||'',state.rule?state.rule.id:'',(state.events||[]).map(e=>e.id).join(','),state.kamp&&state.kamp.id||''].join('|')}
+/* 0.9916a: Geldbeutel 👛 im Querformat: Einkommen fliegt hinein (+) bzw. heraus (−), Beutel wackelt; bei weniger Bewegung nur die Zahl */
+let PURSEN=0;
+function purseFly(v){PURSEN++;if(!v||!document.body.classList.contains('land'))return;const mo=$('money'),r=mo.getBoundingClientRect();if(!r.width)return;
+  const red=(()=>{try{return matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){return false}})(),f=document.createElement('div');
+  f.className='mfly'+(v<0?' out':'');f.textContent=`${v<0?'−':'+'}${Math.abs(v)} 🪙`;f.style.left=Math.round(r.left+r.width/2-24)+'px';f.style.top=Math.round(r.top+4)+'px';document.body.appendChild(f);
+  if(!red){mo.classList.remove('wob');void mo.offsetWidth;mo.classList.add('wob')}setTimeout(()=>{f.remove();mo.classList.remove('wob')},red?1400:1100)}
+function landRender(rv){const B=document.body;if(!B.classList.contains('land')||!state)return;
+  const bx=$('bx');bx.classList.toggle('review',!!rv);const mvb=state.phase==='play'&&state.moving==null&&state.selected==null&&state.info!=null&&state.buildings.some(b=>b.id===state.info);bx.classList.toggle('mvb',mvb);
+  const mv=$('btnMv');mv.disabled=!(mvb&&state.bp>=moveCost());
+  /* Umbauten als feste Plätze (immer sichtbar, solange Umbauten möglich sind) */
+  {const uw=$('umbWrap'),on=umbOn()&&state.phase==='play'&&!modal;uw.style.display=on?'block':'none';if(on){const h=umbTrayHtml(false);if(uw.innerHTML!==h)uw.innerHTML=h}}
+  /* Aufgaben-Zeilen: Auflage, Meilenstein (Wunsch, Weltreise-Ziel, Kampagnen-Sterne, Ereignisse stehen in #evs daneben) */
+  {const tl=$('tlines'),L=taskList(),h=L.map(t=>`<button class="tline" data-ev="${t.id}">${t.h}</button>`).join('');if(tl.innerHTML!==h)tl.innerHTML=h}
+  {const sg=tasksSig(),seen=state.taskSeen;if(seen==null)state.taskSeen=sg;$('tasksNew').hidden=!(state.taskSeen!==sg&&state.phase!=='scoring');$('tasks').classList.toggle('all',!!state.tasksAll)}}
+$('btnMv').addEventListener('click',()=>{if(!state||state.phase!=='play')return;const b=state.buildings.find(x=>x.id===state.info);if(!b||state.bp<moveCost()){Sfx.deny();return}startMove(b);Sfx.select();render()});
+$('btnZooI').addEventListener('click',()=>{if(!state||screen)return;modal='zoo';ZRULES=0;ZOOAUTO=0;Sfx.select();render()});
+$('btnTasks').addEventListener('click',()=>{if(!state||screen)return;state.taskSeen=tasksSig();state.tasksAll=!state.tasksAll;Sfx.select();render()});
+$('tlines').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(!b||!state)return;state.taskSeen=tasksSig();const id=b.dataset.ev;state.infoProg=state.infoProg===id?null:id;state.selected=null;state.preview=null;state.info=null;Sfx.select();render()});
 function railRender(){const rail=document.getElementById('rail');if(!rail||!document.body.classList.contains('land3'))return;if(!state||screen){return}let h='';try{h=zooBoxHtml(1).replace(/<h2>[\s\S]*?<\/h2>/,'')}catch(e){h=''}const tm=document.getElementById('team');const nh=`<h3>🗺️ Zoo ${(state.zoo||0)+1}</h3><div class="zboxes">${h.replace(/^<div class="zboxes">/,'')}`;if(rail.dataset.h!==nh){const open=[...rail.querySelectorAll('.zbox.tile.open')].map(e=>e.className);rail.dataset.h=nh;[...rail.childNodes].forEach(n=>{if(n!==tm)n.remove()});const d=document.createElement('div');d.className='railz';d.innerHTML=nh;d.querySelectorAll('.tnav,#mClose,#zlBack,#mZooRules,#mPeek').forEach(e=>e.remove());/* Knöpfe gehören nur ins Fenster: doppelte ids fingen sonst den Klick-Handler ab (Los geht's reagierte im Querformat nicht) */rail.insertBefore(d,rail.firstChild);d.querySelectorAll('.zbox.tile').forEach(t=>{if(open.includes(t.className+' open'))t.classList.add('open');t.onclick=()=>t.classList.toggle('open')})}if(tm&&tm.parentNode===rail&&rail.lastChild!==tm)rail.appendChild(tm)}
 window.addEventListener('resize',()=>{try{applyView();railRender()}catch(e){}});
 function render0(){try{applyView()}catch(e){}try{const pb=$('btnProf'),on=profOn()&&!screen;pb.hidden=!on;if(on){const h=profBtnHtml();if(pb.innerHTML!==h)pb.innerHTML=h}}catch(e){} /* 0.93a: Profil-Knopf */setTimeout(()=>{try{railRender()}catch(e){}},0);document.body.classList.toggle('fxp',fxOn());if(!FXWARM&&state&&state.phase==='play')fxWarm();document.body.classList.toggle('nb',!META.oldBoard);zoomAuto();
@@ -110,6 +146,7 @@ function render0(){try{applyView()}catch(e){}try{const pb=$('btnProf'),on=profOn
   $('btnEnd').className='btn '+(rv?'main':(state.phase==='play'&&!canBuildMore?'go':'sub'));
   $('btnRot').disabled=!(state.phase==='play'&&selKey()&&costOf(selKey())>1&&!upTarget());
   $('btnUndo').disabled=!(state.phase==='play'&&(state.moving!=null||(state.undo&&state.undo.length)));
+  try{landRender(rv)}catch(e){console.warn(e)}  /* 0.9916a: Querformat E */
   $('skiphint').textContent='';
   renderLog();try{kampRenderCheck()}catch(e){}renderModal();saveSoon();fitUnderInfo();renderCoach();tutCardRender();try{tutDimRender()}catch(e){}tutCheck();hintCheck(cur);
   // 0.75a: Auflage zu Beginn des Zoos groß einblenden (vor dem Besucherwunsch, nicht im Tutorial: dort gibt es keine Auflage)
@@ -214,13 +251,17 @@ function chipV(p){const L=String(p.label),ex=L.match(/(?:^|[\s:])(B|N)\s?×|×\s
 const natIc=L=>{const m=String(L).match(/^(.+)-Naturfläche/);if(!m)return'';const h=Object.values(HAB).find(x=>x.label===m[1]);return h?h.icon:''};
 function chipsOf(parts){const g=[],b=[],n=[];for(const p of parts||[]){const L=String(p.label),ic=chipIc(L)||natIc(L);if(/😣/.test(L)){b.push({h:`😣 ×${mxs(1-STRZ)} N`,w:1e9,t:L});continue}const w=Math.abs(p.a||0)+Math.abs(p.s||0);if(!w)continue;const o={h:(ic?ic+' ':'')+chipV(p),w,t:L};if((p.a||0)+(p.s||0)<0)b.push(o);else if(ic)g.push(o);else n.push(o)}const so=x=>x.sort((p,q)=>q.w-p.w);return{g:so(g),b:so(b),n}}
 const mkDetB=()=>`<button class="detb mkdet" data-det="1">Details ${DET?'▴':'▾'}</button>`;
-function chipRow(cs,warn,noDet){let h='';if(cs.g.length)h+='<span class="mklab">✅</span>'+cs.g.map(o=>`<span class="mkc g" title="${chipEsc(o.t||'')}">${o.h}</span>`).join('');if(cs.b.length)h+='<span class="mklab">❌</span>'+cs.b.map(o=>`<span class="mkc b" title="${chipEsc(o.t||'')}">${o.h}</span>`).join('');if(warn&&warn.length)h+='<span class="mklab">⚠️</span>'+warn.map(x=>`<span class="mkc w">${x}</span>`).join('');return`<div class="mkchips">${h}${noDet?'':mkDetB()}</div>`}
+/* 0.9916a: Art eines Bonus-Kärtchens (Farbe im Querformat) */
+function chipKind(t){t=String(t||'');if(/Krone|Gold|★/.test(t))return'k-gold';if(/Naturfläche|Naturfeld/.test(t))return'k-nat';if(/Herde|Fluss|Lebensraum|Reinheit|Vielfalt|Gruppe|Rudel|Revier|Schwarm/.test(t))return'k-hab';try{for(const id in SPEC)if(SPEC[id]&&SPEC[id].name&&t.includes(SPEC[id].name))return'k-spec'}catch(e){}return'k-nb'}
+function chipRow(cs,warn,noDet){let h='';if(cs.g.length)h+='<span class="mklab">✅</span>'+cs.g.map(o=>`<span class="mkc g ${chipKind(o.t)}" title="${chipEsc(o.t||'')}">${o.h}</span>`).join('');if(cs.b.length)h+='<span class="mklab">❌</span>'+cs.b.map(o=>`<span class="mkc b" title="${chipEsc(o.t||'')}">${o.h}</span>`).join('');if(warn&&warn.length)h+='<span class="mklab">⚠️</span>'+warn.map(x=>`<span class="mkc w">${x}</span>`).join('');return`<div class="mkchips">${h}${noDet?'':mkDetB()}</div>`}
 function detChips(c,bk){return`<div class="mkchips"><span class="mkc n">Grund ${c.a} B · ${c.s} N</span>${(bk.parts||[]).filter(p=>p.a||p.s||/😣/.test(p.label)).map(p=>{const L=String(p.label),neg=(p.a||0)+(p.s||0)<0||/😣/.test(L);return`<span class="mkc ${neg?'b':chipIc(L)?'g':'n'}">${chipEsc(L)}${p.a||p.s?' '+vTxt(p.a,p.s):''}</span>`}).join('')}<span class="mksum">= ${bk.a} B · ${bk.s} N</span></div>`}
 const mkHead=(c,right,lvl)=>`<div class="mkh">${ic(c)} <span class="mkn">${c.name}</span>${lvl&&lvl>1?` <span class="tag" style="background:var(--gold)">${ROMAN[lvl]}</span>`:''}<span class="mktr">${traitsOf(c).map(t=>`<span title="${TRAITNAME[t]}">${TRAITIC[t]}</span>`).join('')}</span><small>${right}</small></div>`;
 // 0.9904a: Name eines gebauten Gebäudes ohne Futter-Emoji (Futter zeigt das Kästchen); Futter-Kästchen: Icons + freie Plätze ◯
 const bldName=(b,c)=>{let n=c.name;try{for(const f of fdOf(b.key)){const F=FOOD[f];if(F&&F.icon)n=n.split(' '+F.icon).join('').split(F.icon).join('')}}catch(e){}return n.trim()};
 const fdBoxHtml=k=>{try{const c=CARDS[k];if(!c||c.cat!=='gehege'||c.ms||!foodOn())return'';const L=fdOf(k),m=fdMaxK(k);if(!m)return'';const fr=Math.max(0,m-L.length),nm=L.map(f=>FOOD[f]?FOOD[f].name:f);return`<span class="fdbox${fr?'':' full'}" title="Futter: ${nm.length?nm.join(', '):'noch keins'}${fr?` · ${fr} frei`:''}">${L.map(f=>FOOD[f]?FOOD[f].icon:'').join('')}${'<i>◯</i>'.repeat(fr)}</span>`}catch(e){return''}};
 const mkWhere=c=>(c.hab?HAB[c.hab].icon+' '+HAB[c.hab].label:CAT[c.cat].label)+' · '+(SHAPES[c.shape]?SHAPES[c.shape].label:'');
+/* 0.9916a: „Zoo heute vorher → nachher (+x)“ (Tagesertrag ohne/mit dem Bau; nur im Querformat sichtbar) */
+const zHeute=(cur,r)=>{try{const a=Math.round(cur.total||0),b=Math.round(r.total||0);return`<p class="zheute">📊 Zoo heute <b>${fmt(a)}</b> → <b>${fmt(b)}</b> (${b-a>=0?'+':'−'}${fmt(Math.abs(b-a))})</p>`}catch(e){return''}};
 function prevHtml(h,cur,c,k){const dA=h.r.A-cur.A,dS=h.r.S-cur.S,dK=dayIncome(h.r.A,h.r.S,state.money).base-dayIncome(cur.A,cur.S,state.money).base;
   const cs=chipsOf(h.brk.parts),warn=[],kk=m=>(m.id!=null?m.id:'')+'|'+(m.icon||'')+'|'+String(m.label).split(':')[0],icM=m=>{if(m.icon)return m.icon;const b=m.id!=null&&[...state.buildings,h.b].find(x=>x.id===m.id);return b?CARDS[b.key].icon:''},fvU=m=>m.ma&&m.ms?'':m.ma?' B':' N';
   if(cur.steps.length){const M0=new Map(cur.mults.map(m=>[kk(m),m])),M1=new Map(h.r.mults.map(m=>[kk(m),m]));
@@ -231,7 +272,7 @@ function prevHtml(h,cur,c,k){const dA=h.r.A-cur.A,dS=h.r.S-cur.S,dK=dayIncome(h.
     if(L.length){L.sort((p,q)=>q.w-p.w);nbH=`<div class="mkchips"><span class="mknb ${ta+ts<0?'neg':''}" style="margin-left:0">Nachbarn ${vTxt(ta,ts)}</span>${L.slice(0,3).map(x=>`<span class="mkc ${x.da+x.ds<0?'b':'g'}">${x.ic} ${vTxt(x.da,x.ds)}</span>`).join('')}</div>`}}
   const zn=zlNote(h,c)||'',bad=(zn.match(/<p class="resbad"[\s\S]*?<\/p>/g)||[]).filter(x=>!/😣/.test(x)).join(''),rest=zn.replace(/<p class="resbad"[\s\S]*?<\/p>/g,''),tail=resHtml(h,cur).replace(/^<div class="resbig">[\s\S]*?<\/div>/,'');
   // 0.9908a: Papier-Look wie Kurzübersicht/Ausbau-Vorschau: Kärtchen mit ▾/▴ statt „Details“-Knopf
-  return`<!--paper--><div class="pc-row bmk" style="--mkc:color-mix(in srgb,${colOf(c)} 55%,#fff)"><button class="pc-sm" data-det="1" title="Details ein/aus">${ic(c)}<i>${DET?'▴':'▾'}</i></button><div class="pc-col"><div class="pc-strip bmh"><b class="mkn">${c.name}</b>${hbBadge(c)}${traitsOf(c).map(t=>`<span class="pc-tr" title="${TRAITNAME[t]}">${TRAITIC[t]}</span>`).join('')}${fdBoxHtml(k)}<small class="bmw">${mkWhere(c)} · ${costTxt(k)}</small></div><div class="mkr mkr2"><span class="mkv"><i>${ownLbl(c)}</i><span class="mkbig"><span class="a">${sgn(h.own.a)} B</span> <span class="s">${sgn(h.own.s)} N</span></span></span><span class="mkv"><i>Ganzer Zoo</i><span class="mkbig ${dA+dS<0?'neg':''}">${dA||!dS?`<span class="a">${sgn(dA)} B</span>`:''}${dS?` <span class="s">${sgn(dS)} N</span>`:''}</span></span>${dK?`<span class="mknb ${dK<0?'neg':''}">${sgn(dK)} 🪙</span>`:''}</div></div></div><div class="mk paper">${lockTxt(k)}${chipRow(cs,warn,1)}${nbH}${bad}${tail}${DET?detChips(c,h.brk)+(()=>{const ow=fxOwn(c);return ow.fx.length?`<div class="mkfx">${fxHtml(ow)}</div>`:''})()+rest+calcHtml(h,cur):''}</div>`}
+  return`<!--paper--><div class="pc-row bmk" style="--mkc:color-mix(in srgb,${colOf(c)} 55%,#fff)"><button class="pc-sm" data-det="1" title="Details ein/aus">${ic(c)}<i>${DET?'▴':'▾'}</i></button><div class="pc-col"><div class="pc-strip bmh"><b class="mkn">${c.name}</b>${hbBadge(c)}${traitsOf(c).map(t=>`<span class="pc-tr" title="${TRAITNAME[t]}">${TRAITIC[t]}</span>`).join('')}${fdBoxHtml(k)}<small class="bmw">${mkWhere(c)} · ${costTxt(k)}</small></div><div class="mkr mkr2"><span class="mkv"><i>${ownLbl(c)}</i><span class="mkbig"><span class="a">${sgn(h.own.a)} B</span> <span class="s">${sgn(h.own.s)} N</span></span></span><span class="mkv"><i>Ganzer Zoo</i><span class="mkbig ${dA+dS<0?'neg':''}">${dA||!dS?`<span class="a">${sgn(dA)} B</span>`:''}${dS?` <span class="s">${sgn(dS)} N</span>`:''}</span></span>${dK?`<span class="mknb ${dK<0?'neg':''}">${sgn(dK)} 🪙</span>`:''}</div></div></div><div class="mk paper">${zHeute(cur,h.r)}${lockTxt(k)}${chipRow(cs,warn,1)}${nbH}${bad}${tail}${DET?detChips(c,h.brk)+(()=>{const ow=fxOwn(c);return ow.fx.length?`<div class="mkfx">${fxHtml(ow)}</div>`:''})()+rest+calcHtml(h,cur):''}</div>`}
 function resHtml(h,cur,own){const dA=h.r.A-cur.A,dS=h.r.S-cur.S,dK=dayIncome(h.r.A,h.r.S,state.money).base-dayIncome(cur.A,cur.S,state.money).base,c=CARDS[h.b.key];let mh='';
   if(!h.up&&!h.move&&!c.ms)for(const t in MILE){const M=MILE[t];if(!M.f(c)||(state.miles||{})[t]||state.buildings.some(x=>sameArt(x.key,h.b.key)))continue;const n=mileCount(state.buildings,t)+1;if(n===M.n)mh=`<p class="milehint">🏅 Meilenstein erreicht: morgen gibt es eine besondere Karte!</p>`;else if(n===M.n-1)mh=`<p class="milehint">🏅 Danach fehlt noch 1 weitere ${M.icon}-Art bis zum Meilenstein.</p>`}
   return`<div class="resbig"><span class="a">${own?sgn(own.a):h.own.a} B</span><span class="s">${own?sgn(own.s):h.own.s} N</span><span class="zz ${dA+dS<0?'neg':''}"><i>Ganzer Zoo</i> ${dA||!dS?`<b class="a">${sgn(dA)} B</b>`:''}${dS?` <b class="s">${sgn(dS)} N</b>`:''}</span>${dK?`<span class="kz ${dK<0?'neg':''}" title="Kasse pro Tag">${sgn(dK)} 🪙</span>`:''}</div>${mh}${(()=>{try{if(h.up||!h.b)return'';const allH=h.move?state.buildings.map(x=>x.id===h.move.id?h.b:x):[...state.buildings,h.b];return habBreakTxt(allH,h.b)}catch(e){return''}})()}`}
@@ -436,7 +477,7 @@ $('btnRedraw').addEventListener('click',redraw);
 $('money').addEventListener('click',()=>{if(!state||state.phase==='scoring')return;state.infoProg=state.infoProg==='money'?null:'money';state.selected=null;state.preview=null;state.info=null;state.moving=null;Sfx.select();render()});
 $('mkBar').addEventListener('click',()=>{if(!state||state.phase!=='play')return;ensureMarket();state.market.seen=true;modal='market';Sfx.shop();render()});
 $('info').addEventListener('click',e=>{if(e.target.closest('[data-rexp]')&&state){REXP=!REXP;Sfx.select();render();return}if(!e.target.closest('[data-det]')||!state)return;if(document.getElementById('detSheet')){detClose();try{Sfx.select()}catch(x){}render();return} /* 0.9908a: ▴ klappt wieder zu */if(detOpen()){try{Sfx.select()}catch(x){}return}DET=!DET;try{localStorage.setItem('zoodeck-det',DET?'1':'0')}catch(x){}Sfx.select();render()});
-$('evs').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(!b||!state)return;const id=b.dataset.ev;
+$('evs').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(!b||!state)return;const id=b.dataset.ev;try{state.taskSeen=tasksSig()}catch(x){}
   if(id==='zl'||id==='zoo'){modal='zoo';ZRULES=0;ZOOAUTO=0;Sfx.select();render();return}
   if(id==='kstern'){modal='kstern';Sfx.select();render();return} /* 0.9912a: Kampagnen-Sterne */
   if(id==='peek'){zlPeek();return}
@@ -465,6 +506,7 @@ function zoomSpot(){return'ab';const br=$('bwrap').getBoundingClientRect(),u=VB[
   return!hit(true)?'bl':!hit(false)?'br':'bar'}
 let zoomSp='ab';
 function placeZoomBtn(){if(!ZOOM)zoomSp=zoomSpot();const b=$('btnZoom'),sp=zoomSp,top=document.querySelector('.top'),bw=$('bwrap');
+  if(document.body.classList.contains('land')){const ba=document.querySelector('.boardarea');if(b.parentNode!==ba)ba.appendChild(b);b.className='btn sub zoomab landz'+(ZOOM?' on':'');bw.classList.remove('mini-left');return}  /* 0.9916a: Lupe oben rechts am Brett */
   if(sp==='ab'){const ac=document.querySelector('.boardarea .actions');if(ac&&b.parentNode!==ac)ac.appendChild(b);b.className='btn sub zoomab'+(ZOOM?' on':'')}
   else if(sp==='bar'){if(b.parentNode!==top)top.insertBefore(b,$('btnMute'));b.className='icbtn zoomtop'+(ZOOM?' on':'')}
   else{if(b.parentNode!==bw)bw.insertBefore(b,$('mini'));b.className='zoombtn '+sp}
@@ -686,7 +728,7 @@ async function startScoring0(retry){state.phase='scoring';fast=!!retry;if(!retry
   {const L=state.ledger=state.ledger||{entry:0,care:0,interest:0,early:0};L.entry+=inc.entry;L.care+=inc.care;L.interest+=inc.interest;L.spec=(L.spec||0)+(inc.spec||0)}
   {const t=state.stats;t.days++;if(inc.total>0)t.earned+=inc.total;if(!t.best||r.total>t.best.pts)t.best={pts:r.total,season:state.season,day:state.day,zoo:state.zoo}}
   const mo=$('money');mo.textContent=`🪙 ${monTxt(state.money)}`;mo.classList.toggle('neg',state.money<0);mo.classList.remove('pop');void mo.offsetWidth;mo.classList.add('pop');
-  floatAt([VB[0]+VB[2]/2,VB[1]+VB[3]*.12],`🪙 ${sgn(inc.total)}`,inc.total>=0?'m':'m neg');if(!quick()&&inc.total)Sfx.till();
+  floatAt([VB[0]+VB[2]/2,VB[1]+VB[3]*.12],`🪙 ${sgn(inc.total)}`,inc.total>=0?'m':'m neg');try{purseFly(inc.total)}catch(e){}if(!quick()&&inc.total)Sfx.till();
   state.prevY=state.day||state.season?state.yday:null;state.yday={A:r.A,S:r.S,total:r.total,auf:aufOf(r)};state.seasonScore+=r.total;state.totalScore+=r.total;state.lastDay=r.total;state.dayPts[state.day]=r.total;
   const se=seOf(state.season);$('sScore').textContent=fmt(state.seasonScore);
   $('bar').firstElementChild.style.width=(se.frei?0:Math.min(100,state.seasonScore/se.target*100))+'%';renderLog();

@@ -192,7 +192,7 @@ async function bisUebersicht(p,wo,seen){for(const re of[/^Spielen/,/Neuer Zoo/,/
   if(!await klick(p,'#modalRoot .zdt summary'))T(false,`${wo}: Stand-Zeile nicht aufklappbar`);else T(await p.evaluate(()=>!!document.querySelector('#modalRoot .zdt[open] .zdx')),`${wo}: Stand-Zeile klappt auf`);
   T(await klick(p,'#mClose')&&await p.evaluate(()=>!modal),`${wo}: Zoo-Menü schließt`);
   // 0.93a: Profil-Knopf in der Kopfleiste (kein Umbruch, antippbar), Profil-Fenster mit 3 Reitern, Regeln-Reiter (statt „📖 Regeln“ im Zoo-Menü)
-  {const r=await p.evaluate(()=>{const T0=document.querySelector('.top'),B=document.getElementById('btnProf');if(!T0||!B||B.hidden)return null;const H=document.getElementById('btnHelp').getBoundingClientRect(),tops=[B,document.getElementById('btnHelp')].map(e=>Math.round(e.getBoundingClientRect().top)),q=B.getBoundingClientRect(),e=document.elementFromPoint(q.left+q.width/2,q.top+q.height/2);
+  {const r=await p.evaluate(()=>{const T0=document.querySelector('.top'),B=document.getElementById('btnProf');if(!T0||!B||B.hidden)return null;const H=document.getElementById('btnHelp').getBoundingClientRect(),tops=[B,document.getElementById('btnHelp')].map(e=>Math.round(document.body.classList.contains('land')?e.getBoundingClientRect().left:e.getBoundingClientRect().top)) /* 0.9916a: im Querformat untereinander in der linken Leiste */,q=B.getBoundingClientRect(),e=document.elementFromPoint(q.left+q.width/2,q.top+q.height/2);
       return{spread:Math.max(...tops)-Math.min(...tops),hit:!!e&&B.contains(e),in:q.left>=0&&q.right<=innerWidth+1}});
     T(!!r&&r.hit&&r.in&&r.spread<=4,`${wo}: Profil-Knopf in der Kopfleiste antippbar, in einer Reihe mit ☰ (${r?r.spread:'-'} px)`)}
   if(!await klick(p,'#btnProf'))T(false,`${wo}: Profil-Knopf nicht antippbar`);else{T(await p.evaluate(()=>modal==='prof'&&document.querySelectorAll('[data-proft]').length===3),`${wo}: Profil-Fenster mit 3 Reitern`);await pruefe(p,wo+' Profil-Fenster',seen);
@@ -442,4 +442,26 @@ async function bisUebersicht(p,wo,seen){for(const re of[/^Spielen/,/Neuer Zoo/,/
   await p.screenshot({path:img('mappe')});
   T(!!m&&m.n>0&&m.first,`${wo}: Bewerbermappe (Oase): erster Spezialist ganz sichtbar (${JSON.stringify(m)})`);
   if(p._errs.length)T(false,`${wo}: Seitenfehler (0.9915a Kampagne): ${p._errs.slice(0,3).join(' | ')}`);await p.close()}
+
+ // 0.9916a: Querformat neu (Entwurf E): drei Bereiche nebeneinander, nichts überlappt oder ist abgeschnitten, Tag beenden sichtbar; Bilder build/quer-e-*.png
+ for(const vp of[{width:844,height:390},{width:740,height:360},{width:640,height:360},{width:1280,height:720}]){const wo=vp.width+'×'+vp.height,p=await seite(b,vp),seen=new Set();
+  if(!await bisUebersicht(p,wo+' (E)',seen)){await p.close();continue}
+  await klick(p,'#mClose');await wunschWeg(p);
+  await p.evaluate(()=>{state.infoProg=null;state.info=null;state.selected=0;state.preview=null;for(const[q,r]of BOARD){state.preview={q,r};const h=hypo();if(h&&h.ok)break}render()});await p.waitForTimeout(300);
+  const r=await p.evaluate(()=>{const R=i=>{const e=document.getElementById(i);if(!e||!e.offsetParent)return null;const b=e.getBoundingClientRect();return{l:b.left,t:b.top,r:b.right,b:b.bottom,w:b.width,h:b.height}};
+    const o={land:document.body.classList.contains('land'),lbar:R('lbar'),ba:R('bwrap'),area:(()=>{const b=document.querySelector('.boardarea').getBoundingClientRect();return{l:b.left,t:b.top,r:b.right,b:b.bottom}})(),foot:R('foot'),bx:R('bx'),end:R('btnEnd'),build:R('btnBuild'),hand:R('hand'),info:R('info')};
+    const ov=(a,c)=>a&&c&&a.l<c.r-1&&c.l<a.r-1&&a.t<c.b-1&&c.t<a.b-1,W=innerWidth,H=innerHeight;o.ov=[['lbar','area'],['area','bx'],['foot','bx'],['area','foot'],['lbar','foot']].filter(([x,y])=>ov(o[x],o[y])).map(x=>x.join('/'));
+    o.out=['lbar','foot','bx','end','build'].filter(k=>!o[k]||o[k].l<-1||o[k].t<-1||o[k].r>W+1||o[k].b>H+1);
+    const e=o.end&&document.elementFromPoint(o.end.l+o.end.w/2,o.end.t+o.end.h/2);o.endHit=!!e&&document.getElementById('btnEnd').contains(e);
+    o.foot2=['team','money','vA','vS'].filter(i=>{const x=R(i);return!x||!o.foot||x.l<o.foot.l-1||x.r>o.foot.r+1||x.t<o.foot.t-1||x.b>o.foot.b+1});
+    o.zh=!!document.querySelector('#info .zheute');o.boardW=o.area&&(o.area.r-o.area.l)/W;return o});
+  T(r.land,`${wo}: Querformat aktiv`);
+  T(!r.ov.length&&!r.out.length,`${wo}: drei Bereiche ohne Überlappung, nichts abgeschnitten (${r.ov.join(',')}${r.out.length?' außen: '+r.out:''})`);
+  T(r.endHit,`${wo}: „Tag beenden“ sichtbar und antippbar`);
+  T(!r.foot2.length,`${wo}: Fußleiste vollständig (Team, Geldbeutel, B × N) (${r.foot2})`);
+  T(r.zh,`${wo}: Vorschau mit „Zoo heute … → …“`);
+  T(r.boardW>.4,`${wo}: Brett nimmt den größten Teil der Breite ein (${Math.round(r.boardW*100)} %)`);
+  await wunschWeg(p);await p.waitForTimeout(200);
+  await p.screenshot({path:require('path').join(__dirname,'..','build','quer-e-'+vp.width+'x'+vp.height+'.png')});
+  if(p._errs.length)T(false,`${wo}: Seitenfehler (0.9916a Querformat E): ${p._errs.slice(0,3).join(' | ')}`);await p.close()}
 }catch(e){L('EXC',e.stack)}await b.close();process.exit(0)})();
