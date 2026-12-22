@@ -86,7 +86,7 @@ const tutFix=()=>{const st=tutStep();return st&&tutGuided()&&state.phase==='play
 const tutStep0=()=>state&&state.tut&&TUT[state.tut.ch]&&(state.mode==='tut'||gRun())?TUT[state.tut.ch].steps[state.tut.i]:null;
 const tutWide=()=>{try{return document.body.classList.contains('land')}catch(e){return false}};
 // 0.9911a: {x:ende} = Symbol des Tag-Knopfs gerade jetzt (💤 / ▶ / 🏁), erst beim Anzeigen eingesetzt
-const tutEndIc=()=>{try{const rv=state.phase==='review',se=rv&&(state.seasonScore>=seOf(state.season).target||state.day===DAYS-1);return rv?(se?'🏁':'▶'):'💤'}catch(e){return'💤'}};
+const tutEndIc=()=>{try{const rv=state.phase==='review',se=rv&&((!seOf(state.season).frei&&state.seasonScore>=seOf(state.season).target)||state.day===DAYS-1);return rv?(se?'🏁':'▶'):'💤'}catch(e){return'💤'}};
 const tutEnde=s=>{if(typeof s!=='string')return s;if(s===TUT_DATEN.texte.tag_ende&&state&&state.phase==='review'&&TUT_DATEN.texte.tag_ende_rv)s=TUT_DATEN.texte.tag_ende_rv;return s.includes('{x:ende}')?s.replace(/\{x:ende\}/g,tutEndIc()):s};
 const tutChunks=st=>{const t=st&&st.t;return(Array.isArray(t)?t:[t]).filter(x=>x!=null&&x!=='').map(x=>typeof x==='string'?{t:tutEnde(x)}:Object.assign({},x,{t:tutEnde(x.t)}))};
 const tutK=st=>Math.min((state.tut&&(st&&st._pv?state.tut.pk:state.tut.k))||0,Math.max(0,tutChunks(st).length-1));
@@ -124,7 +124,8 @@ function tutCardFit(el,co){try{const oc=el.querySelector('.ocard');if(!oc)return
   const av=P.height-bot-12,h=oc.offsetHeight;el.style.setProperty('--tcs',h>0&&av>0&&h>av?(av/h).toFixed(3):1)}catch(e){}}
 // 0.9910a: Spotlight – alles abdunkeln außer Jaspers Kasten und den Zielen (Erklär-Häppchen 55 %, Handlungs-Schritte 25 %, dann bleibt alles bedienbar)
 let TDIM=null,tdimT=0;
-function tutDimTargets(){if(!state||!state.tut||!gRun()||modal||screen)return null;const st=tutStep();if(!st)return null;
+function tutDimTargets(){if(state&&state.kamp&&!screen&&kampRun())return kampDimTargets();  /* 0.9915a: Spotlight auch in der Kampagne */
+  if(!state||!state.tut||!gRun()||modal||screen)return null;const st=tutStep();if(!st)return null;
   /* 0.9911a: offenes Fenster (Kartenwahl, Shop): Löcher nur für Jasper im Fenster und die Leucht-Ziele darin, kein Loch für den Kasten unter dem Fenster */
   const ov=$('modalRoot')&&$('modalRoot').querySelector('.overlay');if(ov){const L=[...ov.querySelectorAll('.ghint,.tutglow,.tutgo')];if(!L.length)return null;return{strong:!!st.btn||tutMore(st),els:L,ov:1}}
   const act=!st._read&&!(st._pv&&tutMore(st))&&state.phase==='play'&&!!(st.at||st.up||st.end||st.undo||st.redraw||st.mv||st.ev||st._pv);

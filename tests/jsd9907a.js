@@ -71,16 +71,16 @@ const startC=(ev,deck,habs)=>ev(base+`enterCamp(0,true,'${deck}','z2',${JSON.str
  const p6=J(`(()=>{${base}META.lage=1;LAGE_DATEN.chance=1;enterCamp(0,true,'grund','z2',['wasser','savanne','wueste'],NOPROF,1);modal=null;state.ruleIntro=0;state.wishIntro=0;state.rule=null;state.phase='play';
    const L=state.lage;if(!L)return{none:1};const S=new Set(BOARD.map(c=>hk(...c))),edge=BOARD.filter(([q,r])=>DIRS.some(([dq,dr])=>!S.has(hk(q+dq,r+dr)))).length;
    const R=new Set(L.rand),st=[L.rand[0]],seen=new Set([L.rand[0]]);while(st.length){const[q,r]=st.pop().split(',').map(Number);for(const[dq,dr]of DIRS){const k=hk(q+dq,r+dr);if(R.has(k)&&!seen.has(k)){seen.add(k);st.push(k)}}}
-   const exp=BOARD.filter(c=>L.rand.some(k=>hexDist(c,k.split(',').map(Number))<=3)).length;
+   const exp=BOARD.filter(c=>L.rand.some(k=>hexDist(c,k.split(',').map(Number))<=LAGE_DATEN.abstand)).length;
    state.lage.key='mall';syncCtx();const ein=L.area[0].split(',').map(Number),aus=BOARD.find(c=>!L.area.includes(hk(...c))&&!TERR.get(hk(...c)));const e=one(c=>c.cat==='essen'&&!c.rq)[0];
    state.buildings=[{id:1,key:e,cells:[ein],lvl:1},{id:2,key:e,cells:[aus],lvl:1}];syncCtx();const li=pfl(state.buildings[0]),lo=pfl(state.buildings[1]);
-   render();const ov=document.getElementById('board').querySelectorAll('.lagez').length,art=!!document.getElementById('board').querySelector('.lageart');
+   render();const ov=document.getElementById('board').querySelectorAll('.lagez').length,art=!!document.getElementById('board').querySelector('.lages');
    const s0=JSON.parse(JSON.stringify(state));restoreGame(s0);const kept=state.lage&&state.lage.key==='mall'&&state.lage.area.length===L.area.length;
    META.pvOff=1;render();const ovOff=document.getElementById('board').querySelectorAll('.lagez').length;META.pvOff=0;
    return{edge,rand:L.rand.length,conn:seen.size===L.rand.length,area:L.area.length,exp,li,lo,ov,art,kept,ovOff,aus:!!aus}})()`);
- T(!p6.none&&Math.abs(p6.rand-p6.edge/3)<=1.5&&p6.conn&&p6.area===p6.exp,`Lage: Randabschnitt ${p6.rand} von ${p6.edge} Randfeldern, zusammenhängend, Bereich ${p6.area} Felder (Abstand ≤ 3)`);
+ T(!p6.none&&Math.abs(p6.rand-p6.edge/4)<=1.5&&p6.conn&&p6.area===p6.exp,`Lage: Randabschnitt ${p6.rand} von ${p6.edge} Randfeldern, zusammenhängend, Bereich ${p6.area} Felder (Abstand ≤ 1, seit 0.9915a)`);
  T(/Shopping-Mall: ×1,2 B 1.2\/1/.test(p6.li)&&!/Shopping-Mall/.test(p6.lo),'Lage wirkt im Bereich (Gastro ×1,2 B), außerhalb nicht');
- T(p6.ov===p6.area&&p6.art&&p6.ovOff===p6.area,'Bereich auf dem Brett markiert (auch bei „Vorschau aus“), Grafik am Rand');
+ T(p6.ov===p6.area&&p6.art&&p6.ovOff===p6.area,'Bereich auf dem Brett markiert (auch bei „Vorschau aus“), Streifen am Rand');
  T(p6.kept,'Lage bleibt nach Speichern und Laden');
  const p6b=J(`(()=>{${base}META.lage=0;LAGE_DATEN.chance=1;enterCamp(0,true,'grund','z2',['wasser','savanne','wueste'],NOPROF,1);return{l:state.lage||null}})()`);
  T(!p6b.l,'Schalter aus: keine Lage');

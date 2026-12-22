@@ -1350,7 +1350,10 @@ p.story{margin:4px 0 0;font-style:italic;font-size:.92em;line-height:1.3;color:v
 .paper .mkc.g{background:#dff3d6;color:#2e6b1f;outline:1px solid #7cc46a}.paper .mkc.b{background:#fde0e0;color:#b3261e;outline:1px solid #e88a8a}.paper .mkc.w{background:#fff0d0;color:#8a5a00;outline:1px solid #e0b050}.paper .mkc.n{background:#eef0ea;color:#4a5246;outline:none}.paper .mksum{color:#3b2f17}.paper .vstinfo{color:#3c3489}
 .mband{fill:none;stroke-linecap:round;stroke-width:1.7;pointer-events:none}.mband.glow{stroke-width:3.8;opacity:.45;filter:blur(1.1px)}.mband.k-show{stroke:#ff9f1c}.mband.k-ruhe{stroke:#5aa9ff}.mband.k-versteck{stroke:#3ecf6a}.mband.k-stress{stroke:#ff4d4f}.mband.k-revier{stroke:#7be08a;stroke-width:1;stroke-dasharray:2.2 1.6}
 .mbtag{pointer-events:none}.mbtag rect{fill:#fffaf0;stroke-width:.6}.mbtag text{font-size:3.1px;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:#1d2a21}.mbtag.k-show rect{stroke:#ff9f1c}.mbtag.k-ruhe rect{stroke:#5aa9ff}.mbtag.k-versteck rect{stroke:#3ecf6a}.mbtag.k-revier rect{stroke:#7be08a;stroke-dasharray:1 .6}.mbtag.k-stress rect{fill:#ff4d4f;stroke:#7a0f12}.mbtag.k-stress text{fill:#fff}
-.lagez{fill:#ffd16630;stroke:#ffd166cc;stroke-width:.6;stroke-dasharray:1.6 1.1}.lagez.rand{fill:#ffd16655}.lagetx{font-size:3.4px;font-weight:700;text-anchor:middle;fill:#fffaf0;stroke:#0b2015;stroke-width:.8;paint-order:stroke}
+/* 0.9915a: Lage – Schraffur im Zoo, Streifen außerhalb */
+.lagez{stroke:none}.lagei{font-size:3.6px;text-anchor:middle;dominant-baseline:central;opacity:.9}
+.lages{cursor:pointer}.lgs{stroke:#0b2015;stroke-opacity:.25;stroke-width:.3;opacity:.92}.lgmid{stroke:#fff;stroke-width:.7;stroke-dasharray:2.2 1.8;opacity:.85}
+.lgwave{fill:none;stroke:#fff;stroke-opacity:.7;stroke-width:.6}.lgic{font-size:5px;text-anchor:middle;dominant-baseline:central}.lgcar{text-anchor:middle;dominant-baseline:central}.lagetx{font-size:3.4px;font-weight:700;text-anchor:middle;fill:#fffaf0;stroke:#0b2015;stroke-width:.8;paint-order:stroke}
 .paper .mkv i{color:#6b6250}.paper .mkbig.neg .a,.paper .mkbig.neg .s{color:#b3261e}.bmh .bmw{margin-left:auto;font-size:11px;color:#6b6250;white-space:nowrap}.bmh .fdbox+.bmw{margin-left:6px}
 .info .bmh .bmhb{position:relative!important;left:auto;top:auto;display:inline-flex;align-items:center;font-size:14px;margin-left:-2px;background:none;border:0;box-shadow:none;padding:0}
 #tutDim{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:25;pointer-events:none}
@@ -1399,6 +1402,12 @@ body.land .coach{max-height:calc(100% - 66px);overflow-y:auto;overscroll-behavio
 /* 0.9913a: Kampagne Zoo 2/3 */
 .kgh.prunk{border:2px solid #d4a017;box-shadow:0 0 0 2px rgba(212,160,23,.25)}.kgh.prunk::before{content:'🎩'}.kgh.prunk .gh1{color:#8a6100}
 .kakt2{margin:4px 0 0;font-weight:700;color:var(--gold)}.kshl{margin:4px 0}.kpers{margin:2px 0;font-size:13px}
+/* 0.9915a: Kampagnen-Szenen ohne Fensterrahmen, Jasper-Kasten größer, Kartenbild darüber */
+.modal.kszene{background:none;box-shadow:none;padding:6px 2px;max-width:520px}
+.modal.kszene .kgh{font-size:16px;line-height:1.42;padding:14px 14px 14px 72px;min-height:76px}.modal.kszene .kgh::before{font-size:46px;left:12px;top:12px}
+.modal.kszene .kgh .gh1{font-size:12.5px}.modal.kszene .tnav{justify-content:flex-end}
+.kbild{display:grid;place-items:center;pointer-events:none}.kbild .ocard{width:min(200px,56%);box-shadow:0 0 0 3px var(--gold),0 10px 30px #000a;animation:pop .3s ease}
+body.land .modal.kszene{max-width:600px}
 </style>
 
 <div class="app" id="app">

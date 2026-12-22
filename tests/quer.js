@@ -290,9 +290,9 @@ async function bisUebersicht(p,wo,seen){for(const re of[/^Spielen/,/Neuer Zoo/,/
     enterCamp(0,true,'grund','z2',['wasser','savanne','wueste'],NOPROF,1);modal=null;state.ruleIntro=0;state.wishIntro=0;state.surprise=null;state.rule=null;state.infoProg=null;state.phase='play';state.bp=9;
     const A0=BOARD.find(([q,r])=>DIRS.every(([a,c])=>ONBOARD.has(hk(q+a,r+c))&&!TERR.get(hk(q+a,r+c))));state.buildings=[{id:1,key:'zebras',cells:[A0,[A0[0]+DIRS[0][0],A0[1]+DIRS[0][1]]],lvl:1}];syncCtx();
     state.hand=['zebras','popcorn'];selectCard(0);state.preview=previewAt({q:A0[0],r:A0[1]});render()});await p.waitForTimeout(300);
-  const r=await p.evaluate(()=>{const I=document.getElementById('info'),h=I.querySelector('.bmh'),g=I.querySelector('.mkr');if(!h)return null;const a=I.getBoundingClientRect();return{paper:I.classList.contains('paper'),head:h.textContent,gain:g?g.textContent:'',inr:a.right<=innerWidth+1&&a.left>=-1,qx:document.documentElement.scrollWidth-innerWidth,lage:document.querySelectorAll('#board .lagez').length,art:!!document.querySelector('#board .lageart')}});
+  const r=await p.evaluate(()=>{const I=document.getElementById('info'),h=I.querySelector('.bmh'),g=I.querySelector('.mkr');if(!h)return null;const a=I.getBoundingClientRect();return{paper:I.classList.contains('paper'),head:h.textContent,gain:g?g.textContent:'',inr:a.right<=innerWidth+1&&a.left>=-1,qx:document.documentElement.scrollWidth-innerWidth,lage:document.querySelectorAll('#board .lagez').length,art:!!document.querySelector('#board .lages')}});
   T(!!r&&r.paper&&/I → II/.test(r.head)&&/Zoo/.test(r.gain)&&r.inr&&r.qx<=2,`${wo}: Ausbau-Vorschau im Papier-Look im Bildschirm (${r?r.head+' · '+r.gain:'-'})`);
-  T(!!r&&r.lage>0&&r.art,`${wo}: Lage am Rand: Bereich (${r?r.lage:0} Felder) und Rand-Grafik sichtbar`);
+  T(!!r&&r.lage>0&&r.art,`${wo}: Lage am Rand: Bereich (${r?r.lage:0} Felder) und Streifen sichtbar`);
   await p.screenshot({path:require('path').join(__dirname,'..','build','quer-ausbau-'+wo.replace(/[^A-Za-z0-9]+/g,'_')+'.png')});
   if(p._errs.length)T(false,`${wo}: Seitenfehler (0.9907a): ${p._errs.slice(0,3).join(' | ')}`);await p.close()}
  // 22) 0.9908a: Platzier-Vorschau (Handkarte aufs Feld) im Papier-Look, Handy und Querformat, Bild nach build/
@@ -411,4 +411,35 @@ async function bisUebersicht(p,wo,seen){for(const re of[/^Spielen/,/Neuer Zoo/,/
   T(k.ov===0&&k.out===0,`${wo}: Ketten-Schilder nicht übereinander und im Bild (${k.ov}/${k.out})`);
   T(k.dur<14000,`${wo}: Auszählung ${k.dur} ms`);if(k.gap>250)L(`HINWEIS ${wo}: längster Bild-Abstand während der Auszählung ${k.gap} ms`);
   if(p._errs.length)T(false,`${wo}: Seitenfehler (0.9914a Kette): ${p._errs.slice(0,3).join(' | ')}`);await p.close()}
+ // 30) 0.9915a: Lage am Rand – Schraffur im Zoo, Streifen außerhalb (hoch/quer/gedreht), Antippen zeigt Wirkung; Bilder build/quer-lage-*.png
+ for(const[vp,wo]of[[{width:360,height:740},'360×740'],[{width:900,height:420},'900×420'],[{dev:'Pixel 7'},'Pixel 7']])for(const[lk,rot]of[['autobahn',0],['see',1]]){const p=await seite(b,vp);
+  const r=await p.evaluate(([lk,rot])=>{META.noHints=1;META.klassik=1;META.wr=0;META.lage=1;LAGE_DATEN.chance=1;META.slots[0]={name:'T',created:1,last:1,game:null,perks:{},games:0,ctype:{},v91:1};META.lastSlot=0;META.active=0;screen=null;
+    enterCamp(0,true,'grund','z2',['wasser','savanne','wueste'],NOPROF,1);modal=null;state.ruleIntro=0;state.wishIntro=0;state.surprise=null;state.rule=null;state.infoProg=null;state.phase='play';
+    if(!state.lage)return null;state.lage.key=lk;if(rot){state.vrot=state.vrot?0:1;state.vrotL=viewLand()}computeView();syncCtx();ZOOM=null;SHIFT=0;SHX=0;render();
+    const sv=document.getElementById('board').getBoundingClientRect(),P=[...document.querySelectorAll('#board .lgs')].map(e=>e.getBoundingClientRect()),tx=document.querySelector('#board .lages .lagetx');
+    const inV=x=>x.left>=-1&&x.right<=innerWidth+1&&x.top>=-1&&x.bottom<=innerHeight+1,inS=x=>x.left>=sv.left-1&&x.right<=sv.right+1&&x.top>=sv.top-1&&x.bottom<=sv.bottom+1;
+    const Z=[...document.querySelectorAll('#board .lagez')],dash=Z.some(e=>{const d=getComputedStyle(e).strokeDasharray;return d&&d!=='none'}),ic=document.querySelectorAll('#board .lagei').length;
+    const ev=new MouseEvent('click',{bubbles:true,clientX:0,clientY:0});const g=document.querySelector('#board .lages .lgs');g.dispatchEvent(ev);const info=document.getElementById('info').textContent;
+    return{n:P.length,inV:P.filter(inV).length,inS:P.filter(inS).length,tx:tx?inV(tx.getBoundingClientRect()):false,area:Z.length,ic,dash,rot:!!state.vrot,info:/Lage am Rand/.test(info),edge:state.lage.rand.length}},[lk,rot]);
+  await p.waitForTimeout(250);await p.evaluate(()=>{state.infoProg=null;render()});await p.screenshot({path:require('path').join(__dirname,'..','build','quer-lage-'+lk+'-'+wo.replace(/[^A-Za-z0-9]+/g,'_')+'.png')});
+  T(!!r&&r.n>0&&r.inV===r.n&&r.inS===r.n&&r.tx,`${wo} ${lk}${r&&r.rot?' gedreht':''}: Streifen außerhalb (${r?r.n:0} Felder) ganz im Bild, Beschriftung sichtbar`);
+  T(!!r&&r.area>0&&r.ic===r.area&&!r.dash,`${wo} ${lk}: Bereich ${r?r.area:0} Felder schraffiert mit Symbol, kein gestrichelter Rand`);
+  T(!!r&&r.info,`${wo} ${lk}: Antippen des Streifens zeigt die Wirkung`);
+  if(p._errs.length)T(false,`${wo}: Seitenfehler (0.9915a Lage): ${p._errs.slice(0,3).join(' | ')}`);await p.close()}
+ // 31) 0.9915a: Kampagne – Startszene ohne Fensterrahmen, Nasenbär-Bild über dem Kasten; erster Spezialist in der Mappe (Oase) im Querformat ganz sichtbar
+ for(const[vp,wo]of[[{width:360,height:740},'360×740'],[{width:900,height:420},'900×420'],[{width:740,height:360},'740×360']]){const p=await seite(b,vp),img=n=>require('path').join(__dirname,'..','build','quer-kamp3-'+n+'-'+vp.width+'.png');
+  await p.evaluate(()=>{META.noHints=1;META.fxOff=0;kampMeta();META.kamp.best={};META.kamp.gDone=0;META.kamp.slot=null;state=null;screen='kamp';screenArg={};renderAll()});await p.waitForTimeout(200);
+  await klick(p,'[data-kstart="flussufer"]');await p.waitForTimeout(400);
+  const s0=await p.evaluate(()=>{const m=document.querySelector('#modalRoot .modal');return{kszene:!!m&&m.classList.contains('kszene'),h2:!!document.querySelector('#modalRoot .modal h2')}});
+  for(let i=0;i<5;i++){await klick(p,'[data-kq="1"]');await p.waitForTimeout(120)}
+  const s1=await p.evaluate(()=>{const c=document.querySelector('#modalRoot .kbild .ocard'),g=document.querySelector('#modalRoot .kgh');if(!c||!g)return null;const a=c.getBoundingClientRect(),b2=g.getBoundingClientRect();return{over:a.bottom<=b2.top+2,inV:a.top>=-1&&a.bottom<=innerHeight+1,nasen:/Nasenbär/.test(c.textContent)}});
+  await p.screenshot({path:img('nasen')});
+  T(s0.kszene&&!s0.h2,`${wo}: Startszene ohne Fensterrahmen und Titel`);T(!!s1&&s1.over&&s1.nasen,`${wo}: Nasenbär-Bild über dem Jasper-Kasten (${JSON.stringify(s1)})`);
+  await klick(p,'[data-kq="1"]');await p.waitForTimeout(120);const st=await p.evaluate(()=>!!document.querySelector('#modalRoot .kgh .kstl'));T(st,`${wo}: Sterne-Leiste im letzten Häppchen`);
+  await p.evaluate(()=>{META.kamp.best={flussufer:[1,0,0]};state=null;screen='kamp';screenArg={};renderAll()});await p.waitForTimeout(150);await klick(p,'[data-kstart="oase"]');await p.waitForTimeout(400);
+  const m=await p.evaluate(()=>{state.kamp.q=[];state.kamp.g=2;state.kamp.tip=null;state.ruleIntro=0;modal=null;state.season=1;state.phase='shop';state.money=99;META.shopT='run';openShop();modal='shop';render();const it=fixedItems().find(i=>i.kind==='mappe');if(!it)return null;buy(it);modal='shop';render();
+    const L=[...document.querySelectorAll('#modalRoot [data-mapick]')].map(e=>{const c=e.closest('.pcard,.mapc,.spc')||e,r=c.getBoundingClientRect(),m=document.querySelector('#modalRoot .modal').getBoundingClientRect();return r.top>=m.top-1&&r.left>=m.left-1&&r.right<=m.right+1&&r.top>=-1&&r.left>=-1&&r.right<=innerWidth+1});return{n:L.length,ok:L.filter(x=>x).length,first:L[0]}});
+  await p.screenshot({path:img('mappe')});
+  T(!!m&&m.n>0&&m.first,`${wo}: Bewerbermappe (Oase): erster Spezialist ganz sichtbar (${JSON.stringify(m)})`);
+  if(p._errs.length)T(false,`${wo}: Seitenfehler (0.9915a Kampagne): ${p._errs.slice(0,3).join(' | ')}`);await p.close()}
 }catch(e){L('EXC',e.stack)}await b.close();process.exit(0)})();

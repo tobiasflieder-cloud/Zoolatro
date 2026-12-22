@@ -150,6 +150,7 @@ function hypo(){const mb=movingB();
     return{ok:true,up:tb,cells:tb.cells,r,b:nb,own:r.steps.find(s=>s.id===tb.id),src:sourcesOf(nb,all),brk:breakdown(nb,all)}}
   const cells=ghostCells();if(!cells)return null;
   {const tf=tutFix();if(tf&&tf.at&&!tutCellsEq(cells,tf.at))return{ok:false,cells,why:'👉 Auf die leuchtenden Felder legen'+(tf&&tf.rot?' (mit ↻ drehen)':'')}}
+  {const ka=kampFixAt(key);if(ka&&!tutCellsEq(cells,ka))return{ok:false,cells,why:'👉 Auf die leuchtenden Felder legen (mit ↻ drehen)'}}  /* 0.9915a: geführter erster Bau der Kampagne */
   if(!fits(state.buildings,cells,key))return{ok:false,cells,why:whyNot(cells,key)};
   {const rw=ruleWhy(state.buildings,cells,key);if(rw)return{ok:false,cells,why:rw}}
   const b={id:-1,key:bldK(key),cells},all=[...state.buildings,b];if(CARDS[key].ed)b.ed=CARDS[key].ed;if(CARDS[key].pr)b.pr=CARDS[key].pr;
@@ -451,7 +452,7 @@ function winterMarks(idx){if(!state||!state.zl||!winterSee()||inspHid())return''
 function ensMarks(idx){if(!state||!state.zl||!ensOn())return'';let o='';try{const R=ensFind(state.buildings,idx);for(const g of R.groups){const E=ENS[g.key],cs=g.m.flatMap(b=>b.cells),set=new Set(cs.map(([q,r])=>hk(q,r)));let d='';
     for(const[q,r]of cs){const[x,y]=px(q,r);for(const[dq,dr]of DIRS){if(set.has(hk(q+dq,r+dr)))continue;const[x2,y2]=px(q+dq,r+dr),mx=(x+x2)/2,my=(y+y2)/2,L=Math.hypot(x2-x,y2-y)||1,ux=-(y2-y)/L*SZ/2,uy=(x2-x)/L*SZ/2;d+=`M${(mx+ux).toFixed(2)} ${(my+uy).toFixed(2)}L${(mx-ux).toFixed(2)} ${(my-uy).toFixed(2)}`}}
     o+=`<path class="ensl glow" d="${d}"/><path class="ensl" d="${d}"/>`;const[cx,cy]=centroid(cs),t=`${E.icon} ${E.name}`,w=(t.length-1)*2.05+6;o+=`<g class="enstag"><rect x="${(cx-w/2).toFixed(2)}" y="${(cy+SZ*.55).toFixed(2)}" width="${w.toFixed(2)}" height="5.6" rx="2.8"/><text x="${cx.toFixed(2)}" y="${(cy+SZ*.55+2.8).toFixed(2)}">${t}</text></g>`}}catch(e){}return o}
-// ===== 0.9907a: Lage am Rand – Bereich (zusammenhängender Randabschnitt ≈ 1/3 der Randfelder, betroffen: Abstand ≤ 3), Anzeige, Grafik =====
+// ===== 0.9907a: Lage am Rand – Bereich (zusammenhängender Randabschnitt Anteil und Abstand aus lagen.json, seit 0.9915a ≈ 1/4 der Randfelder, Abstand ≤ 1), Anzeige, Grafik =====
 const hexDist=(a,b)=>(Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[0]+a[1]-b[0]-b[1]))/2;
 function lageArea(cells,rnd){const S=new Set(cells.map(c=>hk(...c))),edge=cells.filter(([q,r])=>DIRS.some(([dq,dr])=>!S.has(hk(q+dq,r+dr)))),n=edge.length;if(!n)return null;
   const cx=cells.reduce((t,c)=>t+px(...c)[0],0)/cells.length,cy=cells.reduce((t,c)=>t+px(...c)[1],0)/cells.length,ang=c=>{const[x,y]=px(...c);return Math.atan2(y-cy,x-cx)},E=edge.slice().sort((a,b)=>ang(a)-ang(b)),m=Math.max(1,Math.round(n*LAGE_DATEN.anteil));
@@ -460,18 +461,26 @@ function lageArea(cells,rnd){const S=new Set(cells.map(c=>hk(...c))),edge=cells.
   const area=cells.filter(c=>seg.some(s=>hexDist(c,s)<=LAGE_DATEN.abstand)).map(c=>hk(...c));return{rand:seg.map(c=>hk(...c)),area}}
 function lageRoll(run){try{if(!(run&&run.lage)||!state||!state.zl||(run&&run.tut)||state.lage!==undefined)return;if(Math.random()>=LAGE_DATEN.chance){state.lage=null;return}const ks=Object.keys(LAGE),key=ks[Math.floor(Math.random()*ks.length)],A=lageArea(BOARD,Math.random);state.lage=A?{key,...A}:null;syncCtx();computeView()}catch(e){console.warn(e)}}
 const lageOn=()=>!!(state&&state.lage&&LAGE[state.lage.key]);
-function lageOverlay(){if(!lageOn())return'';const L=state.lage,D=LAGE[L.key],Rk=new Set(L.rand);let o='';for(const k of L.area){const[q,r]=k.split(',').map(Number),[x,y]=px(q,r);o+=`<polygon class="lagez${Rk.has(k)?' rand':''}" points="${hexPts(x,y,SZ*.95)}" pointer-events="none"/>`}return o+lageArt(L,D)}
-// einfache Rand-Grafik außerhalb des Geländes, mittig am Randabschnitt
-function lageArt(L,D){const C=BOARD.map(c=>px(...c)),cx=C.reduce((t,p)=>t+p[0],0)/C.length,cy=C.reduce((t,p)=>t+p[1],0)/C.length,R=L.rand.map(k=>px(...k.split(',').map(Number))),mx=R.reduce((t,p)=>t+p[0],0)/R.length,my=R.reduce((t,p)=>t+p[1],0)/R.length;
-  const dx=mx-cx,dy=my-cy,dl=Math.hypot(dx,dy)||1,ux=dx/dl,uy=dy/dl,gx=mx+ux*SZ*2.1,gy=my+uy*SZ*2.1,deg=Math.atan2(uy,ux)*180/Math.PI+90,g=LAGE_GRAFIK[D.grafik]||'';
-  return`<g class="lageart" transform="translate(${gx.toFixed(2)},${gy.toFixed(2)}) rotate(${deg.toFixed(1)})" pointer-events="none">${g}<text class="lagetx" y="${(SZ*1.05).toFixed(2)}">${D.icon} ${D.name}</text></g>`}
-const LAGE_GRAFIK={
-  strasse:`<rect x="-16" y="-3.2" width="32" height="6.4" rx="1" fill="#555"/><line x1="-15" y1="0" x2="15" y2="0" stroke="#fff" stroke-width=".5" stroke-dasharray="2 1.6"/><rect x="-9" y="-2.6" width="4" height="2" rx=".5" fill="#e74c3c"/><rect x="4" y=".6" width="4" height="2" rx=".5" fill="#3498db"/>`,
-  mall:`<rect x="-11" y="-5" width="22" height="9" rx="1" fill="#cfd8dc" stroke="#607d8b" stroke-width=".5"/>${[-8,-4,0,4].map(x=>`<rect x="${x}" y="-3" width="3" height="2.4" fill="#7fb2ff"/>`).join('')}<rect x="-2" y="1" width="4" height="3" fill="#455a64"/>`,
-  riesenrad:`<circle r="5.5" fill="none" stroke="#ff9f1c" stroke-width=".7"/>${[0,45,90,135].map(a=>`<line x1="${(5.5*Math.cos(a*Math.PI/180)).toFixed(2)}" y1="${(5.5*Math.sin(a*Math.PI/180)).toFixed(2)}" x2="${(-5.5*Math.cos(a*Math.PI/180)).toFixed(2)}" y2="${(-5.5*Math.sin(a*Math.PI/180)).toFixed(2)}" stroke="#ff9f1c" stroke-width=".4"/>`).join('')}<path d="M-3 5.5L0 0L3 5.5" fill="none" stroke="#8d6e63" stroke-width=".7"/><path d="M8 4Q11 -4 14 4" fill="none" stroke="#e91e63" stroke-width=".7"/>`,
-  baeume:[-10,-4,2,8].map((x,i)=>`<path d="M${x} ${3}l3.2 -7l3.2 7z" fill="${i%2?'#2e7d32':'#388e3c'}"/><rect x="${x+2.7}" y="3" width="1" height="1.6" fill="#6d4c41"/>`).join(''),
-  wasser:`<ellipse rx="15" ry="4.5" fill="#4fa3e0"/><path d="M-9 -1q2 -1.2 4 0t4 0M2 1q2 -1.2 4 0t4 0" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width=".5"/>`,
-  gleis:`<line x1="-16" y1="-1.8" x2="16" y2="-1.8" stroke="#555" stroke-width=".6"/><line x1="-16" y1="1.8" x2="16" y2="1.8" stroke="#555" stroke-width=".6"/>${Array.from({length:9},(_,i)=>`<line x1="${-14+i*3.5}" y1="-2.8" x2="${-14+i*3.5}" y2="2.8" stroke="#8d6e63" stroke-width=".7"/>`).join('')}<rect x="-6" y="-2.6" width="9" height="5.2" rx="1" fill="#c62828"/>`};
+/* 0.9915a: Bereich im Zoo als Schraffur in der Farbe der Lage + kleines Lage-Symbol je Feld (kein gestrichelter Rand mehr, damit es nie wie die Arktis-Zone aussieht) */
+function lageOverlay(){if(!lageOn())return'';const L=state.lage,D=LAGE[L.key],col=D.farbe||'#ffd166',id='lgp_'+L.key;
+  let o=`<defs><pattern id="${id}" patternUnits="userSpaceOnUse" width="3" height="3" patternTransform="rotate(45)"><rect width="3" height="3" fill="${col}" fill-opacity=".12"/><rect width="1.1" height="3" fill="${col}" fill-opacity=".6"/></pattern></defs>`;
+  for(const k of L.area){const[q,r]=k.split(',').map(Number),[x,y]=px(q,r);o+=`<polygon class="lagez" points="${hexPts(x,y,SZ*.95)}" fill="url(#${id})" pointer-events="none"/><text class="lagei" x="${(x+SZ*.5).toFixed(2)}" y="${(y-SZ*.42).toFixed(2)}" pointer-events="none">${D.icon}</text>`}
+  return o+lageArt(L,D)}
+/* 0.9915a: Streifen eigener Sechsecke außerhalb des Geländes entlang des Randabschnitts (Nachbarn der Rand-Felder, die nicht zum Gelände gehören und weiter außen liegen) */
+function lageStrip(L){L=L||(state&&state.lage);if(!L||!L.rand||!BOARD.length)return[];const S=new Set(BOARD.map(c=>hk(...c))),[cx,cy]=centroid(BOARD),d2=(q,r)=>{const[x,y]=px(q,r);return(x-cx)**2+(y-cy)**2},o=new Map();
+  for(const k of L.rand){const[q,r]=k.split(',').map(Number),d0=d2(q,r);for(const[dq,dr]of DIRS){const a=q+dq,b=r+dr,kk=hk(a,b);if(!S.has(kk)&&!o.has(kk)&&d2(a,b)>d0)o.set(kk,[a,b])}}return[...o.values()]}
+const LAGE_STREIF={strasse:{f:'#5d6166',i:''},mall:{f:'#a7a08a',i:'🏬'},riesenrad:{f:'#b9799b',i:'🎡'},baeume:{f:'#2f6b3a',i:'🌲'},wasser:{f:'#3f8fd2',i:''},gleis:{f:'#7c6450',i:'🚆'}};
+function lageArt(L,D){const T=lageStrip(L);if(!T.length)return'';const C=BOARD.map(c=>px(...c)),cx=C.reduce((t,p)=>t+p[0],0)/C.length,cy=C.reduce((t,p)=>t+p[1],0)/C.length,R=L.rand.map(k=>px(...k.split(',').map(Number))),mx=R.reduce((t,p)=>t+p[0],0)/R.length,my=R.reduce((t,p)=>t+p[1],0)/R.length;
+  const dx=mx-cx,dy=my-cy,dl=Math.hypot(dx,dy)||1,ux=dx/dl,uy=dy/dl,tx=-uy,ty=ux,G=LAGE_STREIF[D.grafik]||{f:'#777',i:D.icon},P=T.map(c=>px(...c)).sort((a,b)=>(a[0]*tx+a[1]*ty)-(b[0]*tx+b[1]*ty));
+  let o=`<g class="lages lg-${D.grafik}" data-lage="1">`;
+  for(const[x,y]of P){o+=`<polygon class="lgs" points="${hexPts(x,y,SZ*1.0)}" fill="${G.f}"/>`;
+    if(D.grafik==='strasse')o+=`<line class="lgmid" x1="${(x-tx*SZ).toFixed(2)}" y1="${(y-ty*SZ).toFixed(2)}" x2="${(x+tx*SZ).toFixed(2)}" y2="${(y+ty*SZ).toFixed(2)}"/>`;
+    else if(D.grafik==='wasser')o+=`<path class="lgwave" d="M${(x-5).toFixed(2)} ${(y-1).toFixed(2)}q2.5 -1.6 5 0t5 0M${(x-4).toFixed(2)} ${(y+2.2).toFixed(2)}q2 -1.3 4 0t4 0"/>`;
+    else if(D.grafik==='baeume')o+=`<text class="lgic" x="${(x-2.6).toFixed(2)}" y="${(y+.6).toFixed(2)}">🌲</text><text class="lgic" x="${(x+2.8).toFixed(2)}" y="${(y-1.8).toFixed(2)}">🌳</text>`;
+    else o+=`<text class="lgic" x="${x.toFixed(2)}" y="${y.toFixed(2)}">${G.i||D.icon}</text>`}
+  /* Autobahn: ab und zu fährt ein Auto vorbei (nur mit lebendigen Gehegen/Effekten) */
+  if(D.grafik==='strasse'&&P.length>1&&typeof liveOn==='function'&&liveOn()){const a=P[0],b=P[P.length-1],ex=tx*SZ*.8,ey=ty*SZ*.8;o+=`<text class="lgcar" font-size="6"><animateMotion dur="7s" repeatCount="indefinite" path="M${(a[0]-ex).toFixed(2)} ${(a[1]-ey).toFixed(2)}L${(b[0]+ex).toFixed(2)} ${(b[1]+ey).toFixed(2)}" keyPoints="0;1;1" keyTimes="0;.45;1" calcMode="linear"/><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.44;.45;1" dur="7s" repeatCount="indefinite"/>🚗</text>`}
+  const m=P[Math.floor(P.length/2)];o+=`<text class="lagetx" x="${(m[0]+ux*SZ*1.25).toFixed(2)}" y="${(m[1]+uy*SZ*1.25+1.2).toFixed(2)}">${D.icon} ${D.name}</text></g>`;return o}
 function lageIntroHtml(){if(!lageOn())return'';const D=LAGE[state.lage.key];return`<p class="wpr" style="margin-top:6px">🧪 <b>Lage am Rand: ${D.icon} ${D.name}</b> · ${D.text} Der Bereich ist auf dem Gelände markiert.</p>`}
 // ===== 0.9903a: Merkmal-Bänder =====
 // Band über der gemeinsamen Kante zweier Nachbarn mit dem Faktor des Tieres (Show orange, Ruhe blau, Versteck grün, Stress rot), Revier gestrichelt von Mitte zu Mitte.

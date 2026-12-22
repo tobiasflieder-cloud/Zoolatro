@@ -18,6 +18,7 @@ const run1=async seed=>{const dom=new JSDOM('<!doctype html><html><body>'+html+'
   if(K.tip)ev('state.kamp.tip=null');if(K.g<2)ev('state.kamp.g=2');ev('state.kamp.bp=0');
   const ph=ev('state.phase'),sig=ph+'|'+ev('state.season')+'|'+ev('state.day')+'|'+ev('modal');if(sig===last&&ph!=='scoring'){if(++same>5){L('STUCK',sig);break}}else same=0;last=sig;if(V)L(sig);
   if(ev('modal')==='mwarn'){const b=d.getElementById('mEndAnyway');if(b){b.click();continue}}if(ev('modal')&&ev('modal')!=='kstern'){ev('modal=null')}
+  if(ph==='shop'&&ev('state.season')===1&&!res.kasse){res.kasse=1;ev('render()');L(`${ZOO} Lauf ${seed}: Kasse vor dem Shop nach dem Sommer ${ev('Math.round(state.kamp.kasse0!=null?state.kamp.kasse0:state.money)')} · danach ${ev('Math.round(state.money)')} · Mappe ${ev('mappePrice()')}`)}  /* 0.9915a: Punkt 20 */
   if(ph==='shop'){shop++;ev('render()');if(ev(`(()=>{const it=fixedItems().find(i=>i.kind==='mappe');if(it&&canPay(it.price)&&(state.spec||[]).length<maxSpec()){buy(it);render();return 1}return 0})()`)){await sleep(5);ck('[data-mapick]');await sleep(5)}ev('render()');ev('state.shopSub=null;state.mappe=null;beginNextSeason();render()');continue}
   if(ph==='play'){ev('botDay();render()');await endUI()}
   else if(ph==='draft'){ev(`(()=>{const base=scoreZoo(state.buildings).total;let bi=0,bv=-1e9;state.offer.forEach((k,i)=>{const b=botBest(k,base),v=b?b.g/costOf(k):-1;if(v>bv){bv=v;bi=i}});pick(bi)})();render()`)}

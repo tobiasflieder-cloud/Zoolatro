@@ -59,7 +59,7 @@ function bbox(cells){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const[q,r]of cells){c
 // Long maps are shown upright on portrait screens so they stay large
 // 0.9907a: Drehung fest je Zoo (state.vrot); neu entschieden nur beim Zoo-Start (force), bei echtem Wechsel Hoch/Quer (state.vrotL) oder alten Spielständen ohne vrot
 const viewLand=()=>{try{return!!viewNowK()}catch(e){return false}};
-function computeView(force){const L=viewLand();let r;if(!force&&state&&state.vrot!=null&&state.vrotL===L)r=!!state.vrot;else{r=viewRotFor(BOARD,VIEWMAP||(state&&state.map));if(state&&!force){state.vrot=r;state.vrotL=L}}setRot(r);const[a0,b0,a1,b1]=bbox(BOARD),pad=SZ+2+(state&&state.lage?SZ*2.6:0);VB=[a0-pad,b0-pad,a1-a0+2*pad,b1-b0+2*pad];
+function computeView(force){const L=viewLand();let r;if(!force&&state&&state.vrot!=null&&state.vrotL===L)r=!!state.vrot;else{r=viewRotFor(BOARD,VIEWMAP||(state&&state.map));if(state&&!force){state.vrot=r;state.vrotL=L}}setRot(r);let LS=[];try{LS=state&&state.lage&&typeof lageStrip==='function'?lageStrip():[]}catch(e){}const[a0,b0,a1,b1]=bbox(BOARD.concat(LS)),pad=SZ+2+(LS.length?SZ*1.6:0);  /* 0.9915a: Lage-Streifen gehört zur Ansicht */VB=[a0-pad,b0-pad,a1-a0+2*pad,b1-b0+2*pad];
   document.getElementById('bwrap').style.setProperty('--ar',(VB[2]/VB[3]).toFixed(4))}
 // 0.87a: Drehung für ein Gelände (auch für Vorab-Pläne, damit die Arktis-Zone dieselbe ist wie später auf dem Bildschirm)
 function viewRotFor(cells,mk){const[x0,y0,x1,y1]=withRot(false,()=>bbox(cells)),bw=x1-x0+SZ*2,bh=y1-y0+SZ*2,ar=bw/bh;

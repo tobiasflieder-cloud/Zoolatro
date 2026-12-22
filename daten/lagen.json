@@ -3,17 +3,18 @@
  "felder": {
   "chance": "Chance je Zoo auf eine Lage",
   "anteil": "Anteil der Randfelder im Abschnitt",
-  "abstand": "betroffen: Felder mit Abstand ≤ abstand zum Abschnitt",
+  "abstand": "betroffen: Felder mit Abstand ≤ abstand zum Abschnitt (1 = Randreihe + 1 Feld dahinter)",
   "key": "Schlüssel (steht in Spielständen)",
   "icon": "Symbol",
   "name": "Name",
   "text": "Wirkung als Text",
   "wirkung": "Kennung in LAGE_WIRKUNG",
-  "grafik": "Kennung der Rand-Grafik"
+  "grafik": "Kennung der Rand-Grafik",
+  "farbe": "Farbe der Schraffur im betroffenen Bereich (0.9915a)"
  },
  "chance": 0.67,
- "anteil": 0.334,
- "abstand": 3,
+ "anteil": 0.25,
+ "abstand": 1,
  "lagen": [
   {
    "key": "autobahn",
@@ -21,7 +22,8 @@
    "name": "Autobahn",
    "text": "Gehege im Bereich ×0,8 N, scheue Tiere zusätzlich ×0,8 N.",
    "wirkung": "autobahn",
-   "grafik": "strasse"
+   "grafik": "strasse",
+   "farbe": "#c0392b"
   },
   {
    "key": "mall",
@@ -29,7 +31,8 @@
    "name": "Shopping-Mall",
    "text": "Gastro im Bereich ×1,2 B.",
    "wirkung": "mall",
-   "grafik": "mall"
+   "grafik": "mall",
+   "farbe": "#f1c40f"
   },
   {
    "key": "freizeitpark",
@@ -37,7 +40,8 @@
    "name": "Freizeitpark",
    "text": "Attraktionen im Bereich ×1,2 B.",
    "wirkung": "freizeitpark",
-   "grafik": "riesenrad"
+   "grafik": "riesenrad",
+   "farbe": "#ff6fb5"
   },
   {
    "key": "wald",
@@ -45,7 +49,8 @@
    "name": "Wald",
    "text": "Scheue Tiere im Bereich ×1,2 N.",
    "wirkung": "wald",
-   "grafik": "baeume"
+   "grafik": "baeume",
+   "farbe": "#2ecc71"
   },
   {
    "key": "see",
@@ -53,7 +58,8 @@
    "name": "See",
    "text": "Wasser-Gehege im Bereich ×1,2 N.",
    "wirkung": "see",
-   "grafik": "wasser"
+   "grafik": "wasser",
+   "farbe": "#3498db"
   },
   {
    "key": "bahnhof",
@@ -61,7 +67,8 @@
    "name": "Bahnhof",
    "text": "Alle Gebäude im Bereich ×1,2 B, scheue Tiere ×0,8 N.",
    "wirkung": "bahnhof",
-   "grafik": "gleis"
+   "grafik": "gleis",
+   "farbe": "#a0522d"
   }
  ]
 }

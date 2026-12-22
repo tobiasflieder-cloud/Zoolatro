@@ -92,40 +92,11 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
 - GitHub Pages: Die Veröffentlichung („pages build and deployment“) kann auf GitHubs Seite mit `startup_failure` scheitern oder in der Warteschlange hängen
   (so bei 0.78a). Dann Lauf abbrechen und mit dem nächsten echten Commit neu auslösen; Stand prüfen über die Actions-Liste.
 
-## 6. Liste fürs nächste Bauen (wird 0.9915a) – erst bauen, wenn Tobi „bauen“ sagt
+## 6. Liste fürs nächste Bauen (wird 0.9916a) – erst bauen, wenn Tobi „bauen“ sagt
 
-**Lage am Rand – Darstellung (Tobi 21.12.) – beauftragt (0.9915a, [Auftrag](docs/auftraege/0.9915a-kampagne-akt1-schliff-lage-darstellung.md) D):** Heute (`lageOverlay`/`lageArt`, Modul 06 ~Zeile 463) wird der betroffene Bereich **im** Zoo mit gelb gestrichelten Sechsecken `.lagez` markiert – fast gleich wie die Arktis-Nordzone `.znorth` (hellblau gestrichelt) –, und die Rand-Grafik ist nur ein kleines Bild mit Text, mittig `SZ*2,1` außerhalb des Randes (wirkt nicht wie „außerhalb des Zoos“, evtl. am Bildrand angeschnitten). Entschieden (Klick-Fragen 21.12.):
-   - **Bereich im Zoo: Schraffur + Symbol** – schräge Streifen in einer eigenen Farbe je Lage (Autobahn grau/rot, Mall gelb, Freizeitpark rosa, Wald grün, See blau, Bahnhof …) statt gestricheltem Rahmen, dazu ein kleines Lage-Symbol (🛣️ …) in der Ecke jedes betroffenen Felds. Kein gestrichelter Rand mehr, damit es nie wie die Arktis-Zone aussieht.
-   - **Die Lage selbst außerhalb: Streifen aus Rand-Feldern** – eine Reihe eigener Sechsecke **außerhalb** des Geländes entlang des betroffenen Randabschnitts, gezeichnet je Grafik (Autobahn: grauer Asphalt mit Mittelstreifen, ab und zu fährt ein 🚗 – nur mit lebendigen Gehegen/Effekten, sonst ruhig; Wald: Bäume; See: Wasser; Mall/Freizeitpark/Bahnhof: Gebäude-Symbole), klar als „nicht bebaubar, außerhalb“ erkennbar (kein Feldrahmen wie Gelände). Beschriftung „🛣️ Autobahn“ einmal am Streifen. `computeView` muss den Streifen in die Ansicht einbeziehen (nicht abgeschnitten, auch im Querformat und gedreht).
-   - Antippen eines betroffenen Felds bzw. des Streifens zeigt die Wirkung (Text aus `lagen.json`).
-   - **Bereich kleiner (Tobi 21.12., Klick-Frage):** heute `lagen.json` `anteil` 0,334 (Drittel des Randes) und `abstand` 3 (bis 3 Felder tief, plus Randreihe). Neu: **Randreihe + 1 Feld dahinter** (`abstand` 1) auf **etwa einem Viertel des Randes** (`anteil` 0,25). Werte nur in `lagen.json`; Texte/Regeln (`docs/regeln.md`) mitziehen.
+**Offen aus 0.9915a (Kampagne/Lage):** Ziele nach Bot-Messung (40 % des Bot-Medians, `MEAS=1 SEEDS=6`): Flussufer Winter 171 900 (Median 11 207 / 81 915 / 240 071 / 429 834), Oase 4 800 / 50 300 / 140 100 / 297 200 (Median 12 067 / 125 867 / 350 140 / 743 109 – deutlich höher als vor 0.9915a, weil der Bot dank Zuschuss/Preisen 2–3 Spezialisten hat; Auftrag erwartete ≈ 3 500 / 39 000), Regenwald 20 800 / 143 000 / 396 700 / 1 019 300 (Median 52 018 / 357 425 / 991 626 / 2 548 335) – am Handy prüfen · Tipps ohne Tagesgrenze (kommen nacheinander, sobald einer weggetippt ist) · fehlende Herbst-/Winterkarten werden in Zoo 1 neu ins Lauf-Deck gelegt (Startdeck hat keine Gastro) · Oase: Preise ×0,6 **und** Zuschuss nach dem Sommer (Preise allein reichten im Bot in 5 von 6 Läufen nicht) · BP-/▶-Häppchen einmal je Kampagne · Szenen-Titel stehen jetzt in der Jasper-Zeile · Café zählt als Gastro ohne Tier-Bezug.
 
-**Feedback Viv 21.12. – Kampagne Akt I, 2. Runde (nach 0.9914a) – beauftragt (0.9915a, [Auftrag](docs/auftraege/0.9915a-kampagne-akt1-schliff-lage-darstellung.md) A–C).** Entscheidungen per Klick-Fragen 21.12. sind markiert.
-   *Zoo 1 – Szenen und Führung*
-   1. Startszene: Rahmen um Jasper mit Titel „Flussufer“ weg, Jasper-Kasten etwas größer.
-   2. Satz „Die Sterne, die Sie zusätzlich …“ erst im nächsten Fenster, wo die Sterne-Leiste gezeigt wird.
-   3. Häppchen zum Nasenbären: großes Nasenbär-Bild über dem Textkasten.
-   4. Geführter erster Bau: Zebras **nur** auf den leuchtenden Feldern baubar (andere Felder gesperrt).
-   5. Ende Tag 1: Box „Die Baupunkte für heute …“ kommt vor **und** nach der Auszählung → nur einmal. Nach der Auszählung stattdessen: „Tippen Sie auf ▶ für den nächsten Tag und die Kartenwahl“ – der Knopf zeigt dort heute eine **Zielflagge**, muss ein **Pfeil** sein. Spotlight (Abdunkeln) auch hier und bei der Punkte-Erklärung nach Tag 1 nutzen.
-   6. **Tipps sofort beim Auslösen**, nicht erst am nächsten Tag: Fluss-Kette, Herde, Reinheit, Nasenbär-Bau (kamen bei Viv verspätet nach dem nächsten Tagesende; „Fluss verklumpt“ kommt schon richtig sofort – so soll es überall sein). Prüfen: `kampTipCheck` läuft offenbar nur in bestimmten Phasen.
-   7. **Ausbau erklären:** sobald eine Karte gewählt/auf der Hand ist, deren Tier schon im Zoo steht → Tipp „Sie können das Gehege auch ausbauen“. Zucht/Jungtiere in Akt I weiter aus.
-   8. Tipps streichen: „Sehen Sie das? Ein Gebäude bekommt einen Bonus …“ (`nachbar`) und „Für jede Karte, die Sie heute gebaut haben …“ (`kartenwahl`).
-   9. Hinweis „🪙 Kasse im Minus“ in Zoo 1 nicht zeigen (erst ab Zoo 2).
-   10. **Ende Sommer:** Textbox „Tipps am Rande“: Umziehen, Rückgängig, Neu ziehen.
-   11. **Herbst:** mindestens 2 Gastro-Karten auf der Hand (wie geführte Hand). Nur Gastro mit Tier-Wirkung anbieten (kein Popcorn o. ä. ohne Tier-Bezug) – in Zoo 1 Kartenwahl/Hand filtern.
-   12. **Winter:** mindestens 2 Naturschutz-Karten auf der Hand; Winter-Szene sagt zusätzlich, dass **Besucher und Natur beide wichtig** sind, weil sie multipliziert werden. Fenster „keine Winter-Bedingung“ in Zoo 1 streichen.
-   13. **Besucher-Vielfalt** („Gastrovielfalt“) bekommt keinen Hinweis → Tipp beim ersten Greifen.
-   14. **Frühling, Anfang:** Naturfelder erklären; Grundwert der Karten (B/N-Zahlen unten) erklären und dass Multiplikatoren ihn erhöhen.
-   15. **Kettenreaktion:** aufsteigende Werte nur bei den **3 besten Gehegen des Tages**, alle anderen zählen wie vor 0.9914a.
-   *Zoo 2*
-   16. **Bedrohte Tiere:** Merkmal „bedroht“ in Akt I ausblenden (Symbol + Text), Rote Liste ist dort ohnehin aus (entschieden).
-   17. **Attraktion** taucht in Zoo 2 auf, soll erst in Zoo 3 kommen → `kategorien` auch für Zoo 2 (ohne `attr`).
-   18. **Prägung** kommt unerklärt → 💡 Tipp beim ersten Mal (in Zoo 2).
-   19. **Erster Shop:** Umbau & Futter als **Teaser** sichtbar, gesperrt, mit Jasper-Satz, wann es kommt (entschieden; heute steht nur „kommt in Akt II“ – prüfen, ob Jasper-Ton reicht).
-   20. **Preise** in Zoo 2 senken, sodass nach dem Sommer sicher eine Bewerbermappe bezahlbar ist.
-   21. **Querformat:** erster Spezialist abgeschnitten.
-   *Ziele (entschieden: ≈ 40 % des Bot-Medians statt 55 %)*
-   22. Zoo 1 Winter ≈ 170 000 (heute 230 400; Fluss-Verklumpung macht es knapp); Zoo 2 Frühling ≈ 3 500 (heute 7 000), Sommer ≈ 39 000 (heute 53 400), Herbst/Winter entsprechend; Zoo 3 ebenfalls auf 40 % prüfen.
+**Nach 0.9915a beobachten:** Kampagne Zoo 1/2 am Handy (Szenen ohne Rahmen, Nasenbär-Bild, Tipps zu dicht hintereinander?, ▶-Häppchen mit Spotlight, Zuschuss-Hinweis), neue Ziele, Lage am Rand (Schraffur lesbar? Streifen am Handy, Auto zu unruhig?), Kette nur Top 3 (Dauer).
 
 **Rest Englisch Schritt 1 (aus 0.9908a, noch nicht ausgelagert):** Spielertexte, die noch im Code stehen: Modul 07 `infoHtml`/`renderModal`-Fenster und Vorschau-Texte, Modul 08 Shop/Menü (außer `HINTS`), Modul 11 Bildschirme und die 13 Glossar-Zeilen mit eingesetzten Werten (`r(…,\`…\`)`), Modul 10 nur Tutorial-Menü erledigt. Weg: nach `daten/texte_de.json` (Abschnitte `ui`, `fenster`, `shop`, `menue`), im Code `tx(…)`; `bash tests/textvergleich.sh` muss gleich bleiben.
 
@@ -191,6 +162,9 @@ Feedback per Online-Formular (vor Veröffentlichung, mit Datenschutz-Hinweis) ·
 am 1. Wintertag werden 2 zufällige Tiere ausgewildert (Gehege und Karte weg); Bauverbot für Gastro, Attraktionen oder Naturschutz.
 
 ## 7. Erledigt (zuletzt)
+
+- **0.9915a** ([Auftrag](docs/auftraege/0.9915a-kampagne-akt1-schliff-lage-darstellung.md), Regeln `docs/regeln.md` 44): Szenen ohne Rahmen (`.kszene`, `KSZ`), Häppchen-Objekte `{t,karte,sterne}` in `kampJ`, `kampFixAt` in `hypo`, ▶-Häppchen `gefuehrt.weiter` (`K0.nx`, `KM.nxDone`, `kampDimTargets`), `seEnd`/`tutEndIc` mit `frei`; `kampRenderCheck` (Signatur `KCSIG`) in `render`, Tipps ohne Tagesgrenze, Tipps `ausbau`/`vielfalt`/`praegung` neu, `nachbar`/`kartenwahl` weg; `regeln.kasse_hinweis` (`debtNote`), `kampAus('winter')`, `karten_aus` (`kampKatOk`), `hand_jz` (`kampHandFill`), Szenen `*_ende`; `CHTOP`/`CHLAST`; Oase `kategorien` ohne `attr`, bedroht aus über `kampAus('rote_liste')`, Teaser `kampShopHint` unter den Angeboten, `preis_f` (`kampPreisF` in `eroeffF`), `mappe_sicher` (Zuschuss, `K0.msz`, `K0.kasse0`), Mappen-Text mit Anzahl;
+  Lage: `lagen.json` `anteil` 0,25/`abstand` 1/`farbe`, `lageOverlay` mit `pattern` + `.lagei`, `lageStrip`/`LAGE_STREIF`/`lageArt` (Streifen außerhalb, 🚗 mit `liveOn`), `computeView` mit Streifen, `infoProg='lage'`. Tests: neu `jsd9915a.js`, `quer.js` Schritte 30/31 (Bilder `build/quer-lage-*.png`, `build/quer-kamp3-*.png`); angepasst `jsd9907a` (Lage ¼/Abstand 1, Streifen), `quer.js` Schritt 21, Bot `kamp9913a.js` (Kasse nach dem Sommer).
 
 - **0.9914a** ([Auftrag](docs/auftraege/0.9914a-kampagne-zoo1-neu-sterne-kettenreaktion.md), Regeln `docs/regeln.md` 43): Jasper ohne Emoji am Namen, ↻ für Drehen, Tipps `gastro`/`natur` beim ersten Bau (gelb/lila), BP-Häppchen `gefuehrt.bp` (`K0.bp`, `KM.bpDone`, `data-kbpok`); Zoo 1: `kategorien` je Jahreszeit (`kampKatOk` in `weightOf`/`zkPools`), Startdeck nur Gehege, `regeln.lebensraum` (`habRulesOn`/`habRule`/`habViol`), `ziele` mit `null` (`seOf0` `frei`, `.gbar.nogoal`, `endDay` `reach`), Szenen `herbst`/`winter` (`{a:'jz'}`), Tipps `fluss`/`fluss_klump` (`kampFluss`), Stern `herde` statt `schnellstart`;
   Sterne am Ende `kampStarsEnd` (nur bei Sieg, `K0.neu`, Szene `sterne`, `sterne_szenen` je Anzahl), `K0.tp`/`d3` weg; Kettenreaktion `chainSteps`/`chainAnim` (`.chval`/`.chlab`, `CHMAX` 6, Budget ≈ 5 s). Tests: neu `jsd9914a.js`, Bot `kamp9914a.js` (`MEAS=1 SEEDS=6`), `quer.js` Schritte 28/29 (Bilder `build/quer-sterne-*.png`, `build/quer-kette-*.png`); angepasst `jsd9912a`/`jsd9913a`/`kamp9913a`.

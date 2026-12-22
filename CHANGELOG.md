@@ -5,6 +5,18 @@ Neueste Version oben. Nach 0.96 hat die Zählung neu begonnen: Auf 0.96 folgt 0.
 
 ---
 
+## 0.9915a · 22.12.2026 · Kampagne Akt I geschliffen, Lage am Rand neu
+- Kampagne Zoo 1: Die Startszene kommt ohne Fensterrahmen, Jaspers Kasten ist größer. Den Nasenbären sieht man als großes Bild, die Sterne-Leiste erst im letzten Häppchen.
+- Der erste Bau (Zebras) geht nur auf den leuchtenden Feldern.
+- Am Ende von Tag 1 erklärt Jasper die Baupunkte nur noch einmal; danach zeigt er auf den ▶-Knopf (statt der Zielflagge) und dunkelt den Rest ab. In Jahreszeiten ohne Ziel zeigt der Knopf immer ▶.
+- Jaspers Tipps kommen jetzt sofort, wenn etwas passiert (Herde, Fluss-Kette, Reinheit …), nicht erst nach dem nächsten Tagesende. Neue Tipps: Ausbau (Karte eines Tiers, das schon im Zoo steht), Besucher-Vielfalt, Prägung. Die Tipps zum Nachbar-Bonus und zur Kartenwahl sind weg.
+- Zoo 1: kein Hinweis „Kasse im Minus“ und kein Fenster zur Winter-Bedingung. Im Herbst liegen mindestens zwei Gastro-Karten auf der Hand (nur Gastro, die zu Tieren passt: Bratwurst, Eiswagen, Bistro …), im Winter mindestens zwei Naturschutz-Karten. Neue Szenen: „Tipps am Rande“ am Ende des Sommers, Winterszene erklärt Besucher × Natur, Startszene erklärt Grundwerte und Naturfelder.
+- Die Kettenreaktion bei der Auszählung läuft nur noch für die drei besten Gehege des Tages.
+- Kampagne Zoo 2: keine Attraktionen, keine bedrohten Tiere (Symbol und Text aus). Preise im Shop gesenkt, und reicht die Kasse nach dem Sommer nicht für eine Bewerbermappe, legt der Förderverein etwas dazu. „Umbau & Futter“ ist als gesperrter Reiter zu sehen, Jasper sagt, dass es in Akt II kommt. Im Querformat steht die Bewerbermappe jetzt oben.
+- Die Bewerbermappe nennt die richtige Zahl an Bewerbungen.
+- Lage am Rand: Der Bereich ist kleiner (Randreihe und ein Feld dahinter, etwa ein Viertel des Randes) und schräg schraffiert in der Farbe der Lage, mit kleinem Symbol auf jedem Feld. Die Autobahn, der See, der Wald usw. liegen jetzt sichtbar als Streifen außerhalb des Zoos (auf der Autobahn fährt ab und zu ein Auto). Antippen zeigt die Wirkung.
+- Kampagnen-Ziele neu gemessen: Flussufer Winter 171 900 (vorher 230 400), Oase 4 800 / 50 300 / 140 100 / 297 200, Regenwald 20 800 / 143 000 / 396 700 / 1 019 300.
+
 ## 0.9914a · 21.12.2026 · Kampagne Zoo 1 neu, Sterne am Ende, Kettenreaktion
 - Kampagne Zoo 1 „Flussufer“ neu aufgeteilt: Im Frühling und Sommer gibt es nur Gehege (auch im Startdeck), ab Herbst kommen Gastro-Karten dazu, im Winter Naturschutz. Jasper kündigt beides mit einer kurzen Szene an.
 - In Zoo 1 gibt es nur im Winter ein Saisonziel. Frühling, Sommer und Herbst dauern einfach vier Tage, der Balken oben zählt nur die Punkte der Jahreszeit. Das Winterziel liegt bei 230 400.

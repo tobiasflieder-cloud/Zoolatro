@@ -1,12 +1,12 @@
 //@@ modul: 01-regeln-karten
 //ENGINE-START
 let VERTAP={n:0,t:0};
-const VERSION='0.9914a';
+const VERSION='0.9915a';
 // 0.66a Neuigkeiten: gleiche Texte wie CHANGELOG.md (nur die letzten Versionen). Bei jedem Bauen oben ergänzen.
 const CHANGES=[
+ {v:'0.9915a',d:'22.12.2026',t:'Kampagne Akt I geschliffen, Lage am Rand neu',i:['🏞️ Kampagne Zoo 1: Startszene ohne Rahmen, großes Nasenbär-Bild, erster Bau nur auf den leuchtenden Feldern, Tipps kommen sofort, neuer Ausbau-Tipp, im Herbst zwei Gastro und im Winter zwei Naturschutz-Karten auf der Hand','🌴 Kampagne Zoo 2: keine Attraktionen, keine bedrohten Tiere, niedrigere Preise und ein Zuschuss, damit nach dem Sommer immer eine Bewerbermappe drin ist; Umbau & Futter als Vorschau','⛓️ Kettenreaktion nur noch für die drei besten Gehege des Tages','🛣️ Lage am Rand: kleinerer Bereich (Randreihe + 1 Feld), schraffiert mit Symbol, und die Autobahn, der See usw. liegen sichtbar außerhalb des Zoos – antippen zeigt die Wirkung','🎯 Kampagnen-Ziele neu gemessen']},
  {v:'0.9914a',d:'21.12.2026',t:'Kampagne Zoo 1 neu, Sterne am Ende, Kettenreaktion',i:['🏞️ Kampagne Zoo 1 neu: erst nur Gehege, ab Herbst Gastro, im Winter Naturschutz. Ein Saisonziel gibt es nur im Winter, Herde und Fluss zählen schon.','⭐ Sterne gibt es erst am Ende eines geschafften Zoos – mit eigenem Sterne-Bildschirm. Neuer dritter Stern in Zoo 1: Große Herde.','⛓️ Auszählung als Kettenreaktion: Gebäude mit Faktoren zählen Schritt für Schritt hoch (Grundwert, Nachbarn, jeder Faktor). Antippen überspringt.','💡 Jasper erklärt Baupunkte und 💤, Gastro- und Naturschutz-Tipps kommen erst beim ersten Bau.']},
- {v:'0.9913a',d:'20.12.2026',t:'Kampagne: Oase und Regenwald, lebendige Gehege',i:['🌴 Kampagne Zoo 2 „Oase“: Lebensraum-Regeln, Gold- und Kronenfelder, der Shop öffnet (Team).','🌿 Kampagne Zoo 3 „Regenwaldstation“: Show- und scheue Tiere, Auflage „höchstens drei Showtiere“ – und ein Rivale taucht auf.','🦝 Der Nasenbär wächst mit und bekommt in Zoo 3 eine Persönlichkeit. Die Forscher der Expedition kehren zurück.','🐾 Lebendige Gehege: Die Tiere bewegen sich ab und zu, Deko auf den Gehegen (☰-Menü: abschaltbar).']},
- {v:'0.9912a',d:'20.12.2026',t:'Neu: Kampagne (Akt I, Zoo 1)',i:['🗺️ Neuer Menüpunkt „Kampagne“: Jasper führt Sie durch den Zooverbund Wildwelt. Der erste Zoo „Flussufer“ ist spielbar, Oase und Regenwald kommen bald.','⭐ Jeder Zoo hat 3 Sterne – geschafft, Treffpunkt, Schnellstarter. Sterne schalten später Belohnungen fürs echte Spiel frei.','🦝 Ein Nasenbär-Fundtier begleitet Sie, und nach Zoo 1 schicken Sie Forscher auf Expedition.','💡 Jasper gibt kurze Tipps, wenn etwas zum ersten Mal passiert (im ☰-Menü abschaltbar). Fortschritt wird gespeichert.']}];
+ {v:'0.9913a',d:'20.12.2026',t:'Kampagne: Oase und Regenwald, lebendige Gehege',i:['🌴 Kampagne Zoo 2 „Oase“: Lebensraum-Regeln, Gold- und Kronenfelder, der Shop öffnet (Team).','🌿 Kampagne Zoo 3 „Regenwaldstation“: Show- und scheue Tiere, Auflage „höchstens drei Showtiere“ – und ein Rivale taucht auf.','🦝 Der Nasenbär wächst mit und bekommt in Zoo 3 eine Persönlichkeit. Die Forscher der Expedition kehren zurück.','🐾 Lebendige Gehege: Die Tiere bewegen sich ab und zu, Deko auf den Gehegen (☰-Menü: abschaltbar).']}];
 let NEWSPEND=0;
 function showNews(){let o=document.getElementById('newsOv');if(o)o.remove();o=document.createElement('div');o.id='newsOv';o.className='newsov';
   o.innerHTML=`<div class="newsbox"><h2>📜 Neu in Zoolatro ${VERSION}</h2>${CHANGES.map((c,j)=>`<div class="newsv${j?' old':''}"><h3>${c.v} · ${c.t}<small>${c.d}</small></h3><ul>${c.i.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}<button class="btn main big" id="newsOk">Los geht’s</button></div>`;
@@ -64,7 +64,8 @@ const RARW={gewöhnlich:10,selten:5,'sehr selten':2,promi:3,winter:0,saison:0,me
 const SEANAME=['Frühling','Sommer','Herbst','Winter'];
 let CTX={winter:false,season:0,progs:[],ads:[],ev:[],boni:{},spec:[]};
 // Hinweis, wenn die Kasse ins Minus rutscht (beim allerersten Mal als Fenster, sonst kurz). 0.9906a: Spezialisten wirken immer, auch im Minus
-function debtNote(before){if(!state||state.mode==='tut')return;if(before<0||state.money>=0)return;
+function debtNote(before){if(!state||state.mode==='tut'||kampAus('kasse_hinweis'))return;  /* 0.9915a: Kampagnen-Schalter */
+  if(before<0||state.money>=0)return;
   if(!META.strikeSeen){META.strikeSeen=1;saveMeta();modal='strike';return}
   state.msg={title:'🪙 Kasse im Minus',text:'Du kannst nichts kaufen und zahlst Zinsen, bis du wieder bei 0 bist.'};const m=state.msg;setTimeout(()=>{if(state&&state.msg===m){state.msg=null;render()}},4000)}
 const derive=(p,o)=>{const n=Object.create(p);for(const k in o)Object.defineProperty(n,k,{value:o[k],writable:true,enumerable:true,configurable:true});return n};

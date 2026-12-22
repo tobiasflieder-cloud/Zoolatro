@@ -103,7 +103,7 @@ function render0(){try{applyView()}catch(e){}try{const pb=$('btnProf'),on=profOn
   {const mvb=state.phase==='play'&&state.moving==null&&state.selected==null&&state.info!=null&&!!byId[state.info],bb=$('btnBuild');
    bb.disabled=mvb?state.bp<moveCost():!(state.phase==='play'&&h&&h.ok)||(typeof tutPvLock==='function'&&tutPvLock());{const t=mvb?'Umziehen':state.moving!=null?'Setzen':h&&h.up?'Ausbauen':'Bauen';bb.textContent=mvb?'🚚':state.moving!=null?'✔':h&&h.up?'⬆':'🔨';bb.title=t;bb.setAttribute('aria-label',t)}
    document.querySelector('.actions').classList.toggle('mvb',mvb);{const dbn=$('btnDem'),b0=mvb&&byId[state.info],ok=!!b0&&!CARDS[b0.key].ms&&!TUTNOW&&state.mode==='camp';dbn.style.display=ok?'grid':'none';if(ok){dbn.disabled=state.bp<1;const arm=state.demArm===b0.id;dbn.textContent=arm?'💥?':'💥';dbn.classList.toggle('arm',arm);dbn.title=arm?'Nochmal tippen: wirklich abreißen (1 BP)':'Abreißen (1 BP, Karte weg für diesen Zoo)'}}}
-  const rv=state.phase==='review',seEnd=rv&&(state.seasonScore>=seOf(state.season).target||state.day===DAYS-1);
+  const rv=state.phase==='review',seEnd=rv&&((!seOf(state.season).frei&&state.seasonScore>=seOf(state.season).target)||state.day===DAYS-1);  /* 0.9915a: Jahreszeit ohne Ziel → 🏁 nur am letzten Tag */
   $('btnEnd').disabled=!(state.phase==='play'||rv);
   document.querySelector('.actions').classList.toggle('review',rv);
   {const t=rv?(seEnd?'Saison-Ergebnis ansehen':'Nächsten Tag starten'):'Tag beenden';$('btnEnd').textContent=rv?(seEnd?'🏁':'▶'):'💤';$('btnEnd').title=t;$('btnEnd').setAttribute('aria-label',t);$('btnEnd').classList.toggle('go',rv)}
@@ -111,7 +111,7 @@ function render0(){try{applyView()}catch(e){}try{const pb=$('btnProf'),on=profOn
   $('btnRot').disabled=!(state.phase==='play'&&selKey()&&costOf(selKey())>1&&!upTarget());
   $('btnUndo').disabled=!(state.phase==='play'&&(state.moving!=null||(state.undo&&state.undo.length)));
   $('skiphint').textContent='';
-  renderLog();renderModal();saveSoon();fitUnderInfo();renderCoach();tutCardRender();try{tutDimRender()}catch(e){}tutCheck();hintCheck(cur);
+  renderLog();try{kampRenderCheck()}catch(e){}renderModal();saveSoon();fitUnderInfo();renderCoach();tutCardRender();try{tutDimRender()}catch(e){}tutCheck();hintCheck(cur);
   // 0.75a: Auflage zu Beginn des Zoos groß einblenden (vor dem Besucherwunsch, nicht im Tutorial: dort gibt es keine Auflage)
   if(state.wrDest&&wrOn()){bigPop('rulePop',state.ruleIntro&&state.phase==='play'&&!modal&&!screen?wrWelcomeHtml().replace(/(<button[^>]*data-bpok[^>]*>)/,lageIntroHtml()+'$1'):'',()=>{state.ruleIntro=0;render()})} // 0.85a: Willkommen statt Auflage
   else{const R=state.rule&&RULES[state.rule.id];bigPop('rulePop',state.ruleIntro&&R&&state.phase==='play'&&!modal&&!screen&&!kampBusy()?`<div class="wpi">${R.icon}</div><h3>Auflage: ${R.name}</h3><p style="margin:0">${aufKatHtml(state.rule.id)}</p><p class="wpr">${R.text(state.rule)}</p>${lageIntroHtml()}${kampAufJ()}<p class="wph">Sie gilt für den ganzen Zoo. Oben am Zoo-Knopf kannst du sie jederzeit nachlesen.</p><button class="btn main" data-bpok>Los geht's</button>`:'',()=>{state.ruleIntro=0;render()})}
@@ -282,6 +282,7 @@ function infoHtml(h,cur){
   if(state.hoverTerr){const t=state.hoverTerr;return t==='block'?`<h3>🪨 Felsen</h3><p class="hint">Nicht bebaubar. Im Shop kannst du einen Felsen wegbaggern lassen.</p>`
     :`<h3>${HAB[t].icon} ${HAB[t].label}-Naturfläche</h3><p class="hint"> Gehege nur mit Lebensraum ${HAB[t].label}, die bekommen +1 Natur je Feld darauf. Attraktionen, Gastro & Shops und Naturschutz-Gebäude dürfen hier ohne Bonus stehen.</p>`}
   {const mb=movingB();if(mb&&state.phase==='play')return mvPrevHtml(h,cur,mb)}
+  if(state.infoProg==='lage'&&lageOn()){const D=LAGE[state.lage.key];return`<h3>${D.icon} ${D.name} · Lage am Rand</h3><p class="hint">${D.text} Gilt für die schraffierten Felder am Rand (mit ${D.icon}). Außerhalb des Zoos wird nicht gebaut.</p>`}
   if(state.infoProg==='zf:gold')return`<h3><span style="color:var(--gold)">★ Goldenes Feld · ×2</span></h3><p class="hint">Das Gehege/Gebäude, das auf diesem Feld steht, zählt doppelt: Besucher und Natur. Bedeckt ein großes Gehege/Gebäude mehrere goldene Felder, zählt jedes extra.</p>`;
   if(state.infoProg==='zf:crown')return`<h3><span style="color:#d9b3ff">👑 Kronenfeld · ×${mxs(CROWNF)}</span></h3><p class="hint">×${mxs(CROWNF)} Besucher für den ganzen Zoo, sobald hier ein <b>Gehege mit 4 Feldern</b> steht. Alles andere verbaut das Feld, dann ist der Bonus für diesen Zoo weg.</p>`;
   if(state.infoProg==='rule'&&state.rule)return ruleInfoHtml();
@@ -403,7 +404,8 @@ $('board').addEventListener('click',e=>{if(!state)return;if(state.umbT&&state.ph
     const hx=hexAt(e.clientX,e.clientY);if(hx&&state.selected!=null){state.preview=previewAt(hx);Sfx.hover();render()}return}
   if(state.selected!=null){const bl=e.target.closest('.bld');if(bl){const b=state.buildings.find(x=>x.id===+bl.dataset.bid);
     if(b&&sameArt(b.key,state.hand[state.selected])&&!CARDS[b.key].ms){state.preview={q:b.cells[0][0],r:b.cells[0][1],up:b.id};Sfx.hover();render();return}}}
-  if(state.zl&&state.selected==null&&!e.target.closest('.bld')){const hx=hexAt(e.clientX,e.clientY),k=hx&&hk(hx.q,hx.r),f=k&&(state.zl.gold.includes(k)?'zf:gold':(state.zl.crown===k||(state.zl.crown2||[]).includes(k))?'zf:crown':null);if(f&&!mkIndex(state.buildings).has(k)){state.hoverTerr=null;state.info=null;state.infoProg=f;Sfx.select();render();return}}
+  if(e.target.closest('[data-lage]')&&state.selected==null&&state.moving==null){state.hoverTerr=null;state.info=null;state.infoProg='lage';Sfx.select();render();return}  /* 0.9915a: Lage antippen */
+  if(state.zl&&state.selected==null&&!e.target.closest('.bld')){const hx=hexAt(e.clientX,e.clientY),k=hx&&hk(hx.q,hx.r),f=k&&(state.zl.gold.includes(k)?'zf:gold':(state.zl.crown===k||(state.zl.crown2||[]).includes(k))?'zf:crown':(lageOn()&&state.lage.area.includes(k))?'lage':null);if(f&&!mkIndex(state.buildings).has(k)){state.hoverTerr=null;state.info=null;state.infoProg=f;Sfx.select();render();return}}
   const tr=e.target.closest('[data-terr]');
   if(tr&&state.selected==null){state.hoverTerr=state.hoverTerr===tr.dataset.terr?null:tr.dataset.terr;state.info=null;Sfx.select();render();return}
   state.hoverTerr=null;
@@ -594,7 +596,7 @@ async function startScoring(){if(!state)return;state._scM=0;try{await startScori
 /* ---------- 0.9914a: Auszählung als Kettenreaktion ----------
    Für Gebäude mit mindestens einem ×-Faktor: Grundwert, Nachbar-Plus, dann je Faktor ein Schritt (Daten aus breakdown wie im Detail-Fenster detCalc).
    Höchstens CHMAX Schritte, der Rest als ein Schild; die Summe der Schritte ist genau der Endwert des Gebäudes (st.a/st.s). Ohne Faktor: null (alter Weg). */
-const CHMAX=6;
+const CHMAX=6,CHTOP=3;let CHLAST=[];
 function chainSteps(b,bs,st){let bd;try{bd=breakdown(b,bs)}catch(e){return null}
   const isF=p=>(p.fa!=null&&p.fa!==1)||(p.fs!=null&&p.fs!==1);if(!bd||!bd.parts.some(isF))return null;
   const out=[{k:'g',t:'',l:'',a:bd.a0||0,s:bd.s0||0}];let plus=null;
@@ -623,7 +625,9 @@ async function startScoring0(retry){state.phase='scoring';fast=!!retry;if(!retry
   const posOf=st=>{const sr=sourcesOf(byId[st.id],bs),p=cnt(sr,x=>x.da+x.ds>0),n=cnt(sr,x=>x.da+x.ds<0);return n>p?0:p};
   const maxPos=Math.max(0,...r.steps.map(posOf));let paused=false;
   /* 0.9914a: Ketten vorab (nur mit Effekten), Zusatz-Budget etwa 2,2 s über alle Ketten-Schritte verteilt */
-  const CH=new Map();if(!quick()&&fxStrong())for(const st of r.steps){const b=byId[st.id];if(!b||(state.zl&&!st.a&&!st.s&&zlDead(b,bs)))continue;const x=chainSteps(b,bs,st);if(x)CH.set(st.id,x)}
+  const CH=new Map();if(!quick()&&fxStrong())for(const st of r.steps){const b=byId[st.id];if(!b||(state.zl&&!st.a&&!st.s&&zlDead(b,bs)))continue;if(!isCat(b,'gehege'))continue;const x=chainSteps(b,bs,st);if(x)CH.set(st.id,x)}
+  /* 0.9915a: Kette nur für die 3 besten Gehege des Tages (nach B + N), alle anderen zählen wie vorher */
+  if(CH.size>CHTOP){const ids=[...CH.keys()].map(id=>{const st=r.steps.find(x=>x.id===id);return[id,(st.a||0)+(st.s||0)]}).sort((x,y)=>y[1]-x[1]).slice(CHTOP).map(x=>x[0]);for(const id of ids)CH.delete(id)}CHLAST=[...CH.keys()];
   const CS=[...CH.values()].reduce((n,x)=>n+x.length,0),chB=Math.max(SCFAST?700:1400,(SCFAST?2500:5000)-base*(N-CH.size)),chDt=CS?Math.max(SCFAST?25:45,Math.min(SCFAST?170:340,chB/CS)):0; /* 0.9914a: Gebäude-Teil etwa 5 s; Ketten bekommen, was die schnellen Gebäude übrig lassen */
   // Zähler heizen sich auf, je näher das Tagesergebnis ans Saisonziel kommt
   const tgt=seOf(state.season).target,ctr=document.querySelector('.counters');let heat=0;
@@ -715,7 +719,7 @@ function advance(){
   state.day++;startDay()}
 function beginNextSeason(){{const turn=(()=>{try{return seasonTurn()}catch(e){console.warn(e);return[]}})();state.newsNext=turn.map(([i,t,x])=>`${i} ${t}`);state.bannerQ=(state.bannerQ||[]).concat(turn.map(([i,t,x])=>[i+' '+t,x]));if(state.luckNext){state.luckNext=0;state.luckBoost='0/'+(state.season+1)}if(runAus('rd'))state.rdBonus=(state.rdBonus||0)+1}if(state.zl){state.zl.tv=!!state.zl.tvNext;state.zl.tvNext=false}state.pendingSeason=false;state.shop=null;state.shopSub=null;
   state.past.push({name:seOf(state.season).name,pts:state.seasonScore});state.sc={};state.season++;state.day=0;state.seasonScore=0;state.dayPts=[];
-  state.ads=state.adsNext;state.adsNext=[];state.bpSeason=state.bpNext||0;state.bpNext=0;state.bpMax=bpBase()+state.bpSeason;state.market=null;state.events=state.eventsNext||[];state.eventsNext=[];state.evRolled=false;state.ledger={entry:0,care:0,interest:0,early:0};if(state.zl&&state.zl.insp==='hab'&&seOf(state.season).winter)state.zl.inspHabs=habTop(state.buildings);syncCtx();startDay();if(state.zl&&CTX.winter){modal=state.zl.inspOpts&&!state.zl.inspPicked?'inspPick':'insp';render()}
+  state.ads=state.adsNext;state.adsNext=[];state.bpSeason=state.bpNext||0;state.bpNext=0;state.bpMax=bpBase()+state.bpSeason;state.market=null;state.events=state.eventsNext||[];state.eventsNext=[];state.evRolled=false;state.ledger={entry:0,care:0,interest:0,early:0};if(state.zl&&state.zl.insp==='hab'&&seOf(state.season).winter)state.zl.inspHabs=habTop(state.buildings);syncCtx();startDay();if(state.zl&&CTX.winter&&!kampAus('winter')){modal=state.zl.inspOpts&&!state.zl.inspPicked?'inspPick':'insp';render()}
   else if(state.zl&&state.season===2&&state.mode==='camp'&&(state.zl.insp||state.zl.inspOpts)&&!TUTNOW&&!kampAus('winter')){modal='wetter';render()}}
 
 /* ---------- shop ---------- */
@@ -790,7 +794,7 @@ function genShopItems(){const pick=a=>a.length?a.splice(Math.floor(Math.random()
   return out}
 const inflation=()=>1+.5*state.season; // Preise steigen jede Saison um 50 %
 // 0.98a: Eröffnungsangebot – erster Shop jedes Zoos (nach dem Frühling, nicht im Tutorial): alles ×0,75
-const EROEFF=.75,eroeffOn=()=>{try{const r=runOf();return!!state&&state.mode==='camp'&&state.season===0&&state.phase!=='play'&&!TUTNOW&&!(r&&r.tut)}catch(e){return false}},eroeffF=()=>eroeffOn()?EROEFF:1;
+const EROEFF=.75,eroeffOn=()=>{try{const r=runOf();return!!state&&state.mode==='camp'&&state.season===0&&state.phase!=='play'&&!TUTNOW&&!(r&&r.tut)}catch(e){return false}},eroeffF=()=>(eroeffOn()?EROEFF:1)*kampPreisF();  /* 0.9915a: Kampagnen-Preisfaktor je Zoo (preis_f) */
 const priced=p=>{const x=p*inflation()*stW('teurer',1)*eroeffF();const y=isD4(runOf())?Math.ceil(Math.round(x)*.8):Math.round(x);return p>0?Math.max(1,y):y}; // 0.80a: Testlauf „4 Tage“: Preise ×0,8 (aufgerundet)
 const isMultItem=(kind,key)=>kind==='prog'?!!PROGS[key].mult:kind==='ad'?!!ADS[key].mult:false;
 function mkItem(kind,key){if(kind==='prog'||kind==='ad'){const D=kind==='prog'?PROGS[key]:ADS[key],n=D.mult?(state.multBought||0):0;return{kind,key,price:Math.round(priced(D.price)*(1+.5*n)),sur:n*50}}
@@ -832,7 +836,7 @@ const TRAITL={beute:'Beute',raubtier:'Raubtier',scheu:'scheu',show:'Showtier',be
 // 0.96a: Daten getrennt ({hab,mk,gb}, je [Icon, Titel, Anzahl], leere weg) – auch für die Weltkarte
 function deckMixData(keys){const C=(keys||[]).map(k=>CARDS[k]).filter(Boolean),n=f=>C.filter(f).length,G=c=>c.cat==='gehege',tg=t=>c=>G(c)&&(c.tags||[]).includes(t),ok=x=>x[2]>0;
   return{hab:Object.keys(HAB).map(h=>[HAB[h].icon,HAB[h].label+'-Gehege',n(c=>G(c)&&c.hab===h)]).filter(ok),
-    mk:[['🎭','Showtiere','show'],['🙈','scheue Tiere','scheu'],['🐇','Beutetiere','beute'],['🦁','Raubtiere','raubtier'],['🔴','bedrohte Tiere','bedroht']].map(([i,t,k])=>[i,t,n(tg(k))]).filter(ok),
+    mk:[['🎭','Showtiere','show'],['🙈','scheue Tiere','scheu'],['🐇','Beutetiere','beute'],['🦁','Raubtiere','raubtier'],['🔴','bedrohte Tiere','bedroht']].filter(x=>x[2]!=='bedroht'||!kampAus('rote_liste')).map(([i,t,k])=>[i,t,n(tg(k))]).filter(ok),
     gb:[['🍔','Gastro','essen'],['🎡','Attraktionen','attr'],['🌳','Naturschutz','schutz'],['⚡','Verstärker','verst']].map(([i,t,k])=>[i,t,n(c=>c.cat===k)]).filter(ok),
     gr:[1,2,3,4].map(f=>['⬢'+f,f===1?'1 Feld':f+' Felder',n(c=>G(c)&&SHAPES[c.shape]&&SHAPES[c.shape].cells.length===f)]).filter(ok)}} // 0.97a: Größe der Gehege
 function deckMixHtml(keys){const D=deckMixData(keys),ch=([ic,t,v])=>`<span title="${t}">${ic} ${v}</span>`;
@@ -843,7 +847,7 @@ function specDeckMix(keys){if(!keys){const r=runOf();keys=r&&r.deck&&r.deck.leng
 function deckRows(keys,btn,extra){const u=[...new Set(keys)].sort((a,b)=>TYPEORD.indexOf(typeOfCard(CARDS[a]))-TYPEORD.indexOf(typeOfCard(CARDS[b]))||CARDS[a].name.localeCompare(CARDS[b].name));let out='',last=null;
   for(const k of u){const c=CARDS[k],t=typeOfCard(c),n=cnt(keys,x=>x===k),col=colOf(c);
     if(t!==last){last=t;const tn=cnt(keys,x=>typeOfCard(CARDS[x])===t);const MT=MILE[t]||{icon:'🔆',label:CAT[t]?CAT[t].label:t};out+=`<div class="drh"><i style="background:${col}"></i>${MT.icon} ${MT.label} · ${tn} Karte${tn===1?'':'n'}</div>`}
-    out+=`<div class="drow" style="border-left:9px solid ${col}"><span class="ic">${icB(c)}</span><span class="inf"><b>${c.name}${n>1?' ×'+n:''}</b><small><span class="dtag" style="background:${col}">${c.hab?HAB[c.hab].label:CAT[c.cat].label}</span>${c.tags.filter(x=>TRAITL[x]).map(x=>`<span class="dtr">${TRAITL[x]}</span>`).join('')}</small><small class="dval">${c.a} B · ${c.s} N · ${costTxt(k)}</small>${extra&&extra(k)?`<small class="dex">${extra(k)}</small>`:''}</span>${miniShape(k)}${btn(k)}</div>`}
+    out+=`<div class="drow" style="border-left:9px solid ${col}"><span class="ic">${icB(c)}</span><span class="inf"><b>${c.name}${n>1?' ×'+n:''}</b><small><span class="dtag" style="background:${col}">${c.hab?HAB[c.hab].label:CAT[c.cat].label}</span>${c.tags.filter(x=>TRAITL[x]&&!(x==='bedroht'&&(TUTNOW||kampAus('rote_liste')))).map(x=>`<span class="dtr">${TRAITL[x]}</span>`).join('')}</small><small class="dval">${c.a} B · ${c.s} N · ${costTxt(k)}</small>${extra&&extra(k)?`<small class="dex">${extra(k)}</small>`:''}</span>${miniShape(k)}${btn(k)}</div>`}
   return`<div class="drows">${out}</div>`}
 function removeCard(pile,key){const pi=state.pendItem&&state.pendItem.key==='tierarzt'?state.pendItem:null,price=pi?pi.price:priced(10);if(pi){pi.sold=true;state.pendItem=null}if(!canPay(price)){Sfx.deny();return}const arr=state[pile],i=arr.indexOf(key);if(i<0)return;arr.splice(i,1);state.money-=price;state.stats.spent+=price;Sfx.till();state.shopSub=null;state.rmArm=null;state.shop.note=`${CARDS[key].name} wurde aus dem Deck entfernt.`;render()}
 const tShopSt=()=>{try{return state&&state.phase==='shop'&&gRun()&&tutStep()||null}catch(e){return null}},tShopLk=()=>{const st=tShopSt();if(!st)return null;if(st.lock)return st.lock;/* 0.9905a: erklärende Schritte (Weiter-Knopf, Häppchen) sperren den Kauf, bis Jasper fertig ist */if((st.btn||st._read)&&!st.leave)return{tab:META.shopT||'run',kind:'-'};return null};
