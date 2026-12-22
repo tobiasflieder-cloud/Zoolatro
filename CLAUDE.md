@@ -100,6 +100,33 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
    - Antippen eines betroffenen Felds bzw. des Streifens zeigt die Wirkung (Text aus `lagen.json`).
    - **Bereich kleiner (Tobi 21.12., Klick-Frage):** heute `lagen.json` `anteil` 0,334 (Drittel des Randes) und `abstand` 3 (bis 3 Felder tief, plus Randreihe). Neu: **Randreihe + 1 Feld dahinter** (`abstand` 1) auf **etwa einem Viertel des Randes** (`anteil` 0,25). Werte nur in `lagen.json`; Texte/Regeln (`docs/regeln.md`) mitziehen.
 
+**Feedback Viv 21.12. – Kampagne Akt I, 2. Runde (nach 0.9914a) – Vorschlag, noch kein Bauauftrag.** Entscheidungen per Klick-Fragen 21.12. sind markiert.
+   *Zoo 1 – Szenen und Führung*
+   1. Startszene: Rahmen um Jasper mit Titel „Flussufer“ weg, Jasper-Kasten etwas größer.
+   2. Satz „Die Sterne, die Sie zusätzlich …“ erst im nächsten Fenster, wo die Sterne-Leiste gezeigt wird.
+   3. Häppchen zum Nasenbären: großes Nasenbär-Bild über dem Textkasten.
+   4. Geführter erster Bau: Zebras **nur** auf den leuchtenden Feldern baubar (andere Felder gesperrt).
+   5. Ende Tag 1: Box „Die Baupunkte für heute …“ kommt vor **und** nach der Auszählung → nur einmal. Nach der Auszählung stattdessen: „Tippen Sie auf ▶ für den nächsten Tag und die Kartenwahl“ – der Knopf zeigt dort heute eine **Zielflagge**, muss ein **Pfeil** sein. Spotlight (Abdunkeln) auch hier und bei der Punkte-Erklärung nach Tag 1 nutzen.
+   6. **Tipps sofort beim Auslösen**, nicht erst am nächsten Tag: Fluss-Kette, Herde, Reinheit, Nasenbär-Bau (kamen bei Viv verspätet nach dem nächsten Tagesende; „Fluss verklumpt“ kommt schon richtig sofort – so soll es überall sein). Prüfen: `kampTipCheck` läuft offenbar nur in bestimmten Phasen.
+   7. **Ausbau erklären:** sobald eine Karte gewählt/auf der Hand ist, deren Tier schon im Zoo steht → Tipp „Sie können das Gehege auch ausbauen“. Zucht/Jungtiere in Akt I weiter aus.
+   8. Tipps streichen: „Sehen Sie das? Ein Gebäude bekommt einen Bonus …“ (`nachbar`) und „Für jede Karte, die Sie heute gebaut haben …“ (`kartenwahl`).
+   9. Hinweis „🪙 Kasse im Minus“ in Zoo 1 nicht zeigen (erst ab Zoo 2).
+   10. **Ende Sommer:** Textbox „Tipps am Rande“: Umziehen, Rückgängig, Neu ziehen.
+   11. **Herbst:** mindestens 2 Gastro-Karten auf der Hand (wie geführte Hand). Nur Gastro mit Tier-Wirkung anbieten (kein Popcorn o. ä. ohne Tier-Bezug) – in Zoo 1 Kartenwahl/Hand filtern.
+   12. **Winter:** mindestens 2 Naturschutz-Karten auf der Hand; Winter-Szene sagt zusätzlich, dass **Besucher und Natur beide wichtig** sind, weil sie multipliziert werden. Fenster „keine Winter-Bedingung“ in Zoo 1 streichen.
+   13. **Besucher-Vielfalt** („Gastrovielfalt“) bekommt keinen Hinweis → Tipp beim ersten Greifen.
+   14. **Frühling, Anfang:** Naturfelder erklären; Grundwert der Karten (B/N-Zahlen unten) erklären und dass Multiplikatoren ihn erhöhen.
+   15. **Kettenreaktion:** aufsteigende Werte nur bei den **3 besten Gehegen des Tages**, alle anderen zählen wie vor 0.9914a.
+   *Zoo 2*
+   16. **Bedrohte Tiere:** Merkmal „bedroht“ in Akt I ausblenden (Symbol + Text), Rote Liste ist dort ohnehin aus (entschieden).
+   17. **Attraktion** taucht in Zoo 2 auf, soll erst in Zoo 3 kommen → `kategorien` auch für Zoo 2 (ohne `attr`).
+   18. **Prägung** kommt unerklärt → 💡 Tipp beim ersten Mal (in Zoo 2).
+   19. **Erster Shop:** Umbau & Futter als **Teaser** sichtbar, gesperrt, mit Jasper-Satz, wann es kommt (entschieden; heute steht nur „kommt in Akt II“ – prüfen, ob Jasper-Ton reicht).
+   20. **Preise** in Zoo 2 senken, sodass nach dem Sommer sicher eine Bewerbermappe bezahlbar ist.
+   21. **Querformat:** erster Spezialist abgeschnitten.
+   *Ziele (entschieden: ≈ 40 % des Bot-Medians statt 55 %)*
+   22. Zoo 1 Winter ≈ 170 000 (heute 230 400; Fluss-Verklumpung macht es knapp); Zoo 2 Frühling ≈ 3 500 (heute 7 000), Sommer ≈ 39 000 (heute 53 400), Herbst/Winter entsprechend; Zoo 3 ebenfalls auf 40 % prüfen.
+
 **Rest Englisch Schritt 1 (aus 0.9908a, noch nicht ausgelagert):** Spielertexte, die noch im Code stehen: Modul 07 `infoHtml`/`renderModal`-Fenster und Vorschau-Texte, Modul 08 Shop/Menü (außer `HINTS`), Modul 11 Bildschirme und die 13 Glossar-Zeilen mit eingesetzten Werten (`r(…,\`…\`)`), Modul 10 nur Tutorial-Menü erledigt. Weg: nach `daten/texte_de.json` (Abschnitte `ui`, `fenster`, `shop`, `menue`), im Code `tx(…)`; `bash tests/textvergleich.sh` muss gleich bleiben.
 
 **Tutorial als Mini-Kampagne (Chat 20.12.)** – Plan [`docs/plan/tutorial-kampagne.md`](docs/plan/tutorial-kampagne.md), **Akt I gebaut** (Gerüst + Zoo 1 in 0.9912a, Zoo 2 Oase + Zoo 3 Regenwald in 0.9913a). Stand 20.12.: **eigener Kampagnen-Modus mit 12 Zoos in 4 Akten**, heutiges Tutorial bleibt vorerst. Gewollt: Jahreszeiten-Aufträge (Kartograph), Sterne mit Freischaltungen, mehrere Jahre je Zoo, Erbe, Konkurrent, Krisen, wechselnde Decks je Zoo, Speichern + Kapitelwahl. Dazu (Klick-Fragen 20.12.): Zoo-Typen mit Sonderregeln, Konkurrent als Punktekurve, Leittier, Bonus-Zoos über Sterne; Lebensraum-Reihenfolge wie im Plan. Nächster Schritt: Akt II (Takin, Prunk als Punktekurve) – erst planen.
