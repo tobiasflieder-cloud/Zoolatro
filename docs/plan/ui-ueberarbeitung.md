@@ -18,3 +18,10 @@ In der Übersicht **fehlt** (muss im neuen Layout einen Platz bekommen):
 - Auf den Karten zusätzlich: Futterplätze/Futter, Seltenheit (Glanz), Prägung, Rote Liste/Einmalig, Merkmale (Raubtier, Beute, Show, Ruhe, Trubel, scheu).
 - Fenster außerhalb des Bretts: Shop, Kartenwahl, Stellenmarkt/Mappe, Sieg-/Sterne-Bildschirm.
 Kleine Korrekturen an der Liste: Jahreszeit = 4 Tage (5 mit „🐢 5 Tage“); Neu ziehen einmal je Jahreszeit gratis, dann 1 Baupunkt.
+
+## Entwürfe (22.12.)
+Design-Fläche „Zoolatro – UI-Entwürfe“: https://claude.ai/artifact/3uHBEWw3ZaD25DNkBhmNUb
+- **A · Kompakt-Leiste:** Status oben, Saison + B×N in einer Karte, Team-Reihe, Brett mit Kontext-Karte (Vorschau + Aktionen) unten aufgelegt, Ressourcen-Zeile, Hand + gelber Tag-Knopf.
+- **B · Daumen-Zone:** schmale Statuszeile, Team und Ebene-2-Knöpfe als runde Leisten links/rechts am Brett, alle Aktionen unten in einem Block (Kontext, Aktionsreihe mit großem Bauen, Ressourcen, Hand, Neu ziehen + Tag beenden).
+- **C · Register unten:** zwei HUD-Karten (Saisonring, Baupunkte/Geld), Team-Reihe, Kontext als Sprechblase am Gehege, Ebene 2 als Registerleiste ganz unten (Zoo, Profil, Ziele, Umbau, Stapel, Menü).
+- **A quer:** links Status/Team/Kontext-Feld, Mitte Brett + Hand, rechts Aktionsspalte + Tag beenden.
