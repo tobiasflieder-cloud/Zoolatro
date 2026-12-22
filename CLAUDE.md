@@ -100,7 +100,7 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
 
 **UI-Überarbeitung (Chat 22.12.):** Funktionsübersicht mit drei Ebenen in [`docs/plan/ui-ueberarbeitung.md`](docs/plan/ui-ueberarbeitung.md), Entwürfe auf der Design-Fläche (Link im Plan). Hochformat noch offen.
 
-**Querformat neu nach Entwurf E (Tobi 22.12.) – Vorschlag, noch kein Bauauftrag.** Vorlage: Artboard „E · Querformat (Tobis Vorschlag)“ auf der Design-Fläche. Heute: `body.land`/`land3` (`applyView`/`railRender`, Modul 07), Zoo-Übersicht in `#rail`, Team wandert in die Leiste.
+**Querformat neu nach Entwurf E (Tobi 22.12.) – beauftragt (0.9916a, [Auftrag](docs/auftraege/0.9916a-querformat-neu.md)).** Vorlage: Artboard „E · Querformat (Tobis Vorschlag)“ auf der Design-Fläche. Heute: `body.land`/`land3` (`applyView`/`railRender`, Modul 07), Zoo-Übersicht in `#rail`, Team wandert in die Leiste.
    - **Aufteilung:** links schmale Leiste (☰ Menü, Profil `#btnProf`, Zoo-Infos, Aufgaben 🎯 mit rotem ❗, wenn etwas Neues da ist, z. B. Sommerwunsch); **zwei Drittel Brett**; **rechtes Drittel Baubereich**.
    - **Offene Aufgaben** (Wunsch, Meilenstein, Auflage, Weltreise-Ziel, Kampagnen-Auftrag) als kleine Text-Zeilen oben links auf dem Brett, antippbar (öffnen das passende Fenster); ❗ verschwindet nach dem Ansehen.
    - **Fußleiste unter dem Brett:** Jahreszeit + Tag (Striche), Saisonbalken mit Punkten/Ziel und Besucher × Natur, 5 Spezialisten-Plätze mit ihrem aktuellen Wert, **Geldbeutel** 👛 mit Kasse; am Tagesende fliegt das Einkommen animiert hinein (+) bzw. heraus (−, Zinsen/Heizkosten). Lupe oben rechts am Brett.
