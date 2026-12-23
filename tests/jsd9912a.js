@@ -25,7 +25,7 @@ const clk=s=>`(()=>{const e=document.querySelector(${JSON.stringify(s)});if(!e)r
  T(ev(`TUTNOW&&!luckOn()&&!wishOn()&&(state.events||[]).length===0&&state.zl.insp==='frei'&&!state.rule`),'Regeln vereinfacht (TUTNOW), keine Ereignisse/Wünsche/Winter-Bedingung/Auflage');
  T(ev(`!state.zl.crown&&!(state.zl.gold||[]).length`),'Zoo 1 ohne Gold-/Kronenfeld');
  const tset=J(`[...new Set([...TERR.values()])].sort()`);T(tset.every(t=>['savanne','wasser','block'].includes(t)),'Naturfelder nur Savanne/Wasser: '+tset.join(','));
- T(/Jasper/.test(d.getElementById('modalRoot').textContent)&&/nur <b>Gehege<\/b>/.test(ev(`KAMP_DATEN.zoos.flussufer.szenen.start.join(' ')`)),'Start-Szene mit Jasper');
+ T(/Jasper/.test(d.getElementById('modalRoot').textContent)&&/nur <b>Gehege<\/b>/.test(ev(`KAMP_DATEN.zoos.flussufer.szenen.start.map(x=>typeof x==='string'?x:x.t).join(' ')`)),'Start-Szene mit Jasper');
  for(let i=0;i<8&&ev(`state.kamp.q.length`);i++){ev(clk('[data-kq="1"]'));await wait(5)}
  T(ev(`state.kamp.q.length`)===0,'Start-Szene durchgeklickt');
  T(!!d.querySelector('#evs .kstb'),'Sterne-Leiste oben');
@@ -35,11 +35,11 @@ const clk=s=>`(()=>{const e=document.querySelector(${JSON.stringify(s)});if(!e)r
  T(J(`[...TERR].sort().join(';')+'#'+BOARD.length`)===terr1,'Gelände bei zwei Starts gleich');
  // geführter erster Bau
  for(let i=0;i<8&&ev(`state.kamp.q.length`);i++){ev(clk('[data-kq="1"]'));await wait(5)}
- T(ev(`state.kamp.g`)===0&&/Tippen Sie unten auf die Karte/.test(d.getElementById('coach').textContent)&&!!d.querySelector('#hand .card.tutgo'),'Führung: Karte antippen, Zebras leuchten');
- ev(`state.selected=state.hand.indexOf('zebras');render()`);await wait(5);
- T(/leuchtenden Felder/.test(d.getElementById('coach').textContent)&&d.querySelectorAll('#board polygon.tgo').length===2,'Führung: 2 leuchtende Felder');
+ T(ev(`state.kamp.g`)===0&&/neuen Mitbewohner/.test(d.getElementById('coach').textContent)&&!!d.querySelector('#hand .card.tutgo'),'Führung: Karte antippen, Nasenbär leuchtet (0.9917a)');
+ ev(`state.selected=state.hand.indexOf('nasenbaer');render()`);await wait(5);
+ T(/leuchtenden Felder/.test(d.getElementById('coach').textContent)&&d.querySelectorAll('#board polygon.tgo').length===1,'Führung: 1 leuchtendes Feld (Nasenbär)');
  const at=J(`kampAt()`);
- ev(`(()=>{const at=kampAt();for(let rot=0;rot<6;rot++)for(const[q,r]of BOARD){const c=placeCells('zebras',rot,q,r);if(c&&c.map(x=>hk(...x)).sort().join('|')===at.slice().sort().join('|')){state.rot=rot;state.preview={q,r};return}}})();render()`);await wait(5);
+ ev(`(()=>{const at=kampAt();for(let rot=0;rot<6;rot++)for(const[q,r]of BOARD){const c=placeCells('nasenbaer',rot,q,r);if(c&&c.map(x=>hk(...x)).sort().join('|')===at.slice().sort().join('|')){state.rot=rot;state.preview={q,r};return}}})();render()`);await wait(5);
  T(/Bauen/.test(d.getElementById('coach').textContent)&&d.getElementById('btnBuild').classList.contains('tutgo'),'Führung: 🔨 Bauen leuchtet');
  ev(clk('#btnBuild'));await wait(10);
  T(ev(`state.buildings.length`)===1&&ev(`state.kamp.bp`)===1&&/Baupunkte/.test(d.getElementById('coach').textContent),'erster Bau fertig: Häppchen zu Baupunkten');ev(clk('#coach [data-kbpok]'));await wait(5);
@@ -56,7 +56,7 @@ const clk=s=>`(()=>{const e=document.querySelector(${JSON.stringify(s)});if(!e)r
  ev2(`document.querySelector('[data-kweiter]').dispatchEvent(new MouseEvent('click',{bubbles:true}))`);await wait(30);
  T(ev2(`!!state&&state.season===1&&state.buildings.length===1&&state.kamp&&state.kamp.id==='flussufer'&&TUTNOW`),'Zoo geht an derselben Stelle weiter');
  // 💡-Tipp: nach dem Ereignis und nur einmal
- ev(`state.kamp.tip=null;state.kamp.tipTag=null;META.kamp.tips={};for(const id of Object.keys(TIPP_WIRKUNG))if(id!=='nasenbaer')META.kamp.tips[id]=1;state.phase='play';render()`);
+ ev(`state.kamp.tip=null;state.kamp.tipTag=null;META.kamp.tips={};for(const id of Object.keys(TIPP_WIRKUNG))if(id!=='nasenbaer')META.kamp.tips[id]=1;state.buildings=state.buildings.filter(b=>baseK(b.key)!=='nasenbaer');state.phase='play';render()`);/* 0.9917a: erster Bau ist der Nasenbär */
  T(ev(`state.kamp.tip`)==null,'Tipp Nasenbär noch nicht (nicht gebaut)');
  ev(`const fc=BOARD.find(([q,r])=>fits(state.buildings,[[q,r]],'nasenbaer'));state.buildings.push({id:900,key:'nasenbaer',cells:[fc],lvl:1});render()`);
  T(ev(`state.kamp.tip`)==='nasenbaer'&&/Nasenbär hat ein Zuhause/.test(d.getElementById('coach').textContent),'💡 Tipp erscheint nach dem ersten Nasenbär-Bau');

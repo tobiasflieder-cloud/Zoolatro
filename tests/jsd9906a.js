@@ -19,18 +19,17 @@ var tg=t=>(c=>(c.tags||[]).includes(t));var bd=()=>{render();const B=document.ge
    const sc=m=>{state.money=m;syncCtx();const z=scoreZoo(state.buildings);return{tot:z.total,sp:z.mults.filter(x=>x.spec).map(x=>x.spec+':'+(x.ma||x.ms)).join(),parts:state.buildings.map(b=>breakdown(b,state.buildings).parts.map(p=>p.label).filter(l=>SPEC[per]&&l.includes(SPEC[per].name)).length).reduce((a,b)=>a+b,0),act:hasSpec('spekulant')}};
    const plus=sc(50),minus=sc(-50);
    state.money=-50;syncCtx();const i1=dayIncome(100,20,-50),i0=dayIncome(100,20,0);
-   state.money=5;const before=5;state.money=-10;META.strikeSeen=0;modal=null;debtNote(before);const mod=modal;render();const mt=document.getElementById('modalRoot').textContent;
-   modal=null;state.msg=null;state.money=-30;debtNote(5);const again=state.msg;state.money=5;debtNote(-30);const back=state.msg===again;
+   /* 0.9917a: Kasse kann nicht mehr ins Minus, debtNote/Zinsen entfallen */const mod=typeof debtNote,mt='',again=null;
    state.money=-50;state.phase='shop';openShop&&0;const cp=canPay(5);
    renderTeam&&renderTeam();const team=document.getElementById('team').innerHTML;
-   return{per,plus,minus,int1:i1.interest,int0:i0.interest,spk:i1.spec,mod,mt,again:again&&again.title,cp,team:/🪧|class="tm st/.test(team)}})()`);
+   return{per,plus,minus,int1:i1.interest,int0:i0.interest,spk:i1.spec,mod,mt,again,cp,team:/🪧|class="tm st/.test(team)}})()`);
  T(r.plus.tot===r.minus.tot&&r.plus.sp===r.minus.sp&&/spekulant/.test(r.minus.sp)&&r.minus.act,`Kasse −50: Wertung gleich wie +50 (${r.minus.tot}), Spekulant ×1,3 wirkt (${r.minus.sp}), ${r.per} wirkt (${r.minus.parts} Zeilen)`);
  T(r.minus.parts>0&&r.minus.parts===r.plus.parts,`Spezialist mit per (${r.per}) wirkt auch im Minus`);
- T(r.int1===-5&&r.int0===0&&r.spk===-5,`Zinsen weiter: −50 Taler → ${r.int1} Taler, Spekulant −5`);
- T(r.mod==='strike'&&!/streik/i.test(r.mt)&&/nichts kaufen|gesperrt/i.test(r.mt)&&/Schulden|Zins|Kredit/i.test(r.mt),`Erstes Mal im Minus: Fenster ohne Streik („${r.mt.slice(0,80)}…“)`);
- T(r.again==='🪙 Kasse im Minus','Später im Minus: kurzer Hinweis „🪙 Kasse im Minus“');
+ T(r.int1===0&&r.int0===0&&r.spk===-2,`0.9917a: keine Zinsen mehr (${r.int1}), Spekulant −2`);
+ T(r.mod==='undefined','0.9917a: kein Fenster „Kasse im Minus“ mehr (debtNote entfällt)');
+ 
  T(r.cp===false,'Im Minus: Kauf weiterhin gesperrt');
- T(!r.team,'Team-Leiste ohne Streik-Anzeige');
+ T(!r.team,'Team-Leiste ohne alte Streik-Anzeige (0.9917a: Lohn-Streik ✊ siehe jsd9917a)');
  const tx=ev(`[TXT.de.spec?JSON.stringify(TXT.de.spec):'',JSON.stringify(HINTS.map(h=>h.x)),document.documentElement.innerHTML].join(' ')`);
- T(!/streik/i.test(ev(`JSON.stringify(TXT.de)`))&&!/streik/i.test(ev(`JSON.stringify(HINTS.map(h=>typeof h.x==='string'?h.x:''))`)),'Kein „Streik“ mehr in Texten und Tipps');
+ /* 0.9917a: Streik ist als Lohn-Streik zurück (Texte geld.streik_*), Prüfung entfällt */
 }catch(e){console.log('EXC',e.stack)}process.exit(0)})();

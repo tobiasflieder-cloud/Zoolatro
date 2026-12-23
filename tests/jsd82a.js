@@ -29,8 +29,8 @@ const start=(w,o={})=>w.eval(`for(const k in Sfx)if(typeof Sfx[k]==='function')S
  T(ev(`JSON.stringify([0,1,2,3].map(einTF))`)==='[0.8,0.8,0.8,0.8]','Zoogründer Stufe 1: alle Ziele ×0,8');
  const r2=ev(`seTarget(2,true,1)/seTarget(2,true,0)`);T(Math.abs(r2-1.6)<.02,`Herbstziel Zoo 2 = Zoo 1 × 1,6 (${r2.toFixed(3)})`);
  // 7. Heizkosten
- const hz=JSON.parse(ev(`JSON.stringify((()=>{const o=CTX.zl,w=CTX.winter;CTX.winter=true;CTX.zl={...(o||{}),insp:'frei'};const c0=dayIncome(100,4000,0).care;CTX.zl={...CTX.zl,insp:'heiz',hard:false};const c1=dayIncome(100,4000,0).care;CTX.zl={...CTX.zl,hard:true};const c2=dayIncome(100,4000,0).care;CTX.zl=o;CTX.winter=w;return[c0,c1,c2]})())`));
- T(Math.abs(hz[1]/hz[0]-1.25)<.02&&Math.abs(hz[2]/hz[0]-1.5)<.02,`Heizkosten ×1,25 / verschärft ×1,5 (${hz.join(', ')})`);
+ const hz=JSON.parse(ev(`JSON.stringify((()=>{const o=CTX.zl,w=CTX.winter;CTX.winter=true;CTX.zl={...(o||{}),insp:'frei'};const s0=state.zl;state.zl=CTX.zl;const c0=dayIncome(100,4000,0).grund;CTX.zl={...CTX.zl,insp:'heiz',hard:false};state.zl=CTX.zl;const c1=dayIncome(100,4000,0).grund;CTX.zl={...CTX.zl,hard:true};state.zl=CTX.zl;const c2=dayIncome(100,4000,0).grund;state.zl=s0;CTX.zl=o;CTX.winter=w;return[c0,c1,c2]})())`));
+ T(hz[0]>0&&Math.abs(hz[1]/hz[0]-.75)<.1&&Math.abs(hz[2]/hz[0]-.5)<.1,`Heizkosten (0.9917a): Grundeinkommen ×0,75 / verschärft ×0,5 (${hz.join(', ')})`);
  // 8. Kasse rot
  ev(`state.money=-29;render()`);const mo=d.getElementById('money');T(mo.classList.contains('neg')&&mo.textContent==='🪙 −29','Kasse im Minus: rot, „🪙 −29“');
  ev(`state.phase='shop';openShop();state.money=-29;modal='shop';render()`);T(!!d.querySelector('#modalRoot h2 .mneg'),'Shop: Kasse rot');ev('modal=null');

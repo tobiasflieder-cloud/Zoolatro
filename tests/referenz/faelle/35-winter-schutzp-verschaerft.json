@@ -1710,9 +1710,9 @@
  ]
 },
 "erwartet":{
- "A": 413,
+ "A": 482,
  "S": 331,
- "total": 136703,
+ "total": 159542,
  "mults": [
   {
    "label": "Gestresste Tiere: 1",
@@ -1723,7 +1723,7 @@
   {
    "label": "Investorin",
    "id": null,
-   "ma": 1.2,
+   "ma": 1.4,
    "ms": null
   },
   {

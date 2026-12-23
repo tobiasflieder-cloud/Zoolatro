@@ -23,7 +23,7 @@ const help=`window.PID=500;window.adj=(cs,b)=>cs.some(([q,r])=>DIRS.some(([a,c])
  const deck=J(`[...state.hand,...state.deck,...state.discard]`);
  T(ev(`[...state.hand,...state.deck,...state.discard].every(k=>CARDS[k].cat==='gehege')`)&&deck.length===15,'Startdeck nur Gehege ('+deck.length+')');
  T(ev(`[...state.hand,...state.deck,...state.discard].filter(k=>CARDS[k].hab==='savanne').length`)>=7,'mindestens 7 Savannen-Gehege (Große Herde)');
- T(/Gastro und Naturschutz lernen Sie später kennen/.test(ev(`KAMP_DATEN.zoos.flussufer.szenen.start.join(' ')`))&&!/Bis zum Winter soll/.test(ev(`KAMP_DATEN.zoos.flussufer.szenen.start.join(' ')`)),'Startszene: nur Gehege');
+ T(/Gastro und Naturschutz lernen Sie später kennen/.test(ev(`KAMP_DATEN.zoos.flussufer.szenen.start.map(x=>typeof x==='string'?x:x.t).join(' ')`))&&!/Bis zum Winter soll/.test(ev(`KAMP_DATEN.zoos.flussufer.szenen.start.map(x=>typeof x==='string'?x:x.t).join(' ')`)),'Startszene: nur Gehege');
  for(let i=0;i<8&&ev(`state.kamp.q.length`);i++){ev(clk('[data-kq="1"]'));await wait(4)}
  // Kartenwahl je Jahreszeit
  const cats=s=>J(`(()=>{state.season=${s};syncCtx();return[...new Set(Object.keys(CARDS).filter(k=>weightOf(k)>0).map(k=>CARDS[k].cat))].sort()})()`);

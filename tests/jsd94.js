@@ -27,7 +27,7 @@ const L=(...a)=>console.log(...a);const w=dom.window,d=w.document;setTimeout(()=
  ev(`render()`);T(d.querySelectorAll('#board .znorth').length>0,'Nordhälfte ist auf dem Feld markiert');
  // Karten und Gastro-Taler
  T(ev(`CARDS.otter.a===5&&CARDS.otter.s===4&&CARDS.bueffel.a===7&&CARDS.schwan.s===2&&!CARDS.flamingos.bonus`),'Kartenwerte und „nur Merkmal“ aus der Tabelle');
- T(ev(`(()=>{const bs=[{id:1,key:'cafe',cells:[[0,0]],lvl:1},{id:2,key:'gruen',cells:[[1,0]],lvl:1},{id:3,key:'infozentrum',cells:[[0,1]],lvl:1}];state.buildings=bs;return talOf(bs)===2&&dayIncome(0,0,0).gas===2})()`),'Zoo-Café: 1 Taler je Naturschutz daneben, im Tagesertrag');
+ T(ev(`(()=>{const bs=[{id:1,key:'cafe',cells:[[0,0]],lvl:1},{id:2,key:'gruen',cells:[[1,0]],lvl:1},{id:3,key:'infozentrum',cells:[[0,1]],lvl:1}];state.buildings=bs;return talOf(bs)===2&&dayIncome(0,0,0).gas===3})()`),'Zoo-Café: 1 Taler je Naturschutz daneben, im Tagesertrag (0.9917a: +1 je Gastro, Deckel 3)');
  T(ev(`(()=>{const g0=state.zl.gold;state.zl.gold=[];const bs=[{id:1,key:'baumschule',cells:[[0,0]],lvl:1},{id:2,key:'affen',cells:[[1,0]],lvl:1}];syncCtx();const ok=evalB(bs[0],bs,mkIndex(bs)).s===CARDS.baumschule.s+2;state.zl.gold=g0;syncCtx();return ok})()`),'Baumschule +2 N je Dschungel-Gehege (ohne Goldfeld, sonst zufällig ×2)');
  // Tribüne
 
@@ -40,8 +40,8 @@ const L=(...a)=>console.log(...a);const w=dom.window,d=w.document;setTimeout(()=
  // Abreißen: Karte nicht zurück ins Deck
  ev(`state.buildings=[{id:5,key:'zebras',cells:[[0,0]],lvl:1}];state.phase='play';state.bp=3`);const dl=ev('state.deck.length');ev('demolish(5)');T(ev('state.buildings.length')===0&&ev('state.deck.length')===dl,'Abreißen: Karte für diesen Zoo weg (nicht ins Deck)');
  // Umbauten
- ev(`state.spec=[];syncCtx();state.phase='review';state.money=200;openShop()`);T(ev(`fixedItems().some(i=>i.kind==='umbau'&&i.price===25)`),'Shop: Umbau-Kiste für 25 Taler');
- ev(`buy(fixedItems().find(i=>i.kind==='umbau'))`);T(ev(`state.umbOpts.length`)===3&&ev(`state.money`)===175,'Kiste: 3 Umbauten zur Auswahl');
+ ev(`state.spec=[];syncCtx();state.phase='review';state.money=200;openShop()`);T(ev(`fixedItems().some(i=>i.kind==='umbau'&&i.price===12)`),'Shop: Umbau-Kiste für 12 Taler (0.9917a)');
+ ev(`buy(fixedItems().find(i=>i.kind==='umbau'))`);T(ev(`state.umbOpts.length`)===3&&ev(`state.money`)===188,'Kiste: 3 Umbauten zur Auswahl');
  ev(`modal='shop';render()`);d.querySelector('[data-umbtake]').click();T(ev('umbInv().length')===1,'Umbau genommen (Ablage 1/3)');
  ev(`runOf().umb=['x2','fels','abbau']`);ev(`state.umbOpts=['luck','krone','erw'];state.shopSub='umbau';render()`);d.querySelector('[data-umbtake]').click();
  T(ev('!!state.umbRep')&&/fliegt raus/.test(d.getElementById('modalRoot').textContent),'Volle Ablage: Ersetzen-Auswahl');d.querySelector('[data-umbrep="0"]').click();T(ev(`umbInv()[0]`)==='luck','Ersetzt');
@@ -53,7 +53,7 @@ const L=(...a)=>console.log(...a);const w=dom.window,d=w.document;setTimeout(()=
  ev(`state.buildings=[{id:9,key:'zebras',cells:[freeCells()[0].split(',').map(Number)],lvl:1}];const dl=state.deck.length;window._dl=dl;umbUse(0);const[q,r]=state.buildings[0].cells[0];umbClick(q,r);umbApply()`);T(ev('state.buildings.length')===0&&ev('state.deck.length')===ev('_dl')+1,'Abbau: Karte zurück ins Deck');
  ev(`runOf().umb=['habw'];state.buildings=[{id:9,key:'zebras',cells:[freeCells()[0].split(',').map(Number)],lvl:1}];umbUse(0);const[q,r]=state.buildings[0].cells[0];umbClick(q,r)`);ev(`render()`);
  const hb=d.querySelector('[data-umbhab]');if(hb){hb.click();const ok=d.querySelector('[data-umbok]');if(ok)ok.click()}T(ev('state.buildings[0].hab')&&ev('K(state.buildings[0]).hab')===ev('state.buildings[0].hab'),'Lebensraum ändern: Gehege zählt als '+ev('state.buildings[0].hab'));
- ev(`runOf().umb=['woist'];state.buildings=[{id:9,key:'popcorn',cells:[freeCells()[0].split(',').map(Number)],lvl:1}];window._m=state.money;umbUse(0)`);T(ev('state.buildings.length')===0&&ev('state.money')===ev('_m')+40&&ev('state.bpWish')>=2,'Wo ist es hin?: Gebäude weg, +40 Taler, +2 BP');
+ ev(`runOf().umb=['woist'];state.buildings=[{id:9,key:'popcorn',cells:[freeCells()[0].split(',').map(Number)],lvl:1}];window._m=state.money;umbUse(0)`);T(ev('state.buildings.length')===0&&ev('state.money')===ev('_m')+16&&ev('state.bpWish')>=2,'Wo ist es hin?: Gebäude weg, +16 Taler, +2 BP (0.9917a)');
  ev(`runOf().umb=['woist'];state.buildings=[];umbUse(0)`);T(ev('state.umbAsk')===0,'Kein Platz für den Effekt: Rückfrage');ev(`umbUse(0,true)`);T(ev('umbInv().length')===0,'Nach Bestätigung verpufft');
  ev(`runOf().umb=['baum'];umbUse(0)`);T(ev(`costOf('nilpferde')`)===0&&ev('umbBm()'),'Baumeister: heute alles 0 BP');
  ev(`state.bmDay=null;runOf().umb=['umzug'];umbUse(0)`);T(ev('moveCost()')===0&&ev('umbUz()'),'Umzugstag: Umziehen gratis');

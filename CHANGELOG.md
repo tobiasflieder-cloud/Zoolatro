@@ -5,6 +5,23 @@ Neueste Version oben. Nach 0.96 hat die Zählung neu begonnen: Auf 0.96 folgt 0.
 
 ---
 
+## 0.9917a · 23.12.2026 · Neues Geld, Spielkarte am Desktop, Kampagne geschliffen
+
+- Neues Geld: Jeden Tag gibt es ein festes Grundeinkommen von 6 Talern (statt Eintritt nach Besuchern). Die Kasse kann nicht mehr ins Minus – ausgeben geht nur, was da ist, Zinsen gibt es keine mehr.
+- Gastro bringt jeden Abend Taler: 1 je Gastro-Gebäude plus ihre eigenen Boni, zusammen höchstens 3 am Tag. Naturschutz-Gebäude kosten beim Bau 1 Taler, aber keine Pflege mehr; ohne Taler lassen sie sich nicht bauen.
+- Spezialisten bekommen Lohn: 1 Taler am Abend (Stars 2, der Kassenwart arbeitet umsonst). Reicht das Geld nicht, streikt zuletzt Eingestellte am nächsten Tag (✊). Mit „Nachzahlen“ am Team-Platz arbeitet sie sofort wieder. Der Lohn steht auf den Bewerbungen und im Shop.
+- Am Geldbeutel steht „Heute Abend: +Einnahmen · −Löhne“, die Vorschau warnt, wenn ein Bau dazu führt, dass die Löhne nicht reichen.
+- Bewerbermappe 25, Profi-Mappe 45 Taler fest; Früh geschafft bringt 4 Taler je übrigem Tag. Lotterie, Spendenbox, Snacks, Bank, Fossil, Winter-Heizkosten (jetzt weniger Grundeinkommen), Preise im Shop und die Taler-Ziele der Freischaltungen sind an das neue Niveau angepasst.
+- Tierwünsche: Ab dem Sommer wünscht sich manchmal ein Gehege etwas (ein Lebensraum, eine bestimmte Karte, ein Partner, Naturschutz daneben oder Ruhe) – höchstens einmal je Jahreszeit. Erfüllt gibt es sofort 3–6 Taler.
+- Aufgaben: ❗ kommt nur noch bei einer wirklich neuen oder erfüllten Aufgabe; ohne Aufgabe ist 🎯 ausgegraut. Die Sterne der Kampagne stehen als Zeilen in der Aufgaben-Liste.
+- Desktop (großer Bildschirm quer): neue Anordnung – links die Leiste, daneben der Baubereich, rechts das Brett mit einer Kopfzeile (Spezialisten, Geldbeutel, Punkte, darüber Jahreszeit und Tag). Am Handy bleibt alles wie bisher.
+- Desktop: Die Vorschau ist eine Spielkarte. Links das Gebäude mit Form, Merkmalen, Futterplätzen und den Endwerten „Besucher 3 → 18“, darunter die Bonus-Familien Lebensraum, Nachbarn, Gelände, Team und Verhalten. Rechts steht, was das Gebäude im ganzen Zoo bewirkt (Besucher und Natur getrennt, mit Balken), und was sich verändert. Antippen dreht die Karte und zeigt den Rechenweg.
+- Über eine Handkarte fahren zeigt jetzt dasselbe wie das Antippen.
+- Kampagne: Bewerber passen zum Zoo und zur Jahreszeit (in der Oase erst Pfleger, dann Gastro & Natur, dann Kenner), Jasper erklärt jede neue Art. Löhne gibt es ab Zoo 2.
+- Kampagne: Die Regenwaldstation hat jetzt auch 💧 Wasser (Seekuh, Schildkröten, Kaimane), Ziele neu gemessen. Scheitert ein Zoo, sagt Jasper etwas zum Glück.
+- Kampagne: Jasper spricht in einer großen Sprechblase ohne Schiebebalken. Zoo 1 beginnt mit dem Brett im Blick, Hand, Naturfelder, Jahreszeit und Sterne werden nacheinander hervorgehoben, der Nasenbär fliegt auf die Hand und ist der erste Bau.
+- Kampagne: Im ☰-Menü oben „Zurück zum Hauptmenü“ und „Zur Kampagnen-Übersicht“ (der Stand bleibt gespeichert), auf der Übersicht und dem Sterne-Bildschirm „◂ Hauptmenü“. In der Oase gibt es ab dem Herbst Tierwünsche.
+
 ## 0.9916a · 22.12.2026 · Querformat neu
 
 - Querformat neu aufgeteilt (nach Entwurf E): links eine schmale Leiste mit ☰ Menü, Profil, Zoo-Infos 🗺️ und Aufgaben 🎯, in der Mitte groß das Brett (zwei Drittel), rechts der Baubereich.

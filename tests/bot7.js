@@ -18,11 +18,11 @@ function botDay(){for(let guard=0;guard<8;guard++){const base=scoreZoo(state.bui
     {const c0=costOf(pick.key);state.bp-=c0;if(!c0)state.free1=(state.free1||0)+1}state.hand.splice(pick.hi,1);state.builtToday++;BOT.cur.built++}}
 function botScore(){if(typeof rollLuck==='function')try{rollLuck()}catch(e){}const bs=state.buildings,r=scoreZoo(bs),byId=Object.fromEntries(bs.map(b=>[b.id,b]));
   for(const st of r.steps){const b=byId[st.id],e=state.stats.cards[b.key]=state.stats.cards[b.key]||{a:0,s:0};e.a+=st.a;e.s+=st.s;const d=BOT.cur.cd[b.key]=BOT.cur.cd[b.key]||0;BOT.cur.cd[b.key]=d+1}
-  const inc=dayIncome(r.A,r.S,state.money);state.money+=inc.total;state.lastIncome=inc;{const L=state._L=state._L||{e:0,c:0,i:0,sp:0};L.e+=inc.entry;L.c+=inc.care;L.i+=inc.interest;L.sp+=inc.spec}
+  const inc=dayIncome(r.A,r.S,state.money);state.money+=inc.total;if(typeof payWages==='function'){const wg=payWages();inc.lohn=wg.paid}state.lastIncome=inc;/* 0.9917a: Löhne nach den Einnahmen */{const L=state._L=state._L||{e:0,c:0,i:0,sp:0};L.e+=inc.entry;L.c+=inc.care;L.i+=inc.interest;L.sp+=inc.spec}
   {const L=state.ledger=state.ledger||{entry:0,care:0,interest:0,early:0};L.entry+=inc.entry;L.care+=inc.care;L.interest+=inc.interest;L.spec=(L.spec||0)+(inc.spec||0)}
   {const t=state.stats;t.days++;if(inc.total>0)t.earned+=inc.total;if(!t.best||r.total>t.best.pts)t.best={pts:r.total,season:state.season,day:state.day,zoo:state.zoo}}
   state.prevY=state.yday;state.yday={A:r.A,S:r.S,total:r.total};state.seasonScore+=r.total;state.totalScore+=r.total;state.lastDay=r.total;state.dayPts[state.day]=r.total;state.phase='review';return r}
-function botShop(){const m=state.market;
+function botShop(){const m=state.market;(BOT.cur.mo=BOT.cur.mo||[]).push([state.season,state.money,(state.spec||[]).length]);/* 0.9917a: Geld vor dem Shop */
   if(m&&!BOT.noHire&&(state.spec||[]).length<MAXSPEC){const c=m.items.map(id=>({id,pr:(typeof specPrice==='function'?specPrice(id):priced(SPECPRICE[SPEC[id].tier])),t:SPEC[id].tier})).filter(x=>canPay(x.pr)).sort((a,b)=>b.t-a.t)[0];if(c&&hireSpec(c.id)){state.money-=c.pr;state.stats.spent+=c.pr;m.bought=true;BOT.cur.specs.push(c.id)}}
   {const mp=typeof fixedItems==='function'?fixedItems().find(i=>i.kind==='mappe'):null;if(mp&&!BOT.noHire&&canPay(mp.price)&&(state.spec||[]).length<maxSpec()){buy(mp);const o=(state.mappe&&state.mappe.opts)||[],c=o.slice().sort((a,b)=>SPEC[b].tier-SPEC[a].tier)[0];if(c&&hireSpec(c))BOT.cur.specs.push(c);state.shopSub=null;state.mappe=null}}
   for(const kind of['prog','card','ad'])for(const it of state.shop.items)if(it.kind===kind&&!it.sold&&canPay(it.price)&&!(kind==='prog'&&state.progs.length>=MAXPROGS)){buy(it);if(it.sold&&kind==='prog')BOT.cur.progs.push(it.key)}

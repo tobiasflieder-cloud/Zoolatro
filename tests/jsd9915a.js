@@ -28,11 +28,11 @@ const help=`window.PID=500;window.adj=(cs,b)=>cs.some(([q,r])=>DIRS.some(([a,c])
  T(kb,'Nasenbär-Bild über dem Kasten');
  for(let i=0;i<8&&ev(`state.kamp.q.length`);i++){ev(clk('[data-kq="1"]'));await wait(4)}
  // geführter Bau: nur leuchtende Felder
- const g=J(`(()=>{const at=kampFixAt('zebras');if(!at)return null;const S=new Set(at.map(c=>hk(...c)));const o=BOARD.find(c=>!S.has(hk(...c))&&!TERR.get(hk(...c)));state.hand=['zebras'];state.selected=0;state.moving=null;state.phase='play';state.rot=0;state.preview=previewAt({q:o[0],r:o[1]});const r=hypo()||{};state.selected=null;state.preview=null;return{n:at.length,ok:r.ok,why:r.why||''}})()`);
- T(!!g&&g.ok===false&&/leuchtenden/.test(g.why),'Geführter Zebra-Bau: andere Felder gesperrt ('+JSON.stringify(g)+')');
+ const g=J(`(()=>{const at=kampFixAt('nasenbaer');if(!at)return null;const S=new Set(at.map(c=>typeof c==='string'?c:hk(...c)));const o=BOARD.find(c=>!S.has(hk(...c))&&!TERR.get(hk(...c)));state.hand=['nasenbaer'];state.selected=0;state.moving=null;state.phase='play';state.rot=0;state.preview=previewAt({q:o[0],r:o[1]});const r=hypo()||{};state.selected=null;state.preview=null;return{n:at.length,ok:r.ok,why:r.why||''}})()`);
+ T(!!g&&g.ok===false&&/leuchtenden/.test(g.why),'Geführter Nasenbär-Bau: andere Felder gesperrt ('+JSON.stringify(g)+')');
  // Kasse im Minus in Zoo 1 aus
- ev(`state.kamp.g=2;state.kamp.q=[];modal=null;state.msg=null;META.strikeSeen=1;state.money=-3;debtNote(2)`);
- T(!ev(`state.msg`)&&ev(`modal`)!=='strike','Zoo 1: kein Hinweis „Kasse im Minus“');
+ ev(`state.kamp.g=2;state.kamp.q=[];modal=null;state.msg=null`);
+ T(ev(`typeof debtNote==='undefined'`),'0.9917a: kein Hinweis „Kasse im Minus“ mehr');
  // Tipps sofort beim Zeichnen (ohne Fenster): Herde
  ev(`state.phase='play';state.kamp.tip=null;META.kamp.tips={};for(const id of Object.keys(TIPP_WIRKUNG))if(id!=='herde')META.kamp.tips[id]=1;state.buildings=[];state.season=0;state.day=0;let p=P('warzenschweine');for(let i=0;i<2;i++)p=P('warzenschweine',cs=>adj(cs,p));modal=null;render()`);
  T(ev(`state.kamp.tip`)==='herde'&&/Herde|herde/.test(d.getElementById('coach').textContent),'💡 Herden-Tipp sofort beim Zeichnen (ohne Tagesende)');
@@ -66,15 +66,14 @@ const help=`window.PID=500;window.adj=(cs,b)=>cs.some(([q,r])=>DIRS.some(([a,c])
  T(ev(`(()=>{for(let s=0;s<4;s++){state.season=s;syncCtx();if(Object.keys(CARDS).some(k=>weightOf(k)>0&&CARDS[k].cat==='attr'))return false}return true})()`),'Zoo 2: keine Attraktionen in Kartenwahl');
  ev(`state.season=0;syncCtx();state.hand=['pandas'];render()`);
  T(!ev(`!!document.querySelector('#hand .rl,#hand [class*="rote"]')`)&&!/Rote Liste|bedroht/.test(d.getElementById('hand').innerHTML),'Zoo 2: kein bedroht-Symbol auf der Hand');
- ev(`META.strikeSeen=1;state.msg=null;state.money=-3;debtNote(2)`);T(!!ev(`state.msg`),'Zoo 2: Hinweis „Kasse im Minus“ wieder da');
- T(ev(`kampPreisF()`)<1&&ev(`(()=>{const a=mappePrice();return a})()`)>0,'Zoo 2: Preise gesenkt (Faktor '+ev(`kampPreisF()`)+', Mappe '+ev(`mappePrice()`)+')');
+ 
+ T(ev(`typeof kampPreisF==='undefined'&&mappePrice()===GELD.mappe`),'0.9917a: Zoo 2 ohne eigene Preise, Mappe fest '+ev(`mappePrice()`));
  ev(`state.season=1;state.phase='shop';state.money=50;openShop();modal='shop';render()`);
  const sh=J(`(()=>{const b=[...document.querySelectorAll('[data-shtab]')].map(e=>({k:e.dataset.shtab,dis:e.disabled,t:e.textContent}));const h=document.querySelector('#modalRoot .kshl');const items=document.querySelector('#modalRoot [data-buy],#modalRoot .pcard,#modalRoot .shopc');return{b,h:!!h,hAfter:!!(h&&items&&(items.compareDocumentPosition(h)&4))}})()`);
  T(sh.b.some(x=>x.k==='umb'&&x.dis&&/🔒/.test(x.t))&&sh.h,'Shop: Umbau & Futter als gesperrter Teaser mit Jasper-Satz');
  ev(`state.mappe={opts:['kleintier','naturpur'],pick:null};state.shopSub='mappe';render()`);
  T(/Zwei Bewerbungen/.test(d.getElementById('modalRoot').textContent),'Mappe nennt die richtige Anzahl (Zwei)');
- ev(`state.kamp.msz={};state.mappe=null;state.shopSub=null;state.spec=[];state.money=2;state.season=1;state.phase='shop';render()`);
- T(ev(`state.money`)>=ev(`mappePrice()`)&&/Förderverein/.test(ev(`(state.msg||{}).text||''`)),'Nach dem Sommer: Zuschuss bis zum Mappenpreis ('+ev(`state.money`)+' / '+ev(`mappePrice()`)+')');
+ /* 0.9917a: Kampagnen-Zuschuss entfällt (Grundeinkommen reicht für die Mappe) */
  // Prägungs-Tipp
  T(ev(`(()=>{state.phase='draft';state.offer=['zebras^gold'];return TIPP_WIRKUNG.praegung(state)})()`),'Prägungs-Tipp greift bei geprägter Karte');
  dom.window.close();

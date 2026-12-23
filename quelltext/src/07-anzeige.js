@@ -15,7 +15,9 @@ function landMove(on){if(LANDNOW===on)return;LANDNOW=on;try{
     /* ↶ direkt hinter die Baupunkte */const hb=document.querySelector('.app .handbar'),u=$('btnUndo'),bp=$('bp');if(hb&&u&&bp&&bp.parentNode===hb)hb.insertBefore(u,bp.nextSibling)}
   else for(const[k]of LANDMV.slice().reverse()){const el=lmEl(k);if(el&&el._home&&el._home.parentNode){el._home.parentNode.insertBefore(el,el._home)}}
 }catch(e){console.warn(e)}}
-function applyView(){const k=viewNowK(),B=document.body;if(!B)return;B.classList.toggle('land',!!k);B.classList.toggle('land3',false);landMove(!!k)}
+/* 0.9917a: Desktop-Querformat desk ab 1000 × 620 px (zusätzlich zu land) */
+const deskNow=()=>{try{return matchMedia('(min-width:1000px) and (min-height:620px)').matches}catch(e){return false}};
+function applyView(){const k=viewNowK(),B=document.body;if(!B)return;B.classList.toggle('land',!!k);B.classList.toggle('desk',!!k&&deskNow());B.classList.toggle('land3',false);landMove(!!k)}
 /* 0.9916a: Querformat E – Baubereich-Knöpfe, Umbau-Plätze, Aufgaben-Zeilen auf dem Brett, ❗ an 🎯 */
 function taskList(){const L=[];if(!state||state.mode!=='camp')return L;
   /* 0.9917a: alle Aufgaben mit fester Kennung (❗ nur bei neuer Kennung oder erfüllter Aufgabe) */
@@ -274,7 +276,7 @@ const mkWhere=c=>(c.hab?HAB[c.hab].icon+' '+HAB[c.hab].label:CAT[c.cat].label)+'
 const zHeute=(cur,r)=>{try{const a=Math.round(cur.total||0),b=Math.round(r.total||0);return`<p class="zheute">📊 Zoo heute <b>${fmt(a)}</b> → <b>${fmt(b)}</b> (${b-a>=0?'+':'−'}${fmt(Math.abs(b-a))})</p>`}catch(e){return''}};
 /* 0.9917a: Geld-Warnung für eine Vorschau: Natur-Bau ohne Taler bzw. danach reichen die Löhne nicht */
 function geldWarn(h){if(!h||!h.tl)return'';if(h.noTal)return'🪙 '+tx('geld.kein_taler');try{if(lohnOn()){const inc=dayIncome(0,0,state.money);if(state.money+inc.total>=inc.lohn&&state.money-h.tl+inc.total<inc.lohn)return'⚠️ '+tx('geld.loehne_reichen_nicht')}}catch(e){}return''}
-function prevHtml(h,cur,c,k){const dA=h.r.A-cur.A,dS=h.r.S-cur.S,dK=dayIncome(h.r.A,h.r.S,state.money).base-dayIncome(cur.A,cur.S,state.money).base;
+function prevHtml(h,cur,c,k){if(deskOn())return cardDeskHtml(h,cur,c,k);const dA=h.r.A-cur.A,dS=h.r.S-cur.S,dK=dayIncome(h.r.A,h.r.S,state.money).base-dayIncome(cur.A,cur.S,state.money).base;
   const cs=chipsOf(h.brk.parts),warn=[],kk=m=>(m.id!=null?m.id:'')+'|'+(m.icon||'')+'|'+String(m.label).split(':')[0],icM=m=>{if(m.icon)return m.icon;const b=m.id!=null&&[...state.buildings,h.b].find(x=>x.id===m.id);return b?CARDS[b.key].icon:''},fvU=m=>m.ma&&m.ms?'':m.ma?' B':' N';
   if(cur.steps.length){const M0=new Map(cur.mults.map(m=>[kk(m),m])),M1=new Map(h.r.mults.map(m=>[kk(m),m]));
     for(const[q,m]of M1){const o=M0.get(q),v1=m.ma||m.ms||1;if(!o){(v1<1?cs.b:cs.g).unshift({h:`${icM(m)} ×${mxs(v1)}${fvU(m)}`,w:1e8,t:m.label});continue}const v0=o.ma||o.ms||1;if(v1<v0)warn.push(`${icM(m)} ×${mxs(v0)}→${mxs(v1)}${fvU(m)}`);else if(v1>v0)cs.g.unshift({h:`${icM(m)} ×${mxs(v0)}→${mxs(v1)}${fvU(m)}`,w:1e8,t:m.label})}
@@ -359,11 +361,11 @@ function infoHtml(h,cur){
     if(h&&h.ok)place=zlNote(h,c)+(h.up?'':ownH)+(h.up?detH:detP)(brkHtml(c,h.brk)+calcHtml(h,cur)+(h.up?'':habH+tgH+dupL));
     if(h&&h.up)return upPrevHtml(h,cur,c,k);
     const dupC=dn?`<span class="dupchip">🔁 schon ${dn}× im Zoo · bringt ×${mxs(dupW(dn))}</span>`:'',trH=traitsOf(c).map(t=>`<span class="tag tr">${TRAITIC[t]} ${TRAITNAME[t]}</span>`).join('');
+    if(!h&&deskOn())return cardDeskHtml(null,cur,c,k);
     if(!h)return`<!--paper--><div class="pc-row" style="--mkc:color-mix(in srgb,${colOf(c)} 55%,#fff)"><button class="pc-sm" data-det="1" title="Mehr ein/aus">${ic(c)}<i>${DET?'▴':'▾'}</i></button><div class="pc-col"><div class="pc-strip"><b>${c.name}</b>${traitsOf(c).map(t=>`<span class="pc-tr" title="${TRAITNAME[t]}">${TRAITIC[t]}</span>`).join('')}<small><span style="color:#c46a00">${c.a} B</span> · <span style="color:#00857a">${c.s} N</span> · ${costTxt(k)}</small>${dupC}${fdSlotsHtml(k)}</div>${lockTxt(k)}${LOWH()?'':ownH}</div></div>${DET?`<div class="detin">${LOWH()?ownH:''}${tagHtml(c)}${habH}${tgH}</div>`:''}`;
     if(h&&h.ok&&!h.up)return prevHtml(h,cur,c,k);
     return`<!--paper--><div class="pc-row" style="--mkc:color-mix(in srgb,${colOf(c)} 55%,#fff)"><button class="pc-sm" data-det="1" title="Details ein/aus">${ic(c)}<i>${DET?'▴':'▾'}</i></button><div class="pc-col"><div class="pc-strip"><b>${c.name}</b>${traitsOf(c).map(t=>`<span class="pc-tr" title="${TRAITNAME[t]}">${TRAITIC[t]}</span>`).join('')}<small>${c.a} B · ${c.s} N · ${costTxt(k)}</small>${dupC}${fdSlotsHtml(k)}</div>${lockTxt(k)}${h?(h.ok?resHtml(h,cur)+multWarn(h,cur)+place:`<p class="resbad">${h.why}</p>`+(tutFix()?'':(LOWH()&&!DET?'':ownH)+((habH+tgH+dupL)?detX(habH+tgH+dupL):''))):ownH+detX(habH+tgH+dupL+placeH)}</div></div>`}
-  if(state.hover!=null&&state.hand[state.hover]){const k=state.hand[state.hover],c=CARDS[k],d=cnt(state.buildings,b=>sameArt(b.key,k));
-    return`<h3>${ic(c)} ${c.name} ${tagHtml(c)} ${scopeOf(c)}</h3>${lockTxt(k)}<p class="hint">${c.a} B · ${c.s} N · ${costTxt(k)}${d?` · schon ${d}× gebaut: neu gebaut bringt es nur ×${mxs(dupW(d))} seines eigenen Werts${c.ms?'':', oder ausbauen'}`:''}</p>${fxHtml(c,1)}`}
+  if(state.hover!=null&&state.hand[state.hover]){/* 0.9917a: Hover = Klick – derselbe Papier-Kasten wie für die gewählte Karte (ohne Platz) */const s0=state.selected;state.selected=state.hover;try{return infoHtml(null,cur)}finally{state.selected=s0}}
   if(state.info!=null){const b=state.buildings.find(b=>b.id===state.info);if(b){const c=edCard(b),m=cur.mults.find(m=>m.id===b.id),n=moveCost(),can=state.phase==='play'&&state.bp>=n;
     return`${(()=>{const bs=state.buildings,bk=breakdown(b,bs),bs2=bs.filter(x=>x!==b),i1=mkIndex(bs),i2=mkIndex(bs2);let ga=0,gs=0;for(const n of bs2){const v1=evalB(n,bs,i1),v2=evalB(n,bs2,i2);ga+=v1.a-v2.a;gs+=v1.s-v2.s}ga=Math.round(ga);gs=Math.round(gs);
       const dd0=zlDead(b,bs,false),dd=pvHide()&&dd0!=='prof'?null:dd0,kc=state.zl&&state.zl.insp==='koenig'&&!inspHid()&&!pvHide()?kingCmp(b,bs):null,kl=kc?(kc.king?`<p class="resgood">⛄ König der Sorte ${kc.label}: zählt im Winter 2,5-fach.</p>`:`<p class="resdead">❄️ Schneekönig: Zählt im Winter nicht. König der Sorte ${kc.label} ist ⛄ ${CARDS[kc.best.key].name} mit ${vTxt(kc.bv.a,kc.bv.s)}, dieses hat ${vTxt(kc.me.a,kc.me.s)}. Es fehlen <b>${fmt(kc.gap)}</b> (B und N zusammen).${Math.round(ga)||Math.round(gs)?` Den Nachbarn gibt es weiter ${vTxt(Math.round(ga),Math.round(gs))}.`:''}</p>`):'',ddl=kc?kl:dd==='good'?`<p class="resgood">🥇 ${INSP[state.zl.insp].name}: zählt im Winter mehrfach.</p>`:dd&&dd!=='half'?`<p class="resdead">${dd==='prof'?'🚫':'❄️'} Zählt selbst nicht (${deadWhy(dd)})${ga||gs?`, gibt den Nachbarn aber <b>${vTxt(ga,gs)}</b>`:''}. Für Meilensteine, Reinheit und Spezialisten zählt es weiter.</p>`:dd==='half'?`<p class="reswin">❄️ ${INSP[state.zl.insp].name}: ${state.zl.insp==='laerm'?'bringt im Winter nur die halbe Natur':state.zl.insp==='hab'?'zählt im Winter nur ×'+(HARD(state.zl)?'0,5':'0,75'):'zählt im Winter nur zur Hälfte'}.</p>`:'';
@@ -491,7 +493,7 @@ function redraw(){if(state.phase!=='play'||winIs('glatteis')||umbBm()||(state.bp
 $('btnRedraw').addEventListener('click',redraw);
 $('money').addEventListener('click',()=>{if(!state||state.phase==='scoring')return;state.infoProg=state.infoProg==='money'?null:'money';state.selected=null;state.preview=null;state.info=null;state.moving=null;Sfx.select();render()});
 $('mkBar').addEventListener('click',()=>{if(!state||state.phase!=='play')return;ensureMarket();state.market.seen=true;modal='market';Sfx.shop();render()});
-$('info').addEventListener('click',e=>{if(e.target.closest('[data-rexp]')&&state){REXP=!REXP;Sfx.select();render();return}if(!e.target.closest('[data-det]')||!state)return;if(document.getElementById('detSheet')){detClose();try{Sfx.select()}catch(x){}render();return} /* 0.9908a: ▴ klappt wieder zu */if(detOpen()){try{Sfx.select()}catch(x){}return}DET=!DET;try{localStorage.setItem('zoodeck-det',DET?'1':'0')}catch(x){}Sfx.select();render()});
+$('info').addEventListener('click',e=>{if(e.target.closest('[data-rexp]')&&state){REXP=!REXP;Sfx.select();render();return}if(e.target.closest('[data-pcflip]')&&state){PCBACK=PCBACK?0:1;try{Sfx.select()}catch(x){}render();return}if(!e.target.closest('[data-det]')||!state)return;if(document.getElementById('detSheet')){detClose();try{Sfx.select()}catch(x){}render();return} /* 0.9908a: ▴ klappt wieder zu */if(detOpen()){try{Sfx.select()}catch(x){}return}DET=!DET;try{localStorage.setItem('zoodeck-det',DET?'1':'0')}catch(x){}Sfx.select();render()});
 $('evs').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(!b||!state)return;const id=b.dataset.ev;try{state.taskSeen=tasksSig()}catch(x){}
   if(id==='zl'||id==='zoo'){modal='zoo';ZRULES=0;ZOOAUTO=0;Sfx.select();render();return}
   if(id==='kstern'){modal='kstern';Sfx.select();render();return} /* 0.9912a: Kampagnen-Sterne */
@@ -804,7 +806,7 @@ function rollMarket(n,excl=[]){if(wrBon('forscher'))n++; // 0.85a: Gastforscher
   if((()=>{try{const r=runOf();return r&&r.seed}catch(e){return 0}})())return rollSpecs(n,excl);const out=rollSpecs(n,excl),isM=id=>!!SPEC[id].mult;let g=0;while(out.filter(isM).length>1&&g++<20){const i=out.findIndex((id,j)=>isM(id)&&out.slice(0,j).some(isM)),alt=rollSpecs(8,[...excl,...out]).find(id=>!isM(id));if(!alt)break;out[i]=alt}return out}
 const SPECHAB={...SPEZ_DATEN.lebensraum};
 const specOff=id=>{const h=SPECHAB[id]||(/^(pfleger|z)_(.+)$/.exec(id)||[])[2];return!!h&&!!HAB[h]&&!habsNow().includes(h)};
-function rollSpecs(n,excl=[],WT,guar){WT=WT||[0,8,2,1];const run=runOf(),have=run?run.spec||[]:[],pool=Object.keys(SPEC).filter(id=>id!=='eventmanager'&&!(id==='wunsch'&&stAb('keine_wuensche'))&&!SPEC[id].gone&&!SPEC[id].rb&&!specOff(id)&&!specLocked(id)&&!have.includes(id)&&!excl.includes(id)&&(!SPEC[id].zl||(run&&run.zl))&&(!SPEC[id].food||foodOnRun(run))),out=[];
+function rollSpecs(n,excl=[],WT,guar){WT=WT||[0,8,2,1];const run=runOf(),have=run?run.spec||[]:[];{const KP=kampSpecPool(n,have,excl);if(KP)return KP}const pool=Object.keys(SPEC).filter(id=>id!=='eventmanager'&&!(id==='wunsch'&&stAb('keine_wuensche'))&&!SPEC[id].gone&&!SPEC[id].rb&&!specOff(id)&&!specLocked(id)&&!have.includes(id)&&!excl.includes(id)&&(!SPEC[id].zl||(run&&run.zl))&&(!SPEC[id].food||foodOnRun(run))),out=[];
   if(run&&run.seed&&n<8)return pool.sort((a,b)=>SPEC[b].tier-SPEC[a].tier||SPEC[a].name.localeCompare(SPEC[b].name));
   while(out.length<n&&pool.length){const w=pool.map(id=>WT[SPEC[id].tier]),tot=w.reduce((a,b)=>a+b,0);let r=Math.random()*tot,i=0;for(;i<pool.length-1;i++){r-=w[i];if(r<=0)break}out.push(pool.splice(i,1)[0])}
   // 0.64a Profi-Mappe: mindestens eine seltene oder legendäre Bewerbung
@@ -931,3 +933,59 @@ function itemHtml(it,idx,fixed){let kind,name,text,icon;
   const lk=tShopLk()||kampShopLk(),off=!!lk&&it.kind!==lk.kind,dis=it.sold||!canPay(it.price)||off;
   const cs=it.kind==='card'&&CARDS[it.key]?` style="border-left:7px solid ${colOf(CARDS[it.key])}"`:'';
   return`<button class="item b-${band} ${it.sold?'sold':''}${lk?(off?' tutno':' tutgo'):''}${EARLYG[it.kind]&&!it.sold&&!lk?' giftgo':''}"${cs} data-item="${fixed?'f':'o'}${idx}" ${dis?'disabled':''}><span class="kind">${kind}</span><span class="nm">${icon} ${name}</span><span class="tx">${text}</span><span class="price">${it.sold?'Gekauft':'🪙 '+it.price}${!it.sold&&it.sur?`<small class="sur">Preis ×${mxs(1+it.sur/100)} · ${it.sur/50+1}. Multiplikator</small>`:''}</span></button>`}
+/* ===== 0.9917a: Vorschau als Spielkarte (nur Desktop desk): links das Gebäude, rechts die Wirkung auf den Zoo, Rückseite = Rechenweg ===== */
+const deskOn=()=>!!(document.body&&document.body.classList.contains('desk'));
+let PCBACK=0,PCSIG='';
+const FAMS=[['hab','🌾','Lebensraum'],['nb','↔','Nachbarn'],['gel','🗺️','Gelände'],['team','👥','Team'],['verh','🐾','Verhalten']];
+/* Zuordnung jeder Bonus-Art (Teil aus breakdown) zu genau einer Familie, nach der Beschriftung (Tabelle in docs/regeln.md 46) */
+function famOf(l){l=String(l||'');
+  if(/Gold|★|Krone|Naturfläche|Naturfeld|Lage am Rand|Sommerhitze|Winterkälte|Inventur|Winter|Frost/.test(l))return'gel';
+  try{for(const id in SPEC){const n=SPEC[id]&&SPEC[id].name;if(n&&n.length>3&&l.includes(n.replace(/^(Der|Die|Das) /,'')))return'team'}}catch(e){}
+  try{for(const f in FOOD){const n=FOOD[f]&&FOOD[f].name;if(typeof n==='string'&&n.length>2&&l.includes(n))return'team'}}catch(e){}
+  if(/Pfleger|Artenschütz|Kenner|Futter|Möhrchen|Beeren|Kraftfutter|Mehlwürmer|Großpackung|Lieblingstier|Honig|Förder|Werbung|Programm/.test(l))return'team';
+  if(/Showtier|gelangweilt|Ruhe|Versteck|Revier|Gestresst|Stress|eigenen Werts|Wiederholung|Ausbau|Star:|Persönlichkeit|Leittier|Charakter/.test(l))return'verh';
+  if(/Herde|Fluss|Einzelgänger|Gebirge|Rand\/Felsen|Nordlage|Schutzgebiet|Reinheit|Lebensraum|Schwarm|Gruppe|Rudel/.test(l))return'hab';
+  return'nb'}
+/* Punkte je Familie in Rechenreihenfolge; Rundungsrest auf die größte Familie, damit Grundwert + Familien = Endwert */
+function famRows(brk){const F={},ord=[];for(const p of brk.parts||[]){const f=famOf(p.label);if(!F[f]){F[f]={f,a:0,s:0,fa:1,fs:1,why:[]};ord.push(f)}const o=F[f];o.a+=p.a||0;o.s+=p.s||0;if(p.fa&&p.fa!==1)o.fa*=p.fa;if(p.fs&&p.fs!==1)o.fs*=p.fs;o.why.push([Math.abs(p.a||0)+Math.abs(p.s||0),p.label])}
+  const a0=Math.round(brk.a0||0),s0=Math.round(brk.s0||0),ea=Math.round(brk.a),es=Math.round(brk.s),L=FAMS.map(x=>F[x[0]]).filter(Boolean);
+  for(const o of L){o.ra=Math.round(o.a);o.rs=Math.round(o.s)}
+  for(const[k,r,e,b]of[['a','ra',ea,a0],['s','rs',es,s0]]){let rest=e-b-L.reduce((t,o)=>t+o[r],0);if(rest&&L.length){const big=L.slice().sort((p,q)=>Math.abs(q[k])-Math.abs(p[k]))[0];big[r]+=rest}}
+  for(const o of L){o.why.sort((p,q)=>q[0]-p[0]);o.top=String(o.why[0][1]).replace(/\s*×[0-9,]+\s*(B|N)?$/,'').replace(/:\s*$/,'')}
+  return{a0,s0,ea,es,L:L.filter(o=>o.ra||o.rs||o.fa!==1||o.fs!==1)}}
+const pcNum=(v,f,cls)=>`<td class="${v>0?'pos':v<0?'neg':'nul'} ${cls}">${v?sgn(v):'·'}${f&&Math.abs(f-1)>.004?`<small>×${mxs(+f.toFixed(2))}</small>`:''}</td>`;
+/* Tier-Mehrzahl aus der Kennung (zebras → Zebras), sonst „dieses Gehege/Gebäude“ */
+const pcTier=c=>{const k=baseK(c.key||'');return c.cat==='gehege'&&/^[a-z]+$/.test(k)&&/(s|en|e|n)$/.test(k)&&c.name.toLowerCase().startsWith(k.slice(0,4))?k[0].toUpperCase()+k.slice(1).replace(/ae/g,'ä').replace(/oe/g,'ö').replace(/ue/g,'ü'):null};
+const pcPl=c=>!!pcTier(c);
+function pcSatz(c,p){const T=(TXT.de.karte||{}),ich=pcPl(c)?`Ziehen die ${pcTier(c)} hier ein`:c.cat==='gehege'?'Entsteht das Gehege hier':'Entsteht das Gebäude hier',tot=p.own+p.oth+p.zoo;let r;
+  if(tot<0)r=T.satz_minus||'kostet das Ihren Zoo unterm Strich Punkte.';else if(p.zoo>Math.max(p.own,p.oth)&&p.zoo>0)r=T.satz_zoo||'wächst ein Zoo-Faktor – und Ihr ganzer Zoo profitiert.';else if(p.oth>p.own&&p.oth>0)r=T.satz_nb||'freuen sich vor allem die Nachbarn.';else if(p.oth<0||p.zoo<0)r=T.satz_teils||'bringt das selbst Punkte, kostet aber woanders etwas.';else r=T.satz_selbst||'bringt das vor allem selbst Punkte.';
+  return`${ich}, ${r}`}
+function pcBar(p){const P=[['own',p.own,'dieses Gebäude'],['oth',p.oth,'andere Gebäude'],['zoo',p.zoo,'Zoo-Faktoren']],sum=P.reduce((t,x)=>t+Math.abs(x[1]),0)||1;
+  return`<div class="pcbar">${P.filter(x=>x[1]).map(x=>`<i class="${x[0]} ${x[1]<0?'neg':''}" style="flex:${Math.abs(x[1])/sum}" title="${x[2]}: ${sgn(x[1])}"></i>`).join('')}</div><div class="pcbl">${P.map(x=>`<span class="${x[1]<0?'neg':''}"><b class="${x[0]}"></b>${x[2]} ${x[1]?sgn(x[1]):'·'}</span>`).join('')}</div>`}
+function pcZoo(h,cur){const B0=new Map(cur.steps.map(x=>[x.id,x])),st=h.r.steps.find(x=>x.id===h.b.id)||{a:0,s:0},R={a:{own:Math.round(st.a)},s:{own:Math.round(st.s)}},aff=[];let oa=0,os=0;
+  for(const x of h.r.steps){if(x.id===h.b.id)continue;const o=B0.get(x.id),da=x.a-(o?o.a:0),ds=x.s-(o?o.s:0);oa+=da;os+=ds;if(Math.round(da)||Math.round(ds)){const bb=state.buildings.find(y=>y.id===x.id);if(bb)aff.push({ic:CARDS[bb.key].icon,nm:CARDS[bb.key].name,da:Math.round(da),ds:Math.round(ds)})}}
+  const dA=Math.round(h.r.A-cur.A),dS=Math.round(h.r.S-cur.S);R.a.oth=Math.round(oa);R.s.oth=Math.round(os);R.a.zoo=dA-R.a.own-R.a.oth;R.s.zoo=dS-R.s.own-R.s.oth;R.dA=dA;R.dS=dS;R.aff=aff;
+  const kk=m=>(m.id!=null?m.id:'')+'|'+String(m.label).split(':')[0],M0=new Map(cur.mults.map(m=>[kk(m),m])),M1=new Map(h.r.mults.map(m=>[kk(m),m])),ch=[],u=m=>m.ma&&!m.ms?'B':m.ms&&!m.ma?'N':'BN',v=m=>m.ma||m.ms||1;
+  for(const[q,m]of M1){const o=M0.get(q),l=String(m.label).split(':')[0];if(!o)ch.push({t:`${m.icon||''} ${l} ×${mxs(v(m))}`,u:u(m),neg:v(m)<1});else if(Math.abs(v(m)-v(o))>.004)ch.push({t:`${m.icon||''} ${l} ×${mxs(v(o))} → ×${mxs(v(m))}`,u:u(m),neg:v(m)<v(o)})}
+  for(const[q,m]of M0)if(!M1.has(q))ch.push({t:`${m.icon||''} ${String(m.label).split(':')[0]} ×${mxs(v(m))} fällt weg`,u:u(m),neg:v(m)>1});
+  aff.sort((p,q)=>Math.abs(q.da)+Math.abs(q.ds)-Math.abs(p.da)-Math.abs(p.ds));for(const x of aff.slice(0,3))ch.push({t:`${x.ic} ${x.nm} ${vTxt(x.da,x.ds)}`,u:x.da&&x.ds?'BN':x.da?'B':'N',neg:x.da+x.ds<0});
+  R.ch=ch;return R}
+function pcBack(c,brk){const rows=(brk.parts||[]).map(p=>{const F=FAMS.find(x=>x[0]===famOf(p.label));return`<tr><td>${F[1]}</td><td>${p.label}</td>${pcNum(Math.round(p.a||0),p.fa,'a')}${pcNum(Math.round(p.s||0),p.fs,'s')}</tr>`}).join('');
+  return`<div class="pcback" data-pcflip="1"><div class="pchd"><b>${c.name}</b><small>Rechenweg · antippen dreht zurück</small></div><table class="pct"><tr><td></td><td>Grundwert</td>${pcNum(Math.round(brk.a0||0),0,'a')}${pcNum(Math.round(brk.s0||0),0,'s')}</tr>${rows}<tr class="sum"><td></td><td>Ergebnis hier</td><td class="a">${Math.round(brk.a)} B</td><td class="s">${Math.round(brk.s)} N</td></tr></table></div>`}
+function cardDeskHtml(h,cur,c,k){{const sg=k+'|'+(state.preview?state.preview.q+','+state.preview.r:'')+'|'+(state.rot||0);if(sg!==PCSIG){PCSIG=sg;PCBACK=0}}const ok=h&&h.ok&&!h.up,brk=ok?h.brk:{a:c.a,s:c.s,a0:c.a,s0:c.s,parts:[]},fr=famRows(brk),on=new Set(fr.L.map(o=>o.f)),warn=[];
+  if(ok){const gw=geldWarn(h);if(gw)warn.push(gw);if(h.noTal)warn.push(tx('geld.kein_taler',{n:GELD.natur_bau}))}
+  if(!affordable(k))warn.push('Zu teuer');{const dn=cnt(state.buildings,b=>sameArt(b.key,k));if(dn)warn.push(`🔁 ${dn}× im Zoo · ×${mxs(dupW(dn))}`)}
+  let mile='';if(ok&&!c.ms)for(const t in MILE){const M=MILE[t];if(!M.f(c)||(state.miles||{})[t]||state.buildings.some(x=>sameArt(x.key,k)))continue;if(mileCount(state.buildings,t)+1===M.n)mile=`<span class="pcmile" title="Meilenstein: morgen gibt es eine besondere Karte">🏅</span>`}
+  const rot=ok&&h.b&&h.b.rot!=null?h.b.rot:(state.rot||0),line=((c.fx||[]).filter(l=>!/^[🦷🐇🙈🎭🤫🎉]/.test(l))[0]||'').split('|').map(fxDyn).join(' ');
+  const rows=`<table class="pct"><tr class="hd"><td></td><td></td><td class="a">👥</td><td class="s">🌿</td></tr><tr><td>⬢</td><td>Grundwert</td>${pcNum(fr.a0,0,'a').replace(/\+/,'')}${pcNum(fr.s0,0,'s').replace(/\+/,'')}</tr>${fr.L.map(o=>{const F=FAMS.find(x=>x[0]===o.f);return`<tr><td>${F[1]}</td><td>${F[2]}<small>${o.top}</small></td>${pcNum(o.ra,o.fa,'a')}${pcNum(o.rs,o.fs,'s')}</tr>`}).join('')}</table>${FAMS.some(x=>!on.has(x[0]))?`<p class="pcno">wirkt hier nicht: ${FAMS.filter(x=>!on.has(x[0])).map(x=>`<span title="${x[2]}">${x[1]}</span>`).join(' ')}</p>`:''}`;
+  const left=`<div class="pcl"><div class="pchd"><span class="pcbp">${costOf(k)}</span><b>${c.name}</b>${hbBadge(c).replace('mk-hb bmhb','mk-hb bmhb')||(c.cat==='gehege'&&HAB[c.hab]?`<span class="mk-hb">${HAB[c.hab].icon}</span>`:`<span class="mk-hb">${CAT[c.cat].icon||''}</span>`)}</div>
+    <div class="pcimg" style="--mkc:color-mix(in srgb,${colOf(c)} 45%,#fff)"><span class="pcic">${ic(c)}</span><span class="pctr">${traitsOf(c).map(t=>`<i title="${TRAITNAME[t]}">${TRAITIC[t]}</i>`).join('')}</span>${warn.length?`<span class="pcwarn">${warn.join('<br>')}</span>`:''}<span class="pcshp" title="Form in der jetzigen Drehung">${miniShape(k,rot)}</span><span class="pcfd">${fdBoxHtml(k)}</span>${mile}</div>
+    ${line?`<p class="pctx">${line}</p>`:''}
+    <div class="pcend mkr2"><span class="a"><i>👥 Besucher</i><span>${fr.a0} → <b>${fr.ea}</b></span></span><span class="s"><i>🌿 Natur</i><span>${fr.s0} → <b>${fr.es}</b></span></span></div><p class="pcsub">${ok?'inklusive aller Boni und Abzüge auf diesem Feld':'Grundwert · legen Sie die Karte aufs Gelände'}</p>${ok?rows:''}</div>`;
+  if(ok&&PCBACK)return`<!--paper--><div class="pcard2 back" style="--pcc:${colOf(c)}">${pcBack(c,brk)}</div>`;
+  let right='';if(ok){const Z=pcZoo(h,cur),T=TXT.de.karte||{},bx=(u,lab)=>{const P=Z[u],d=u==='a'?Z.dA:Z.dS;return`<div class="pczb ${u}"><div class="pczh"><i>${lab}</i><b class="${d<0?'neg':''}">${sgn(d)}</b></div>${pcBar(P)}</div>`};
+    right=`<div class="pcr"><div class="pchd"><b>${pcPl(c)?`Was die ${pcTier(c)} bewirken`:c.cat==='gehege'?'Was dieses Gehege bewirkt':'Was dieses Gebäude bewirkt'}</b></div><p class="pcsatz">${pcSatz(c,{own:Z.a.own+Z.s.own,oth:Z.a.oth+Z.s.oth,zoo:Z.a.zoo+Z.s.zoo})}</p>${bx('a','👥 Besucher im Zoo')}${bx('s','🌿 Natur im Zoo')}
+      <div class="pcch"><i>${T.veraendert||'Was sich verändert'}</i>${Z.ch.length?Z.ch.map(x=>`<span class="${x.neg?'neg':''}">${x.t}${x.u.split('').map(q=>`<em class="${q==='B'?'a':'s'}">${q}</em>`).join('')}</span>`).join(''):`<span class="nul">${T.nichts||'Sonst ändert sich nichts im Zoo.'}</span>`}</div>
+      ${Z.aff.length?`<p class="pcft">✨ ${T.leuchten||'Betroffene Gebäude leuchten auf dem Brett.'}</p>`:''}<p class="pcft">${T.umdrehen||'Antippen: Rechenweg auf der Rückseite'}</p></div>`}
+  else right=`<div class="pcr wait"><p class="pcsatz">${(TXT.de.karte||{}).legen||'Legen Sie die Karte aufs Gelände: Hier sehen Sie dann, was sie im ganzen Zoo bewirkt.'}</p></div>`;
+  return`<!--paper--><div class="pcard2" ${ok?'data-pcflip="1"':''} style="--pcc:${colOf(c)}">${left}${right}</div>`}

@@ -390,7 +390,7 @@ async function bisUebersicht(p,wo,seen){for(const re of[/^Spielen/,/Neuer Zoo/,/
    let p=P('zebras');for(let i=0;i<4;i++)p=P('warzenschweine',cs=>adj(cs,p));state.season=3;state.day=3;state.phase='win';render()});await p.waitForTimeout(500);
   const a=await p.evaluate(()=>{const m=document.querySelector('#modalRoot .modal'),r=m&&m.getBoundingClientRect(),q=state.kamp.q.map(x=>x.a).join();return{q,n:m?m.querySelectorAll('.kstr').length:0,on:m?m.querySelectorAll('.kstr.on').length:0,neu:m?m.querySelectorAll('.kstr.neu').length:0,in:!!r&&r.top>=-1&&r.bottom<=innerHeight+1,btn:!!document.querySelector('#modalRoot [data-kq="1"]')}});
   T(a.q==='sterne,ende'&&a.n===3&&a.on===2&&a.neu===2&&a.btn,`${wo}: Sterne-Bildschirm mit 3 Sternen, 2 neu leuchten (${JSON.stringify(a)})`);
-  {const sc=await p.evaluate(()=>{const m=document.querySelector('#modalRoot .modal');return m?m.scrollHeight<=m.clientHeight+2||getComputedStyle(m).overflowY!=='visible':true});T(sc,`${wo}: Sterne-Bildschirm passt oder scrollt`)}
+  {const sc=await p.evaluate(()=>{const m=document.querySelector('#modalRoot .modal');if(!m)return true;const r=m.getBoundingClientRect(),ov=m.parentNode;return m.scrollHeight<=m.clientHeight+2||getComputedStyle(m).overflowY!=='visible'||(r.top>=-1&&r.bottom<=innerHeight+1)||ov.scrollHeight>ov.clientHeight&&/auto|scroll/.test(getComputedStyle(ov).overflowY)});T(sc,`${wo}: Sterne-Bildschirm passt oder scrollt (0.9917a: Sprechblase ganz sichtbar zählt als passt)`)}
   await p.screenshot({path:img('ende')});
   if(p._errs.length)T(false,`${wo}: Seitenfehler (0.9914a Sterne): ${p._errs.slice(0,3).join(' | ')}`);await p.close()}
  // 29) 0.9914a: Kettenreaktion mit vollem Zoo (Regenwald, viele Faktoren) – Schilder im Bild, nicht übereinander, Dauer und Ruckler; Bilder build/quer-kette-*.png
@@ -459,9 +459,39 @@ async function bisUebersicht(p,wo,seen){for(const re of[/^Spielen/,/Neuer Zoo/,/
   T(!r.ov.length&&!r.out.length,`${wo}: drei Bereiche ohne Überlappung, nichts abgeschnitten (${r.ov.join(',')}${r.out.length?' außen: '+r.out:''})`);
   T(r.endHit,`${wo}: „Tag beenden“ sichtbar und antippbar`);
   T(!r.foot2.length,`${wo}: Fußleiste vollständig (Team, Geldbeutel, B × N) (${r.foot2})`);
-  T(r.zh,`${wo}: Vorschau mit „Zoo heute … → …“`);
+  if(vp.width<1000)T(r.zh,`${wo}: Vorschau mit „Zoo heute … → …“`);/* 0.9917a: am Desktop ersetzt die Spielkarte die Vorschau */
   T(r.boardW>.4,`${wo}: Brett nimmt den größten Teil der Breite ein (${Math.round(r.boardW*100)} %)`);
   await wunschWeg(p);await p.waitForTimeout(200);
   await p.screenshot({path:require('path').join(__dirname,'..','build','quer-e-'+vp.width+'x'+vp.height+'.png')});
   if(p._errs.length)T(false,`${wo}: Seitenfehler (0.9916a Querformat E): ${p._errs.slice(0,3).join(' | ')}`);await p.close()}
+ // 32) 0.9917a: Desktop (desk) – Leiste · Baubereich · Brett, Kopfzeile über dem Brett, Vorschau als Spielkarte; Bilder build/quer-desk-*.png
+ for(const vp of[{width:1280,height:720},{width:1440,height:900}]){const wo=vp.width+'×'+vp.height+' (desk)',p=await seite(b,vp),seen=new Set();
+  if(!await bisUebersicht(p,wo,seen)){await p.close();continue}
+  await klick(p,'#mClose');await wunschWeg(p);await p.mouse.move(2,vp.height-2);
+  await p.evaluate(()=>{document.querySelectorAll('#hintBox').forEach(x=>x.hidden=true);META.hintsOff=1;state.hoverTerr=null;state.hover=null;state.infoProg=null;state.info=null;state.selected=0;state.preview=null;for(const[q,r]of BOARD){state.preview={q,r};const h=hypo();if(h&&h.ok)break}render()});await p.waitForTimeout(300);
+  const r=await p.evaluate(()=>{const R=s=>{const e=document.querySelector(s);if(!e||!e.offsetParent)return null;const b=e.getBoundingClientRect();return{l:b.left,t:b.top,r:b.right,b:b.bottom,w:b.width,h:b.height}};
+    const o={desk:document.body.classList.contains('desk'),lbar:R('#lbar'),bx:R('#bx'),area:R('.boardarea'),foot:R('#foot'),card:R('#info .pcard2'),end:R('#btnEnd'),season:R('#foot .season'),team:R('#team'),money:R('#money')};
+    o.order=!!(o.lbar&&o.bx&&o.area&&o.lbar.r<=o.bx.l+1&&o.bx.r<=o.area.l+1);o.head=!!(o.foot&&o.area&&o.foot.b<=o.area.t+1&&o.foot.l>=o.area.l-1);
+    o.seasonRow=!!(o.season&&o.team&&o.season.b<=o.team.t+1);o.cardIn=!!(o.card&&o.bx&&o.card.r<=o.bx.r+1&&o.card.l>=o.bx.l-1);
+    o.halves=!!document.querySelector('#info .pcard2 .pcl')&&!!document.querySelector('#info .pcard2 .pcr');o.fam=document.querySelectorAll('#info .pcard2 .pct tr').length;
+    const e=o.end&&document.elementFromPoint(o.end.l+o.end.w/2,o.end.t+o.end.h/2);o.endHit=!!e&&document.getElementById('btnEnd').contains(e);return o});
+  T(r.desk,`${wo}: Desktop-Ansicht aktiv`);T(r.order,`${wo}: von links Leiste · Baubereich · Brett`);T(r.head,`${wo}: Kopfzeile über dem Brett`);
+  T(r.seasonRow,`${wo}: Jahreszeit + Tag als eigene Zeile über Spezialisten/Geldbeutel`);
+  T(r.halves&&r.cardIn&&r.fam>=2,`${wo}: Vorschau als Spielkarte mit zwei Hälften im Baubereich (${r.fam} Zeilen)`);T(r.endHit,`${wo}: „Tag beenden“ antippbar`);
+  await p.screenshot({path:require('path').join(__dirname,'..','build','quer-desk-'+vp.width+'x'+vp.height+'.png')});
+  await klick(p,'#info .pcard2');await p.waitForTimeout(200);T(await p.evaluate(()=>!!document.querySelector('#info .pcback')),`${wo}: Antippen dreht die Karte (Rechenweg)`);
+  await p.screenshot({path:require('path').join(__dirname,'..','build','quer-desk-rueck-'+vp.width+'x'+vp.height+'.png')});
+  if(p._errs.length)T(false,`${wo}: Seitenfehler (0.9917a Desktop): ${p._errs.slice(0,3).join(' | ')}`);await p.close()}
+ // 33) 0.9917a: Jasper-Sprechblase (kein Schiebebalken, Jasper unten links außerhalb) + Spotlight licht; Bilder build/quer-blase-*.png
+ for(const vp of[{width:360,height:740},{width:844,height:390},{width:1280,height:720}]){const wo=vp.width+'×'+vp.height+' (Blase)',p=await seite(b,vp);
+  await p.evaluate(()=>{META.noHints=1;kampMeta();META.kamp.best={};META.kamp.gDone=0;META.kamp.slot=null;state=null;screen='kamp';screenArg={};renderAll()});await p.waitForTimeout(200);
+  await klick(p,'[data-kstart="flussufer"]');await p.waitForTimeout(400);
+  const bl=async()=>p.evaluate(()=>{const m=document.querySelector('#modalRoot .modal.kszene'),g=m&&m.querySelector('.kgh');if(!g)return null;const a=g.getBoundingClientRect(),fs=parseFloat(getComputedStyle(g).fontSize),j=getComputedStyle(g,'::before');
+    const sc=e=>/auto|scroll/.test(getComputedStyle(e).overflowY)&&e.scrollHeight>e.clientHeight+2;return{fs,scroll:sc(m)||sc(g)||sc(m.parentNode),in:a.left>=-1&&a.right<=innerWidth+1&&a.top>=-1&&a.bottom<=innerHeight+1,jl:parseFloat(j.left),hell:document.querySelector('#modalRoot .overlay').classList.contains('khell')}});
+  const b0=await bl();T(!!b0&&b0.fs>=16&&!b0.scroll&&b0.in&&b0.jl<0,`${wo}: Sprechblase groß, ohne Schiebebalken, Jasper links außerhalb (${JSON.stringify(b0)})`);
+  await klick(p,'[data-kq="1"]');await p.waitForTimeout(150);await klick(p,'[data-kq="1"]');await p.waitForTimeout(250);
+  const l=await p.evaluate(()=>{const e=document.querySelector('.klgo');if(!e)return null;const b=e.getBoundingClientRect();return{id:e.id,vis:b.width>0&&b.height>0}});const b1=await bl();
+  T(!!b1&&b1.hell&&!!l&&l.id==='hand'&&l.vis,`${wo}: ab Häppchen 2 Brett sichtbar, Spotlight auf der Hand`);
+  await p.screenshot({path:require('path').join(__dirname,'..','build','quer-blase-'+vp.width+'x'+vp.height+'.png')});
+  if(p._errs.length)T(false,`${wo}: Seitenfehler (0.9917a Blase): ${p._errs.slice(0,3).join(' | ')}`);await p.close()}
 }catch(e){L('EXC',e.stack)}await b.close();process.exit(0)})();

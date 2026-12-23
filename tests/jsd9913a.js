@@ -69,7 +69,7 @@ const help=`window.PID=500;window.adj=(cs,b)=>cs.some(([q,r])=>DIRS.some(([a,c])
  T(tierSoll===ev(`kampExpTier(META.kamp,'wueste')`)&&['karakal','dornteufel','saiga'].includes(tierSoll),'Expeditions-Exot fest je Kampagne: '+tierSoll);
  ev(clk('[data-kstart="regenwald"]'));await wait(30);
  const deck3=J(`[...state.hand,...state.deck,...state.discard].sort()`);
- T(deck3.length===17&&deck3.includes('nasenbaer3')&&deck3.includes(tierSoll)&&deck3.includes('spielplatz'),'Startdeck Regenwald 15 + Nasenbär Stufe 3 + Exot ('+deck3.length+')');
+ T(deck3.length===20&&deck3.includes('nasenbaer3')&&deck3.includes(tierSoll)&&deck3.includes('spielplatz'),'Startdeck Regenwald 18 (0.9917a: + 3 Wasser-Gehege) + Nasenbär Stufe 3 + Exot ('+deck3.length+')');
  T(ev(`META.kamp.exp`)===null&&J(`META.kamp.erbe.karten`).some(e=>e.k===tierSoll&&e.ab==='regenwald'),'Expedition zurück, Exot im Erbe (ab Regenwald)');
  T(J(`state.kamp.q.map(x=>x.a)`).join()==='start,rueck','Szenen: Start + Rückkehr der Forscher');
  T(ev(`!TUTNOW&&!MERKAUS&&bandsOn()&&habRulesOn()&&!luckOn()&&!wishOn()&&state.rule&&state.rule.id==='show3'`),'Regeln Regenwald: Merkmale an, Auflage Showpflicht, Glück/Wünsche aus');

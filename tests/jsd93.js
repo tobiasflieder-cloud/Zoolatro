@@ -11,7 +11,7 @@ const L=(...a)=>console.log(...a);const w=dom.window,d=w.document;setTimeout(()=
  ev(`render()`);T(!/Freischalt-Ziele für diesen Lauf/.test(d.getElementById('modalRoot').textContent),'kein Fenster mit 3 Zielen vor dem Lauf');
  ev('modal=null');
  // (Gruppen „leichteste zuerst“ entfallen seit 0.79a)
- T(ev(`(()=>{const g=id=>FSG.find(x=>x.id===id);return g('d:freizeit').n===1&&g('d:geniesser').n===150&&g('g:polar').n===3&&g('g:alpen').n===5&&g('v:besucherlotse').n===1e5&&g('v:scheinwerfer').n===8&&g('c:kraken').n===6&&g('c:bueffel').n===7&&g('d:kueste').n===250&&g('d:kueste').fl==='wasserGeh'&&g('c:rentiere').n===6&&g('c:schmetterling').n===12})()`),'Ziel-Zahlen laut Tabelle 0.79a');
+ T(ev(`(()=>{const g=id=>FSG.find(x=>x.id===id);return g('d:freizeit').n===1&&g('d:geniesser').n===40&&g('g:polar').n===3&&g('g:alpen').n===5&&g('v:besucherlotse').n===1e5&&g('v:scheinwerfer').n===8&&g('c:kraken').n===6&&g('c:bueffel').n===7&&g('d:kueste').n===250&&g('d:kueste').fl==='wasserGeh'&&g('c:rentiere').n===6&&g('c:schmetterling').n===12})()`),'Ziel-Zahlen laut Tabelle 0.79a');
  // alle Kunststück-Ziele zählen in jedem Lauf
  ev(`(()=>{const r=runOf();modal=null;state.wishIntro=0;const F=BOARD.filter(([q,r])=>!TERR.get(hk(q,r)));const W=Object.keys(CARDS).filter(k=>CARDS[k].cat==='gehege'&&CARDS[k].hab==='wasser'&&SHAPES[CARDS[k].shape].cells.length===1&&!CARDS[k].ms).slice(0,1);state.buildings=F.slice(0,8).map((c,i)=>({id:900+i,key:W[0],cells:[c],lvl:1}));fsCheck('season')})()`);
  T(ev(`!!fsOf(activeSlot())['g!c:kraken']`)&&!ev(`fsOf(activeSlot())['g!d:kueste']`),'Kunststück (Kraken, 6 Wasser) schaltet frei; Küste ist jetzt Fleiß (250 über alle Läufe)');

@@ -314,6 +314,18 @@
 "starten":"Tutorial starten",
 "bilder":"🖼️ Kurzübersicht in Bildern"
 },
+"karte":{
+"satz_minus":"kostet das Ihren Zoo unterm Strich Punkte.",
+"satz_zoo":"wächst ein Zoo-Faktor – und Ihr ganzer Zoo profitiert.",
+"satz_nb":"freuen sich vor allem die Nachbarn.",
+"satz_teils":"bringt das selbst Punkte, kostet aber woanders etwas.",
+"satz_selbst":"bringt das vor allem selbst Punkte.",
+"veraendert":"Was sich verändert",
+"nichts":"Sonst ändert sich nichts im Zoo.",
+"leuchten":"Betroffene Gebäude leuchten auf dem Brett.",
+"umdrehen":"Antippen: Rechenweg auf der Rückseite",
+"legen":"Legen Sie die Karte aufs Gelände: Hier sehen Sie dann, was sie im ganzen Zoo bewirkt."
+},
 "tierwunsch":{
 "titel":"Tierwunsch",
 "hab":"Die {name} hätten gern ein {hab}-Gehege als Nachbarn.",

@@ -25,6 +25,10 @@
   "hand_jz": "0.9915a: zu Beginn einer Jahreszeit mindestens diese Karten-Art auf der Hand (Länge = Anzahl, Art der ersten Karte); fehlende Karten kommen aus Stapel/Ablage, sonst neu ins Lauf-Deck",
   "szenen.*_ende": "0.9915a: Szene am Ende der Jahreszeit (z. B. sommer_ende)",
   "szenen-Häppchen": "Text oder Objekt {t, karte (großes Kartenbild über dem Kasten), sterne (Sterne-Leiste zeigen)}",
+  "zoos.*.spezialisten": "0.9917a: Bewerber je Jahreszeit (fruehling/sommer/herbst/winter = Jahreszeit, für die der Shop einstellt): typ (Text in spez_typen, Jasper erklärt ihn beim ersten Mal) und pool (Kennungen) oder habs (frei: alle, die zu diesen Lebensräumen passen); zu kleine Pools werden mit passenden Lebensraum-Spezialisten aufgefüllt",
+  "spez_typen": "0.9917a: Jasper-Erklärung je Spezialisten-Typ (Tipp spt_typ, einmal je Kampagne)",
+  "zoos.*.start_brett": "0.9917a: ab diesem Häppchen der Start-Szene ist das Brett sichtbar (Hintergrund nur leicht abgedunkelt)",
+  "licht": "0.9917a: Häppchen-Feld licht = hand / natur / jahreszeit / brett / sterne: Spotlight auf diesen Bereich, Rest abgedunkelt",
   "zoos.*.einkommen": "0.9917a: Grundeinkommen je Tag in diesem Zoo (Taler, statt geld.json grund × Stufe)",
   "regeln.loehne": "0.9917a: Löhne für Spezialisten (in Zoo 1 aus)",
   "regeln.tierwuensche": "0.9917a: Tierwünsche (Sprechblase über einem Gehege); zoos.*.tierwuensche_ab = erste Jahreszeit (0–3)"
@@ -115,16 +119,17 @@
     "start": [
      "Ah, da sind Sie ja! Jasper, sehr erfreut. Ich bin hier seit dreißig Jahren der Mann für alles – und seit gestern auch Ihr Assistent.",
      "Willkommen im Zooverbund Wildwelt. Na ja, „Verbund“ … im Moment sind wir ein Zoo. Ein leerer. Am Fluss. Mit sehr viel Gras.",
-     "Gebaut wird mit Karten. Am Anfang gibt es nur <b>Gehege</b> – Gastro und Naturschutz lernen Sie später kennen. Unten auf jeder Karte stehen ihre <b>Grundwerte</b>: <b class=\"tba\">B</b> für Besucher, <b class=\"tbs\">N</b> für Natur. Nachbarn, Herden und andere Boni <b>multiplizieren</b> sie später.",
-     "Die farbigen Flecken im Gelände sind <b>Naturfelder</b>. Steht ein Gehege mit passendem Lebensraum darauf – Zebras auf 🌾 Savanne, Flamingos auf 💧 Wasser –, bringt es mehr <b>Natur</b>.",
-     "Die Jahreszeiten dauern je vier Tage. Erst im Winter zählt es: Dann kommen die Besucher in Scharen – oder eben nicht.",
+     {"t": "Gebaut wird mit Karten. Am Anfang gibt es nur <b>Gehege</b> – Gastro und Naturschutz lernen Sie später kennen. Unten auf jeder Karte stehen ihre <b>Grundwerte</b>: <b class=\"tba\">B</b> für Besucher, <b class=\"tbs\">N</b> für Natur. Nachbarn, Herden und andere Boni <b>multiplizieren</b> sie später.", "licht": "hand"},
+     {"t": "Die farbigen Flecken im Gelände sind <b>Naturfelder</b>. Steht ein Gehege mit passendem Lebensraum darauf – Zebras auf 🌾 Savanne, Flamingos auf 💧 Wasser –, bringt es mehr <b>Natur</b>.", "licht": "natur"},
+     {"t": "Gerade ist <b>Frühling</b> – die Zeit, in der alles wächst. Jede Jahreszeit dauert vier Tage, dann kommt die nächste. Erst im Winter zählt es richtig: Dann strömen die Besucher herbei – oder eben nicht.", "licht": "jahreszeit"},
      {
       "t": "Ach, und dann war da noch diese Kiste vor dem Tor. Lieferschein: „1 Nasenbär, Absender unleserlich“. Er wohnt jetzt bei uns. Er hat beschlossen, dass Sie seine Mutter sind.",
       "karte": "nasenbaer"
      },
      {
       "t": "Und die kleinen Sterne oben zeigen, was Sie in diesem Zoo zusätzlich schaffen können:",
-      "sterne": 1
+      "sterne": 1,
+      "licht": "sterne"
      }
     ],
     "ende": [
@@ -132,6 +137,7 @@
      "Der Nasenbär hat übrigens gelernt, Eis aus Bechern zu stibitzen. Ich werte das als Zeichen von Intelligenz.",
      "Eine Nachricht vom Verbund: In der Wüste gibt es eine Oase, die dringend Hilfe braucht. Und vorher schicken wir unsere Forscher los …"
     ],
+    "verloren_glueck": ["Ein Zoo hat viel mit Glück zu tun: die richtigen Karten zur richtigen Zeit – und alles läuft ganz anders. Beim nächsten Mal mischt das Schicksal neu.", "Am Fluss ist es wie beim Angeln: Manchmal beißt einfach nichts an. Beim nächsten Mal kommen andere Karten – und vielleicht genau die richtigen."],
     "verloren": [
      "Hm. Der {saison} war zu ruhig, die Besucher sind ausgeblieben. Kein Grund zur Sorge – ich habe schon Schlimmeres gesehen. Damals, 1998, mit den Lamas …",
      "Versuchen wir es noch einmal? Die Karten kennen Sie ja jetzt."
@@ -187,6 +193,7 @@
      "wasserfall"
     ]
    },
+   "start_brett": 1,
    "einkommen": 6
   },
   "oase": {
@@ -283,6 +290,7 @@
      "Ihr Nasenbär ist gewachsen. Er hat heute versucht, einem Kamel die Mütze zu klauen. Das Kamel hatte gar keine Mütze. Ich bin verwirrt.",
      "Nächster Halt: eine Forschungsstation im Regenwald. Dort braucht man jemanden, der Tiere und Besucher unter einen Hut bekommt."
     ],
+    "verloren_glueck": ["Ein Zoo hat viel mit Glück zu tun: die richtigen Spezialisten oder die richtigen Karten zur richtigen Zeit – und alles läuft ganz anders. Die Wüste mischt beim nächsten Mal neu.", "In der Wüste weiß man nie, wann die nächste Karawane kommt. Mit etwas mehr Glück bei Karten und Bewerbern sieht die Oase schon ganz anders aus."],
     "verloren": [
      "Hm. Der {saison} war zu ruhig, die Oase bleibt vorerst trocken. Sand im Getriebe, wie man hier sagt.",
      "Versuchen wir es noch einmal? Die Wüste läuft uns nicht weg."
@@ -311,6 +319,7 @@
      "schutz"
     ]
    },
+   "spezialisten": {"sommer": {"typ": "pfleger", "pool": ["pfleger_wueste", "pfleger_savanne"]}, "herbst": {"typ": "gastro_natur", "pool": ["gastro", "gaertner", "kassenwart"]}, "winter": {"typ": "kenner", "pool": ["wuestenkenner", "z_wueste", "safari"]}},
    "einkommen": 6,
    "tierwuensche_ab": 2
   },
@@ -319,7 +328,8 @@
    "icon": "🌿",
    "region": "Südamerika · Regenwald",
    "habs": [
-    "wald"
+    "wald",
+    "wasser"
    ],
    "gelaende": {
     "karte": "wiese",
@@ -328,10 +338,10 @@
     "krone": true
    },
    "ziele": [
-    20800,
-    143000,
-    396700,
-    1019300
+    19800,
+    233000,
+    1364400,
+    3154500
    ],
    "startdeck": [
     "faultiere",
@@ -348,7 +358,10 @@
     "eiswagen",
     "cafe",
     "gruen",
-    "baumschule"
+    "baumschule",
+    "seekuh",
+    "schildkroeten",
+    "krokodile"
    ],
    "erbe": [
     "nasenbaer3"
@@ -390,7 +403,7 @@
    ],
    "szenen": {
     "start": [
-     "Der Regenwald! Feucht, grün und voller Geräusche, von denen ich hoffe, dass sie von Vögeln stammen.",
+     "Der Regenwald! Feucht, grün und voller Geräusche, von denen ich hoffe, dass sie von Vögeln stammen. Und mittendurch fließt der <b>Amazonas</b> – hier bauen Sie also auch 💧 <b>Wasser-Gehege</b>, für Seekühe, Schildkröten und Kaimane.",
      "Hier werden Sie merken: <b>Tiere haben Persönlichkeit</b>. Manche lieben Publikum und Trubel – <b>Showtiere</b>. Andere sind <b>scheu</b> und wollen Ruhe. Steht das Falsche daneben, sind sie gestresst oder gelangweilt. Neu sind auch die 🎡 <b>Attraktionen</b> wie der Spielplatz – sie wirken vor allem über Trubel.",
      "Die Station hat eine Auflage: <b>Höchstens drei Showtiere</b> – sonst wird es den Forschern zu laut. Wissenschaft braucht eben auch mal Ruhe.",
      "Und Ihr Nasenbär ist jetzt alt genug für ein richtiges <b>Waldgehege</b>. Was aus ihm wird – Rampensau oder Mauerblümchen –, hängt davon ab, was Sie neben ihn bauen: 🎉 Trubel macht ihn zum Showtier, 🤫 Ruhe und Naturschutz machen ihn scheu."
@@ -408,6 +421,7 @@
      },
      "Tja. Ich glaube, unser Verbund hat gerade einen Rivalen bekommen. Ziehen Sie sich warm an – im nächsten Akt wird es ernst."
     ],
+    "verloren_glueck": ["Ein Zoo hat viel mit Glück zu tun: die richtigen Spezialisten oder die richtigen Karten zur richtigen Zeit – und alles läuft ganz anders. Der Regenwald würfelt beim nächsten Mal neu.", "Im Regenwald wächst nicht jeder Same beim ersten Regen. Beim nächsten Mal kommen andere Karten und andere Bewerber – das Glück dreht sich."],
     "verloren": [
      "Hm. Der {saison} war zu ruhig. Die Faultiere sagen, sie hätten es sowieso nicht eilig gehabt.",
      "Versuchen wir es noch einmal? Der Regenwald wartet – sehr geduldig."
@@ -417,6 +431,7 @@
     "zurueck": "akt2"
    },
    "akt2_hinweis": true,
+   "spezialisten": {"fruehling": {"typ": "pfleger", "pool": ["pfleger_wald", "pfleger_wasser"]}, "sommer": {"typ": "merkmal", "pool": ["animateur", "k_show", "k_scheu", "ruhepol"]}, "herbst": {"typ": "kenner", "pool": ["foerster", "z_wald", "z_wasser", "meeresbio"]}, "winter": {"typ": "frei", "habs": ["wald", "wasser"]}},
    "einkommen": 7
   }
  },
@@ -426,15 +441,18 @@
   "Drei Sterne! Ich muss mich kurz setzen. Das hätte ich selbst nicht hinbekommen – sagen Sie es niemandem."
  ],
  "gefuehrt": {
-  "karte": "zebras",
-  "antippen": "Fangen wir an! Tippen Sie unten auf die Karte <b>{karte}</b>.",
+  "karte": "nasenbaer",
+  "antippen": "Fangen wir mit Ihrem neuen Mitbewohner an! Tippen Sie auf <b>{karte}</b>.",
   "feld": "Gut! Tippen Sie jetzt auf die leuchtenden Felder – dort sieht das Gehege schön aus.",
   "drehen": "Mit ↻ drehen Sie das Gehege, bis es auf die leuchtenden Felder passt. Dann tippen Sie auf 🔨 <b>Bauen</b>.",
   "frei": "Bauen Sie, wo Sie mögen – die Vorschau zeigt, was es bringt.",
   "bp": "Jeder Bau kostet <b>Baupunkte</b> – die Kreise unten links. Sind sie aufgebraucht oder sind Sie fertig, tippen Sie auf 💤 <b>Tag beenden</b>.",
   "weiter": "Das war Ihr erster Tag! Tippen Sie auf {ende} – dann kommt der nächste Tag, vorher dürfen Sie eine neue Karte wählen."
  },
+ "spez_typen": {"pfleger": "Diese Bewerber sind <b>Pfleger</b>: Sie stärken alle Gehege eines Lebensraums – je mehr davon im Zoo stehen, desto mehr.", "gastro_natur": "Jetzt bewerben sich Leute für <b>Gastro und Natur</b>: Sie helfen Imbissbuden, Gärten oder der Kasse.", "kenner": "Diesmal sind es <b>Kenner</b>: Sie wissen viel über einen Lebensraum und machen die passenden Gehege besonders wertvoll.", "merkmal": "Diese Bewerber arbeiten mit dem <b>Charakter der Tiere</b>: mit Show-Tieren, scheuen und ruhigen Tieren.", "frei": "Jetzt ist die Auswahl frei: Bewerber für <b>alles, was zu Ihrem Zoo passt</b>."},
  "tipps": [
+  {"id": "lohn", "t": "Ab diesem Zoo bekommt Ihr Team einen <b>Lohn</b>: jeden Abend 1 Taler je Spezialist (Stars 2). Reicht das Geld nicht, <b>streikt</b> zuletzt Eingestellte am nächsten Tag – mit <b>Nachzahlen</b> am Team-Platz arbeitet sie sofort wieder."},
+  {"id": "tierwunsch", "t": "Sehen Sie die Sprechblase? Die Tiere haben auch <b>Wünsche</b>! Erfüllen Sie ihn bis zum Ende der Jahreszeit, gibt es sofort ein paar Taler."},
   {
    "id": "tagende",
    "t": "Der erste Tag ist vorbei! Die Punkte des Tages sind <b>Besucher (B) × Natur (N)</b>. Der Balken oben sammelt die Punkte der Jahreszeit."
@@ -632,6 +650,10 @@
  "texte": {
   "titel": "🗺️ Kampagne",
   "zurueck": "Zurück",
+  "hauptmenu": "◂ Hauptmenü",
+  "menu_home": "🏠 Zurück zum Hauptmenü",
+  "menu_kamp": "🗺️ Zur Kampagnen-Übersicht",
+  "menu_gespeichert": "Ihr Stand wird gespeichert.",
   "sterne_ges": "{n} / {max} ★",
   "weiter": "▶ Weiterspielen",
   "start": "Starten",

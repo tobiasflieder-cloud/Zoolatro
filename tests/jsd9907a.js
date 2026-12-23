@@ -41,10 +41,10 @@ const startC=(ev,deck,habs)=>ev(base+`enterCamp(0,true,'${deck}','z2',${JSON.str
  T(/Zirkusdirektor: Showtier neben Attraktion/.test(P[0].a)&&/Zirkusdirektor: scheu neben Attraktion/.test(P[0].s),'🎩 Zirkusdirektor: Showtier ×1,2 B und scheu ×0,8 N neben Attraktion ('+JSON.stringify(P[0]).slice(0,300)+')');
  startC(ev,'geniesser');
  P.push(J(`(()=>{const e=one(c=>c.cat==='essen'&&!c.rq)[0],e2=one(c=>c.cat==='essen'&&!c.rq,2)[1],g=one(c=>c.cat==='gehege'&&!c.rq,3);put([[e,A0],[g[0],NB[0]],[g[1],NB[2]],[e2,NB[4]]]);const f=Object.keys(FOOD).find(x=>{try{return fdFits(x,g[2])}catch(_){return false}});state.buildings.push({id:200,key:fdKey(g[2],f),cells:[[A0[0]+3,A0[1]-3]],lvl:1});syncCtx();
-   return{e:pfl(state.buildings[0]),g:pfl(state.buildings[4]),inc:dayIncome(100,50,10).total}})()`));
- startC(ev,'grund');const incG=ev(`dayIncome(100,50,10).total`);
+   return{e:pfl(state.buildings[0]),g:pfl(state.buildings[4]),inc:dayIncome(100,50,10).grund}})()`));
+ startC(ev,'grund');const incG=ev(`dayIncome(100,50,10).grund`);
  T(/Sterneköchin: 2\+ Tierarten/.test(P[1].e)&&/Konkurrenz/.test(P[1].e)&&/Futter \+1\/\+1/.test(P[1].g),'🧑‍🍳 Sterneköchin: 2 Tierarten ×1,2 B, Konkurrenz ×0,8 B, Futter +1/+1');
- T(P[1].inc===incG,`Sterneköchin: Eintritt/Pflege wie ohne Profil (${P[1].inc} = ${incG})`);
+ T(P[1].inc===incG,`Sterneköchin: Grundeinkommen wie ohne Profil (${P[1].inc} = ${incG})`);
  startC(ev,'forscher');
  P.push(J(`(()=>{const sz=one(c=>c.cat==='schutz'&&!c.rq)[0],bd=one(c=>c.cat==='gehege'&&tg('bedroht')(c))[0];put([[sz,A0],[bd,NB[0]]]);return{s:pfl(state.buildings[0]),pc:costOf('popcorn'),mile:MILE.wasser.n}})()`));
  startC(ev,'grund');const g0=J(`({pc:costOf('popcorn'),mile:MILE.wasser.n})`);

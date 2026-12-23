@@ -10,7 +10,7 @@ const L=(...a)=>console.log(...a);const w=dom.window,d=w.document;setTimeout(()=
  // 2 Früh geschafft
  T(ev(`(()=>{const r=runOf();r.bpCarry=0;r.gifts=[];const t=earlyReward(2);return r.bpCarry===2&&r.gifts.join()==='gsack'&&/\\+2 Baupunkte/.test(t)&&/Futtersack/.test(t)})()`),'2 Tage früher: +2 Baupunkte, Gratis-Futtersack');
  T(ev(`(()=>{const r=runOf();r.bpCarry=0;r.gifts=[];earlyReward(1);const a=r.gifts.length===0&&r.bpCarry===1;r.gifts=[];earlyReward(3);const b=r.gifts.join()==='gumb';r.gifts=[];earlyReward(4);const c=r.gifts.join()==='gprofi';r.gifts=[];r.bpCarry=0;return a&&b&&c})()`),'1 Tag: nur Baupunkt · 3 Tage: Umbau-Kiste · 4 Tage: Profi-Mappe');
- T(ev(`(()=>{const r=runOf();r.foodOff=1;r.gifts=[];const m=state.money;earlyReward(2);const ok=r.gifts.length===0&&state.money===m+20;r.foodOff=undefined;r.bpCarry=0;return ok})()`),'Futter aus: 20 Taler statt Futtersack');
+ T(ev(`(()=>{const r=runOf();r.foodOff=1;r.gifts=[];const m=state.money;earlyReward(2);const ok=r.gifts.length===0&&state.money===m+wTal(20);r.foodOff=undefined;r.bpCarry=0;return ok})()`),'Futter aus: Taler statt Futtersack (0.9917a: wTal(20))');
  T(ev(`(()=>{const r=runOf();r.tut=1;r.gifts=[];earlyReward(3);const ok=r.gifts.length===0&&r.bpCarry===3;r.tut=undefined;r.bpCarry=0;return ok})()`),'Tutorial: nur Baupunkte, kein Geschenk');
  T(ev(`(()=>{const r=runOf();r.bpCarry=2;state.bpMax=4;startDay();const a=state.bp;const b=r.bpCarry;return a===5&&b===1})()`),'Baupunkt-Übertrag: +1 je Tag');
  T(ev(`(()=>{const r=runOf();r.gifts=['gsack','gumb','gprofi'];state.season=0;state.phase='review';state.money=0;openShop();modal='shop';const f=fixedItems().filter(i=>EARLYG[i.kind]);return f.length===3&&f.every(i=>i.price===0)})()`),'Geschenke im Shop, gratis');

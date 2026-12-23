@@ -39,7 +39,7 @@ var lines=b=>breakdown(b,state.buildings).parts.map(p=>p.label).join(' | ');var 
    state.season=0;state.phase='seasonWon';o.on=eroeffOn();o.p0=[priced(15),priced(SPECPRICE[1]),mappePrice(),profiPrice()];
    state.season=1;o.off=eroeffOn();const inf=inflation();o.p1=[priced(15),priced(SPECPRICE[1]),mappePrice(),profiPrice()].map((x,i)=>i<2?x/inf:x);
    state.season=0;state.phase='play';o.play=eroeffOn();state.phase=ph;return o})()`);
- const ok5=op.p0.every((x,i)=>Math.abs(x-op.p1[i]*.75)<=1);
+ const ok5=op.p0.every((x,i)=>i>=2?x===op.p1[i]:Math.abs(x-op.p1[i]*.75)<=1);/* 0.9917a: Mappe/Profi haben feste Preise */
  T(op.on&&!op.off&&!op.play&&ok5,`Eröffnungsangebot nach dem Frühling ×0,75: Karte/Spezialist/Mappe/Profi ${op.p0.join('/')} statt ${op.p1.map(x=>Math.round(x)).join('/')} (Sommer ohne Inflation)`);
  ev(`state.season=0;openShop();render()`);
  T(/Eröffnungsangebot: alles ×0,75/.test(d.body.textContent),'Hinweis „🌱 Eröffnungsangebot“ im Shop');
