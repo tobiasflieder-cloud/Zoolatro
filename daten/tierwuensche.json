@@ -1,0 +1,10 @@
+{
+ "_info": "0.9917a: Tierwünsche – Sprechblase über einem gebauten Gehege, höchstens 1 je Jahreszeit (Chance und Belohnung in geld.json tierwunsch). Texte in texte_de.json tierwunsch. w = Gewicht beim Auslosen. ruhe: so viele Abende ohne Trubel daneben (abende).",
+ "arten": [
+  {"key": "hab", "w": 3},
+  {"key": "karte", "w": 2},
+  {"key": "partner", "w": 3},
+  {"key": "natur", "w": 2},
+  {"key": "ruhe", "w": 1, "abende": 2}
+ ]
+}

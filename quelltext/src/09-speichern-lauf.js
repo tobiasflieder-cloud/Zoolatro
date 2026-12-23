@@ -320,7 +320,7 @@ const chance=p=>Math.min(1,p*(hasSpec('glueckspilz')?2:1)*(state&&state.luckBoos
 const chTxt=p=>{const c=chance(p);return c>=1?'immer':c>=.5&&Math.abs(1/c-Math.round(1/c))>.05?Math.round(c*100)+' %':'1/'+Math.round(1/c)};
 function rollLuck(){if(!luckOn()){state.luckNow=null;return null}const L={lucky:[],encore:[],spec:{},lotto:0,zirkus:0,d:state.day,s:state.season};
   for(const b of state.buildings){if(b.pr==='glueck'&&Math.random()<chance(.25))L.lucky.push(b.id);if(b.pr==='zugabe'&&Math.random()<chance(1/3))L.encore.push(b.id);
-    if(b.key==='lotterie')L.lotto+=1+Math.floor(Math.random()*10);if(b.key==='zirkus'&&!L.zirkus&&Math.random()<chance(.2))L.zirkus=1}
+    if(b.key==='lotterie')L.lotto+=1+Math.floor(Math.random()*GELD.lotto_max);if(b.key==='zirkus'&&!L.zirkus&&Math.random()<chance(.2))L.zirkus=1}
   if(hasSpec('gluecksspielerin')&&Math.random()<chance(1/3))L.spec.gl=1;if(hasSpec('wettbuero')&&Math.random()<chance(.5))L.spec.wb=1;
   state.luckNow=L;const n=L.lucky.length+L.encore.length+(L.spec.gl?1:0)+(L.spec.wb?1:0)+L.zirkus;if(n){const r=runOf();if(r)r.luckHits=(r.luckHits||0)+n}return L}
 const luckLab=b=>{const L=LK();if(state&&state.foto===b.id)return'📸 FOTO! ×3';if(state&&state.fav===b.id)return'❤️ LIEBLING ×2';if(state&&state.vline&&hasSpec('vermesser')&&b.cells.some(([q,r])=>state.vline.includes(hk(q,r))))return'📏 ×2!';if(!L)return'';return L.lucky.includes(b.id)?'🎲 GLÜCK! ×3':L.encore.includes(b.id)?'🔂 ZUGABE!':L.zirkus&&has(b,'show')&&isCat(b,'gehege')?'🎪 ZIRKUS!':''};
@@ -387,7 +387,7 @@ function cellRuleOk(k){const R=state&&state.rule;if(!R)return true;const[q,r]=k.
 const freeCells=()=>{const idx=mkIndex(state.buildings),ns=new Set(state.nests||[]);return BOARD.map(([q,r])=>hk(q,r)).filter(k=>!idx.has(k)&&TERR.get(k)!=='block'&&!ns.has(k))};
 const MOMENTS={
   foto:{ic:'📸',t:'Ein Fotograf kommt',when:'m',ok:()=>state.buildings.some(b=>isCat(b,'gehege')&&has(b,'show')),go:()=>{const L=state.buildings.filter(b=>isCat(b,'gehege')&&has(b,'show')),b=L[Math.floor(Math.random()*L.length)];state.foto=b.id;return`${CARDS[b.key].icon} ${CARDS[b.key].name} zählt heute ×3`}},
-  geburtstag:{ic:'🎂',t:'Kindergeburtstag im Zoo',when:'m',ok:()=>true,go:()=>{state.money+=15;state.stats.earned+=15;return'+15 Taler'}},
+  geburtstag:{ic:'🎂',t:'Kindergeburtstag im Zoo',when:'m',ok:()=>true,go:()=>{state.money+=wTal(15);state.stats.earned+=wTal(15);return`+${wTal(15)} Taler`}},
   storch:{ic:'🪺',t:'Ein Storch nistet',when:'a',ok:()=>nestCells().length>0,go:()=>{const L=nestCells(),k=L[Math.floor(Math.random()*L.length)];state.nests=(state.nests||[]).concat([k]);return'Gehege neben dem Nest bekommen bis Zoo-Ende +2 N'}},
   herde:{ic:'🦓',t:'Die Herde zieht weiter',when:'a',ok:()=>herdCells().length>0,go:()=>{const L=herdCells(),k=L[Math.floor(Math.random()*L.length)],[q,r]=k.split(',').map(Number);state.buildings.push({id:state.nextId++,key:'warzenschweine',cells:[[q,r]],lvl:1});return'Ein Warzenschwein-Gehege ist gratis dazugekommen'}}};
 const MOMW={foto:.5,storch:0,geburtstag:1,herde:1}; // 0.80a: Storch wird nicht mehr ausgelost (Nester in alten Spielständen wirken weiter)

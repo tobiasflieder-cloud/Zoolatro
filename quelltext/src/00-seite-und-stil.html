@@ -1487,6 +1487,20 @@ body.land .bend #btnEnd:disabled{opacity:.5}
 /* Boni-Kärtchen farbig nach Art (nur Querformat) */
 body.land .mkc.g.k-hab{background:#ffe9a8;color:#5c4400}body.land .mkc.g.k-nat{background:#cdeec0;color:#1d4d16}body.land .mkc.g.k-spec{background:#e3d9ff;color:#3b2a86}
 body.land .mkc.g.k-nb{background:#ffd9b0;color:#6a3500}body.land .mkc.g.k-gold{background:#ffe066;color:#5a4200;box-shadow:inset 0 0 0 1.5px #d4a017}
+/* ===== 0.9917a: Geld, Löhne, Tierwünsche ===== */
+.twb{pointer-events:none}
+.twb rect,.twb path{fill:#fffbe8;stroke:#c99a2e;stroke-width:.35}
+.twb text{font-size:2.6px;text-anchor:middle;dominant-baseline:middle;fill:#5a3d00;font-weight:700}
+.twb.neu{animation:twPop 1.2s ease-in-out 3}
+@keyframes twPop{50%{transform:translateY(-1px)}}
+.tline.ok{opacity:.7;text-decoration:line-through}
+#btnTasks.off,#btnTasks:disabled{opacity:.35;filter:grayscale(1);cursor:default}
+.tm.strk{filter:grayscale(.8);outline:2px dashed #e55}
+.tm .strkb{position:absolute;left:-4px;top:-6px;font-size:13px}
+.lohnz{font-size:11px;opacity:.8}
+.paybk{font-size:11px;padding:2px 6px;margin-left:4px}
+.tonight{font-size:11px;opacity:.85;white-space:nowrap}
+.tonight .neg{color:#e05252}
 </style>
 
 <div class="app" id="app">
@@ -1523,7 +1537,7 @@ body.land .mkc.g.k-nb{background:#ffd9b0;color:#6a3500}body.land .mkc.g.k-gold{b
   <div class="rail" id="rail"></div>
   <div class="foot" id="foot"><div class="gcol" id="gcol"></div></div>
   <div class="bx" id="bx"><div class="bact" id="bact"><button class="btn sub" id="btnMv" title="Umziehen" aria-label="Umziehen">⇄</button></div><div class="bend" id="bend"></div></div>
-  <div class="handbar"><span class="bp" id="bp"></span><span class="money" id="money" title="Kasse">🪙 0</span><button class="umbbtn" id="btnUmb" aria-label="Umbauten">🧰</button><div class="umbwrap" id="umbWrap"></div><button class="redrawbtn" id="btnRedraw" aria-label="Hand neu ziehen">🔄 −1</button><button class="deckbtn" id="btnDeck"></button></div>
+  <div class="handbar"><span class="bp" id="bp"></span><span class="money" id="money" title="Kasse">🪙 0</span><span class="tonight" id="tonight" title="Heute Abend: Einnahmen · Löhne"></span><button class="umbbtn" id="btnUmb" aria-label="Umbauten">🧰</button><div class="umbwrap" id="umbWrap"></div><button class="redrawbtn" id="btnRedraw" aria-label="Hand neu ziehen">🔄 −1</button><button class="deckbtn" id="btnDeck"></button></div>
   <div class="hand" id="hand"></div>
 </div>
 <div id="screenRoot"></div>

@@ -16,10 +16,11 @@ const runDays=r=>isD4(r)?4:5;
 const HAND=5,BP=4,MAXPROGS=4,MAXLVL=3,OFFER=2,MINDECK=14,MINSKIP=5;
 const ROMAN=['','I','II','III'];
 const SEASONS=[{name:'Frühling',target:9500},{name:'Sommer',target:51000},{name:'Herbst',target:118000},{name:'Winter',target:267000,winter:true}]; // 0.91: per Bot neu gemessen (5 Tage, kleineres Gelände, ohne Profile/Förderprogramme)
-const EARLY_BONUS=5,EARLYG={gsack:['🧺','Futtersack'],gumb:['🧰','Umbau-Kiste'],gprofi:['💼','Profi-Mappe'],gmappe:['📁','Bewerbermappe']}; // gmappe: 0.85a Besucherwunsch der Weltreise
+const GELD=/*@@DATEN:geld@@*/null;/* 0.9917a: Geldsystem (daten/geld.json) */
+const EARLY_BONUS=GELD.frueh_je_tag,EARLYG={gsack:['🧺','Futtersack'],gumb:['🧰','Umbau-Kiste'],gprofi:['💼','Profi-Mappe'],gmappe:['📁','Bewerbermappe']}; // gmappe: 0.85a Besucherwunsch der Weltreise
 // 0.66a Früh geschafft: je übrigem Tag +1 Baupunkt in der nächsten Jahreszeit (run.bpCarry, je Tag 1) + Geschenk ab 2/3/4 Tagen, im Testlauf 4 Tage ab 1/2/3 (0.87a; run.gifts, im nächsten Shop gratis)
 function earlyReward(left){const r=runOf();if(!r||left<=0)return'';r.bpCarry=(r.bpCarry||0)+left;const ER=state.earlyR={left,bp:left,gift:null,gtal:0};const e=left+(isD4(r)?1:0);let g=r.tut?null:e>=4?'gprofi':e>=3?'gumb':e>=2?'gsack':null,t=` · ⚡ <b>+${left} Baupunkt${left>1?'e':''}</b> in der nächsten Jahreszeit (je Tag 1)`;
-  if(g==='gsack'&&!foodOnRun(r)){state.money+=20;state.stats.earned+=20;ER.gtal=20;t+=' · 🎁 <b>+🪙 20</b>'}else if(g){ER.gift=g;r.gifts=(r.gifts||[]).concat(g);t+=` · 🎁 <b>Gratis ${EARLYG[g][0]} ${EARLYG[g][1]}</b> im nächsten Shop`}return t}
+  if(g==='gsack'&&!foodOnRun(r)){const v=wTal(20);state.money+=v;state.stats.earned+=v;ER.gtal=v;t+=` · 🎁 <b>+🪙 ${v}</b>`}else if(g){ER.gift=g;r.gifts=(r.gifts||[]).concat(g);t+=` · 🎁 <b>Gratis ${EARLYG[g][0]} ${EARLYG[g][1]}</b> im nächsten Shop`}return t}
  // Taler je übrigem Tag, wenn das Saisonziel früh erreicht ist
 const DIRS=[[1,0],[1,-1],[0,-1],[-1,0],[-1,1],[0,1]];
 const hk=(q,r)=>q+','+r;
@@ -63,11 +64,6 @@ const edgeN=b=>cnt(b.cells,([q,r])=>isEdge(q,r));
 const RARW={gewöhnlich:10,selten:5,'sehr selten':2,promi:3,winter:0,saison:0,meilenstein:0,signatur:0,spezial:0};
 const SEANAME=['Frühling','Sommer','Herbst','Winter'];
 let CTX={winter:false,season:0,progs:[],ads:[],ev:[],boni:{},spec:[]};
-// Hinweis, wenn die Kasse ins Minus rutscht (beim allerersten Mal als Fenster, sonst kurz). 0.9906a: Spezialisten wirken immer, auch im Minus
-function debtNote(before){if(!state||state.mode==='tut'||kampAus('kasse_hinweis'))return;  /* 0.9915a: Kampagnen-Schalter */
-  if(before<0||state.money>=0)return;
-  if(!META.strikeSeen){META.strikeSeen=1;saveMeta();modal='strike';return}
-  state.msg={title:'🪙 Kasse im Minus',text:'Du kannst nichts kaufen und zahlst Zinsen, bis du wieder bei 0 bist.'};const m=state.msg;setTimeout(()=>{if(state&&state.msg===m){state.msg=null;render()}},4000)}
 const derive=(p,o)=>{const n=Object.create(p);for(const k in o)Object.defineProperty(n,k,{value:o[k],writable:true,enumerable:true,configurable:true});return n};
 const baseK=k=>(CARDS[k]&&CARDS[k].base)||k;
 const hasSpec=id=>(CTX.spec||[]).includes(id);
@@ -374,7 +370,7 @@ const SPEZ_WIRKUNG=(()=>{const per={},mult={};
   // Zoolatro 2.0: wachsende Spezialisten (HGROW, HGMAX, gf in Modul 04)
   {const G=(id,k)=>mult[id]=()=>{const f=gf(id,HGROW[k],HGMAX);return f>1?{[k]:f}:null};
   G('z_wald','ma');G('z_wasser','ms');G('z_wueste','ma');G('z_savanne','ms');G('z_arktis','ma');G('z_gebirge','ms');
-  mult.z_bank=()=>{const m=typeof state!=='undefined'&&state?state.money:0,f=Math.min(1.5,+(1+.05*Math.max(0,Math.floor(m/10))).toFixed(2));return f>1?{ma:f}:null};
+  mult.z_bank=()=>{const m=typeof state!=='undefined'&&state?state.money:0,f=Math.min(1.5,+(1+.05*Math.max(0,Math.floor(m/GELD.bank_je))).toFixed(2));return f>1?{ma:f}:null};
   mult.z_rekord=()=>{const f=gf('z_rekord',.25);return f>1?{ms:f}:null}}
   // 0.94 (flossLen, grwF in Modul 09)
   mult.floss=bs=>{const n=flossLen(bs||[]),f=+(1+.1*n).toFixed(2);return n?{ma:f}:null};

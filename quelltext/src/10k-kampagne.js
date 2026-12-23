@@ -18,7 +18,7 @@ const kampShopT=()=>{const r=kampRun(),Z=r&&KZ(r.kamp);return Z&&Array.isArray(Z
 const kampShopOk=t=>{const T=kampShopT();return!T||T.includes(t)};
 const kampShopHint=()=>kampShopT()?`<div class="kshl">${kampJ(ktx('shop_akt2'))}</div>`:'';  /* 0.9915a: als Jasper-Satz */
 const kampShopLk=()=>{try{const K0=state&&state.kamp;if(!K0||state.phase!=='shop'||!kampRun())return null;if(K0.gs===0)return{tab:'run',kind:'mappe'};if(K0.gs===1)return{tab:'run',kind:'-'};return null}catch(e){return null}};
-const kampPreisF=()=>{try{const r=kampRun(),Z=r&&KZ(r.kamp);return(Z&&Z.preis_f)||1}catch(e){return 1}};
+
 const kampShopAus=()=>{const r=kampRun(),Z=r&&KZ(r.kamp);return!!(Z&&Z.shop===false)};
 const kampHabs=()=>{const r=kampRun();return r&&r.habs?r.habs.slice():null};
 const KSEAS=['fruehling','sommer','herbst','winter'];
@@ -163,8 +163,6 @@ function kampCheck(){const K0=state.kamp;if(!K0)return;const Z=KZ(K0.id);if(!Z)r
   if(state.phase==='review'&&Z.gefuehrt===true&&!kampMeta().nxDone&&!K0.nx){K0.nx=1;kampMeta().nxDone=1}
   /* 0.9913a: erster Shop geführt (Bewerbermappe → einen Bewerber einstellen) */
   if(state.phase==='shop'&&Z.shop_gefuehrt&&!kampMeta().gsDone&&K0.gs==null){K0.gs=0;K0.gs0=(state.spec||[]).length;K0.kasse0=state.money;try{const pr=mappePrice();if(state.money<pr)state.money=pr}catch(e){}}
-  /* 0.9915a: Zuschuss – im Shop nach den Jahreszeiten aus mappe_sicher reicht die Kasse immer für eine Bewerbermappe */
-  if(state.phase==='shop'&&(Z.mappe_sicher||[]).includes(KSEAS[state.season])&&!(K0.msz||{})[state.season]){(K0.msz=K0.msz||{})[state.season]=1;try{const pr=mappePrice();if(state.money<pr&&(state.spec||[]).length<maxSpec()){K0.kasse0=state.money;const dz=pr-state.money;state.money=pr;state.msg={title:'🪙 '+ktx('zuschuss_titel'),text:ktx('zuschuss').replace('{n}',dz)};const m=state.msg;setTimeout(()=>{if(state&&state.msg===m){state.msg=null;render()}},4500)}}catch(e){}}
   if(K0.gs===0||K0.gs===1){if((state.spec||[]).length>K0.gs0||state.phase!=='shop'){K0.gs=2;K0.gsMsg=state.phase==='shop'?1:0;kampMeta().gsDone=1;saveMeta()}else K0.gs=state.shopSub==='mappe'&&state.mappe?1:0}
   if(K0.gsMsg&&state.phase!=='shop')K0.gsMsg=0;
   /* 0.9914a: Szene zu Beginn einer Jahreszeit (szenen.herbst/winter) */

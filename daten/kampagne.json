@@ -21,13 +21,13 @@
   "zoos.*.erbe": "Kampagnen-Erbe im Startdeck (Nasenbär-Stufe dieses Zoos); Expeditions-Exoten kommen ab dem Rückkehr-Zoo dazu",
   "nasen": "Nasenbär-Persönlichkeit (Zoo 3): Punkte am Tagesende je Trubel-Nachbar (Show) bzw. Ruhe-/Naturschutz-Nachbar (Scheu); bei n Punkten fest, Karte wird zu show/scheu",
   "zoos.*.kategorien": "Kartenarten in der Kartenwahl je Jahreszeit (fruehling/sommer/herbst/winter: Liste aus gehege, essen, schutz, attr …); fehlt das Feld, gibt es alle Arten",
-  "mappe_sicher": "0.9915a: Jahreszeiten (Schlüssel wie szenen), nach denen die Kasse im Shop für eine Bewerbermappe aufgefüllt wird (Zuschuss)",
   "karten_aus": "0.9915a: Karten (Grundschlüssel), die in diesem Zoo nie angeboten werden (z. B. Gastro ohne Tier-Bezug)",
   "hand_jz": "0.9915a: zu Beginn einer Jahreszeit mindestens diese Karten-Art auf der Hand (Länge = Anzahl, Art der ersten Karte); fehlende Karten kommen aus Stapel/Ablage, sonst neu ins Lauf-Deck",
-  "preis_f": "0.9915a: Preisfaktor im Shop dieses Zoos (Mappe, Profi-Mappe, Angebote)",
   "szenen.*_ende": "0.9915a: Szene am Ende der Jahreszeit (z. B. sommer_ende)",
   "szenen-Häppchen": "Text oder Objekt {t, karte (großes Kartenbild über dem Kasten), sterne (Sterne-Leiste zeigen)}",
-  "regeln.kasse_hinweis": "0.9915a: Hinweis „Kasse im Minus“ (in Zoo 1 aus)"
+  "zoos.*.einkommen": "0.9917a: Grundeinkommen je Tag in diesem Zoo (Taler, statt geld.json grund × Stufe)",
+  "regeln.loehne": "0.9917a: Löhne für Spezialisten (in Zoo 1 aus)",
+  "regeln.tierwuensche": "0.9917a: Tierwünsche (Sprechblase über einem Gehege); zoos.*.tierwuensche_ab = erste Jahreszeit (0–3)"
  },
  "thema_f": 1.3,
  "sterne_max": 36,
@@ -86,7 +86,7 @@
    "regeln": {
     "einfach": true,
     "lebensraum": true,
-    "kasse_hinweis": false
+    "loehne": false
    },
    "shop": false,
    "auflage": null,
@@ -186,7 +186,8 @@
      "wasserloch",
      "wasserfall"
     ]
-   }
+   },
+   "einkommen": 6
   },
   "oase": {
    "name": "Oase",
@@ -231,7 +232,8 @@
    "regeln": {
     "lebensraum": true,
     "gold": true,
-    "krone": true
+    "krone": true,
+    "tierwuensche": true
    },
    "shop": [
     "run"
@@ -309,10 +311,8 @@
      "schutz"
     ]
    },
-   "preis_f": 0.6,
-   "mappe_sicher": [
-    "sommer"
-   ]
+   "einkommen": 6,
+   "tierwuensche_ab": 2
   },
   "regenwald": {
    "name": "Regenwaldstation",
@@ -357,7 +357,8 @@
     "lebensraum": true,
     "gold": true,
     "krone": true,
-    "merkmale": true
+    "merkmale": true,
+    "tierwuensche": true
    },
    "shop": [
     "run"
@@ -415,7 +416,8 @@
    "expedition": {
     "zurueck": "akt2"
    },
-   "akt2_hinweis": true
+   "akt2_hinweis": true,
+   "einkommen": 7
   }
  },
  "sterne_szenen": [
@@ -674,9 +676,7 @@
   "leittier_neu": "🦝 Leittier Nasenbär fürs echte Spiel",
   "sterne_t": "⭐ Sterne im {zoo}",
   "stern_neu": "neu!",
-  "sterne_keine": "Diesmal kein neuer Stern – Ihr bester Stand bleibt.",
-  "zuschuss_titel": "Zuschuss vom Förderverein",
-  "zuschuss": "Der Förderverein legt {n} Taler dazu – eine Bewerbermappe ist jetzt drin."
+  "sterne_keine": "Diesmal kein neuer Stern – Ihr bester Stand bleibt."
  },
  "regeln_standard": {
   "einfach": false,
@@ -693,7 +693,8 @@
   "frueh_bonus": false,
   "ereignisse": false,
   "winter": false,
-  "kasse_hinweis": true
+  "loehne": true,
+  "tierwuensche": false
  },
  "sprecher": {
   "prunk": {

@@ -14,7 +14,7 @@
 {"key":"schutzp","stufe":"schwer","pos":1,"ht":"Im Winter zählen Gehege ohne Naturschutz-Gebäude daneben nur ×0,25.","fx":"schutzp"},
 {"key":"laerm","stufe":"leicht","pos":1,"ht":"Im Winter bringen Gehege neben einer Attraktion gar keine Natur.","fx":"laerm"},
 {"key":"gross","stufe":"schwer","ht":"Im Winter zählen Gehege ×0,5, außer sie haben mindestens 3 Felder oder Stufe II.","fx":"gross"},
-{"key":"heiz","stufe":"leicht","icon":"🔥","name":"Heizkosten","text":"Im Winter kostet die Pflege ×1,25 Taler.","ht":"Im Winter kostet die Pflege ×1,5 Taler.","fx":"keine"},
+{"key":"heiz","stufe":"leicht","icon":"🔥","name":"Heizkosten","text":"Im Winter gibt es nur ×0,75 Grundeinkommen.","ht":"Im Winter gibt es nur ×0,5 Grundeinkommen.","fx":"keine"},
 {"key":"ruhe","stufe":"leicht","icon":"😴","name":"Winterruhe","text":"Im Winter zählen Attraktionen und Gastro-Gebäude selbst nicht. Ihre Boni für Nachbarn bleiben.","fx":"ruhe"},
 {"key":"inventur","stufe":"schwer","icon":"📋","name":"Inventur","pos":1,"text":"Im Winter zählen von jedem Lebensraum nur die 3 besten Gehege. Die anderen zählen selbst nicht, wirken aber weiter als Nachbarn.","fx":"inventur"},
 {"key":"glatteis","stufe":"leicht","icon":"🧊","name":"Glatteis","text":"Im Winter kannst du nicht umziehen und nicht neu ziehen.","ht":"Im Winter kannst du nicht umziehen und nicht neu ziehen, und du hast nur 3 Baupunkte am Tag.","fx":"keine"},

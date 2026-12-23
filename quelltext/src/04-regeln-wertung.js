@@ -44,7 +44,7 @@ const fdTeam=id=>{try{return(state&&state.spec||[]).includes(id)}catch(e){return
 // 0.71a: Futterplätze nach Seltenheit: gewöhnlich 1, selten 2, sehr selten 3; Futtermeister +1
 const fdMaxK=k=>{const c=CARDS[k];const r=c&&c.rar;return(r==='sehr selten'?3:r==='selten'?2:1)+(fdTeam('futtermeister')?1:0)};
 const fdSlotsHtml=k=>{try{const c=CARDS[k];if(!c||c.cat!=='gehege'||c.ms||!foodOn())return'';const n=fdOf(k).length,m=fdMaxK(k),fr=Math.max(0,m-n);return`<span class="fdslot${fr?'':' full'}" title="Futterplätze">🍽️ ${n}/${m}${fr?` · ${fr} frei`:' · voll'}</span>`}catch(e){return''}};
-const sackPrice=()=>Math.round((20+10*(state.sackN||0))*(fdTeam('tierern')?.75:1));
+const sackPrice=()=>Math.round((GELD.sack+GELD.sack_plus*(state.sackN||0))*(fdTeam('tierern')?.75:1));
 const sackOn=()=>foodOn();
 function foodPile(){return['deck','discard','hand'].flatMap(p=>(state[p]||[]).map((k,i)=>[p,i,k]))}
 function fdFits(f,k){const c=CARDS[k];if(!c||c.cat!=='gehege'||c.ms)return false;const F=fdOf(k);if(F.length>=fdMaxK(k)||F.includes(f))return false;return!FOOD[f].ok||FOOD[f].ok(c)}
@@ -424,10 +424,28 @@ function makeOffer(n=3,rnd=Math.random,bs=(typeof state!=='undefined'&&state)?st
     out.push(pickWeighted(p,rnd))}return out}
 function shuffle(a,rnd=Math.random){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function drawHand(st,rnd=Math.random){const HN=HAND+(st.mode==='camp'&&hasSpec('grosshand')?1:0)+(st.mode==='camp'&&runAus('hand')?1:0);while(st.hand.length<HN){if(!st.deck.length){if(!st.discard.length)break;st.deck=shuffle(st.discard,rnd);st.discard=[]}st.hand.push(st.deck.pop())}}
-// money: 1 Taler je 9 Besucher, −1 je 8 Natur; Schulden kosten −1 je 10 Taler (Kredit)
+/* 0.9917a: Geldsystem neu (daten/geld.json): Grundeinkommen je Tag statt Eintritt/Pflege, kein Minus, Gastro zahlt (mit Deckel), Löhne am Abend */
 const ENTRY=9;
-const flatC=e=>CTX.zl?Math.min(e,30)+Math.min(Math.max(e-30,0),60)/2+Math.max(e-90,0)/4:e,entryOf=A=>flatC(A/ENTRY),careOf=S=>flatC(S/8);
-function dayIncome(A,S,money){const LW=LK(),wb=LW&&LW.spec.wb?2:1,lot=LW?LW.lotto:0;const ef=1,cf=(CTX.zl&&CTX.winter&&CTX.zl.insp==='heiz'?(HARD(CTX.zl)?1.5:1.25):1);const base=Math.round(entryOf(A)*ef*wb-careOf(S)*cf),entry=Math.round(entryOf(A)*ef*wb),don=typeof state!=='undefined'&&state&&state.buildings?(2+(state.zoo||0))*state.buildings.filter(b=>b.pr==='spende').length:0;const interest=money>=0?0:-Math.floor(-money/10);const spec=(hasSpec('kassenwart')?3:0)-((CTX.spec||[]).includes('spekulant')?5:0);let kar=0,gas=0,snk=0,ens=0;if(typeof state!=='undefined'&&state&&state.buildings){snk=state.buildings.filter(b=>fdHas(b,'sn')).length;const ix=mkIndex(state.buildings);for(const b of state.buildings)if(b.key==='karawane')kar+=cnt(nbrs(b,ix),n=>isCat(n,'gehege')&&!isHab(n,'wueste'));gas=talOf(state.buildings);ens=ensTaler(state.buildings)}return{base,interest,spec,don:don+lot,kar,gas,lot,snk,ens,total:base+interest+spec+don+kar+gas+lot+snk+ens,entry,care:base-entry,A,S}}
+const kampEink=()=>{try{const r=runOf();if(r&&r.kamp&&typeof KZ==='function'){const Z=KZ(r.kamp);if(Z&&Z.einkommen!=null)return Z.einkommen}}catch(e){}return null};
+/* Grundeinkommen je Tag: Daten × Stufe (einkommen) bzw. Wert des Kampagnen-Zoos; Winter-Bedingung Heizkosten ×0,75 / ×0,5 */
+function grundOf(){const k=kampEink();let g=k!=null?k:GELD.grund*(typeof stW==='function'?stW('einkommen',1):1);if(CTX.zl&&CTX.winter&&CTX.zl.insp==='heiz')g*=GELD.heiz[HARD(CTX.zl)?1:0];return Math.round(g)}
+/* Lohn je Spezialist: Feld lohn in spezialisten.json, sonst Standard (Stufe 3: lohn_stufe3) */
+const lohnOf=id=>{const S=SPEC[id];if(!S)return 0;if(S.lohn!=null)return S.lohn;return S.tier>=3?GELD.lohn_stufe3:GELD.lohn};
+const lohnOn=()=>{try{const r=runOf();if(!r||state.mode!=='camp')return false;if(r.tut&&!r.kamp&&!(r.zoo>0))return false;if(r.kamp&&typeof kampAus==='function'&&kampAus('loehne'))return false;return true}catch(e){return false}};
+/* wer heute streikt (Lohn offen): state.lohnOff = {id: offener Betrag} */
+const strikes=()=>(typeof state!=='undefined'&&state&&state.lohnOff)||{};
+const onStrike=id=>!!strikes()[id];
+/* Löhne heute Abend: alle eingestellten, die nicht schon streiken */
+function lohnHeute(){if(!lohnOn())return 0;let t=0;for(const id of state.spec||[])if(!onStrike(id))t+=lohnOf(id);return t}
+const gastroOf=bs=>{let n=0,kar=0;const ix=mkIndex(bs);for(const b of bs){if(isCat(b,'essen'))n+=GELD.gastro_je;if(b.key==='karawane')kar+=cnt(nbrs(b,ix),x=>isCat(x,'gehege')&&!isHab(x,'wueste'))}const raw=n+talOf(bs)+kar;return{raw,kar,v:Math.min(GELD.gastro_deckel,raw)}};
+function dayIncome(A,S,money){const LW=LK(),wb=LW&&LW.spec.wb?2:1,lot=LW?LW.lotto:0;const grund=grundOf()*wb;let don=0,kar=0,gas=0,snk=0,ens=0,gasRaw=0;
+  const spec=(hasSpec('kassenwart')?GELD.kassenwart:0)-((CTX.spec||[]).includes('spekulant')?GELD.spekulant:0);
+  if(typeof state!=='undefined'&&state&&state.buildings){const bs=state.buildings;don=GELD.spende_je*cnt(bs,b=>b.pr==='spende');snk=Math.floor(bs.filter(b=>fdHas(b,'sn')).length/2);const g=gastroOf(bs);gas=g.v;kar=g.kar;gasRaw=g.raw;ens=Math.round(ensTaler(bs)/2)}
+  const total=grund+spec+don+lot+gas+snk+ens;return{base:grund,grund,entry:grund,care:0,interest:0,spec,don:don+lot,kar,gas,gasRaw,lot,snk,ens,total,lohn:lohnHeute(),A,S}}
+/* ③ Löhne nach Wertung und Einnahmen: in Einstell-Reihenfolge; reicht das Geld nicht, bleiben die zuletzt Eingestellten unbezahlt → streiken ab dem nächsten Tag */
+function payWages(){if(!lohnOn())return{paid:0,unpaid:[]};const off=state.lohnOff=state.lohnOff||{};let paid=0;const unpaid=[];for(const id of state.spec||[]){if(off[id])continue;const l=lohnOf(id);if(!l)continue;if(state.money>=l){state.money-=l;paid+=l}else{off[id]=l;unpaid.push(id)}}if(state.stats)state.stats.spent=(state.stats.spent||0)+paid;return{paid,unpaid}}
+/* Nachzahlen: offener Lohn sofort, Spezialist arbeitet wieder (auch für die Wertung desselben Tages) */
+function payBack(id){const off=state.lohnOff||{},l=off[id];if(!l||state.money<l)return false;state.money-=l;delete off[id];if(state.stats)state.stats.spent=(state.stats.spent||0)+l;try{syncCtx()}catch(e){}return true}
 applyLang(LANG);
 //ENGINE-END
 

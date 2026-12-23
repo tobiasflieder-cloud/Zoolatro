@@ -36,6 +36,7 @@ const sig=`(()=>{const ids=['bwrap','team','info','hand','btnUndo','btnEnd','btn
  T(pv2.ok,`Boni-Kärtchen mit Art-Farbe (${pv2.kinds.join(',')})`);
  T(ev(`chipKind('🐾 Herde ×1,15')`)==='k-hab'&&ev(`chipKind('Savanne-Naturfläche')`)==='k-nat'&&ev(`chipKind('👑 Kronenfeld')`)==='k-gold'&&ev(`chipKind('🦓 Nachbar')`)==='k-nb','Kärtchen-Arten: Herde gelb, Naturfeld grün, Krone gold, Nachbar orange');
  // --- Aufgaben + ❗ ---
+ ev(`state.taskSeen=null;render()`);/* 0.9917a: ❗ nur bei neuer Kennung (z. B. Meilenstein) – Stand vor dem Wunsch als gesehen */
  T(ev(`document.getElementById('tasksNew').hidden`),'kein ❗ am Zoo-Start');
  ev(`state.wish={id:Object.keys(WISH)[0],s:state.season,z:state.zoo,seen:0};render()`);
  T(!ev(`document.getElementById('tasksNew').hidden`),'❗ an 🎯 bei neuem Sommerwunsch');

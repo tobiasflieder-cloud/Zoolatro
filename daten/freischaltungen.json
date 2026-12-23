@@ -146,7 +146,7 @@
   {
    "id": "c:kuerbisfest",
    "z": "gastroT",
-   "n": 1000
+   "n": 250
   },
   {
    "id": "c:pizzeria",
@@ -181,7 +181,7 @@
   {
    "id": "c:stiftung",
    "z": "spent",
-   "n": 1000
+   "n": 250
   },
   {
    "id": "v:futterkueche",
@@ -239,8 +239,8 @@
    "n": 1
   },
   "d:geniesser": {
-   "how": "Eine Jahreszeit mit 150 Talern in der Kasse beenden",
-   "n": 150
+   "how": "Eine Jahreszeit mit 40 Talern in der Kasse beenden",
+   "n": 40
   },
   "g:polar": {
    "how": "Zoo 3 schaffen",
@@ -271,8 +271,8 @@
    "n": 5
   },
   "s:spekulant": {
-   "how": "Einen Zoo mit 200 Talern in der Kasse schaffen",
-   "n": 200
+   "how": "Einen Zoo mit 50 Talern in der Kasse schaffen",
+   "n": 50
   },
   "s:z_rekord": {
    "how": "Ein Saisonziel mindestens 2 Tage früher schaffen",

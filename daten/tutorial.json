@@ -992,13 +992,13 @@
     {
      "t": [
       {
-       "t": "Wir haben ja eben schon über Geld gesprochen: Neben den Gastro-Gebäuden bringen uns auch die Besucher Geld ein.",
+       "t": "Wir haben ja eben schon über Geld gesprochen: Neben den Gastro-Gebäuden bringt uns jeder Tag ein festes Grundeinkommen.",
        "glow": [
         "money"
        ]
       },
-      "Natur kostet uns dagegen Pflege.",
-      "Wenn wir in die roten Zahlen rutschen, können wir unsere Spezialisten nicht bezahlen und sie geben uns keine Boni mehr."
+      "Naturschutz-Gebäude kosten ab dem nächsten Zoo beim Bau einen Taler.",
+      "Und Spezialisten wollen jeden Abend ihren Lohn. Reicht das Geld nicht, streiken die zuletzt Eingestellten, bis wir nachzahlen."
      ],
      "btn": "Weiter",
      "only": "-",
