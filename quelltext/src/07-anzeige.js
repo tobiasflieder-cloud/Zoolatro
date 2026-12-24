@@ -48,10 +48,23 @@ function landRender(rv){const B=document.body;if(!B.classList.contains('land')||
   /* Aufgaben-Zeilen: Auflage, Meilenstein (Wunsch, Weltreise-Ziel, Kampagnen-Sterne, Ereignisse stehen in #evs daneben) */
   {const tl=$('tlines'),L=taskList(),h=L.map(t=>`<button class="tline${t.done?' ok':''}" data-ev="${t.ev}">${t.h}</button>`).join('');if(tl.innerHTML!==h)tl.innerHTML=h;const bt=$('btnTasks');bt.disabled=!L.length;bt.classList.toggle('off',!L.length);if(!L.length)state.tasksAll=false}
   {$('tasksNew').hidden=!(tasksNew()&&state.phase!=='scoring');$('tasks').classList.toggle('all',!!state.tasksAll)}}
+/* 0.9918a: Hochformat – 🎯 neben Jahreszeit/Tag; Ereignis-Abzeichen (#evs) und Programme (#progs) wandern ins Klapp-Fenster */
+function portTasks(){const B=document.body,bt=$('btnTasksP'),pop=$('taskPop');if(!bt||!pop)return;const port=!B.classList.contains('land')&&!!state&&!screen&&state.mode==='camp';bt.hidden=!port;B.classList.toggle('tpon',port);
+  if(!port){pop.hidden=true;return}
+  /* #evs/#progs bleiben an ihrem Platz (Tutorial lässt .zoob leuchten); im Klapp-Fenster stehen Kopien, Klicks gehen an die Originale */
+  const ev=$('evs'),pg=$('progs'),evH=ev?[...ev.children].filter(e=>!e.classList.contains('zoob')).map(e=>e.outerHTML.replace(/ id="[^"]*"/g,'')).join(''):'',pgOn=!!(pg&&pg.children.length&&!pg.classList.contains('none')),pgH=pgOn?pg.innerHTML.replace(/ id="[^"]*"/g,''):'';
+  const mh=(evH?`<div class="evs tpev">${evH}</div>`:'')+(pgH?`<div class="progs tppg">${pgH}</div>`:''),more=$('tpMore');if(more.innerHTML!==mh)more.innerHTML=mh;
+  const L=taskList(),tl=$('tlinesP'),h=L.map(t=>`<button class="tline${t.done?' ok':''}" data-ev="${t.ev}">${t.h}</button>`).join('');if(tl.innerHTML!==h)tl.innerHTML=h;
+  const any=L.length>0||!!evH||!!pgH;
+  bt.disabled=!any;bt.classList.toggle('off',!any);if(!any)state.tpOpen=false;$('tasksNewP').hidden=!(any&&tasksNew()&&state.phase!=='scoring');pop.hidden=!state.tpOpen}
+$('tpMore').addEventListener('click',e=>{const b=e.target.closest('[data-ev],[data-prog],[data-ad]');if(!b||!state)return;const k=b.dataset.ev!=null?'ev':b.dataset.prog!=null?'prog':'ad',v=b.dataset[k],par=k==='ev'?$('evs'):$('progs');
+  const o=par&&[...par.querySelectorAll(`[data-${k}]`)].find(x=>x.dataset[k]===v);state.tpOpen=false;if(o)o.dispatchEvent(new MouseEvent('click',{bubbles:true}));else render()});
+$('btnTasksP').addEventListener('click',e=>{e.stopPropagation();if(!state||screen)return;state.taskSeen=tasksSig();state.tpOpen=!state.tpOpen;Sfx.select();render()});
+document.addEventListener('pointerdown',e=>{if(!state||!state.tpOpen)return;if(e.target.closest&&(e.target.closest('#taskPop')||e.target.closest('#btnTasksP')))return;state.tpOpen=false;try{portTasks()}catch(x){}},true);
 $('btnMv').addEventListener('click',()=>{if(!state||state.phase!=='play')return;const b=state.buildings.find(x=>x.id===state.info);if(!b||state.bp<moveCost()){Sfx.deny();return}startMove(b);Sfx.select();render()});
 $('btnZooI').addEventListener('click',()=>{if(!state||screen)return;modal='zoo';ZRULES=0;ZOOAUTO=0;Sfx.select();render()});
 $('btnTasks').addEventListener('click',()=>{if(!state||screen||!taskList().length)return;state.taskSeen=tasksSig();state.tasksAll=!state.tasksAll;Sfx.select();render()});
-$('tlines').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(!b||!state)return;state.taskSeen=tasksSig();const id=b.dataset.ev;if(id==='zoo'){modal='zoo';ZRULES=0;ZOOAUTO=0;Sfx.select();render();return}if(id==='kstern'){modal='kstern';Sfx.select();render();return}if(id==='tw'){const T=state.tw;if(T){state.info=T.id;state.selected=null;state.preview=null;Sfx.select();render()}return}state.infoProg=state.infoProg===id?null:id;state.selected=null;state.preview=null;state.info=null;Sfx.select();render()});
+const tlClick=e=>{const b=e.target.closest('[data-ev]');if(!b||!state)return;state.taskSeen=tasksSig();if(e.currentTarget&&e.currentTarget.id==='tlinesP')state.tpOpen=false;const id=b.dataset.ev;if(id==='zoo'){modal='zoo';ZRULES=0;ZOOAUTO=0;Sfx.select();render();return}if(id==='kstern'){modal='kstern';Sfx.select();render();return}if(id==='tw'){const T=state.tw;if(T){state.info=T.id;state.selected=null;state.preview=null;Sfx.select();render()}return}state.infoProg=state.infoProg===id?null:id;state.selected=null;state.preview=null;state.info=null;Sfx.select();render()};$('tlines').addEventListener('click',tlClick);$('tlinesP').addEventListener('click',tlClick);
 function railRender(){const rail=document.getElementById('rail');if(!rail||!document.body.classList.contains('land3'))return;if(!state||screen){return}let h='';try{h=zooBoxHtml(1).replace(/<h2>[\s\S]*?<\/h2>/,'')}catch(e){h=''}const tm=document.getElementById('team');const nh=`<h3>🗺️ Zoo ${(state.zoo||0)+1}</h3><div class="zboxes">${h.replace(/^<div class="zboxes">/,'')}`;if(rail.dataset.h!==nh){const open=[...rail.querySelectorAll('.zbox.tile.open')].map(e=>e.className);rail.dataset.h=nh;[...rail.childNodes].forEach(n=>{if(n!==tm)n.remove()});const d=document.createElement('div');d.className='railz';d.innerHTML=nh;d.querySelectorAll('.tnav,#mClose,#zlBack,#mZooRules,#mPeek').forEach(e=>e.remove());/* Knöpfe gehören nur ins Fenster: doppelte ids fingen sonst den Klick-Handler ab (Los geht's reagierte im Querformat nicht) */rail.insertBefore(d,rail.firstChild);d.querySelectorAll('.zbox.tile').forEach(t=>{if(open.includes(t.className+' open'))t.classList.add('open');t.onclick=()=>t.classList.toggle('open')})}if(tm&&tm.parentNode===rail&&rail.lastChild!==tm)rail.appendChild(tm)}
 window.addEventListener('resize',()=>{try{applyView();railRender()}catch(e){}});
 function render0(){try{applyView()}catch(e){}try{twCheck()}catch(e){}try{const pb=$('btnProf'),on=profOn()&&!screen;pb.hidden=!on;if(on){const h=profBtnHtml();if(pb.innerHTML!==h)pb.innerHTML=h}}catch(e){} /* 0.93a: Profil-Knopf */setTimeout(()=>{try{railRender()}catch(e){}},0);document.body.classList.toggle('fxp',fxOn());if(!FXWARM&&state&&state.phase==='play')fxWarm();document.body.classList.toggle('nb',!META.oldBoard);zoomAuto();
@@ -159,6 +172,7 @@ function render0(){try{applyView()}catch(e){}try{twCheck()}catch(e){}try{const p
   $('btnRot').disabled=!(state.phase==='play'&&selKey()&&costOf(selKey())>1&&!upTarget());
   $('btnUndo').disabled=!(state.phase==='play'&&(state.moving!=null||(state.undo&&state.undo.length)));
   try{landRender(rv)}catch(e){console.warn(e)}  /* 0.9916a: Querformat E */
+  try{portTasks()}catch(e){console.warn(e)}  /* 0.9918a: Hochformat 🎯 */
   $('skiphint').textContent='';
   renderLog();try{kampRenderCheck()}catch(e){}renderModal();saveSoon();fitUnderInfo();renderCoach();tutCardRender();try{tutDimRender()}catch(e){}tutCheck();hintCheck(cur);
   // 0.75a: Auflage zu Beginn des Zoos groß einblenden (vor dem Besucherwunsch, nicht im Tutorial: dort gibt es keine Auflage)
@@ -175,7 +189,7 @@ function render0(){try{applyView()}catch(e){}try{twCheck()}catch(e){}try{const p
    if(!show){if(wp)wp.remove()}else if(!wp){const D=WISH[W.id];wp=document.createElement('div');wp.id='wishPop';wp.className='wishpop';
     wp.innerHTML=`<div class="wpc"><div class="wpi">🌟</div><h3>Besucherwunsch im ${seOf(state.season).name}</h3><p class="wpw">${D.ic(W)} ${D.t(W)}</p><p class="wpr">Belohnung: <b>${wRwTxt(wRw(W))}</b></p><p class="wph">${D.end?'Wird am Ende der Jahreszeit geprüft.':'Wird am Ende jedes Tages geprüft.'} Oben am Zoo-Knopf siehst du den Stand.</p><button class="btn main" id="wpOk">Los geht's</button></div>`;
     document.body.appendChild(wp);$('wpOk').onclick=()=>{state.wishIntro=0;W.seen=1;Sfx.select();wp.remove();render();setTimeout(popNext,350);const z=document.querySelector('.evb.zoob');if(z){z.classList.remove('pulse');void z.offsetWidth;z.classList.add('pulse')}}}}
-  if(state.wishFx&&state.phase==='play'&&!modal){state.wishFx=0;const W=state.wish;if(W&&WISH[W.id]){const bn=document.createElement('div');bn.className='mbanner wban';bn.innerHTML=`<b>🌟 Wunsch erfüllt!</b><span>${WISH[W.id].ic(W)} ${WISH[W.id].t(W)} · ${W.got||''}</span>`;const ba=document.querySelector('.boardarea');if(ba){ba.appendChild(bn);setTimeout(()=>bn.remove(),3200)}}}
+  if(state.wishFx&&state.phase==='play'&&!modal){state.wishFx=0;const W=state.wish;if(W&&WISH[W.id]){mbanner(`<b>🌟 Wunsch erfüllt!</b><span>${WISH[W.id].ic(W)} ${WISH[W.id].t(W)} · ${W.got||''}</span>`,'wban');}}
 }
 // Aufzählung der Karteneffekte
 // Kurztext für die Sponsoren-Zeile: "×1,2 B", "+20 % Savanne", "+40 % Gastro"
@@ -641,11 +655,11 @@ function build(){const h=hypo();if(!h||!h.ok||state.phase!=='play')return;if(h.n
   else{const id=state.nextId++;fxId=id;const ed=CARDS[key].ed,pr=CARDS[key].pr,nb0={id,key:bldK(key),cells:h.cells,lvl:1};if(ed)nb0.ed=ed;if(pr)nb0.pr=pr;if(CARDS[key].cat==='gehege'&&CARDS[key].hab==='gebirge'&&h.cells.some(([q,r])=>TERR.get(hk(q,r))==='block'||DIRS.some(([a,c])=>TERR.get(hk(q+a,r+c))==='block')))nb0.fels=1;state.buildings.push(nb0);if(h.tl){state.money-=h.tl;state.stats.spent+=h.tl}zlBuilt(key,1);try{flBuilt(nb0,1)}catch(e){}try{grwBuilt(baseK(key))}catch(e){}state.undo.push({t:'build',id,key,hi,cost:cst,kd,tl:h.tl||0})}
   state.bp-=cst;if(kd)state.kuUsed=1;if(!cst)state.free1=(state.free1||0)+1;state.hand.splice(hi,1);state.builtToday++;{let rk=0;for(const[q,r]of h.cells)if(TERR.get(hk(q,r))==='block'){TERR.delete(hk(q,r));rk++}if(rk){state.terr=[...TERR];state.undo=[];if(Math.random()<chance(.25)){state.money+=GELD.fossil;state.stats.earned+=GELD.fossil;state.bannerQ=(state.bannerQ||[]).concat([['🦴 Fossil gefunden!',`Unter dem Felsen lag ein Fossil: +${GELD.fossil} Taler.`]])}}}try{discover92()}catch(e){} // gebaute Karten sind verbraucht
   state.mileSeen=state.mileSeen||{};for(const t in MILE){const M=MILE[t];if((state.miles||{})[t]||state.mileSeen[t]||mileCount(state.buildings,t)<M.n)continue;state.mileSeen[t]=1;
-    const bn=document.createElement('div');bn.className='mbanner';bn.innerHTML=`<b>🏅 Meilenstein!</b><span>${M.n} verschiedene ${M.label} · morgen früh bekommst du eine besondere Karte</span>`;document.querySelector('.boardarea').appendChild(bn);setTimeout(()=>bn.remove(),2800);Sfx.combo();setTimeout(()=>sparks(boardCenter(),14),60)}
-  if(bon0)try{const v=vielfalt(state.buildings),pu=zlPurity(state.buildings,mkIndex(state.buildings)),fx=f=>'×'+String(+f.toFixed(2)).replace('.',',');let t=null;
-    if(v.f>bon0.v)t=`<b>🎨 Vielfalt${bon0.v>1?' steigt':''}!</b><span>Alle Lebensräume, je ${v.lvl}+ Arten · ${fx(v.f)} Natur für den Zoo${pu.n>=PURN&&purF(pu.n)>=v.f?' (deine Reinheit ist gerade stärker)':''}</span>`;
-    else if(pu.n>bon0.p&&pu.n>=PURN)t=`<b>🧬 Reinheit${bon0.p>=PURN?' steigt':''}!</b><span>${pu.n} verschiedene ${HAB[pu.hab].label}-Arten zusammen · ${fx(purF(pu.n))} Natur für den Zoo${v.f>purF(pu.n)?' (deine Vielfalt ist gerade stärker)':''}</span>`;
-    if(t){const bn=document.createElement('div');bn.className='mbanner';bn.innerHTML=t;const ba=document.querySelector('.boardarea');if(ba){ba.appendChild(bn);setTimeout(()=>bn.remove(),2800)}Sfx.combo();setTimeout(()=>{try{sparks(boardCenter(),14)}catch(e){}},60)}}catch(e){}
+    mbanner(`<b>🏅 Meilenstein!</b><span>${M.n} verschiedene ${M.label} · morgen früh bekommst du eine besondere Karte</span>`);Sfx.combo();setTimeout(()=>sparks(boardCenter(),14),60)}
+  if(bon0)try{const v=vielfalt(state.buildings),pu=zlPurity(state.buildings,mkIndex(state.buildings)),fx=f=>'×'+String(+f.toFixed(2)).replace('.',','),L=[];  /* 0.9918a: Vielfalt und Reinheit im selben Bau = eine Meldung */
+    if(v.f>bon0.v)L.push([`🎨 Vielfalt${bon0.v>1?' steigt':''}!`,`Alle Lebensräume, je ${v.lvl}+ Arten · ${fx(v.f)} Natur für den Zoo${pu.n>=PURN&&purF(pu.n)>=v.f?' (deine Reinheit ist gerade stärker)':''}`]);
+    if(pu.n>bon0.p&&pu.n>=PURN)L.push([`🧬 Reinheit${bon0.p>=PURN?' steigt':''}!`,`${pu.n} verschiedene ${HAB[pu.hab].label}-Arten zusammen · ${fx(purF(pu.n))} Natur für den Zoo${v.f>purF(pu.n)?' (deine Vielfalt ist gerade stärker)':''}`]);
+    if(L.length){mbanner(`<b>${L.map(x=>x[0]).join(' ')}</b>${L.map(x=>`<span>${x[1]}</span>`).join('')}`,L.length>1?'mb2':'');Sfx.combo();setTimeout(()=>{try{sparks(boardCenter(),14)}catch(e){}},60)}}catch(e){}
   state.selected=null;state.preview=null;state.info=null;Sfx.build();render();fxDrop(fxId);flushBanners()}
 
 /* ---------- scoring ---------- */
@@ -989,3 +1003,10 @@ function cardDeskHtml(h,cur,c,k){{const sg=k+'|'+(state.preview?state.preview.q+
       ${Z.aff.length?`<p class="pcft">✨ ${T.leuchten||'Betroffene Gebäude leuchten auf dem Brett.'}</p>`:''}<p class="pcft">${T.umdrehen||'Antippen: Rechenweg auf der Rückseite'}</p></div>`}
   else right=`<div class="pcr wait"><p class="pcsatz">${(TXT.de.karte||{}).legen||'Legen Sie die Karte aufs Gelände: Hier sehen Sie dann, was sie im ganzen Zoo bewirkt.'}</p></div>`;
   return`<!--paper--><div class="pcard2" ${ok?'data-pcflip="1"':''} style="--pcc:${colOf(c)}">${left}${right}</div>`}
+
+/* 0.9918a: Banner-Reihe – Meilenstein, Vielfalt/Reinheit, Wunsch … erscheinen nacheinander (je 2,8 s); danach wird neu gezeichnet (Kampagnen-Tipp wartet) */
+let MBQ=[],MBT=0;
+function mbanner(html,cls){MBQ.push([html,cls||'']);mbNext()}
+function mbNext(){if(MBT>Date.now()||!MBQ.length)return;const ba=document.querySelector('.boardarea');if(!ba){MBQ=[];return}const[h,c]=MBQ.shift(),bn=document.createElement('div');bn.className='mbanner'+(c?' '+c:'');bn.innerHTML=typeof bnFarbe==='function'?bnFarbe(h):h;ba.appendChild(bn);MBT=Date.now()+2800;
+  setTimeout(()=>{bn.remove();MBT=0;if(MBQ.length)mbNext();else{try{if(state&&state.kamp)render()}catch(e){}}},2800)}
+const mbBusy=()=>MBT>Date.now()||MBQ.length>0;

@@ -20,7 +20,7 @@ const help=`window.PID=500;window.adj=(cs,b)=>cs.some(([q,r])=>DIRS.some(([a,c])
  ev(`kampMeta().best.flussufer=[1,0,0];renderAll()`);await wait(5);
  T(!!d.querySelector('[data-kstart="oase"]')&&!d.querySelector('[data-kstart="regenwald"]'),'nach ★ Flussufer: Oase startbar, Regenwald noch gesperrt');
  // --- Zoo 2 Oase ---
- ev(clk('[data-kstart="oase"]'));await wait(30);
+ ev(clk('[data-kstart="oase"]'));await wait(30);ev(clk('[data-khilfe="1"]'));await wait(20);
  T(ev(`!!state&&state.kamp.id==='oase'`),'Oase startet');
  const deck2=J(`[...state.hand,...state.deck,...state.discard].sort()`);
  T(deck2.length===16&&deck2.includes('nasenbaer2')&&!deck2.includes('nasenbaer')&&deck2.includes('beduinen')&&deck2.filter(k=>k==='fennek').length===2,'Startdeck Oase 15 + Nasenbär Stufe 2 ('+deck2.length+')');
@@ -49,7 +49,7 @@ const help=`window.PID=500;window.adj=(cs,b)=>cs.some(([q,r])=>DIRS.some(([a,c])
  ev(`buy(fixedItems().find(i=>i.kind==='mappe'));render()`);await wait(5);
  T(ev(`state.kamp.gs`)===1&&ev(`state.mappe.opts.length`)===2&&/Zwei Bewerbungen/.test(d.getElementById('modalRoot').textContent)&&!d.querySelector('[data-maskip]'),'Mappe offen: 2 Bewerber, einstellen verlangt');
  ev(clk('[data-mapick]'));await wait(5);ev(`render()`);await wait(5);
- T(ev(`state.kamp.gs`)===2&&ev(`META.kamp.gsDone`)===1&&ev(`(state.spec||[]).length`)===1&&!ev(`kampShopLk()`),'eingestellt: Shop frei');
+ T(ev(`state.kamp.gs`)===2&&!!ev(`META.kamp.gsDone`)&&  /* 0.9918a: merkt sich den Zoo statt 1 */ev(`(state.spec||[]).length`)===1&&!ev(`kampShopLk()`),'eingestellt: Shop frei');
  // Sterne Oase
  ev(`state.phase='play';state.kamp.q=[];state.kamp.tip=null;state.buildings=[];const s1=P('warzenschweine');let p=s1;for(let i=0;i<3;i++){p=P('warzenschweine',cs=>adj(cs,p))};for(let i=0;i<2;i++)P('wuestenigel',cs=>freeG(cs));render()`);
  T(!ev(`kampStarsNow()[1].ok`)&&/🏜️ 2\/3 · 🌾 4\/4/.test(ev(`kampStarsNow()[1].p`)),'Oasen-Mosaik: 2/3 Einzelgänger, Herde 4/4 – noch nicht');
@@ -67,7 +67,7 @@ const help=`window.PID=500;window.adj=(cs,b)=>cs.some(([q,r])=>DIRS.some(([a,c])
  // --- Zoo 3 Regenwald ---
  const tierSoll=ev(`kampExpTier(META.kamp,'wueste')`);
  T(tierSoll===ev(`kampExpTier(META.kamp,'wueste')`)&&['karakal','dornteufel','saiga'].includes(tierSoll),'Expeditions-Exot fest je Kampagne: '+tierSoll);
- ev(clk('[data-kstart="regenwald"]'));await wait(30);
+ ev(clk('[data-kstart="regenwald"]'));await wait(30);ev(clk('[data-khilfe="1"]'));await wait(20);
  const deck3=J(`[...state.hand,...state.deck,...state.discard].sort()`);
  T(deck3.length===20&&deck3.includes('nasenbaer3')&&deck3.includes(tierSoll)&&deck3.includes('spielplatz'),'Startdeck Regenwald 18 (0.9917a: + 3 Wasser-Gehege) + Nasenbär Stufe 3 + Exot ('+deck3.length+')');
  T(ev(`META.kamp.exp`)===null&&J(`META.kamp.erbe.karten`).some(e=>e.k===tierSoll&&e.ab==='regenwald'),'Expedition zurück, Exot im Erbe (ab Regenwald)');
@@ -103,9 +103,9 @@ const help=`window.PID=500;window.adj=(cs,b)=>cs.some(([q,r])=>DIRS.some(([a,c])
  ev(clk('[data-kfin]'));await wait(10);
  T(/Akt II kommt bald/.test(d.body.textContent)&&/zurück in Akt II/.test(d.body.textContent),'Kampagnen-Bildschirm: „Akt II kommt bald“ und Expedition zurück in Akt II');
  // Wiederholen: Exot bleibt im Erbe von Zoo 3, nicht in Zoo 2
- ev(clk('[data-kstart="regenwald"]'));await wait(30);
+ ev(clk('[data-kstart="regenwald"]'));await wait(30);ev(clk('[data-khilfe="1"]'));await wait(20);
  T(J(`[...state.hand,...state.deck,...state.discard]`).includes(tierSoll)&&J(`[...state.hand,...state.deck,...state.discard]`).includes('nasenbaer3')&&!J(`state.kamp.q.map(x=>x.a)`).includes('rueck'),'Regenwald wiederholt: Exot bleibt im Startdeck');
- ev(`kampFin(false)`);await wait(10);ev(clk('[data-kstart="oase"]'));await wait(30);
+ ev(`kampFin(false)`);await wait(10);ev(clk('[data-kstart="oase"]'));await wait(30);ev(clk('[data-khilfe="0"]'));await wait(20);
  T(!J(`[...state.hand,...state.deck,...state.discard]`).includes(tierSoll)&&J(`[...state.hand,...state.deck,...state.discard]`).includes('nasenbaer2'),'Oase wiederholt: Nasenbär Stufe 2, kein Exot');
  T(ev(`state.kamp.g`)===2,'Wüsten-Führung nur beim ersten Mal');
  // doppelter Lebensraum

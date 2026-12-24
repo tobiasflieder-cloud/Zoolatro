@@ -15,7 +15,7 @@ const help=`window.PID=500;window.adj=(cs,b)=>cs.some(([q,r])=>DIRS.some(([a,c])
  // --- Daten ---
  const KT=J(`KAMP_DATEN.tipps.map(t=>t.id)`);
  T(!KT.includes('nachbar')&&!KT.includes('kartenwahl')&&!ev(`'nachbar' in TIPP_WIRKUNG||'kartenwahl' in TIPP_WIRKUNG`),'Tipps „nachbar“ und „kartenwahl“ gestrichen');
- T(['ausbau','vielfalt','praegung'].every(k=>KT.includes(k)),'neue Tipps ausbau/vielfalt/praegung');
+ T(['ausbau','besucher_vielfalt','praegung'].every(k=>KT.includes(k)),'neue Tipps ausbau/vielfalt/praegung (vielfalt heißt seit 0.9918a besucher_vielfalt)');
  T(!Object.values(J(`KAMP_DATEN.zoos.oase.kategorien`)).some(L=>L.includes("attr")),'Zoo 2 (Oase): keine Attraktionen in den Kategorien');
  // --- Zoo 1 ---
  ev(base+help+`state=null;screen='kamp';screenArg={};renderAll()`);await wait(20);
@@ -40,7 +40,7 @@ const help=`window.PID=500;window.adj=(cs,b)=>cs.some(([q,r])=>DIRS.some(([a,c])
  ev(`state.kamp.tip=null;META.kamp.tips={};for(const id of Object.keys(TIPP_WIRKUNG))if(id!=='ausbau')META.kamp.tips[id]=1;state.hand=['zebras','flamingos'];state.buildings=[];P('zebras');render()`);
  T(ev(`state.kamp.tip`)==='ausbau'&&/ausgebaut/.test(d.getElementById('coach').textContent),'💡 Ausbau-Tipp, wenn das Tier schon im Zoo steht');
  // Besucher-Vielfalt
- T(ev(`(()=>{META.kamp.tips={};state.kamp.tip=null;state.buildings=[];P('bratwurst');P('eiswagen');P('bistro');const f=besVielfalt(state.buildings).f;return f<=1||TIPP_WIRKUNG.vielfalt(state)})()`),'Tipp Besucher-Vielfalt greift bei Vielfalt > 1');
+ T(ev(`(()=>{META.kamp.tips={};state.kamp.tip=null;state.buildings=[];P('bratwurst');P('eiswagen');P('bistro');const f=besVielfalt(state.buildings).f;return f<=1||TIPP_WIRKUNG.besucher_vielfalt(state)})()`),'Tipp Besucher-Vielfalt greift bei Vielfalt > 1');
  // Herbst: ≥ 2 Gastro mit Tier-Bezug, Winter: ≥ 2 Naturschutz
  const he=J(`(()=>{state.buildings=[];state.kamp.tip=null;META.kamp.tips={};for(const id of Object.keys(TIPP_WIRKUNG))META.kamp.tips[id]=1;state.kamp.sz={};state.season=2;state.day=0;state.phase='play';state.hand=state.hand.map(()=> 'zebras');syncCtx();kampCheck();state.kamp.q=[];return state.hand.filter(k=>CARDS[k].cat==='essen')})()`);
  T(he.length>=2,'Herbst: mindestens 2 Gastro auf der Hand ('+he+')');

@@ -421,7 +421,7 @@ function hopTeam(id,txt){const tb=document.querySelector(`#team [data-sp="${id}"
 function auswilder(id){const b=state.buildings.find(x=>x.id===id);if(!b||!isCat(b,'gehege')||!hasSpec('ausw')||state.phase!=='play')return;const key=(state.zoo||0)+'/'+state.season;if(state.auswS===key){Sfx.deny();return}
   state.buildings=state.buildings.filter(x=>x!==b);const run=runOf();if(run){let i=run.deck.indexOf(b.key);if(i<0)i=run.deck.findIndex(k=>sameArt(k,b.key));if(i>=0)run.deck.splice(i,1)}
   state.auswS=key;state.auswDay=state.day+'/'+state.season;state.undo=[];state.info=null;state.bannerQ=(state.bannerQ||[]).concat([['🌿 Ausgewildert!',`${CARDS[b.key].name} ist in die Freiheit zurück. Heute ×1,5 Natur.`]]);Sfx.win();render();flushBanners()}
-function banner92(t,x){const ba=document.querySelector('.boardarea');if(!ba)return;const bn=document.createElement('div');bn.className='mbanner';bn.innerHTML=`<b>${t}</b><span>${x}</span>`;ba.appendChild(bn);setTimeout(()=>bn.remove(),3000)}
+function banner92(t,x){mbanner(`<b>${t}</b><span>${x}</span>`)}  /* 0.9918a: über die Banner-Reihe */
 // 0.93: eine Warteschlange für alles, was aufploppt – immer nur eins, beim ersten Mal je Spielstand als Fenster mit Erklärung
 let POPQ=[],POPBUSY=false;
 function popEx(key){const K=String(key);
@@ -438,7 +438,7 @@ function flushBanners(){const q=state&&state.bannerQ;if(q&&q.length){state.banne
 function popBlocked(){return !state||state.phase!=='play'||!!(document.getElementById('wishPop')||document.querySelector('.bigpop')||state.ruleIntro||modal||screen||document.querySelector('.popwin'))}
 function popNext(){if(POPBUSY||!POPQ.length)return;if(popBlocked()){if(!popNext.t)popNext.t=setTimeout(()=>{popNext.t=0;popNext()},600);return}
   const items=POPQ.splice(0,POPQ.length);let sl=null;try{sl=activeSlot()}catch(e){}POPBUSY=true;const seen=sl?(sl.popSeen=sl.popSeen||{}):{};
-  const rows=items.map(([t,x,k,ex0])=>{const key=k||String(t).replace(/!.*$/,'').replace(' entdeckt','').trim(),first=!seen[key];seen[key]=1;const ex=first?(ex0||popEx(key)):'';return{t,x,ex}});try{saveSoon()}catch(e){}
+  const rows=items.map(([t,x,k,ex0])=>{const key=k||String(t).replace(/!.*$/,'').replace(' entdeckt','').trim(),first=!seen[key];seen[key]=1;const ex=first?(ex0||popEx(key)):'';return{t,x:bnFarbe(x),ex:bnFarbe(ex)}});try{saveSoon()}catch(e){}
   const w=document.createElement('div');w.className='wishpop popwin';
   w.innerHTML=`<div class="wpc">${rows.length>1?`<h3>Neu im Zoo (${rows.length})</h3><div class="pqlist">${rows.map(r=>`<div class="pqrow"><b>${r.t}</b><span>${r.x}</span>${r.ex?`<small>${r.ex}</small>`:''}</div>`).join('')}</div>`:`<h3>${rows[0].t}</h3><p class="wpw" style="font-weight:600;font-size:15px">${rows[0].x}</p>${rows[0].ex?`<p class="wph" style="font-size:13.5px;color:#4a3a1a">${rows[0].ex}</p>`:''}`}<button class="btn main">Weiter</button></div>`;
   document.body.appendChild(w);try{Sfx.combo()}catch(e){}w.querySelector('button').onclick=()=>{try{Sfx.select()}catch(e){}w.remove();POPBUSY=false;setTimeout(popNext,250)}}

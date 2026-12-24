@@ -193,7 +193,7 @@ function buchHtml(){const tab=BUCHTABS.some(([k])=>k===screenArg.tab)?screenArg.
   if(tab==='spec')return head+glossSpec(sl);
   if(tab==='progs')return head+buchFoerd();
   if(tab==='free')return head+progHtml(1);
-  return head+glossZl()}
+  return head+bnFarbe(glossZl())}  /* 0.9918a */
 // 0.79a: Team-Reiter mit gewähltem Spielstand; gesperrte grau, unten in eigener Gruppe, Wirkung erst beim Antippen
 function glossSpec(gsl){if(gsl===undefined)gsl=META.slots[META.lastSlot]||null;const lkL=id=>LEGEND91.includes(id)&&!!gsl&&isNew91(gsl)&&!fsOf(gsl)['s:'+id],lkR=id=>!!SPEC[id].rb&&!rbOpen(gsl,id),lk=id=>lkL(id)||lkR(id);
   const how=id=>{if(lkL(id)){const g=fsGoal('s:'+id);return g&&gsl?fsProg(g,gsl).txt:fsHowTxt('s:'+id)}return lkR(id)?rbHow(id):''},bar=id=>{const g=lkL(id)&&gsl?fsGoal('s:'+id):null;if(!g)return'';const p=fsProg(g,gsl);return p.n>1?`<span class="bkbar"><i style="width:${Math.round(p.v/p.n*100)}%"></i></span>`:''};
@@ -272,6 +272,7 @@ $('screenRoot').addEventListener('click',e=>{const t=e.target.closest('button,[d
   if(d.hinton){META.noHints=META.noHints?0:1;Sfx.select();saveMeta();renderScreen();return}
   if(d.pslot!=null){screenArg.ps=+d.pslot;Sfx.select();renderScreen();return}
   if(d.vack){screenArg.vAck=1;Sfx.select();saveMeta();renderScreen();return}
+  if(d.khilfe!=null&&screenArg.kHilfe){const id=screenArg.kHilfe;Sfx.select();screenArg={};kampStart(id,+d.khilfe);return} /* 0.9918a */
   if(d.kstart){Sfx.select();kampStart(d.kstart);return}if(d.kweiter){Sfx.select();kampWeiter();return} /* 0.9912a: Kampagne */
   if(d.go){if((d.go==='buch'||d.go==='gloss')&&META.lastSlot!=null&&META.slots[META.lastSlot])applySlot(META.slots[META.lastSlot]);sc(d.go,{back:d.go==='scores'&&screen==='perk'?'title':'title',hl:screenArg.hl});return}
   if(d.mode!=null){sc('mode',{slot:+d.mode});return}

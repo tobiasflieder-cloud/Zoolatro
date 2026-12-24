@@ -5,6 +5,16 @@ Neueste Version oben. Nach 0.96 hat die Zählung neu begonnen: Auf 0.96 folgt 0.
 
 ---
 
+## 0.9918a · 24.12.2026 · Jasper rückt zur Seite, Farben für Besucher und Natur
+
+- Jasper verdeckt nicht mehr, was er erklärt: Zeigt er etwas auf dem Brett, der Hand oder bei der Jahreszeit, rückt seine Sprechblase in den freien Bereich – im Hochformat nach oben oder unten, im Querformat nach links oder rechts. Ist nirgends genug Platz, wird die Blase schmaler, Jasper kleiner und der Text etwas kleiner (nie mit Schiebebalken)
+- Auch Jaspers Tipps zu Herde, Fluss, Gold/Krone und Reinheit weichen den betroffenen Gehegen aus (oben statt unten, im Querformat an die Seite)
+- „Besucher“ und „Natur“ – und die Kürzel B und N neben Zahlen wie „+3 N“ oder „×1,2 B“ – stehen jetzt überall in ihren Farben (orange und türkis): in Jaspers Texten (Kampagne und Tutorial), in den Erstmal-Hinweisen, in Bannern und Meldungen und im Glossar
+- Handy hoch: Aufgaben, Ereignisse und Förderprogramme stecken hinter einem 🎯-Knopf neben Jahreszeit und Tag (❗ bei Neuem, grau ohne Aufgaben). Antippen öffnet die Liste, nochmal tippen oder daneben tippen schließt sie. Jahreszeit und Tag bleiben immer ganz lesbar
+- Kampagne: Spielen Sie einen Zoo noch einmal, fragt Jasper vorher „Mit Jaspers Hilfen spielen?“. Mit „Ja“ kommen Tipps und Führung dieses Zoos wieder, mit „Nein“ bleiben sie aus. Beim ersten Mal gibt es keine Frage; „Jasper-Tipps aus“ im ☰-Menü geht vor
+- Tipps geschärft: Der Reinheit-Tipp erklärt jetzt auch die Vielfalt (beide Wege werden belohnt, es zählt der stärkere), ein neuer Vielfalt-Tipp erklärt umgekehrt die Reinheit; der Tipp zur Besucher-Vielfalt heißt jetzt auch so und grenzt sich von der Vielfalt der Lebensräume ab
+- Banner kommen nacheinander statt übereinander (Meilenstein, Vielfalt, Reinheit, Wunsch erfüllt …). Steigen Vielfalt und Reinheit im selben Bau, gibt es eine gemeinsame Meldung. Jaspers Tipp wartet, bis das letzte Banner weg ist
+
 ## 0.9917a · 23.12.2026 · Neues Geld, Spielkarte am Desktop, Kampagne geschliffen
 
 - Neues Geld: Jeden Tag gibt es ein festes Grundeinkommen von 6 Talern (statt Eintritt nach Besuchern). Die Kasse kann nicht mehr ins Minus – ausgeben geht nur, was da ist, Zinsen gibt es keine mehr.

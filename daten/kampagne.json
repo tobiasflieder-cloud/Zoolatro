@@ -478,8 +478,8 @@
    "t": "Sie haben eine Karte auf der Hand, deren Tier schon im Zoo steht. Legen Sie die Karte einfach auf das bestehende Gehege – dann wird es <b>ausgebaut</b> und bringt deutlich mehr, ohne neuen Platz zu brauchen."
   },
   {
-   "id": "vielfalt",
-   "t": "<b>Besucher-Vielfalt!</b> Verschiedene Gastro-Gebäude (oder Attraktionen) im Zoo machen die Gäste neugierig: Das multipliziert die Besucher des ganzen Zoos (×B). Je mehr verschiedene, desto mehr."
+   "id": "besucher_vielfalt",
+   "t": "<b>Besucher-Vielfalt!</b> Verschiedene Gastro-Gebäude (oder Attraktionen) im Zoo machen die Gäste neugierig: Das multipliziert die {B} des ganzen Zoos (×{b}). Je mehr verschiedene, desto mehr. Nicht zu verwechseln mit der Vielfalt der Lebensräume – die bringt {N}."
   },
   {
    "id": "frueh",
@@ -515,7 +515,11 @@
   },
   {
    "id": "reinheit",
-   "t": "Reinheit! Mehrere <b>verschiedene Arten</b> eines Lebensraums, die zusammenhängen, bringen <b>mehr Natur für den ganzen Zoo</b>."
+   "t": "Reinheit! Gut zu wissen: Belohnt werden <b>beide Wege</b>. Viele verschiedene Arten <b>eines</b> Lebensraums zusammen ergeben Reinheit – <b>alle</b> Lebensräume mit je mehreren Arten ergeben <b>Vielfalt</b>. Es zählt immer der stärkere der beiden."
+  },
+  {
+   "id": "natur_vielfalt",
+   "t": "Vielfalt! Gut zu wissen: Belohnt werden <b>beide Wege</b>. Alle Lebensräume mit je mehreren Arten ergeben Vielfalt – der andere Weg ist <b>Reinheit</b>: viele verschiedene Arten <b>eines</b> Lebensraums zusammen. Es zählt immer der stärkere der beiden."
   },
   {
    "id": "lr_geb",
@@ -651,6 +655,10 @@
   "titel": "🗺️ Kampagne",
   "zurueck": "Zurück",
   "hauptmenu": "◂ Hauptmenü",
+  "hilfe_titel": "Mit Jaspers Hilfen spielen?",
+  "hilfe_text": "Sie kennen {zoo} schon. Soll ich Ihnen die Tipps und die Führung noch einmal zeigen?",
+  "hilfe_ja": "Ja, mit Hilfen",
+  "hilfe_nein": "Nein, ohne",
   "menu_home": "🏠 Zurück zum Hauptmenü",
   "menu_kamp": "🗺️ Zur Kampagnen-Übersicht",
   "menu_gespeichert": "Ihr Stand wird gespeichert.",

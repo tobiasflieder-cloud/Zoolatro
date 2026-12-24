@@ -408,6 +408,41 @@ text.tt-a{fill:#3a1d00} text.tt-s{fill:#00302b} text.tt-tot{fill:var(--gold)} te
 .mbanner{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);z-index:9;text-align:center;pointer-events:none;background:linear-gradient(#ffd166,#ffb02e);color:#3a2a00;border-radius:16px;padding:12px 18px;box-shadow:0 0 0 4px #fff3b0,0 10px 40px #000a,0 0 60px #ffd166aa;animation:mban 2.8s ease forwards;width:max-content;max-width:92%}
 .mbanner b{display:block;font-family:var(--f-display);font-weight:400;font-size:24px;line-height:1.1}
 .mbanner span{font-size:13px;font-weight:600}
+.mbanner.mb2 span{display:block;margin-top:3px}
+/* 0.9918a: Frage „Mit Jaspers Hilfen spielen?“ */
+#kHilfe{z-index:60}
+.modal.kfrage{background:var(--paper);color:var(--ink);max-width:min(400px,calc(100vw - 24px));padding:16px 18px;border-radius:16px;box-shadow:0 0 0 3px var(--gold),0 12px 30px #000a}
+.modal.kfrage h3{margin:0 0 6px;font-family:var(--f-display);font-weight:400;font-size:22px}
+.modal.kfrage p{margin:0 0 12px;font-size:15px;line-height:1.4}
+.modal.kfrage .acts{display:flex;gap:8px;flex-wrap:wrap}.modal.kfrage .acts .btn{flex:1 1 140px}
+/* 0.9918a: Lage der Sprechblase je nach hellem Ziel (kampPlatz) */
+.overlay.klicht.kp-top{align-items:flex-start}.overlay.klicht.kp-bot{align-items:flex-end}
+.overlay.klicht.kp-lft{justify-content:flex-start}.overlay.klicht.kp-rgt{justify-content:flex-end}
+body.land .overlay.klicht.kp-lft .modal.kszene,body.land .overlay.klicht.kp-rgt .modal.kszene{max-width:min(46vw,520px)}
+.overlay.klicht.kp-s{padding:6px}
+.overlay.klicht.kp-s .modal.kszene{padding-left:56px;max-width:min(420px,calc(100vw - 12px))}
+.overlay.klicht.kp-s .modal.kszene .kgh{font-size:15px;line-height:1.35;padding:10px 12px}
+.overlay.klicht.kp-s .modal.kszene .kgh::before{left:-58px;font-size:46px}
+body.land .overlay.klicht.kp-s.kp-lft .modal.kszene,body.land .overlay.klicht.kp-s.kp-rgt .modal.kszene{max-width:min(38vw,400px)}
+.coach.kc-top{top:8px;bottom:auto}
+body.land .coach.kc-lft{right:auto;width:44%}body.land .coach.kc-rgt{left:auto;width:44%}
+/* 0.9918a: Hochformat – Aufgaben, Ereignisse und Programme hinter 🎯 neben Jahreszeit/Tag */
+.side .top{position:relative}
+.tpbtn{position:relative;flex:0 0 auto}.tpbtn .tnew{position:absolute;right:-4px;top:-6px;font-size:13px}
+.tpbtn.off,.tpbtn:disabled{opacity:.35;filter:grayscale(1)}
+.taskpop{position:absolute;right:0;top:calc(100% + 6px);z-index:40;width:min(340px,calc(100vw - 16px));max-height:60vh;overflow:auto;background:var(--paper);color:var(--ink);border-radius:14px;padding:10px;box-shadow:0 0 0 3px var(--gold),0 12px 30px #000a;display:flex;flex-direction:column;gap:8px}
+.taskpop[hidden]{display:none}
+.taskpop .tlines{display:flex;flex-direction:column;gap:6px;position:static}
+.taskpop .tline{display:block;width:100%;text-align:left}
+.taskpop .evs{display:flex;flex-wrap:wrap;gap:6px}.taskpop .progs{margin:0}
+body:not(.land) .side .top .season{flex:0 0 auto;white-space:nowrap}
+body.tpon .side .top #evs>*:not(.zoob){display:none!important}body.tpon .side #progs{display:none!important}
+body.land .tpbtn,body.land .taskpop{display:none!important}
+/* 0.9918a: Besucher/Natur in ihren Farben (bnFarbe) – auf dunklem Grund hell, auf Papier/Banner kräftig */
+b.bnA{color:#ffb066;font-weight:800}b.bnN{color:#5fe0d2;font-weight:800}
+.modal.kszene b.bnA,.coach b.bnA,.ghint b.bnA,.mbanner b.bnA,.pcard2 b.bnA,.paper b.bnA,.info.paper b.bnA,#hintBox b.bnA,.kfrage b.bnA,.wishpop b.bnA{color:#b35c00}
+.modal.kszene b.bnN,.coach b.bnN,.ghint b.bnN,.mbanner b.bnN,.pcard2 b.bnN,.paper b.bnN,.info.paper b.bnN,#hintBox b.bnN,.kfrage b.bnN,.wishpop b.bnN{color:#0f7f74}
+.mbanner b.bnA,.mbanner b.bnN{display:inline;font:inherit;font-weight:800}
 @keyframes mban{0%{transform:translate(-50%,-50%) scale(.3) rotate(-6deg);opacity:0}12%{transform:translate(-50%,-50%) scale(1.12) rotate(2deg);opacity:1}20%{transform:translate(-50%,-50%) scale(1) rotate(0)}85%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-60%) scale(.95);opacity:0}}
 @keyframes msglow{0%,100%{box-shadow:0 0 0 3px #ffd166,0 0 6px 2px #ffd16688}50%{box-shadow:0 0 0 3px #ffd166,0 0 18px 7px #ffd166cc}}
 .card.ms{animation:msglow 1.4s ease-in-out infinite}
@@ -1588,6 +1623,8 @@ body.desk .modal.kszene{max-width:780px}body.desk .modal.kszene .kgh{font-size:1
       <div class="brand">Zoolatro</div>
       <span class="evs" id="evs"></span>
       <div class="season"><span class="season-name" id="seasonName"></span><span class="dots" id="dots"></span></div>
+      <button class="icbtn tpbtn" id="btnTasksP" aria-label="Aufgaben" title="Aufgaben" hidden>🎯<span class="tnew" id="tasksNewP" hidden>❗</span></button>
+      <div class="taskpop" id="taskPop" hidden><div class="tlines" id="tlinesP"></div><div class="tpmore" id="tpMore"></div></div>
       <button class="icbtn" id="btnMute" aria-label="Ton an oder aus">🔊</button>
       <button class="icbtn profb" id="btnProf" aria-label="Profil und Lauf" hidden></button>
       <button class="icbtn" id="btnHelp" aria-label="Menü und Spielregeln">☰</button>

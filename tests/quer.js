@@ -350,9 +350,10 @@ async function bisUebersicht(p,wo,seen){for(const re of[/^Spielen/,/Neuer Zoo/,/
   T(s.m&&s.g&&s.in&&/244, 239, 225/.test(s.bg),`${wo}: Start-Szene als Jasper-Kasten im Fenster (${JSON.stringify(s)})`);await p.screenshot({path:img('szene')});
   for(let i=0;i<8&&await p.evaluate(()=>state.kamp.q.length);i++){await klick(p,'[data-kq="1"]');await p.waitForTimeout(120)}
   await p.waitForTimeout(300);
-  const l=await p.evaluate(()=>{const e=document.querySelector('#evs .kstb'),r=e&&e.getBoundingClientRect(),c=document.getElementById('coach'),cr=c.getBoundingClientRect(),h=document.querySelector('#hand .card.tutgo');return{bar:!!e&&r.width>0&&r.right<=innerWidth+1&&r.top>=0,txt:e?e.textContent:'',coach:c.classList.contains('gshow')&&cr.top>=0&&cr.bottom<=innerHeight+1,hand:!!h}});
-  T(l.bar&&/☆☆☆/.test(l.txt)&&l.coach&&l.hand,`${wo}: Sterne-Leiste oben, Jasper führt den ersten Bau (${JSON.stringify(l)})`);await p.screenshot({path:img('leiste')});
-  await klick(p,'#evs .kstb');await p.waitForTimeout(300);
+  /* 0.9918a: im Hochformat stecken die Sterne hinter 🎯, im Querformat bleibt die Leiste */const port=await p.evaluate(()=>!document.body.classList.contains('land'));if(port){await klick(p,'#btnTasksP');await p.waitForTimeout(200)}
+  const l=await p.evaluate(port=>{const e=port?document.querySelector('#tlinesP [data-ev="kstern"]')&&document.getElementById('btnTasksP'):document.querySelector('#evs .kstb'),r=e&&e.getBoundingClientRect(),c=document.getElementById('coach'),cr=c.getBoundingClientRect(),h=document.querySelector('#hand .card.tutgo');return{bar:!!e&&r.width>0&&r.right<=innerWidth+1&&r.top>=0,txt:port?[...document.querySelectorAll('#tlinesP [data-ev="kstern"]')].map(x=>x.textContent).join(' '):(e?e.textContent:''),coach:c.classList.contains('gshow')&&cr.top>=0&&cr.bottom<=innerHeight+1,hand:!!h}},port);
+  T(l.bar&&/☆/.test(l.txt)&&l.coach&&l.hand,`${wo}: Sterne hinter 🎯 oben, Jasper führt den ersten Bau (${JSON.stringify(l)})`);await p.screenshot({path:img('leiste')});
+  await klick(p,port?'#tlinesP [data-ev="kstern"]':'#evs .kstb');await p.waitForTimeout(300);
   const a=await p.evaluate(()=>{const m=document.querySelector('#modalRoot .modal'),r=m&&m.getBoundingClientRect();return{n:m?m.querySelectorAll('.kstr').length:0,in:!!r&&r.top>=-1&&r.bottom<=innerHeight+1}});
   T(a.n===3&&a.in,`${wo}: Antippen der Sterne zeigt die 3 Aufgaben (${JSON.stringify(a)})`);await p.screenshot({path:img('sterne')});
   if(p._errs.length)T(false,`${wo}: Seitenfehler (0.9912a Kampagne): ${p._errs.slice(0,3).join(' | ')}`);await p.close()}
@@ -494,4 +495,28 @@ async function bisUebersicht(p,wo,seen){for(const re of[/^Spielen/,/Neuer Zoo/,/
   T(!!b1&&b1.hell&&!!l&&l.id==='hand'&&l.vis,`${wo}: ab Häppchen 2 Brett sichtbar, Spotlight auf der Hand`);
   await p.screenshot({path:require('path').join(__dirname,'..','build','quer-blase-'+vp.width+'x'+vp.height+'.png')});
   if(p._errs.length)T(false,`${wo}: Seitenfehler (0.9917a Blase): ${p._errs.slice(0,3).join(' | ')}`);await p.close()}
+ // 34) 0.9918a: Jasper verdeckt nicht, was er erklärt – Häppchen licht:"natur" (Kampagne Zoo 1); Bilder build/quer-licht-*.png
+ for(const vp of[{width:360,height:740},{width:844,height:390}]){const wo=vp.width+'×'+vp.height+' (Licht Natur)',p=await seite(b,vp);
+  await p.evaluate(()=>{META.noHints=1;kampMeta();META.kamp.best={};META.kamp.played={};META.kamp.gDone=0;META.kamp.slot=null;state=null;screen='kamp';screenArg={};renderAll()});await p.waitForTimeout(200);
+  await klick(p,'[data-kstart="flussufer"]');await p.waitForTimeout(400);
+  for(let i=0;i<6;i++){const n=await p.evaluate(()=>{const N=kampChunkNow();return N&&N.ch&&N.ch.licht});if(n==='natur')break;await klick(p,'[data-kq="1"]');await p.waitForTimeout(250)}
+  await p.waitForTimeout(250);
+  const r=await p.evaluate(()=>{const N=kampChunkNow(),m=document.querySelector('#modalRoot .modal.kszene'),g=m&&m.querySelector('.kgh');if(!g)return null;const a=g.getBoundingClientRect();
+    const Z=[...document.querySelectorAll('#board .terr')].filter(e=>!e.classList.contains('block')).map(e=>e.getBoundingClientRect()).filter(z=>z.width>0);
+    const hit=Z.filter(z=>Math.min(a.right,z.right)-Math.max(a.left,z.left)>4&&Math.min(a.bottom,z.bottom)-Math.max(a.top,z.top)>4).length;
+    const sc=e=>/auto|scroll/.test(getComputedStyle(e).overflowY)&&e.scrollHeight>e.clientHeight+2;
+    return{licht:N&&N.ch.licht,kp:m.dataset.kp||'',hit,nat:Z.length,fs:parseFloat(getComputedStyle(g).fontSize),scroll:sc(m)||sc(g),in:a.left>=-1&&a.right<=innerWidth+1&&a.top>=-1&&a.bottom<=innerHeight+1}});
+  T(!!r&&r.licht==='natur'&&r.nat>0&&r.hit<=Math.max(1,Math.round(r.nat*.15))&&r.fs>=15&&!r.scroll&&r.in,`${wo}: Sprechblase verdeckt kaum Naturfelder, ohne Schiebebalken (${JSON.stringify(r)})`);
+  await p.screenshot({path:require('path').join(__dirname,'..','build','quer-licht-'+vp.width+'x'+vp.height+'.png')});
+  if(p._errs.length)T(false,`${wo}: Seitenfehler (0.9918a Licht): ${p._errs.slice(0,3).join(' | ')}`);await p.close()}
+ // 35) 0.9918a: Hochformat mit vielen Aufgaben – Jahreszeit und Tag bleiben ganz sichtbar, Aufgaben hinter 🎯
+ {const vp={width:360,height:740},wo='360×740 (🎯)',p=await seite(b,vp),seen=new Set();await bisUebersicht(p,'h',seen);await klick(p,'#mClose');await wunschWeg(p);
+  await p.evaluate(()=>{const E=Object.keys(EVENTS);state.events=E.slice(0,3).map(id=>({id,k:1}));render()});await p.waitForTimeout(300);
+  const r=await p.evaluate(()=>{const R=e=>e.getBoundingClientRect(),sn=document.getElementById('seasonName'),a=R(sn),t=document.getElementById('btnTasksP'),bt=R(t);
+    return{txt:sn.textContent,full:sn.scrollWidth<=sn.clientWidth+1&&a.left>=0&&a.right<=innerWidth,btn:!t.hidden&&bt.width>0,ov:!(bt.left<a.right&&bt.right>a.left&&bt.top<a.bottom&&bt.bottom>a.top),evIn:document.querySelectorAll('#tpMore [data-ev]').length>=1&&[...document.querySelectorAll('#evs>*')].every(e=>e.classList.contains('zoob')||!e.getClientRects().length)}});
+  T(r.full&&/Tag/.test(r.txt)&&r.btn&&r.ov&&r.evIn,`${wo}: Jahreszeit/Tag ganz sichtbar, 🎯 daneben, Ereignisse im Klapp-Fenster (${JSON.stringify(r)})`);
+  await p.click('#btnTasksP');await p.waitForTimeout(250);const o=await p.evaluate(()=>!document.getElementById('taskPop').hidden);
+  await p.screenshot({path:require('path').join(__dirname,'..','build','quer-ziel-360x740.png')});
+  await p.mouse.click(180,560);await p.waitForTimeout(200);const z=await p.evaluate(()=>document.getElementById('taskPop').hidden);T(o&&z,`${wo}: 🎯 öffnet das Klapp-Fenster, Tippen daneben schließt es`);
+  if(p._errs.length)T(false,`${wo}: Seitenfehler (0.9918a 🎯): ${p._errs.slice(0,3).join(' | ')}`);await p.close()}
 }catch(e){L('EXC',e.stack)}await b.close();process.exit(0)})();

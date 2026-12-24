@@ -25,7 +25,14 @@ const KSEAS=['fruehling','sommer','herbst','winter'];
 /* 0.9914a: Kartenarten in der Kartenwahl je Jahreszeit (zoos.*.kategorien), sonst alle */
 const kampKatOk=c=>{try{const r=kampRun(),Z=r&&KZ(r.kamp),L=Z&&Z.kategorien&&state&&Z.kategorien[KSEAS[state.season]];if(c&&Z&&Z.karten_aus&&Z.karten_aus.includes(baseK(c.key||'')))return false;return!L||!c||L.includes(c.cat)}catch(e){return true}};  /* 0.9915a: karten_aus = in diesem Zoo nie (Kartenwahl, Shop) */
 const kampThemaF=c=>{const r=kampRun(),Z=r&&KZ(r.kamp);return Z&&Z.thema&&c&&(Z.thema.includes(c.hab)||(c.hab2&&Z.thema.includes(c.hab2))||Z.thema.includes(c.rq))?(KAMP_DATEN.thema_f||1.3):1};
-function kampMeta(){if(typeof META==='undefined'||!META)return null;const d={slot:null,best:{},tips:{},tipsOff:0,erbe:{nasen:1,karten:[]},exp:null,expVon:{},gDone:0,gDoneZ:{},gsDone:0,rwN:0,seed:null};if(!META.kamp)META.kamp=d;for(const k in d)if(META.kamp[k]===undefined)META.kamp[k]=d[k];if(!META.kamp.seed)META.kamp.seed=Date.now().toString(36);/* ohne Math.random: der Zufall des normalen Spiels bleibt unberührt */return META.kamp}
+function kampMeta(){if(typeof META==='undefined'||!META)return null;const d={slot:null,best:{},tips:{},tipsOff:0,erbe:{nasen:1,karten:[]},exp:null,expVon:{},gDone:0,gDoneZ:{},gsDone:0,rwN:0,seed:null,played:{}};if(!META.kamp)META.kamp=d;for(const k in d)if(META.kamp[k]===undefined)META.kamp[k]=d[k];if(!META.kamp.seed)META.kamp.seed=Date.now().toString(36);kampMig18(META.kamp);/* ohne Math.random: der Zufall des normalen Spiels bleibt unberührt */return META.kamp}
+/* 0.9918a: Merker speichern den Zoo, in dem sie zuerst kamen (alte Werte 1 → typischer Zoo) */
+function kampMig18(KM){if(KM.v18)return;KM.v18=1;const T=KM.tips||{};if(T.vielfalt&&!T.besucher_vielfalt)T.besucher_vielfalt=T.vielfalt;delete T.vielfalt;for(const k in T)if(T[k]===1||T[k]===true)T[k]='flussufer';
+  if(KM.bpDone===1)KM.bpDone='flussufer';if(KM.nxDone===1)KM.nxDone='flussufer';if(KM.gsDone===1)KM.gsDone='oase';for(const id in KM.best||{})if((KM.best[id]||[]).some(Boolean))(KM.played=KM.played||{})[id]=1}
+/* 0.9918a: gilt ein Merker als „schon gesehen“? Mit Jaspers Hilfen zählen Merker dieses Zoos nicht */
+const kampSeen=v=>!!v&&!(state&&state.kamp&&state.kamp.hilfen&&v===state.kamp.id);
+const kampAsk=id=>{const KM=kampMeta();return!!(KM&&!KM.tipsOff&&KM.played&&KM.played[id])};
+function kampHilfeHtml(id){const Z=KZ(id);return`<div class="overlay" id="kHilfe"><div class="modal kfrage" role="dialog"><h3>${ktx('hilfe_titel')}</h3><p>${ktx('hilfe_text',{zoo:esc(Z?Z.name:'')})}</p><div class="acts"><button class="btn main" data-khilfe="1">${ktx('hilfe_ja')}</button><button class="btn sub" data-khilfe="0">${ktx('hilfe_nein')}</button></div></div></div>`}
 function kampLoad(){const KM=kampMeta();if(!KM)return;if(KM.slot&&!(KM.slot.run&&KM.slot.run.kamp&&KZ(KM.slot.run.kamp)))KM.slot=null;if(KM.slot)META.slots.kamp=KM.slot;else delete META.slots.kamp;KM.rwN=kampRwList().length;kampSync()}
 const KAMPZOOS=()=>KAMP_DATEN.akte.flatMap(a=>a.zoos);
 const kampBest=id=>{const KM=kampMeta();return(KM&&KM.best[id])||[0,0,0]};
@@ -54,7 +61,7 @@ function kampHtml(){const KM=kampMeta(),r=KM.slot&&KM.slot.run,run0=r&&r.game&&K
     return`<div class="slot kzoo${Z.bald||!op?' kzl':''}"><h3>${Z.icon} ${esc(Z.name)} <span class="kst">${kampStarsTxt(b)}</span></h3><p>${esc(Z.region)}${run0&&run0.kamp===id?' · <b>'+kampLaeuft(run0.game)+'</b>':''}</p>${act}</div>`+(Z.akt2_hinweis&&b[0]?`<p class="kakt2">${ktx('akt2_bald')}</p>`:'')}).join('')).join('');
   return`<div class="bar2"><h2>${ktx('titel')}</h2><button class="btn sub" data-go="title">${ktx('hauptmenu')}</button></div><p class="hint" style="margin:0">${ktx('intro')}</p>
     <div class="ktot"><b>⭐ ${ktx('sterne_ges',{n:kampSum(),max:kampMax()})}</b>${kampNextHtml()}${kampExpTxt()}</div>
-    ${run0?`<button class="btn main big" data-kweiter="1">${ktx('weiter')}<small>${KZ(run0.kamp).icon} ${esc(KZ(run0.kamp).name)} · ${kampLaeuft(run0.game)}</small></button>`:''}${akte}`}
+    ${screenArg&&screenArg.kHilfe?kampHilfeHtml(screenArg.kHilfe):''}${run0?`<button class="btn main big" data-kweiter="1">${ktx('weiter')}<small>${KZ(run0.kamp).icon} ${esc(KZ(run0.kamp).name)} · ${kampLaeuft(run0.game)}</small></button>`:''}${akte}`}
 
 /* ---------- Start / Weiterspielen ---------- */
 function kampPlan(id){const Z=KZ(id),G=Z.gelaende,R=Z.regeln||{};return withSeed('kamp|'+id+'|'+G.seed,()=>{GENHABS=Z.habs.slice();let m;try{m=genMap(G.karte,Math.random,0)}finally{GENHABS=null}
@@ -71,14 +78,16 @@ const kampIdx=id=>KAMPZOOS().indexOf(id);
 const kampErbeK=id=>(kampMeta().erbe.karten||[]).map(e=>typeof e==='string'?{k:e,ab:KAMP_DATEN.expedition.zurueck}:e).filter(e=>CARDS[e.k]&&kampIdx(e.ab)>=0&&kampIdx(e.ab)<=kampIdx(id)).map(e=>e.k);
 const kampExpZiel=Z=>Z&&Z.expedition?(Z.expedition.zurueck||KAMP_DATEN.expedition.zurueck):null;
 function kampExpTier(KM,hab){const L=KAMP_DATEN.expedition.exoten[hab]||[];return L.length?withSeed('kexp|'+KM.seed+'|'+hab,()=>L[Math.floor(Math.random()*L.length)]):null}
-function kampStart(id){const KM=kampMeta(),Z=KZ(id);if(!Z||Z.bald||!kampOpen(id))return;
+function kampStart(id,hilfe){const KM=kampMeta(),Z=KZ(id);if(!Z||Z.bald||!kampOpen(id))return;
+  if(hilfe==null&&kampAsk(id)){screen='kamp';screenArg={kHilfe:id};renderAll();return}  /* 0.9918a: Zoo schon gespielt → Frage „Mit Jaspers Hilfen spielen?“ */
+  (KM.played=KM.played||{})[id]=1;
   const ret=KM.exp&&KM.exp.zurueck===id?KM.exp:null;if(ret){ret.tier=ret.tier||kampExpTier(KM,ret.hab);if(ret.tier)KM.erbe.karten.push({k:ret.tier,ab:id});KM.exp=null}
   const deck=Z.startdeck.slice().concat(Z.erbe||[],kampErbeK(id));
-  const run={v:2,t0:Date.now(),days:4,lage:0,tut:true,kamp:id,zoo:0,perks:{},cards:[],spec:[],deckId:'grund',deck,habs:Z.habs.slice(),z2:1,stage:1,added:[],stats:newStats(),total:0,game:null,reward:null,zl:true,grow:{},maps:{0:Z.gelaende.karte},kRueck:ret&&ret.tier||undefined};
+  const run={v:2,t0:Date.now(),days:4,lage:0,tut:true,kamp:id,zoo:0,perks:{},cards:[],spec:[],deckId:'grund',deck,habs:Z.habs.slice(),z2:1,stage:1,added:[],stats:newStats(),total:0,game:null,reward:null,zl:true,grow:{},maps:{0:Z.gelaende.karte},kRueck:ret&&ret.tier||undefined,hilfen:hilfe?1:0};
   run.plan=kampPlan(id);KM.slot={name:'Kampagne',created:Date.now(),last:Date.now(),game:null,perks:{},games:0,ctype:{},run};kampEnter()}
 function kampWeiter(){const KM=kampMeta();if(!KM.slot||!KM.slot.run)return;kampEnter()}
 function kampZooStart(run){const Z=KZ(run.kamp),KM=kampMeta();state.tT=Z.ziele.slice();state.events=[];
-  state.kamp={id:run.kamp,st:[0,0,0],sz:{},b0:(KM.best[run.kamp]||[0,0,0]).slice(),q:[{a:'start'}],qk:0,g:Z.gefuehrt&&!kampGDone(run.kamp)?0:2,ev:{},tip:null,tipTag:null,pers:Z.nasen?{s:0,q:0,fix:null,fixS:null}:null};
+  state.kamp={id:run.kamp,hilfen:run.hilfen?1:0,st:[0,0,0],sz:{},b0:(KM.best[run.kamp]||[0,0,0]).slice(),q:[{a:'start'}],qk:0,g:Z.gefuehrt&&(run.hilfen||!kampGDone(run.kamp))?0:2,ev:{},tip:null,tipTag:null,pers:Z.nasen?{s:0,q:0,fix:null,fixS:null}:null};
   if(run.kRueck)state.kamp.q.push({a:'rueck',t:run.kRueck});
   if(state.kamp.g===0){const gk=kampG().karte;if(!state.hand.includes(gk)){const i=state.deck.indexOf(gk);if(i>=0){const t=state.hand[0];state.hand[0]=gk;state.deck[i]=t}else state.kamp.g=2}}
   syncCtx()}
@@ -124,7 +133,8 @@ const TIPP_WIRKUNG={
   tagende:S=>S.phase==='review'||!!S.kamp.ev.tagende,
   /* 0.9915a */
   ausbau:S=>S.phase==='play'&&S.buildings.length>0&&kampHand((c,k)=>c.cat==='gehege'&&S.buildings.some(b=>sameArt(b.key,k))),
-  vielfalt:S=>(S.phase==='play'||S.phase==='review')&&S.buildings.length>0&&besVielfalt(S.buildings).f>1,
+  besucher_vielfalt:S=>(S.phase==='play'||S.phase==='review')&&S.buildings.length>0&&besVielfalt(S.buildings).f>1,  /* 0.9918a: früher „vielfalt“ */
+  natur_vielfalt:S=>S.phase==='play'&&S.buildings.length>0&&vielfalt(S.buildings).f>1,
   praegung:S=>(S.phase==='draft'&&(S.offer||[]).some(k=>String(k).includes('^')))||(S.phase==='play'&&kampHand((c,k)=>String(k).includes('^'))),
   /* 0.9914a: erst beim ersten gebauten Gebäude der Art */
   gastro:S=>(S.phase==='play'||S.phase==='review')&&S.buildings.some(b=>isCat(b,'essen')),
@@ -152,21 +162,21 @@ const TIPP_WIRKUNG={
   tierwunsch:S=>!!S.tw&&S.phase==='play'};
 /* Faktoren der Fluss-Regel je Wasser-Gehege */
 const kampFluss=bs=>{const idx=mkIndex(bs),o=[];for(const b of bs){const c=K(b);if(!c||c.cat!=='gehege'||c.hab!=='wasser')continue;try{const r=habRule(b,c,nbrs(b,idx),idx);if(r)o.push(r[1])}catch(e){}}return o};
-function kampTipCheck(){const K0=state.kamp,KM=kampMeta();if(KM.tipsOff||K0.tip||K0.q.length||K0.g===0||K0.bp||state.phase==='scoring')return;const tag=state.season*10+state.day;  /* 0.9915a: keine Grenze je Tag mehr, Tipps kommen sofort (einer nach dem anderen) */
-  for(const T of KAMP_DATEN.tipps){if(KM.tips[T.id])continue;let ok=false;try{ok=!!(TIPP_WIRKUNG[T.id]&&TIPP_WIRKUNG[T.id](state))}catch(e){}if(ok){K0.tip=T.id;K0.tipTag=tag;KM.tips[T.id]=1;saveMeta();return}}}
+function kampTipCheck(){const K0=state.kamp,KM=kampMeta();if(KM.tipsOff||K0.tip||K0.q.length||K0.g===0||K0.bp||state.phase==='scoring'||(typeof mbBusy==='function'&&mbBusy()))return;  /* 0.9918a: Tipp wartet, bis das letzte Banner weg ist */const tag=state.season*10+state.day;  /* 0.9915a: keine Grenze je Tag mehr, Tipps kommen sofort (einer nach dem anderen) */
+  for(const T of KAMP_DATEN.tipps){if(kampSeen(KM.tips[T.id])||(K0.tSh||{})[T.id])continue;let ok=false;try{ok=!!(TIPP_WIRKUNG[T.id]&&TIPP_WIRKUNG[T.id](state))}catch(e){}if(ok){K0.tip=T.id;K0.tipTag=tag;if(!KM.tips[T.id])KM.tips[T.id]=K0.id;(K0.tSh=K0.tSh||{})[T.id]=1;saveMeta();return}}}
 const kampTipTxt=id=>{const T=KAMP_DATEN.tipps.find(x=>x.id===id),P=state&&state.kamp&&state.kamp.pers;return T?T.t.replace('{nasen}',P&&P.fix?KAMP_DATEN.nasen[P.fix]:''):''};
 
 /* ---------- Prüfung bei jedem Zeichnen (vor dem Fenster) ---------- */
 function kampCheck(){const K0=state.kamp;if(!K0)return;const Z=KZ(K0.id);if(!Z)return;
   if((state.phase==='seasonWon'||state.phase==='win')&&!state.fruehMiss&&state.day<DAYS-1)K0.ev.frueh=1;
   if(state.phase==='review')K0.ev.tagende=1;
-  if(K0.g===0&&state.buildings.length){const KM=kampMeta();K0.g=kampG().frei?1:2;if(kampG().bp&&!KM.bpDone){K0.bp=1;KM.bpDone=1}if(K0.id==='flussufer')KM.gDone=1;else(KM.gDoneZ=KM.gDoneZ||{})[K0.id]=1}
+  if(K0.g===0&&state.buildings.length){const KM=kampMeta();K0.g=kampG().frei?1:2;if(kampG().bp&&!kampSeen(KM.bpDone)){K0.bp=1;KM.bpDone=KM.bpDone||K0.id}if(K0.id==='flussufer')KM.gDone=1;else(KM.gDoneZ=KM.gDoneZ||{})[K0.id]=1}
   if(K0.g===1&&state.buildings.length>=2)K0.g=2;
   /* 0.9915a: nach der ersten Auszählung (geführter Zoo): Häppchen „Tippen Sie auf ▶ …“ */
-  if(state.phase==='review'&&Z.gefuehrt===true&&!kampMeta().nxDone&&!K0.nx){K0.nx=1;kampMeta().nxDone=1}
+  if(state.phase==='review'&&Z.gefuehrt===true&&!kampSeen(kampMeta().nxDone)&&!K0.nx){K0.nx=1;kampMeta().nxDone=kampMeta().nxDone||K0.id}
   /* 0.9913a: erster Shop geführt (Bewerbermappe → einen Bewerber einstellen) */
-  if(state.phase==='shop'&&Z.shop_gefuehrt&&!kampMeta().gsDone&&K0.gs==null){K0.gs=0;K0.gs0=(state.spec||[]).length;K0.kasse0=state.money;try{const pr=mappePrice();if(state.money<pr)state.money=pr}catch(e){}}
-  if(K0.gs===0||K0.gs===1){if((state.spec||[]).length>K0.gs0||state.phase!=='shop'){K0.gs=2;K0.gsMsg=state.phase==='shop'?1:0;kampMeta().gsDone=1;saveMeta()}else K0.gs=state.shopSub==='mappe'&&state.mappe?1:0}
+  if(state.phase==='shop'&&Z.shop_gefuehrt&&!kampSeen(kampMeta().gsDone)&&K0.gs==null){K0.gs=0;K0.gs0=(state.spec||[]).length;K0.kasse0=state.money;try{const pr=mappePrice();if(state.money<pr)state.money=pr}catch(e){}}
+  if(K0.gs===0||K0.gs===1){if((state.spec||[]).length>K0.gs0||state.phase!=='shop'){K0.gs=2;K0.gsMsg=state.phase==='shop'?1:0;kampMeta().gsDone=kampMeta().gsDone||K0.id;saveMeta()}else K0.gs=state.shopSub==='mappe'&&state.mappe?1:0}
   if(K0.gsMsg&&state.phase!=='shop')K0.gsMsg=0;
   /* 0.9914a: Szene zu Beginn einer Jahreszeit (szenen.herbst/winter) */
   {const sk=KSEAS[state.season],S0=Z.szenen||{};K0.sz=K0.sz||{};if(state.phase==='play'&&state.day===0&&state.season>0&&!K0.sz[sk]&&(S0[sk]||(Z.hand_jz||{})[sk])){K0.sz[sk]=1;if(S0[sk])K0.q.push({a:'jz',s:sk,i:state.season});kampHandFill((Z.hand_jz||{})[sk])}
@@ -177,7 +187,7 @@ function kampCheck(){const K0=state.kamp;if(!K0)return;const Z=KZ(K0.id);if(!Z)r
 
 /* ---------- Fenster (Szenen, Sterne, Expedition, Ende) ---------- */
 /* 0.9915a: Häppchen-Objekte {t, wer, karte, sterne}; karte = großes Kartenbild über dem Kasten, sub = Zusatz im Kopf */
-const kampJ=(t,extra='',sub='')=>{let w=null,kk=null;if(t&&typeof t==='object'){w=(KAMP_DATEN.sprecher||{})[t.wer]||null;kk=t.karte||null;t=t.t}let kc='';if(kk&&CARDS[kk])try{kc=`<div class="kbild">${offerCard(kk,0).replace(/ data-pick="0"/,' tabindex="-1"')}</div>`}catch(e){}return`${kc}<div class="ghint kgh${w?' '+w.klasse:''}"><div class="gh1">${w?w.name:ktx('jasper')}${sub?' · '+sub:''}</div><p>${t}</p>${extra}</div>`};
+const kampJ=(t,extra='',sub='')=>{let w=null,kk=null;if(t&&typeof t==='object'){w=(KAMP_DATEN.sprecher||{})[t.wer]||null;kk=t.karte||null;t=t.t}let kc='';if(kk&&CARDS[kk])try{kc=`<div class="kbild">${offerCard(kk,0).replace(/ data-pick="0"/,' tabindex="-1"')}</div>`}catch(e){}return`${kc}<div class="ghint kgh${w?' '+w.klasse:''}"><div class="gh1">${w?w.name:ktx('jasper')}${sub?' · '+sub:''}</div><p>${bnFarbe(t)}</p>${extra}</div>`};
 function kampChunks(sc){const Z=KZ(state.kamp.id),S=Z.szenen||{};
   if(sc.a==='start')return S.start||[];if(sc.a==='ende')return S.ende||[];if(sc.a==='verloren'){const V=(S.verloren||[]).slice(),G=S.verloren_glueck||[];/* 0.9917a: Satz zum Glück, eine von zwei Varianten, vor dem letzten Häppchen */if(G.length){const K0=state.kamp;if(K0.vg==null)K0.vg=Math.floor(Math.random()*G.length);V.splice(Math.max(0,V.length-1),0,G[K0.vg%G.length])}return V.map(t=>t.replace('{saison}',seOf(state.season).name))}
   if(sc.a==='stern'){const D=Z.sterne[sc.i];return[(KAMP_DATEN.sterne_szenen[sc.i]||'').replace('{stern}',D?D.name:'')]}
@@ -205,8 +215,8 @@ function kampModalHtml(){KSZ=false;const run=kampRun();if(!run||!state||!state.k
 function kampGhint(){const K0=state&&state.kamp;if(!K0||K0.q.length)return'';if(state.phase==='shop'&&!modal){if(K0.gs===0)return kampJ(ktx('shop_mappe'));if(K0.gs===1)return kampJ(ktx('shop_einstellen'));if(K0.gsMsg)return kampJ(ktx('shop_frei'),`<button class="btn sub" data-kgsok="1">${ktx('ok')}</button>`)}if(!K0.tip)return'';if(state.phase==='play'||state.phase==='review'||state.phase==='scoring')return'';return kampJ('💡 '+kampTipTxt(K0.tip),`<button class="btn sub" data-ktok="1">${ktx('ok')}</button>`)}
 function kampFin(retry){const KM=kampMeta(),id=state&&state.kamp&&state.kamp.id;KM.rwN=kampRwList().length;KM.slot=null;delete META.slots.kamp;state=null;modal=null;META.active=KM.prev!=null&&META.slots[KM.prev]?KM.prev:null;KM.prev=null;
   try{$('coach').classList.remove('gshow');$('coach').innerHTML=''}catch(e){}
-  if(retry&&id){kampStart(id);return}
-  screen='kamp';screenArg={};const sl=activeSlot()||(META.lastSlot!=null?META.slots[META.lastSlot]:null);if(sl)applySlot(sl);else{applyPerks({});UNLOCK=new Set()}saveMeta();renderAll()}
+  if(retry&&id&&!kampAsk(id)){kampStart(id);return}
+  screen='kamp';screenArg=retry&&id?{kHilfe:id}:{};const sl=activeSlot()||(META.lastSlot!=null?META.slots[META.lastSlot]:null);if(sl)applySlot(sl);else{applyPerks({});UNLOCK=new Set()}saveMeta();renderAll()}
 function kampBind(root){
   root.querySelectorAll('[data-kq]').forEach(b=>b.onclick=()=>{const K0=state.kamp;if(!K0||!K0.q.length)return;const d=+b.dataset.kq,C=kampChunks(K0.q[0]);Sfx.select();let fly=null;{const ch=C[K0.qk||0],kb=document.querySelector('.kbild .ocard,.kbild>*');if(d>0&&ch&&typeof ch==='object'&&ch.karte&&kb)fly={k:ch.karte,r:kb.getBoundingClientRect(),html:kb.outerHTML}}if(fly)setTimeout(()=>kampFly(fly.k,fly),30);if(d<0){K0.qk=Math.max(0,(K0.qk||0)-1)}else if((K0.qk||0)<C.length-1)K0.qk=(K0.qk||0)+1;else{K0.q.shift();K0.qk=0}saveMeta();render()});
   root.querySelectorAll('[data-khome]').forEach(b=>b.onclick=()=>{Sfx.select();saveMeta();modal=null;screen='title';renderAll()});
@@ -244,7 +254,8 @@ function kampCoach(){const c=$('coach'),K0=state.kamp;document.body.classList.re
     /* nach Tag 1: Punkte-Erklärung mit Abdunkeln, Zähler und Balken hell */
     if(K0.tip==='tagende'&&state.phase==='review'&&kampKZ().gefuehrt===true){go('.counters,.goal');K0.dim=1}}
   else if(K0&&!K0.q.length&&state.phase==='review'&&K0.nx&&G.weiter){t=G.weiter.replace('{ende}',$('btnEnd')?$('btnEnd').textContent:'▶');const e=$('btnEnd');if(e)e.classList.add('tutgo');K0.dim=1}
-  c.classList.remove('small','task');c.classList.toggle('gshow',!!t);c.innerHTML=t?`<div class="ch"><span>${ktx('jasper')}</span></div><p>${t}</p>${btn}`:''}
+  c.classList.remove('small','task');c.classList.toggle('gshow',!!t);c.innerHTML=t?`<div class="ch"><span>${ktx('jasper')}</span></div><p>${bnFarbe(t)}</p>${btn}`:'';
+  try{kampCoachPlatz(c,t&&K0&&K0.tip&&!K0.q.length?K0.tip:null)}catch(e){}}
 const kampKZ=()=>(state&&state.kamp&&KZ(state.kamp.id))||{};
 /* 0.9915a: Spotlight (#tutDim aus Modul 10) für Kampagnen-Häppchen mit K0.dim */
 function kampDimTargets(){const K0=state.kamp;if(!K0||!K0.dim||modal)return null;const els=[...document.querySelectorAll('.tutgo')].filter(e=>!e.closest('#coach'));return els.length?{strong:true,els}:null}
@@ -269,10 +280,34 @@ try{for(const t in (KAMP_DATEN.spez_typen||{})){KAMP_DATEN.tipps.push({id:'spt_'
 /* ===== 0.9917a: Akt-I-Einstieg – Brett sichtbar ab Häppchen 2, Spotlight je Häppchen (licht), Karte fliegt auf die Hand ===== */
 function kampChunkNow(){const K0=state&&state.kamp;if(!K0||!K0.q||!K0.q.length)return null;let C=[];try{C=kampChunks(K0.q[0])}catch(e){return null}const ch=C[K0.qk||0];return{sc:K0.q[0],k:K0.qk||0,ch:ch&&typeof ch==='object'?ch:{t:ch}}}
 function kampOvCls(){const N=kampChunkNow();if(!N)return'';const Z=KZ(state.kamp.id),ab=Z&&Z.start_brett;let c='';if(N.sc.a==='start'&&ab!=null&&N.k>=ab)c+=' khell';if(N.ch.licht)c+=' klicht';return c}
-const KLICHT={hand:['#hand'],natur:['#board'],jahreszeit:['.season','#foot .season'],brett:['.boardarea'],sterne:['.kstb']};
+const KLICHT={hand:['#hand'],natur:['#board'],jahreszeit:['.season','#foot .season'],brett:['.boardarea'],sterne:['.kstb','#btnTasksP']};  /* 0.9918a: im Hochformat steckt die Sterne-Leiste hinter 🎯 */
 function kampLicht(on){document.querySelectorAll('.klgo').forEach(e=>e.classList.remove('klgo'));document.body.classList.remove('klnat');if(!on)return;const N=kampChunkNow();if(!N||!N.ch.licht)return;
-  const L=KLICHT[N.ch.licht]||[];let el=null,el0=null;for(const s of L){const A=[...document.querySelectorAll(s)];el0=el0||A[0];const x=A.find(e=>e.offsetParent!==null||e.getClientRects().length);if(x){el=x;break}}el=el||el0;if(el)el.classList.add('klgo');if(N.ch.licht==='natur')document.body.classList.add('klnat')}
+  const L=KLICHT[N.ch.licht]||[];let el=null,el0=null;for(const s of L){const A=[...document.querySelectorAll(s)];el0=el0||A[0];const x=A.find(e=>e.offsetParent!==null||e.getClientRects().length);if(x){el=x;break}}el=el||el0;if(el)el.classList.add('klgo');if(N.ch.licht==='natur')document.body.classList.add('klnat');
+  try{const ov=document.querySelector('#modalRoot .overlay.klicht')||document.querySelector('.overlay.klicht'),bx=ov&&ov.querySelector('.modal.kszene');if(bx)kampPlatz(ov,bx,kampZiele(N.ch.licht,el),N.ch.licht)}catch(e){}}
 /* Karte fliegt nach dem Häppchen auf die Hand */
 function kampFly(key,from){try{if(!from||!key)return;const to=[...document.querySelectorAll('#hand .card')].find(c=>c.dataset.key===key)||[...document.querySelectorAll('#hand .card')][state.hand.indexOf(key)];if(!to)return;const b=to.getBoundingClientRect();
   const f=document.createElement('div');f.className='kfly';f.innerHTML=from.html;Object.assign(f.style,{left:from.r.left+'px',top:from.r.top+'px',width:from.r.width+'px',height:from.r.height+'px'});document.body.appendChild(f);to.classList.add('kflyto');
   requestAnimationFrame(()=>{f.style.transform=`translate(${b.left-from.r.left}px,${b.top-from.r.top}px) scale(${b.width/Math.max(1,from.r.width)})`;f.style.opacity='.3'});setTimeout(()=>{f.remove();to.classList.remove('kflyto')},800)}catch(e){}}
+
+/* 0.9918a: Jasper verdeckt nicht, was er erklärt. Lage der hellen Ziele messen und die Sprechblase in den freien Bereich setzen
+   (hoch: oben/unten, quer: links/rechts). Passt nichts, wird sie schmaler/kleiner (Klasse kp-s: Jasper kleiner, Text 15 px) – nie mit Rollbalken. */
+const rcOf=e=>{const r=e.getBoundingClientRect();return{l:r.left,t:r.top,r:r.right,b:r.bottom}};
+const rcHit=(a,b)=>Math.max(0,Math.min(a.r,b.r)-Math.max(a.l,b.l))*Math.max(0,Math.min(a.b,b.b)-Math.max(a.t,b.t));
+function kampZiele(licht,el){if(licht==='natur'){const A=[...document.querySelectorAll('#board .terr')].filter(e=>!e.classList.contains('block')).map(rcOf).filter(r=>r.r>r.l);if(A.length)return A}return el?[rcOf(el)]:[]}
+function kampTipZiele(id){const S=state;if(!S||!S.buildings)return[];let f=null;const idx=mkIndex(S.buildings);
+  if(id==='herde')f=b=>isCat(b,'gehege')&&isHab(b,'savanne');else if(id==='fluss'||id==='fluss_klump')f=b=>isCat(b,'gehege')&&isHab(b,'wasser');
+  else if(id==='reinheit'){const pu=zlPurity(S.buildings,idx);f=b=>isCat(b,'gehege')&&pu&&isHab(b,pu.hab)}
+  else if(id==='goldkrone'&&S.zl){const G=new Set((S.zl.gold||[]).concat(S.zl.crown?[S.zl.crown]:[]));f=b=>b.cells.some(c=>G.has(hk(...c)))}
+  if(!f)return[];const R=[];for(const b of S.buildings)if(f(b)){const g=document.querySelector(`#board [data-bid="${b.id}"]`);if(g)R.push(rcOf(g))}
+  if(id==='goldkrone'){const pv=document.querySelector('#board .pv,#board .prev');if(pv)R.push(rcOf(pv))}return R}
+const KPOS={hoch:['kp-bot','kp-top'],quer:['kp-rgt','kp-lft']};
+function kampPlatz(ov,bx,Z,licht){const C=['kp-top','kp-bot','kp-lft','kp-rgt','kp-s'];ov.classList.remove(...C);if(!Z||!Z.length)return'';
+  const quer=document.body.classList.contains('land'),cand=licht==='hand'?['kp-top']:licht==='jahreszeit'?['kp-bot']:(quer?KPOS.quer:KPOS.hoch).slice();
+  let best=null;for(const sm of[0,1])for(const c of cand){ov.classList.remove(...C);ov.classList.add(c);if(sm)ov.classList.add('kp-s');const r=rcOf(bx),hit=Z.reduce((s,z)=>s+rcHit(r,z),0);
+    if(!best||hit<best.hit-1)best={c,sm,hit};if(hit<1)break}
+  ov.classList.remove(...C);ov.classList.add(best.c);if(best.sm)ov.classList.add('kp-s');bx.dataset.kp=best.c+(best.sm?' kp-s':'');return bx.dataset.kp}
+/* gleiche Idee für Jasper-Tipps im #coach, die sich auf Gebäude beziehen */
+function kampCoachPlatz(c,id){const C=['kc-top','kc-lft','kc-rgt'];c.classList.remove(...C);delete c.dataset.kp;if(!id||!c.classList.contains('gshow'))return;const Z=kampTipZiele(id);if(!Z.length)return;
+  const quer=document.body.classList.contains('land'),cand=quer?['','kc-lft','kc-rgt']:['','kc-top'];let best=null;
+  for(const k of cand){c.classList.remove(...C);if(k)c.classList.add(k);const r=rcOf(c),hit=Z.reduce((s,z)=>s+rcHit(r,z),0);if(!best||hit<best.hit-1)best={k,hit};if(hit<1)break}
+  c.classList.remove(...C);if(best.k)c.classList.add(best.k);c.dataset.kp=best.k||'unten'}

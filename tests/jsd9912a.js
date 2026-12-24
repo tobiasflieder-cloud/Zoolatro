@@ -17,7 +17,7 @@ const clk=s=>`(()=>{const e=document.querySelector(${JSON.stringify(s)});if(!e)r
  T(/0 \/ 36 ★/.test(scr)&&/Nächste Belohnung bei 6 ★/.test(scr),'Sternsumme 0/36 und nächste Belohnung');
  T(ev(`document.querySelectorAll('[data-kstart]').length`)===1,'nur Flussufer startbar');
  // Start 1
- ev(clk('[data-kstart="flussufer"]'));await wait(30);
+ ev(clk('[data-kstart="flussufer"]'));await wait(30);ev(clk('[data-khilfe="1"]'));await wait(20);
  T(ev(`!!state&&!screen&&activeSlot()===META.kamp.slot&&META.active==='kamp'`),'Zoo 1 läuft im Kampagnen-Speicher');
  const terr1=J(`[...TERR].sort().join(';')+'#'+BOARD.length`),deck1=J(`[...state.hand,...state.deck,...state.discard].sort()`);
  T(J(`state.tT`).join()===J(`KAMP_DATEN.zoos.flussufer.ziele`).join()&&J(`state.tT`)[0]===null&&J(`state.tT`)[3]>0,'Saisonziele aus kampagne.json (0.9914a: nur Winter)');
@@ -31,7 +31,7 @@ const clk=s=>`(()=>{const e=document.querySelector(${JSON.stringify(s)});if(!e)r
  T(!!d.querySelector('#evs .kstb'),'Sterne-Leiste oben');
  // Gelände gleich bei zweitem Start
  ev(`kampFin(false)`);await wait(10);T(ev(`screen==='kamp'&&!META.kamp.slot`),'zurück zum Kampagnen-Bildschirm');
- ev(clk('[data-kstart="flussufer"]'));await wait(30);
+ ev(clk('[data-kstart="flussufer"]'));await wait(30);ev(clk('[data-khilfe="1"]'));await wait(20);
  T(J(`[...TERR].sort().join(';')+'#'+BOARD.length`)===terr1,'Gelände bei zwei Starts gleich');
  // geführter erster Bau
  for(let i=0;i<8&&ev(`state.kamp.q.length`);i++){ev(clk('[data-kq="1"]'));await wait(5)}
@@ -56,7 +56,7 @@ const clk=s=>`(()=>{const e=document.querySelector(${JSON.stringify(s)});if(!e)r
  ev2(`document.querySelector('[data-kweiter]').dispatchEvent(new MouseEvent('click',{bubbles:true}))`);await wait(30);
  T(ev2(`!!state&&state.season===1&&state.buildings.length===1&&state.kamp&&state.kamp.id==='flussufer'&&TUTNOW`),'Zoo geht an derselben Stelle weiter');
  // 💡-Tipp: nach dem Ereignis und nur einmal
- ev(`state.kamp.tip=null;state.kamp.tipTag=null;META.kamp.tips={};for(const id of Object.keys(TIPP_WIRKUNG))if(id!=='nasenbaer')META.kamp.tips[id]=1;state.buildings=state.buildings.filter(b=>baseK(b.key)!=='nasenbaer');state.phase='play';render()`);/* 0.9917a: erster Bau ist der Nasenbär */
+ ev(`state.kamp.tip=null;state.kamp.tipTag=null;state.kamp.tSh={};META.kamp.tips={};for(const id of Object.keys(TIPP_WIRKUNG))if(id!=='nasenbaer')META.kamp.tips[id]=1;state.buildings=state.buildings.filter(b=>baseK(b.key)!=='nasenbaer');state.phase='play';render()`);/* 0.9917a: erster Bau ist der Nasenbär */
  T(ev(`state.kamp.tip`)==null,'Tipp Nasenbär noch nicht (nicht gebaut)');
  ev(`const fc=BOARD.find(([q,r])=>fits(state.buildings,[[q,r]],'nasenbaer'));state.buildings.push({id:900,key:'nasenbaer',cells:[fc],lvl:1});render()`);
  T(ev(`state.kamp.tip`)==='nasenbaer'&&/Nasenbär hat ein Zuhause/.test(d.getElementById('coach').textContent),'💡 Tipp erscheint nach dem ersten Nasenbär-Bau');
@@ -78,7 +78,7 @@ const clk=s=>`(()=>{const e=document.querySelector(${JSON.stringify(s)});if(!e)r
  T(ev(`screen`)==='kamp'&&/unterwegs: 🌾 Savanne, zurück in Regenwaldstation/.test(d.body.textContent)&&/2 \/ 36/.test(d.body.textContent),'Kampagnen-Bildschirm: 2/36, Expedition unterwegs');
  T(ev(`!!document.querySelector('[data-kstart="oase"]')`),'Zoo 2 nach ★ Flussufer startbar (seit 0.9913a)');
  // Wiederholen: schlechter → beste Sterne bleiben
- ev(clk('[data-kstart="flussufer"]'));await wait(30);
+ ev(clk('[data-kstart="flussufer"]'));await wait(30);ev(clk('[data-khilfe="0"]'));await wait(20);
  T(ev(`state.kamp.g`)===2,'Führung nur beim ersten Mal');
  ev(`state.kamp.q=[];state.phase='lost';render()`);
  for(let i=0;i<6&&ev(`state.kamp.q.length`);i++){ev(clk('[data-kq="1"]'));await wait(3)}
