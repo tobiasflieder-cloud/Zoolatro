@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Zoolatro Gemini-Aufträge</title>
+<meta name="claude:search" content="Liste fertiger Bild-Aufträge für Gemini zum Zoo-Spiel Zoolatro. Jeder Auftrag hat einen Kopier-Knopf, einen Dateinamen und einen Haken; ein Brett aus Sechsecken zeigt, was schon fertig ist. Dunkelgrün mit cremefarbenen Karten. Auch: Prompt-Liste, Checkliste für Spielgrafiken.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#123322;--tief:#0b2316;--pa:#f4efe1;--ink:#1d2a21;--gold:#e9c65a;--hell:#eaf2e3;--matt:#b4cdb9}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--hell);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.08;margin:0}h1{font-size:clamp(34px,7vw,50px)}h2{font-size:28px}h3{font-size:20px}
+.band{padding:clamp(24px,4vw,48px) max(16px,calc((100% - 1160px)/2))}
+.kopf{background:var(--tief);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
+.kopf p{max-width:52ch;margin:12px 0 0;color:var(--matt)}.kopf .stand{color:var(--hell);font-weight:800;font-size:18px}
+svg{width:100%;height:auto;display:block}svg a{cursor:pointer}svg text{font:800 9px Nunito,sans-serif;fill:#1d2a21;text-anchor:middle;pointer-events:none}
+.feld{stroke:#0b2316;stroke-width:2;opacity:.34;transition:opacity .2s}.fertig .feld{opacity:1}svg a text{fill:#fff}svg a.fertig text{fill:#1d2a21}
+svg a:focus-visible .feld{stroke:#fff;opacity:1}
+ol{margin:0;padding-left:22px;display:grid;gap:8px;max-width:75ch}
+section>p{color:var(--matt);max-width:70ch;margin:6px 0 18px}
+.liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.karte{background:var(--pa);color:var(--ink);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.karte.ok{background:#c9d8bd}
+.oben{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.zuerst{background:var(--gold);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:800;white-space:nowrap}
+code{font:700 14px ui-monospace,Consolas,monospace;overflow-wrap:anywhere;color:#5a4a12}
+.text{margin:0;flex:1;user-select:text}
+.tun{display:flex;gap:8px;flex-wrap:wrap}
+button{font:800 16px Nunito,sans-serif;min-height:44px;border:0;border-radius:12px;padding:8px 16px;cursor:pointer;color:var(--ink)}
+.kop{background:var(--gold);flex:1}.hak{background:#fff;box-shadow:inset 0 0 0 2px #1d2a2133}
+button[aria-pressed=true]{background:#2f6b45;color:#fff}
+button:focus-visible{outline:3px solid #2f6b45;outline-offset:2px}
+.dunkel{background:var(--tief)}
+@media(max-width:700px){.kopf{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="band kopf"><div><h1>Aufträge für Gemini</h1>
+<p>Auftrag kopieren, in Gemini einfügen, Bild speichern, abhaken. Jedes fertige Bild färbt sein Feld auf dem Brett. Tippe auf ein Feld, um zum Auftrag zu springen.</p>
+<p class="stand" id="stand" aria-live="polite"></p></div><svg id="brett" viewBox="0 0 330 186" role="group" aria-label="Fortschritt"></svg></header>
+<section class="band"><h2>So geht es am besten</h2><ol style="margin-top:14px">
+<li>Bleib in <b>einem</b> Gemini-Gespräch und lade zuerst dein Zebra-Bild mit dem Start-Auftrag hoch.</li>
+<li>Schick immer nur <b>einen Auftrag</b> auf einmal.</li>
+<li>Mach zuerst Pinguin, Savanne und Spielkarte. Passt der Stil zusammen, kommt der Rest.</li>
+<li>Rutscht der Stil weg, lade das Zebra noch einmal hoch und schick den Auftrag erneut.</li>
+<li>Den rosa Hintergrund nicht selbst entfernen, das macht Claude. Dateinamen musst du nicht ändern, wenn du beim Hochladen dazuschreibst, was es ist.</li></ol></section>
+<main id="main"></main>
+<script>{
+const ST='Im selben Zeichenstil wie das Zebra-Bild, das ich dir hochgeladen habe (gleiche Linien, gleiche Farbigkeit, gleiches Licht). ';
+const HG=' Hintergrund komplett einfarbig Magenta (#FF00FF), ohne Verlauf und ohne Schatten am Boden. Quadratisches Bild, keine Schrift, kein Rahmen.';
+const tier=(w,d)=>`Zeichne ${w}. ${ST}${d} Ganzer Körper, gleiche Blickrichtung und ähnliche Haltung wie das Zebra, Augen offen, freundlicher Blick. Nur ein Tier, mittig, mit etwas Rand ringsum.${HG}`;
+const land=(w,d)=>`Zeichne eine Bodentextur für ein Brettspiel: ${w}. ${ST}${d} Senkrecht von oben gesehen, füllt das ganze quadratische Bild bis zum Rand. Gleichmäßig verteilt, ohne auffälliges Motiv in der Mitte, ruhig und etwas blass, weil später Tiere darauf stehen. Keine Tiere, keine Schrift, kein Rahmen, kein Sechseck.`;
+const haus=(w,d)=>`Zeichne ${w}. ${ST}${d} Leicht von schräg oben gesehen, freistehend, mittig, mit etwas Rand ringsum. Keine Menschen, keine Tiere.${HG}`;
+const ui=(w,d)=>`Zeichne ${w} für ein Handyspiel. ${ST}${d}${HG.replace(', kein Rahmen','')}`;
+const PA='Fläche aus cremefarbenem Papier (#F4EFE1), Rand in warmem Gold (#E2C873). Genau gerade von vorn, alle vier Ecken gleich abgerundet, die Kanten gerade und schlicht, Verzierungen nur in den Ecken. Innen komplett leer.';
+const icon=(w,d)=>ui('ein einfaches Symbol: '+w,d+' Dicke Umrisse, wenige Einzelheiten, auch sehr klein gut erkennbar. Mittig, füllt das Bild gut aus.');
+const G=[
+{n:'Start',i:'Einmal am Anfang, zusammen mit dem Zebra-Bild (Augen auf).',c:'#ffffff',a:[
+ ['start','Stil festlegen','Das ist das Zebra aus meinem Zoo-Spiel für das Handy. Ich brauche nacheinander weitere Bilder: Tiere, Gelände, Gebäude und Elemente für die Oberfläche. Alle sollen genau diesen Zeichenstil haben: gleiche Linienstärke, gleiche Farbigkeit, gleiches Licht, gleiche Proportionen. Merk dir den Stil. Beschreib ihn mir kurz in drei Sätzen und zeichne noch nichts.','zebra']]},
+{n:'Tiere',i:'Erst nur das Grundbild. Gesichter und Posen stehen ganz unten.',c:'#f0a35e',a:[
+ ['pinguine','Pinguin',tier('einen Kaiserpinguin','Rundlich, schwarz-weiß mit gelb-orangen Flecken am Hals.'),1],
+ ['pandas','Großer Panda',tier('einen Großen Panda','Rundlich und gemütlich, auf allen vieren stehend, schwarze Ohren und Augenflecken.')],
+ ['seeloewen','Seelöwe',tier('einen Seelöwen','Glattes braunes Fell, aufgestützt auf die Vorderflossen, lange Schnurrhaare.')],
+ ['fennek','Fennek',tier('einen Fennek (Wüstenfuchs)','Sandfarbenes Fell, riesige Ohren, buschiger Schwanz mit dunkler Spitze.')],
+ ['steinboecke','Steinbock',tier('einen Alpensteinbock','Graubraunes Fell, große nach hinten gebogene Hörner mit Wülsten, kleiner Bart.')]]},
+{n:'Gelände',i:'Einfach quadratisch lassen. Godot schneidet das Sechseck aus.',c:'#8fd06e',a:[
+ ['savanne','Savanne',land('Savanne','Trockenes, goldgelbes Gras mit einzelnen Büscheln und etwas heller Erde.'),1,'#e2c46e'],
+ ['wasser','Wasser',land('Wasser','Klares hellblaues Wasser mit sanften Wellenlinien und wenigen Lichtpunkten.'),0,'#5cbfe3'],
+ ['wald','Wald',land('Waldboden','Sattes Grün aus Moos, Farn und Laub, einzelne kleine Blätter.'),0,'#7cc860'],
+ ['wueste','Wüste',land('Wüste','Orangefarbener Sand mit feinen Wellen vom Wind, wenige kleine Steinchen.'),0,'#e8a070'],
+ ['arktis','Schnee und Eis',land('Schnee und Eis','Weißblauer Schnee mit zarten Eisflächen und feinen Rissen.'),0,'#cfeaf5'],
+ ['gebirge','Gebirge',land('Gebirgsboden','Grauer Fels mit Spalten, dazwischen etwas Kies und karges Gras.'),0,'#a9a39b'],
+ ['wiese','Wiese (normales Feld)',land('kurze Wiese','Schlichtes, helles Grün mit sehr wenigen Halmen. Das ist das häufigste Feld, also besonders ruhig.'),0,'#b5d98c'],
+ ['fels','Felsen (gesperrtes Feld)',haus('einen großen grauen Felsbrocken mit zwei kleineren daneben','Etwas Moos an den Kanten. Breit und kompakt.'),0,'#8b8780']]},
+{n:'Gebäude',i:'Für drei Karten ohne Tiere.',c:'#ef7f6b',a:[
+ ['eiswagen','Eiswagen',haus('einen kleinen Eiswagen','Weiß und mintgrün mit gestreifter Markise und einer großen Eistüte auf dem Dach. Kein Rosa verwenden.')],
+ ['gruen','Grünfläche',haus('eine kleine Grünfläche','Zwei runde Laubbäume, ein paar Büsche und eine Holzbank auf einem Stück Rasen.')],
+ ['turm','Aussichtsturm',haus('einen hölzernen Aussichtsturm','Mit Treppe, überdachter Plattform und kleiner Fahne.')]]},
+{n:'Oberfläche',i:'Rahmen und Symbole. Die Rahmen müssen innen leer sein, damit Text und Tier hineinpassen.',c:'#e9c65a',a:[
+ ['karte','Spielkarte',ui('eine leere Spielkarte im Hochformat (Verhältnis 5 zu 7)',PA+' Die Karte steht mittig im Bild.'),1],
+ ['knopf','Knopf',ui('einen leeren, breiten Knopf (Verhältnis 3 zu 1)','Warmes Gold (#E2C873), leicht erhaben mit dunklerer Unterkante, stark abgerundete Ecken. Genau gerade von vorn, innen komplett leer.')],
+ ['kasten','Kasten für Texte',ui('einen leeren quadratischen Kasten für Texte',PA)],
+ ['besucher','Symbol Besucher',icon('Besucher','Drei fröhliche Menschen als Brustbild, nah beieinander, warme Orangetöne.')],
+ ['natur','Symbol Natur',icon('Natur','Ein kräftiges Blatt mit Mittelader, Türkisgrün (#0F8F7F).')],
+ ['taler','Symbol Taler',icon('Taler','Eine dicke Goldmünze mit einer eingeprägten Tierpfote.')],
+ ['baupunkt','Symbol Baupunkt',icon('Baupunkt','Ein Hammer, schräg gestellt, mit Holzgriff und grauem Kopf.')]]}];
+const F=[['zu','Augen zu','Die Augen sind entspannt geschlossen, sonst ist alles gleich.'],['freude','Freude','Das Tier freut sich: lachendes Gesicht, Kopf leicht angehoben.'],['traurig','Traurig','Das Tier ist traurig: Kopf und Ohren hängen etwas, trauriger Blick.'],['hocke','Hocke','Das Tier geht in die Hocke, kurz vor dem Absprung: Körper tiefer und etwas gestaucht, Blick konzentriert.'],['luft','In der Luft','Das Tier ist mitten im Sprung: Beine angezogen, Körper gestreckt, begeisterter Blick. Kein Boden zu sehen.']]
+ .map(f=>[f[0],f[1],`Zeichne genau dasselbe Tier wie im letzten Bild noch einmal, in gleicher Größe, an gleicher Stelle, mit gleicher Blickrichtung und gleichen Farben. Nur das ist anders: ${f[2]}${HG}`]);
+const T=G[1].a,A=G.flatMap(g=>g.a.map(a=>({k:a[0],n:a[1],c:a[4]||g.c}))),TXT={};
+const KEY='zoolatro-gemini';let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const $=i=>document.getElementById(i);
+const card=(k,n,t,z,datei,tun)=>{TXT[k]=t;return`<article class="karte" id="k-${k}"><div class="oben"><h3>${n}</h3>${z===1?'<span class="zuerst">Zuerst</span>':''}</div>${datei}<p class="text" id="t-${k}">${t}</p><div class="tun"><button class="kop" id="c-${k}" data-c="${k}">Kopieren</button>${tun}</div></article>`};
+$('main').innerHTML=G.map((g,i)=>`<section class="band${i%2?'':' dunkel'}"><h2>${g.n}</h2><p>${g.i}</p><div class="liste">${g.a.map(a=>card(a[0],a[1],a[2],a[3],a[0]==='start'?'':`<code>${a[0]}.png</code>`,`<button class="hak" id="h-${a[0]}" data-h="${a[0]}">Fertig</button>`)).join('')}</div></section>`).join('')
++`<section class="band"><h2>Gesichter und Posen</h2><p>Erst wenn dir die Grundbilder gefallen. Jeweils direkt nach dem Tier schicken, oder das Grundbild vorher neu hochladen. Unten antippen, für welches Tier das Bild fertig ist.</p><div class="liste">${F.map(f=>card('p-'+f[0],f[1],f[2],0,`<code>tiername_${f[0]}.png</code>`,T.map(t=>`<button class="hak" id="h-${t[0]}_${f[0]}" data-h="${t[0]}_${f[0]}">${t[1]}</button>`).join(''))).join('')}</div></section>`;
+const KU={pandas:'Panda',steinboecke:'Steinb.',arktis:'Schnee',eiswagen:'Eis',gruen:'Grün',turm:'Turm',karte:'Karte',besucher:'Leute',natur:'Blatt',taler:'Taler',baupunkt:'Hammer'};
+const R=27,W=R*Math.sqrt(3),rows=[5,6,7,6];let i=0,h='';
+rows.forEach((n,r)=>{for(let c=0;c<n;c++,i++){const a=A[i];if(!a)break;const x=165+(c-(n-1)/2)*W*.98,y=32+r*R*1.5;const p=[...Array(6)].map((_,j)=>{const w=Math.PI/3*j-Math.PI/2;return(x+R*Math.cos(w)).toFixed(1)+','+(y+R*Math.sin(w)).toFixed(1)}).join(' ');
+h+=`<a href="#k-${a.k}" id="b-${a.k}" aria-label="${a.n}"><polygon class="feld" points="${p}" fill="${a.c}"/><text x="${x}" y="${y+3}">${KU[a.k]||a.n.split(' ')[0]}</text></a>`}});
+$('brett').innerHTML=h;
+const zeig=()=>{document.querySelectorAll('[data-h]').forEach(b=>b.setAttribute('aria-pressed',!!S[b.dataset.h]));let n=0;A.forEach(a=>{const o=!!S[a.k];if(o&&a.k!=='start')n++;$('b-'+a.k).classList.toggle('fertig',o);$('k-'+a.k).classList.toggle('ok',o)});$('stand').textContent=`${n} von ${A.length-1} Bildern fertig`};
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.h){S[b.dataset.h]=!S[b.dataset.h];try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}zeig()}
+ if(b.dataset.c){let ok=1;try{await navigator.clipboard.writeText(TXT[b.dataset.c])}catch(x){ok=0;const r=document.createRange();r.selectNodeContents($('t-'+b.dataset.c));const s=getSelection();s.removeAllRanges();s.addRange(r)}
+  b.textContent=ok?'Kopiert':'Text ist markiert';setTimeout(()=>b.textContent='Kopieren',1800)}});
+document.querySelectorAll('svg a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();$('k-'+a.id.slice(2)).scrollIntoView({block:'start'})}));
+zeig();
+}</script></body></html>
