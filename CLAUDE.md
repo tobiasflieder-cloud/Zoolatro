@@ -174,6 +174,8 @@ am 1. Wintertag werden 2 zufällige Tiere ausgewildert (Gehege und Karte weg); B
 
 ### D · Godot-Vorbereitung
 
+**Godot-Prototyp zum Ausprobieren (Idee Tobi 26.12.):** Vorschlag in [`docs/plan/godot-prototyp.md`](docs/plan/godot-prototyp.md) – kleiner spielbarer Zoo in `godot/` mit Bildern aus Gemini (Tiere, Gelände, Gebäude, UI), im Editor von Hand änderbar; Bild-Liste und Gemini-Vorlagen stehen dort. Kein Start des Ports. **Noch kein Bauauftrag.**
+
 **Godot-Vorbereitung (Stand):** 2a–2c fertig und mit 0.74a in main. Nächster Schritt laut `docs/godot-plan.md`: Wertung in Godot gegen die Referenzfälle.
   Werkzeuge: Textvergleich alt/neu `bash tests/textvergleich.sh`, Querformat-Test `node tests/quer.js` (auch in `pruefen.sh`).
   **Wenn der Godot-Port startet** (Chat 24.11.): Gamedev-Plugin einbinden, Community-Projekt `gamedev-skills/awesome-gamedev-agent-skills` (Plugin `gamedev`, 80 Skills, keine Hooks/MCP).
