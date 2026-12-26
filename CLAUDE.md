@@ -13,6 +13,7 @@ Es ist eine einzige HTML-Datei, die aus Modulen zusammengebaut und über GitHub 
   Bei Unklarheit nachfragen. Ideen werden oft im claude.ai-Chat besprochen und kommen hier als fertige Liste an.
 - **Sparsam arbeiten:** die Module gezielt durchsuchen (grep), nicht ganz lesen; lange Ausgaben kürzen.
   Bot-Läufe nur als Absturz-Test, keine Messreihen, außer Tobi bittet darum. Screenshots nur auf Wunsch.
+- **Optik-Feinarbeit (Tobi 26.12.):** Layout, Pixel-Positionen, Animationen und Desktop-/Querformat-Varianten der HTML-Version nur noch ändern, wenn sie Spielen oder Testen stören. Sonst als Entwurf (Design-Fläche, `docs/plan/`) festhalten und in §6 Gruppe C für den Godot-Port parken. Regeln, Daten, Texte und Balance werden weiter in HTML gebaut.
 - Gewünschter Spielstil: keine fertigen Lösungen anzeigen (kein „bestes Feld“), Spieler sollen knobeln.
 
 ## 2. Aufbau des Repos
@@ -92,75 +93,18 @@ die Tobi nach `zoolatro-app/www/index.html` kopiert.
 - GitHub Pages: Die Veröffentlichung („pages build and deployment“) kann auf GitHubs Seite mit `startup_failure` scheitern oder in der Warteschlange hängen
   (so bei 0.78a). Dann Lauf abbrechen und mit dem nächsten echten Commit neu auslösen; Stand prüfen über die Actions-Liste.
 
-## 6. Liste fürs nächste Bauen (wird 0.9919a) – erst bauen, wenn Tobi „bauen“ sagt
+## 6. Liste fürs nächste Bauen (wird 0.9920a) – erst bauen, wenn Tobi „bauen“ sagt
 
-**Offen aus 0.9915a (Kampagne/Lage):** Ziele nach Bot-Messung (40 % des Bot-Medians, `MEAS=1 SEEDS=6`): Flussufer Winter 171 900 (Median 11 207 / 81 915 / 240 071 / 429 834), Oase 4 800 / 50 300 / 140 100 / 297 200 (Median 12 067 / 125 867 / 350 140 / 743 109 – deutlich höher als vor 0.9915a, weil der Bot dank Zuschuss/Preisen 2–3 Spezialisten hat; Auftrag erwartete ≈ 3 500 / 39 000), Regenwald 20 800 / 143 000 / 396 700 / 1 019 300 (Median 52 018 / 357 425 / 991 626 / 2 548 335) – am Handy prüfen · Tipps ohne Tagesgrenze (kommen nacheinander, sobald einer weggetippt ist) · fehlende Herbst-/Winterkarten werden in Zoo 1 neu ins Lauf-Deck gelegt (Startdeck hat keine Gastro) · Oase: Preise ×0,6 **und** Zuschuss nach dem Sommer (Preise allein reichten im Bot in 5 von 6 Läufen nicht) · BP-/▶-Häppchen einmal je Kampagne · Szenen-Titel stehen jetzt in der Jasper-Zeile · Café zählt als Gastro ohne Tier-Bezug.
+### A · Jetzt in HTML: Regeln, Inhalte, Texte, Balance (wandert 1:1 nach Godot)
 
-**Nach 0.9915a beobachten:** Kampagne Zoo 1/2 am Handy (Szenen ohne Rahmen, Nasenbär-Bild, Tipps zu dicht hintereinander?, ▶-Häppchen mit Spotlight, Zuschuss-Hinweis), neue Ziele, Lage am Rand (Schraffur lesbar? Streifen am Handy, Auto zu unruhig?), Kette nur Top 3 (Dauer).
-
-**UI-Überarbeitung (Chat 22.12.):** Funktionsübersicht mit drei Ebenen in [`docs/plan/ui-ueberarbeitung.md`](docs/plan/ui-ueberarbeitung.md), Entwürfe auf der Design-Fläche (Link im Plan). Hochformat noch offen.
-
-**Nach 0.9916a beobachten (Querformat E):** am Handy quer (Brett groß genug? Baubereich bei 360 px Höhe – Vorschau-Kasten klein, Hand scrollt unter „Tag beenden“), Boni-Kärtchen-Farben (Zuordnung nach Text, `chipKind`), Aufgaben-Zeilen (nur Auflage + Meilenstein als Zeilen, Rest bleiben Abzeichen; ❗ zu oft/zu selten?), Geldbeutel-Animation, Tutorial/Kampagne mit Jasper-Kasten über dem Brett (nur kurz geprüft). Hochformat-Entwurf noch offen.
-
-**Nach 0.9917a beobachten (Geld/Desktop/Kampagne):** Geld-Startwerte (Grundeinkommen 6, Gastro-Deckel 3, Natur-Bau 1, Lohn 1/2, Mappe 25/Profi 45) – Bot nach dem Frühling 33–39 Taler, Mappe sicher; reicht es später für Team + Löhne? Streik zu häufig? · Tierwünsche (50 % je Jahreszeit ab Sommer – zu oft/zu selten?, Arten erfüllbar?) · Spielkarte am Desktop (Familien-Zuordnung, Satz-Bausteine, Balken lesbar?) · Desktop-Kopfzeile · Kampagne: Spezialisten-Pools, Sprechblase am Handy (360 px: Jasper 58 px), Spotlight `licht`, Nasenbär-Flug, Regenwald mit Wasser (neue Ziele).
-
-**Offen aus 0.9917a:** Regenwald-Ziele neu (mit Wasser, 40 % des Bot-Medians, `MEAS=1 SEEDS=6`): 19 800 / 233 000 / 1 364 400 / 3 154 500 (Median 49 518 / 582 524 / 3 410 971 / 7 886 197, Spanne im Winter 1,6–11 Mio. – Bot in 2 von 6 Läufen unter dem Winterziel) – am Handy prüfen · Referenzfälle mit `aktualisiere`: 38 von 51 geändert, nur Spezialist Investor/`z_bank` (Faktor je 5 statt je 10 Taler) · Natur-Tierwunsch = Naturschutz-Gebäude daneben (statt Naturfeld, das auf bebauten Feldern nicht mehr frei ist) · Ruhe-Wunsch = 2 Abende ohne Trubel daneben · `lohnOff` (Streik) gilt nur im laufenden Zoo · Kassen-Plus der Vorschau entfällt (Gastro-Einnahmen werden nicht vorab gezeigt) · Eröffnungsangebot ×0,75 gilt weiter für die übrigen Angebote · Stufe 5 Grundeinkommen ×0,84 (= 5) · Tutorial: Lohn und Natur-Kosten erst ab Zoo 2 · Spielkarte nur am Desktop (Handy später) · Überschrift „Was die … bewirken“ nur, wenn sich die Tier-Mehrzahl aus der Kennung ergibt, sonst „Was dieses Gehege/Gebäude bewirkt“ · `sim94.js` ohne `Z2=1` bricht ab (`process` im Bot-Code, schon vor 0.9917a).
-
-**Offen aus 0.9918a:** Tutorial-Jasper (`#coach` im Tutorial) rückt noch nicht zur Seite (nur Kampagne: Szenen-Blase + Tipps herde/fluss/goldkrone/reinheit) · `bnFarbe` bewusst nicht auf Kartentexten, Vorschau-Spielkarte, Detail-Fenster, Shop/Menüs und Zoo-Übersicht (dort Zahlen schon farbig bzw. viel „Natur…“-Wortgut) · Hilfen-Frage: Antippen neben dem Fenster tut nichts (nur die zwei Knöpfe) · Erstmal-Hinweise: nur der Text (nicht die Überschrift) wird gefärbt · Hochformat: 🎯 nur im Zoolatro-/Kampagnen-Lauf (`mode==='camp'`), Stellenmarkt-Leiste `mkBar` und das Zoo-Abzeichen bleiben wie bisher sichtbar.
-
-**Nach 0.9918a beobachten:** Sprechblase am Handy (360 px hoch: bei „Naturfelder“ unten über der Hand und klein – lesbar? Querformat rechts schmal), Tipps über dem Brett (oben statt unten), Farben B/N in Jasper-Texten und Bannern (zu bunt?), 🎯-Klapp-Fenster im Hochformat (Ereignisse/Programme gut zu finden?), Hilfen-Frage beim erneuten Spielen, Banner nacheinander (Wartezeit bis zum Tipp ≈ 3–6 s).
-
-**Rest Englisch Schritt 1 (aus 0.9908a, noch nicht ausgelagert):** Spielertexte, die noch im Code stehen: Modul 07 `infoHtml`/`renderModal`-Fenster und Vorschau-Texte, Modul 08 Shop/Menü (außer `HINTS`), Modul 11 Bildschirme und die 13 Glossar-Zeilen mit eingesetzten Werten (`r(…,\`…\`)`), Modul 10 nur Tutorial-Menü erledigt. Weg: nach `daten/texte_de.json` (Abschnitte `ui`, `fenster`, `shop`, `menue`), im Code `tx(…)`; `bash tests/textvergleich.sh` muss gleich bleiben.
+**Rest Englisch Schritt 1 (aus 0.9908a) – beauftragt (0.9919a, [Auftrag](docs/auftraege/0.9919a-texte-in-daten-godot-plan.md)):** Spielertexte, die noch im Code stehen: Modul 07 `infoHtml`/`renderModal`-Fenster und Vorschau-Texte, Modul 08 Shop/Menü (außer `HINTS`), Modul 11 Bildschirme und die 13 Glossar-Zeilen mit eingesetzten Werten (`r(…,\`…\`)`), Modul 10 nur Tutorial-Menü erledigt. Weg: nach `daten/texte_de.json` (Abschnitte `ui`, `fenster`, `shop`, `menue`), im Code `tx(…)`; `bash tests/textvergleich.sh` muss gleich bleiben.
 
 **Tutorial als Mini-Kampagne (Chat 20.12.)** – Plan [`docs/plan/tutorial-kampagne.md`](docs/plan/tutorial-kampagne.md), **Akt I gebaut** (Gerüst + Zoo 1 in 0.9912a, Zoo 2 Oase + Zoo 3 Regenwald in 0.9913a). Stand 20.12.: **eigener Kampagnen-Modus mit 12 Zoos in 4 Akten**, heutiges Tutorial bleibt vorerst. Gewollt: Jahreszeiten-Aufträge (Kartograph), Sterne mit Freischaltungen, mehrere Jahre je Zoo, Erbe, Konkurrent, Krisen, wechselnde Decks je Zoo, Speichern + Kapitelwahl. Dazu (Klick-Fragen 20.12.): Zoo-Typen mit Sonderregeln, Konkurrent als Punktekurve, Leittier, Bonus-Zoos über Sterne; Lebensraum-Reihenfolge wie im Plan. Nächster Schritt: Akt II (Takin, Prunk als Punktekurve) – erst planen.
-
-**Ideenliste (Chat 21.12.):** [`docs/plan/ideen.md`](docs/plan/ideen.md) – Auszählung als Kettenreaktion, Gehege mit Erfahrung, Besucherströme, Tages-Zoo, Klang je Lebensraum; Kampagne: Grundstücke/Parzellen gegen Prunk, sich ausbreitende Krisen, Aufträge aus dem Brett. Noch nichts entschieden.
-
-**Offen aus 0.9914a (Kampagne):** Winterziel Flussufer neu gemessen: 230 400 (55 % des Bot-Medians 418 880; Frühling/Sommer/Herbst ohne Ziel, Median 11 200 / 81 900 / 245 600) – am Handy prüfen · Kategorien gelten für die **laufende** Jahreszeit (Kartenwahl am Ende des Sommers noch nur Gehege, Gastro ab dem ersten Herbsttag) · BP-Häppchen einmal je Kampagne · Kettenreaktion auch in Tutorial/Zoo 1, wenn Herde/Fluss wirken · Oase/Regenwald behalten ihre Saisonziele (dort ★ = alle vier Jahreszeiten).
-
-**Nach 0.9914a beobachten:** Kampagne Zoo 1 ohne Ziele bis zum Winter (zu langweilig/zu leicht?), Große Herde/Treffpunkt (Bot in 6 Läufen: Große Herde 2×, Treffpunkt 0× – der Bot baut nicht gezielt darauf hin), Sterne-Bildschirm, Auszählung als Kettenreaktion am Handy (Dauer ≈ 5 s zu lang? Leistung, Lesbarkeit der Schilder).
-
-**Offen aus 0.9913a (Kampagne):** Zoo-Ziele nach Bot-Messung (je 55 % des Bot-Medians): Flussufer 2 800 / 24 000 / 74 000 / 155 000, Oase 7 000 / 53 400 / 156 900 / 213 800, Regenwald 30 100 / 278 000 / 892 900 / 2 033 300 (Sprung ×10 durch Show-Merkmale) – am Handy prüfen · **Auflage Zoo 3:** `show3` ist „Höchstens 3 Showtiere“ (Plan/Texte sagten „mindestens drei“) – Jasper-Texte an die Regel angepasst; falls eine echte Showpflicht (mindestens 3) gewollt ist, wäre das eine neue Auflage · Bonus-Zoo nur als Daten (`bald`) · Ensembles in Akt I aus (eigener Schalter `ensembles`, im Auftrag nicht genannt) · doppelte Lebensräume: eigene Lebensraum-Regel, Naturfelder und Lebensraum-Freischaltung nur über den ersten Lebensraum · Querformat: Jasper-Kasten verdeckt einen Teil des kleinen Bretts (wie im Tutorial).
-
-**Nach 0.9913a beobachten:** Kampagne Zoo 2/3 am Handy (geführter Wüsten-Bau, geführte Mappe, Tipps, Prunk-Kasten), Ziele Oase/Regenwald, Sterne Oasen-Mosaik/Goldgräber/Publikumsliebling/Nasenbär-Charakter (zu schwer/zu leicht?), Persönlichkeit (3 Punkte zu schnell?), lebendige Gehege am Handy (Leistung mit vollem Zoo, Deko zu blass/zu unruhig?).
-
-**Nach 0.9912a beobachten:** Kampagne Zoo 1 am Handy (Szenen-Länge, Führung beim ersten Bau, Tipps zu oft/zu selten, Sterne-Leiste lesbar), Ziele Flussufer (leicht genug?), Treffpunkt/Schnellstarter (zu schwer/zu leicht?). Seit 0.9913a gibt es in Zoo 1 keine Freundschafts-Faktoren mehr (Akt I: Freundschaften aus).
-
-**Nach 0.9911a beobachten:** Jasper-Kasten im Papier-Look am Handy (hoch/quer, Lesbarkeit B/N), Mappen mit 2 Bewerbern (zu knapp? Personalbüro attraktiv genug?), Spotlight in Shop/Kartenwahl.
-
-**Nach 0.9910a beobachten:** Tutorial-Spotlight am Handy (Stärke 55 %/25 %, wird etwas verdeckt?), Aufgaben-Kasten (verdeckt er Zielfelder bei großen Gehegen?), Querformat-Tutorial mit Spotlight (nur kurz angesehen).
-
-**Nach 0.9909a beobachten:** Lage am Rand je Lauf (Schalter beim Laufstart).
-
-**Lauf-Protokoll Tobi 17.12. (0.9910a, Stufe 4 per Stufen-Test, Sterneköchin, Wasser/Savanne/Dschungel, Weltreise 6/6 geschafft, 18,6 Mio.)** – Auswertung, **noch kein Bauauftrag.**
-   - **Lage im Verlauf fehlt** – erledigt in 0.9911a (Zoo-Zeile „· Lage …“).
-   - **Beobachtung Schwierigkeit:** Stufe 4 mit neuer Sterneköchin durchgehend deutlich über Ziel (Frühling 126–249 %, Winter 111–195 %, Mittel ≈ ×1,45). Wünsche 0 von 6 erfüllt, Meilensteine 1 in 6 Zoos, Förderprogramme fast nie (1×). Team ab Zoo 3 unverändert (Tagesfeld, Doppelgänger, Artenpatin, Sammlerstück, Sprengmeisterin); Futter fast nur Dschungel-Stufen (Tropenfrüchte bis Stufe 5) → Gorillawald/Papageien-Voliere tragen. **Tobi 17.12.: „fand es schon ok so“** – Stärke kam aus der Kombi Artenpatin + Doppelgänger (jedes bedrohte Tier sehr stark); bewusst so lassen, nichts ändern. Weiter beobachten, ob diese Kombi in anderen Läufen alles dominiert.
-
-**Nach 0.9908a beobachten:** Platzier-Vorschau am Handy (Kärtchen antippen öffnet das Detail-Blatt, nochmal tippen schließt es).
-
-**Nach 0.9907a beobachten:** neue Profil-Regeln (Stärke, Referenzfälle mit Profilen siehe Erledigt), Frühling ohne Aus (zu leicht?), Lage am Rand (Werte vorläufig, Sichtbarkeit am Handy), feste Drehung.
-
-**Nach 0.9906a beobachten:** ohne Streik – rutschen Genießer/teure Profile jetzt zu oft und zu tief ins Minus (Zinsen genug Bremse)?
-
-**Nach 0.9905a beobachten:** Safari-Ranger mit Gastro +1 BP (Zoo 1 Frühling schaffbar?).
-
-**Promi-Namen vorläufig (0.9901a):** Wanda Wildnis (`tarnzelt`), Rocco Revier (`faehrte`), Rosa Rettung (`artengala`) – Tobi darf sie ändern (nur `daten/texte_de.json`).
-
-**Nach 0.9903a beobachten (Tutorial):** Ziele der freien Jahreszeiten – Bot (4 Tage, `MEAS=1 node tests/tut9903a.js`) liegt weit darüber: Zoo 1 Sommer 38 000 (Ziel seit 0.9904a 30 000), Herbst/Winter 155 000/516 000 (Ziel 45 000/70 000), Zoo 2 Sommer/Herbst/Winter 105 000/706 000/2,1 Mio. (14 000/40 000/60 000), Zoo 3 je ×4–7, Zoo 4 ×1,1–4; Vorschlag an Tobi, noch nicht geändert. Zoo 2 Frühling 1 200 (gemessen 1 563–1 710), Sprung Zoo 2 → Zoo 3, Länge des Tutorials (Stand wird nicht gespeichert – bei Bedarf speichern),
-  Merkmal-Bänder am Handy (Lesbarkeit, Überlappung mit Ensemble-Schildern und Vorschau-Schildern), Texte: erfundener Satz auf der ersten Weltkarte und Abschluss nach Zoo 4 (Tobi prüfen).
-
-**Nach 0.94a beobachten:** 4 Tage als Standard (Ziele ×0,6 passend?), die drei Legendären (×1,75). Ensembles (mit Öko-Viertel) (Stärke, wie oft sie entstehen), Promi-Verstärker (Preis +1 genug?), Vorlieben-Auflagen (×1,5/×0,5), Kleiner Etat, Schwerpunkt-Pflicht. Neue Stufen (0.95a: ×1,15/×1,32/×1,6/×2,0) und Sommer ×1,45 je Zoo beobachten. Tobi testet Stufe 4 (×1,6) – Protokoll abwarten. Chat 23.11. bewusst **nicht** geändert: Sammlerin (kein Deckel), Stella Starr ×2,5, Papageien-Voliere (falls sie zu oft trägt: 5 B → 4 B), Seltenheit seit 0.98a wieder 5/2 (Promis 3). Neu beobachten: Besucher-Vielfalt (×1,1–×1,3 B) – stark genug für Gastro/Attraktionen? Promis legendär mit Gewicht 3 – passend? Eröffnungsangebot ×0,75. Seit 0.99a: Merkmale-Ausgleich (Show ×1,5 genug gedämpft? Ruhe/Versteck/Revier genutzt?), Speichergröße Rückblick. Namen Rudelführerin/Tierflüsterer/Artenpatin sind vorläufig.
 
 **Nächster Schritt Weltreise:** Ersatz für die höchste Stufe (5) im Weltreise-Modus (Plan `docs/plan/weltreise.md` „Für später“).
    Nach ein paar Reisen prüfen: Schwierigkeit der Ziel-Auflagen (z. B. Nachwuchs, Vorzeigegehege), Natur-Anteil 0,4 und Fleckgröße; Savanne nach der Abschwächung beobachten; Meilensteine auf Felsen weiter testen.
 
-**Offen / zur Entscheidung:**
-
-**Godot-Vorbereitung (Stand):** 2a–2c fertig und mit 0.74a in main. Nächster Schritt laut `docs/godot-plan.md`: Wertung in Godot gegen die Referenzfälle.
-  Werkzeuge: Textvergleich alt/neu `bash tests/textvergleich.sh`, Querformat-Test `node tests/quer.js` (auch in `pruefen.sh`).
-  **Wenn der Godot-Port startet** (Chat 24.11.): Gamedev-Plugin einbinden, Community-Projekt `gamedev-skills/awesome-gamedev-agent-skills` (Plugin `gamedev`, 80 Skills, keine Hooks/MCP).
-  Eintrag in `.claude/settings.json` (`extraKnownMarketplaces` + `enabledPlugins`), damit jede Cloud-Sitzung es lädt. Nützlich: Godot-Skills (Resources, UI/Control, Tilemap, Tests ohne Fenster, Export), `card-game`.
-  Für die HTML-Version bewusst nicht eingebunden (bringt dort kaum etwas).
+**Promi-Namen vorläufig (0.9901a):** Wanda Wildnis (`tarnzelt`), Rocco Revier (`faehrte`), Rosa Rettung (`artengala`) – Tobi darf sie ändern (nur `daten/texte_de.json`).
 
 **Für später (aus dem Chat 13.11.):** Gruppen-Bonus nach ein paar Läufen prüfen (evtl. Schritt 0,05 statt 0,1, in `daten/spezialisten.json` `schritt`) · Förderung attraktiver: erst Nutzen
 im aktuellen Zoo anzeigen („heute etwa +X B“), danach ggf. Preis/Wirkung; im Tutorial Zoo 2 zeigen · Winter-Bedingung „Mindestgröße“ zur Gruppe „schwer“ ·
@@ -172,6 +116,69 @@ Feedback per Online-Formular (vor Veröffentlichung, mit Datenschutz-Hinweis) ·
 (Freundschaften, Ausbaustufen) · Verschmelzen · Weiterspielen nach dem Ziel beobachten.
 · **Stufen:** schwere Winter-Bedingung ab Stufe 5 (Rest, nicht in 0.76a) · **Winter-Bedingungen** in leicht und schwer teilen · neue Winter-Ideen:
 am 1. Wintertag werden 2 zufällige Tiere ausgewildert (Gehege und Karte weg); Bauverbot für Gastro, Attraktionen oder Naturschutz.
+
+**Ideenliste (Chat 21.12.):** [`docs/plan/ideen.md`](docs/plan/ideen.md) – Auszählung als Kettenreaktion, Gehege mit Erfahrung, Besucherströme, Tages-Zoo, Klang je Lebensraum; Kampagne: Grundstücke/Parzellen gegen Prunk, sich ausbreitende Krisen, Aufträge aus dem Brett. Noch nichts entschieden.
+
+### B · Beim Spielen beobachten (Ergebnis → Werte/Regeln in HTML anpassen)
+
+**Nach 0.9917a beobachten (Geld/Desktop/Kampagne):** Geld-Startwerte (Grundeinkommen 6, Gastro-Deckel 3, Natur-Bau 1, Lohn 1/2, Mappe 25/Profi 45) – Bot nach dem Frühling 33–39 Taler, Mappe sicher; reicht es später für Team + Löhne? Streik zu häufig? · Tierwünsche (50 % je Jahreszeit ab Sommer – zu oft/zu selten?, Arten erfüllbar?) · Spielkarte am Desktop (Familien-Zuordnung, Satz-Bausteine, Balken lesbar?) · Desktop-Kopfzeile · Kampagne: Spezialisten-Pools, Sprechblase am Handy (360 px: Jasper 58 px), Spotlight `licht`, Nasenbär-Flug, Regenwald mit Wasser (neue Ziele).
+
+**Offen aus 0.9917a:** Regenwald-Ziele neu (mit Wasser, 40 % des Bot-Medians, `MEAS=1 SEEDS=6`): 19 800 / 233 000 / 1 364 400 / 3 154 500 (Median 49 518 / 582 524 / 3 410 971 / 7 886 197, Spanne im Winter 1,6–11 Mio. – Bot in 2 von 6 Läufen unter dem Winterziel) – am Handy prüfen · Referenzfälle mit `aktualisiere`: 38 von 51 geändert, nur Spezialist Investor/`z_bank` (Faktor je 5 statt je 10 Taler) · Natur-Tierwunsch = Naturschutz-Gebäude daneben (statt Naturfeld, das auf bebauten Feldern nicht mehr frei ist) · Ruhe-Wunsch = 2 Abende ohne Trubel daneben · `lohnOff` (Streik) gilt nur im laufenden Zoo · Kassen-Plus der Vorschau entfällt (Gastro-Einnahmen werden nicht vorab gezeigt) · Eröffnungsangebot ×0,75 gilt weiter für die übrigen Angebote · Stufe 5 Grundeinkommen ×0,84 (= 5) · Tutorial: Lohn und Natur-Kosten erst ab Zoo 2 · Spielkarte nur am Desktop (Handy später) · Überschrift „Was die … bewirken“ nur, wenn sich die Tier-Mehrzahl aus der Kennung ergibt, sonst „Was dieses Gehege/Gebäude bewirkt“ · `sim94.js` ohne `Z2=1` bricht ab (`process` im Bot-Code, schon vor 0.9917a).
+
+**Offen aus 0.9915a (Kampagne/Lage):** Ziele nach Bot-Messung (40 % des Bot-Medians, `MEAS=1 SEEDS=6`): Flussufer Winter 171 900 (Median 11 207 / 81 915 / 240 071 / 429 834), Oase 4 800 / 50 300 / 140 100 / 297 200 (Median 12 067 / 125 867 / 350 140 / 743 109 – deutlich höher als vor 0.9915a, weil der Bot dank Zuschuss/Preisen 2–3 Spezialisten hat; Auftrag erwartete ≈ 3 500 / 39 000), Regenwald 20 800 / 143 000 / 396 700 / 1 019 300 (Median 52 018 / 357 425 / 991 626 / 2 548 335) – am Handy prüfen · Tipps ohne Tagesgrenze (kommen nacheinander, sobald einer weggetippt ist) · fehlende Herbst-/Winterkarten werden in Zoo 1 neu ins Lauf-Deck gelegt (Startdeck hat keine Gastro) · Oase: Preise ×0,6 **und** Zuschuss nach dem Sommer (Preise allein reichten im Bot in 5 von 6 Läufen nicht) · BP-/▶-Häppchen einmal je Kampagne · Szenen-Titel stehen jetzt in der Jasper-Zeile · Café zählt als Gastro ohne Tier-Bezug.
+
+**Offen aus 0.9914a (Kampagne):** Winterziel Flussufer neu gemessen: 230 400 (55 % des Bot-Medians 418 880; Frühling/Sommer/Herbst ohne Ziel, Median 11 200 / 81 900 / 245 600) – am Handy prüfen · Kategorien gelten für die **laufende** Jahreszeit (Kartenwahl am Ende des Sommers noch nur Gehege, Gastro ab dem ersten Herbsttag) · BP-Häppchen einmal je Kampagne · Kettenreaktion auch in Tutorial/Zoo 1, wenn Herde/Fluss wirken · Oase/Regenwald behalten ihre Saisonziele (dort ★ = alle vier Jahreszeiten).
+
+**Offen aus 0.9913a (Kampagne):** Zoo-Ziele nach Bot-Messung (je 55 % des Bot-Medians): Flussufer 2 800 / 24 000 / 74 000 / 155 000, Oase 7 000 / 53 400 / 156 900 / 213 800, Regenwald 30 100 / 278 000 / 892 900 / 2 033 300 (Sprung ×10 durch Show-Merkmale) – am Handy prüfen · **Auflage Zoo 3:** `show3` ist „Höchstens 3 Showtiere“ (Plan/Texte sagten „mindestens drei“) – Jasper-Texte an die Regel angepasst; falls eine echte Showpflicht (mindestens 3) gewollt ist, wäre das eine neue Auflage · Bonus-Zoo nur als Daten (`bald`) · Ensembles in Akt I aus (eigener Schalter `ensembles`, im Auftrag nicht genannt) · doppelte Lebensräume: eigene Lebensraum-Regel, Naturfelder und Lebensraum-Freischaltung nur über den ersten Lebensraum · Querformat: Jasper-Kasten verdeckt einen Teil des kleinen Bretts (wie im Tutorial).
+
+**Nach 0.9914a beobachten:** Kampagne Zoo 1 ohne Ziele bis zum Winter (zu langweilig/zu leicht?), Große Herde/Treffpunkt (Bot in 6 Läufen: Große Herde 2×, Treffpunkt 0× – der Bot baut nicht gezielt darauf hin), Sterne-Bildschirm, Auszählung als Kettenreaktion am Handy (Dauer ≈ 5 s zu lang? Leistung, Lesbarkeit der Schilder).
+
+**Nach 0.9915a beobachten:** Kampagne Zoo 1/2 am Handy (Szenen ohne Rahmen, Nasenbär-Bild, Tipps zu dicht hintereinander?, ▶-Häppchen mit Spotlight, Zuschuss-Hinweis), neue Ziele, Lage am Rand (Schraffur lesbar? Streifen am Handy, Auto zu unruhig?), Kette nur Top 3 (Dauer).
+
+**Nach 0.9913a beobachten:** Kampagne Zoo 2/3 am Handy (geführter Wüsten-Bau, geführte Mappe, Tipps, Prunk-Kasten), Ziele Oase/Regenwald, Sterne Oasen-Mosaik/Goldgräber/Publikumsliebling/Nasenbär-Charakter (zu schwer/zu leicht?), Persönlichkeit (3 Punkte zu schnell?), lebendige Gehege am Handy (Leistung mit vollem Zoo, Deko zu blass/zu unruhig?).
+
+**Nach 0.9912a beobachten:** Kampagne Zoo 1 am Handy (Szenen-Länge, Führung beim ersten Bau, Tipps zu oft/zu selten, Sterne-Leiste lesbar), Ziele Flussufer (leicht genug?), Treffpunkt/Schnellstarter (zu schwer/zu leicht?). Seit 0.9913a gibt es in Zoo 1 keine Freundschafts-Faktoren mehr (Akt I: Freundschaften aus).
+
+**Lauf-Protokoll Tobi 17.12. (0.9910a, Stufe 4 per Stufen-Test, Sterneköchin, Wasser/Savanne/Dschungel, Weltreise 6/6 geschafft, 18,6 Mio.)** – Auswertung, **noch kein Bauauftrag.**
+   - **Lage im Verlauf fehlt** – erledigt in 0.9911a (Zoo-Zeile „· Lage …“).
+   - **Beobachtung Schwierigkeit:** Stufe 4 mit neuer Sterneköchin durchgehend deutlich über Ziel (Frühling 126–249 %, Winter 111–195 %, Mittel ≈ ×1,45). Wünsche 0 von 6 erfüllt, Meilensteine 1 in 6 Zoos, Förderprogramme fast nie (1×). Team ab Zoo 3 unverändert (Tagesfeld, Doppelgänger, Artenpatin, Sammlerstück, Sprengmeisterin); Futter fast nur Dschungel-Stufen (Tropenfrüchte bis Stufe 5) → Gorillawald/Papageien-Voliere tragen. **Tobi 17.12.: „fand es schon ok so“** – Stärke kam aus der Kombi Artenpatin + Doppelgänger (jedes bedrohte Tier sehr stark); bewusst so lassen, nichts ändern. Weiter beobachten, ob diese Kombi in anderen Läufen alles dominiert.
+
+**Nach 0.9907a beobachten:** neue Profil-Regeln (Stärke, Referenzfälle mit Profilen siehe Erledigt), Frühling ohne Aus (zu leicht?), Lage am Rand (Werte vorläufig, Sichtbarkeit am Handy), feste Drehung.
+
+**Nach 0.9906a beobachten:** ohne Streik – rutschen Genießer/teure Profile jetzt zu oft und zu tief ins Minus (Zinsen genug Bremse)?
+
+**Nach 0.9905a beobachten:** Safari-Ranger mit Gastro +1 BP (Zoo 1 Frühling schaffbar?).
+
+**Nach 0.9903a beobachten (Tutorial):** Ziele der freien Jahreszeiten – Bot (4 Tage, `MEAS=1 node tests/tut9903a.js`) liegt weit darüber: Zoo 1 Sommer 38 000 (Ziel seit 0.9904a 30 000), Herbst/Winter 155 000/516 000 (Ziel 45 000/70 000), Zoo 2 Sommer/Herbst/Winter 105 000/706 000/2,1 Mio. (14 000/40 000/60 000), Zoo 3 je ×4–7, Zoo 4 ×1,1–4; Vorschlag an Tobi, noch nicht geändert. Zoo 2 Frühling 1 200 (gemessen 1 563–1 710), Sprung Zoo 2 → Zoo 3, Länge des Tutorials (Stand wird nicht gespeichert – bei Bedarf speichern),
+  Merkmal-Bänder am Handy (Lesbarkeit, Überlappung mit Ensemble-Schildern und Vorschau-Schildern), Texte: erfundener Satz auf der ersten Weltkarte und Abschluss nach Zoo 4 (Tobi prüfen).
+
+**Nach 0.94a beobachten:** 4 Tage als Standard (Ziele ×0,6 passend?), die drei Legendären (×1,75). Ensembles (mit Öko-Viertel) (Stärke, wie oft sie entstehen), Promi-Verstärker (Preis +1 genug?), Vorlieben-Auflagen (×1,5/×0,5), Kleiner Etat, Schwerpunkt-Pflicht. Neue Stufen (0.95a: ×1,15/×1,32/×1,6/×2,0) und Sommer ×1,45 je Zoo beobachten. Tobi testet Stufe 4 (×1,6) – Protokoll abwarten. Chat 23.11. bewusst **nicht** geändert: Sammlerin (kein Deckel), Stella Starr ×2,5, Papageien-Voliere (falls sie zu oft trägt: 5 B → 4 B), Seltenheit seit 0.98a wieder 5/2 (Promis 3). Neu beobachten: Besucher-Vielfalt (×1,1–×1,3 B) – stark genug für Gastro/Attraktionen? Promis legendär mit Gewicht 3 – passend? Eröffnungsangebot ×0,75. Seit 0.99a: Merkmale-Ausgleich (Show ×1,5 genug gedämpft? Ruhe/Versteck/Revier genutzt?), Speichergröße Rückblick. Namen Rudelführerin/Tierflüsterer/Artenpatin sind vorläufig.
+
+**Nach 0.9909a beobachten:** Lage am Rand je Lauf (Schalter beim Laufstart).
+
+### C · Für Godot geparkt: Optik und Layout (in HTML nur noch, wenn es Spielen/Testen stört)
+
+**UI-Überarbeitung (Chat 22.12.):** Funktionsübersicht mit drei Ebenen in [`docs/plan/ui-ueberarbeitung.md`](docs/plan/ui-ueberarbeitung.md), Entwürfe auf der Design-Fläche (Link im Plan). Hochformat noch offen.
+
+**Nach 0.9916a beobachten (Querformat E):** am Handy quer (Brett groß genug? Baubereich bei 360 px Höhe – Vorschau-Kasten klein, Hand scrollt unter „Tag beenden“), Boni-Kärtchen-Farben (Zuordnung nach Text, `chipKind`), Aufgaben-Zeilen (nur Auflage + Meilenstein als Zeilen, Rest bleiben Abzeichen; ❗ zu oft/zu selten?), Geldbeutel-Animation, Tutorial/Kampagne mit Jasper-Kasten über dem Brett (nur kurz geprüft). Hochformat-Entwurf noch offen.
+
+**Offen aus 0.9918a:** Tutorial-Jasper (`#coach` im Tutorial) rückt noch nicht zur Seite (nur Kampagne: Szenen-Blase + Tipps herde/fluss/goldkrone/reinheit) · `bnFarbe` bewusst nicht auf Kartentexten, Vorschau-Spielkarte, Detail-Fenster, Shop/Menüs und Zoo-Übersicht (dort Zahlen schon farbig bzw. viel „Natur…“-Wortgut) · Hilfen-Frage: Antippen neben dem Fenster tut nichts (nur die zwei Knöpfe) · Erstmal-Hinweise: nur der Text (nicht die Überschrift) wird gefärbt · Hochformat: 🎯 nur im Zoolatro-/Kampagnen-Lauf (`mode==='camp'`), Stellenmarkt-Leiste `mkBar` und das Zoo-Abzeichen bleiben wie bisher sichtbar.
+
+**Nach 0.9918a beobachten:** Sprechblase am Handy (360 px hoch: bei „Naturfelder“ unten über der Hand und klein – lesbar? Querformat rechts schmal), Tipps über dem Brett (oben statt unten), Farben B/N in Jasper-Texten und Bannern (zu bunt?), 🎯-Klapp-Fenster im Hochformat (Ereignisse/Programme gut zu finden?), Hilfen-Frage beim erneuten Spielen, Banner nacheinander (Wartezeit bis zum Tipp ≈ 3–6 s).
+
+**Nach 0.9911a beobachten:** Jasper-Kasten im Papier-Look am Handy (hoch/quer, Lesbarkeit B/N), Mappen mit 2 Bewerbern (zu knapp? Personalbüro attraktiv genug?), Spotlight in Shop/Kartenwahl.
+
+**Nach 0.9910a beobachten:** Tutorial-Spotlight am Handy (Stärke 55 %/25 %, wird etwas verdeckt?), Aufgaben-Kasten (verdeckt er Zielfelder bei großen Gehegen?), Querformat-Tutorial mit Spotlight (nur kurz angesehen).
+
+**Nach 0.9908a beobachten:** Platzier-Vorschau am Handy (Kärtchen antippen öffnet das Detail-Blatt, nochmal tippen schließt es).
+
+### D · Godot-Vorbereitung
+
+**Godot-Vorbereitung (Stand):** 2a–2c fertig und mit 0.74a in main. Nächster Schritt laut `docs/godot-plan.md`: Wertung in Godot gegen die Referenzfälle.
+  Werkzeuge: Textvergleich alt/neu `bash tests/textvergleich.sh`, Querformat-Test `node tests/quer.js` (auch in `pruefen.sh`).
+  **Wenn der Godot-Port startet** (Chat 24.11.): Gamedev-Plugin einbinden, Community-Projekt `gamedev-skills/awesome-gamedev-agent-skills` (Plugin `gamedev`, 80 Skills, keine Hooks/MCP).
+  Eintrag in `.claude/settings.json` (`extraKnownMarketplaces` + `enabledPlugins`), damit jede Cloud-Sitzung es lädt. Nützlich: Godot-Skills (Resources, UI/Control, Tilemap, Tests ohne Fenster, Export), `card-game`.
+  Für die HTML-Version bewusst nicht eingebunden (bringt dort kaum etwas).
 
 ## 7. Erledigt (zuletzt)
 
