@@ -63,7 +63,7 @@ const weiter=w=>JSON.parse(w.eval(`(()=>{const out=[];let g=0;while(out.length<3
   for(const k in dt)T(dt[k],'Daten '+k+' vollständig eingebaut');
   // 2c: Texte, Tutorial, Förderprogramme, Werbung, Ereignisse, Prägungen, Herausforderungen
   if(w.eval("typeof TUT_DATEN==='undefined'"))L('ok 2c-Prüfungen übersprungen (Stand ohne daten/tutorial.json)');
-  else{const c=JSON.parse(w.eval(`JSON.stringify({texte:Object.keys(TXT.de).join()==='card,ensemble,spec,insp,tagfx,event,rule,prog,ad,hinweise,glossar,tutmenue,karte,tierwunsch,geld' /* 0.9908a: neue Abschnitte; 0.9917a: tierwunsch, geld, karte */,
+  else{const c=JSON.parse(w.eval(`JSON.stringify({texte:Object.keys(TXT.de).join()==='card,ensemble,spec,insp,tagfx,event,rule,prog,ad,hinweise,glossar,tutmenue,karte,tierwunsch,geld,anzeige,shop,lauf,bildschirm' /* 0.9908a: neue Abschnitte; 0.9917a: tierwunsch, geld, karte */,
     tutorial:Object.keys(TUT).join()===Object.keys(TUT_DATEN.kapitel).join()&&Object.values(TUT).every(K=>K.steps.every(st=>st.t&&(!st.done||typeof st.done==='function')&&(!st.setup||typeof st.setup==='function'))),
     tutorial_texte:!JSON.stringify(Object.values(TUT).map(K=>K.steps.map(st=>[st.t,st.h]))).includes('{'+'N}'),
     programme:Object.keys(PROGS).filter(k=>!PROGS[k].plus).join()===PROG_DATEN.programme.map(d=>d.key).join()&&Object.values(PROGS).every(P=>typeof(P.per||P.mult)==='function'&&P.name),
@@ -72,5 +72,13 @@ const weiter=w=>JSON.parse(w.eval(`(()=>{const out=[];let g=0;while(out.length<3
     praegungen:Object.keys(PRAEG).join()===PRAEG_DATEN.praegungen.map(d=>d.key).join(),
     herausforderungen:Object.values(CHAL).every(C=>typeof C.ok==='function')&&RBFREE.length===CHAL_DATEN.regelbrecher_frei.length})`));
     for(const k in c)T(c[k],'Daten '+k+' vollständig eingebaut')}
+  // 0.9919a: jeder im Code benutzte tx-Schlüssel steht in texte_de.json, keine verwaisten Schlüssel in den ausgelagerten Abschnitten
+  {const fs=require('fs'),path=require('path'),SRC=path.join(__dirname,'..','quelltext','src'),TX=JSON.parse(fs.readFileSync(path.join(__dirname,'..','daten','texte_de.json'),'utf8'));
+   const code=fs.readdirSync(SRC).filter(f=>f.endsWith('.js')).map(f=>fs.readFileSync(path.join(SRC,f),'utf8')).join('\n'),used=new Set([...code.matchAll(/\btx\('([a-z_0-9.]*[a-z_0-9])'/g)].map(m=>m[1]));
+   const get=k=>k.split('.').reduce((o,p)=>o==null?o:o[p],TX),fehlt=[...used].filter(k=>typeof get(k)!=='string');
+   T(fehlt.length===0,'alle '+used.size+' tx-Schlüssel im Code stehen in texte_de.json'+(fehlt.length?' – fehlt: '+fehlt.slice(0,8).join(', '):''));
+   const AUS=['anzeige','shop','lauf','bildschirm'],waise=[];for(const s of AUS)for(const k in TX[s]||{})if(!used.has(s+'.'+k))waise.push(s+'.'+k);
+   const n=AUS.reduce((a,s)=>a+Object.keys(TX[s]||{}).length,0);
+   T(n>1000&&waise.length===0,'ausgelagerte Abschnitte '+AUS.join('/')+': '+n+' Texte, keine verwaisten Schlüssel'+(waise.length?' – '+waise.slice(0,8).join(', '):''))}
   d.window.close();process.exit(0)
 }catch(e){L('EXC',e.stack);process.exit(1)}})();

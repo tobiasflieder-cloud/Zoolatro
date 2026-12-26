@@ -83,6 +83,6 @@ const L=(...a)=>console.log(...a);const w=dom.window,d=w.document;setTimeout(()=
     ev(`state.shopSub=null;state.phase='review';openShop();render()`);const m0=ev('state.money');
     const sb=d.querySelector('[data-msell]');T(!!sb,'Shop: Verkaufen-Knopf beim Team');
     if(sb){sb.click();d.querySelector('[data-msell]').click();T(ev('state.money')===m0+10&&ev('state.spec.length')===0,'Verkaufen: +10 Taler (gewöhnlich), Spezialist weg')}
-    T(html.includes('<span class="indeck">schon ${nd}× im Deck</span>'),'Kartenwahl markiert „schon n× im Deck“');
+    T(html.includes('<span class="indeck">${tx(\'bildschirm.schon_im_deck\',{nd:nd})}</span>')&&/"schon \{nd\}× im Deck"/.test(require('fs').readFileSync(require('path').join(__dirname,'..','daten','texte_de.json'),'utf8')),/* 0.9919a: Text in texte_de.json */'Kartenwahl markiert „schon n× im Deck“');
     L('fertig')}catch(e){L('ERR',e.stack)}},2200)}catch(e){L('ERR',e.stack)}},1600)}catch(e){L('ERR',e.stack)}},900);
  }catch(e){L('ERR',e.stack)}},1500);

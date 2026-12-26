@@ -5,6 +5,11 @@ Neueste Version oben. Nach 0.96 hat die Zählung neu begonnen: Auf 0.96 folgt 0.
 
 ---
 
+## 0.9919a · 26.12.2026 · Aufräumen für später
+
+- Hinter den Kulissen aufgeräumt: Alle Texte, die man in Fenstern, Menüs, im Shop, im Info-Feld und auf den Bildschirmen liest, stehen jetzt gesammelt an einem Ort (Vorbereitung für eine spätere App-Version und andere Sprachen). Im Spiel ändert sich nichts
+- Plan für die spätere App-Version (Godot) auf den neuesten Stand gebracht
+
 ## 0.9918a · 24.12.2026 · Jasper rückt zur Seite, Farben für Besucher und Natur
 
 - Jasper verdeckt nicht mehr, was er erklärt: Zeigt er etwas auf dem Brett, der Hand oder bei der Jahreszeit, rückt seine Sprechblase in den freien Bereich – im Hochformat nach oben oder unten, im Querformat nach links oder rechts. Ist nirgends genug Platz, wird die Blase schmaler, Jasper kleiner und der Text etwas kleiner (nie mit Schiebebalken)

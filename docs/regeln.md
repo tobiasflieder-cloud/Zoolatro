@@ -745,3 +745,8 @@ Nur Anzeige, keine Regeländerung.
 - **Tipps:** `vielfalt` → `besucher_vielfalt`, neu `natur_vielfalt` (`vielfalt(state.buildings).f>1`), Text `reinheit` erklärt das Gegenstück.
 - **Banner-Reihe** (Modul 07): `mbanner(html,cls)` → `MBQ`, je 2,8 s ein Banner, `mbBusy()`; Meilenstein, Vielfalt/Reinheit, Wunsch erfüllt und `banner92` laufen darüber. Vielfalt und Reinheit im selben Bau = ein Banner (`mb2`). `kampTipCheck` wartet, solange `mbBusy()`; nach dem letzten Banner wird neu gezeichnet.
 
+## 48. 0.9919a · Spielertexte in den Daten
+- Keine Regeländerung. Alle Spielertexte der Module 07 (Anzeige), 08 (Shop/Menüs), 09 (Speichern/Lauf) und 11 (Bildschirme) stehen in `daten/texte_de.json`, Abschnitte `anzeige`, `shop`, `lauf`, `bildschirm` (1 402 Texte). Abruf `tx('abschnitt.schluessel',{platzhalter:wert})` (Modul 03); Platzhalter `{name}` werden ersetzt, fehlende Werte bleiben als `{name}` stehen.
+- Ein Text ist ein zusammenhängender Lauf zwischen Block-Tags (Inline-Auszeichnung `<b>`, `<i>`, `<small>`, `<br>` … bleibt im Text), dazu Attribut-Texte (`title`, `aria-label`, `placeholder`, `alt`). Zahlen/Namen mitten im Satz sind Platzhalter.
+- Prüfung: `tests/jsddaten.js` (jeder `tx`-Schlüssel im Code vorhanden, keine verwaisten Schlüssel in den vier Abschnitten), `tests/textvergleich.sh` (sichtbarer Text gleich).
+
